@@ -37,3 +37,4 @@ Damit ein Handy klingelt, muss die Nachricht über Apple oder Google laufen. Das
 ## Für Entwickler
 `server/` Programm · `homecontrol/` fertiges Add-on · `ios/`, `android/` Apps · `relay/` Push-Relay · `tools/` Hilfsprogramme.
 Vor jedem Commit: `python3 tools/geheim_pruefen.py`. Für die iPhone-App in Xcode das eigene Apple-Team auswählen.
+Mitgelieferte Teile von anderen und ihre Lizenzen: [LIZENZEN.md](LIZENZEN.md).

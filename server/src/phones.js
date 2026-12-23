@@ -53,7 +53,7 @@ function update(id, fields) {
   const l = list();
   const p = l.find((x) => x.id === id);
   if (!p) return null;
-  for (const k of ["name", "call", "notify", "personId", "notifyService", "tablet", "tabletStatus", "openSetup"]) if (k in fields) p[k] = fields[k];
+  for (const k of ["name", "call", "notify", "personId", "notifyService", "tablet", "tabletStatus", "openSetup", "abgemeldet"]) if (k in fields) p[k] = fields[k];
   save(l);
   return p;
 }
@@ -138,6 +138,20 @@ async function call(kind, details, targets = null) {
   return { sent, results, reason: sent ? undefined : results.map((r) => `${r.phone}: ${r.error || r.body || r.status}`).join(" · ") };
 }
 
+// ---------- Geräte einer Person zum Auswählen (Kalender: „auf welchen Handys?“) ----------
+// Nach außen gehen nur Kennungen: Die echte Handy-Nummer im System ist zugleich der Ausweis der App.
+// n = Mitteilungs-Adresse (Home-Assistant-App), t = angemeldetes Handy für Anrufe
+const kennung = (art, id) => art + "-" + crypto.createHash("sha1").update(String(id)).digest("hex").slice(0, 12);
+async function geraete(personIds) {
+  const perms = readJSON("notify_targets.json", {}), namen = new Map((await notifyDevices()).map((d) => [d.id, d.name]));
+  return Object.fromEntries(personIds.map((pid) => {
+    const n = [].concat(perms[pid] || []).filter(Boolean).map((id) => ({ ids: [kennung("n", id)], name: namen.get(id) || id.replace(/^notify\.(mobile_app_)?/, "").replace(/_/g, " "), art: ["notify"] })), t = phonesOf(pid).map((p) => ({ ids: [kennung("t", p.id)], name: p.name, art: ["call"] }));
+    // Dasselbe Handy steht in beiden Listen: gleicher Name, oder es gibt nur eines
+    for (const x of [...t]) { const m = n.find((y) => y.art.length < 2 && slug(y.name.replace(/ \(.*\)$/, "")) === slug(x.name)) || (n.length === 1 && t.length === 1 ? n[0] : null); if (m) { m.ids.push(...x.ids); m.art.push("call"); t.splice(t.indexOf(x), 1); } }
+    return [pid, [...n, ...t]];
+  }));
+}
+
 // ---------- Mitteilungen über die Home-Assistant-App ----------
 // Jede Person kann einen notify-Dienst haben (z. B. notify.mobile_app_iphone_anna).
 async function notifyServices() {
@@ -167,9 +181,10 @@ async function notifyDevices() {
 }
 
 // actions: [{action: "HC_LIGHTS_OFF", title: "Alles aus"}] – Antwort kommt als HA-Ereignis zurück.
-async function notify(personIds, title, message, { actions = [], image = null, tag = null, critical = false, url = null } = {}) {
+async function notify(personIds, title, message, { actions = [], image = null, tag = null, critical = false, url = null, ohne = [] } = {}) {
   const perms = readJSON("notify_targets.json", {});
-  const targets = (personIds || Object.keys(perms)).flatMap((pid) => [].concat(perms[pid] || [])).filter(Boolean);
+  const alle = (personIds || Object.keys(perms)).flatMap((pid) => [].concat(perms[pid] || [])).filter(Boolean), targets = alle.filter((x) => !ohne.includes(kennung("n", x)));
+  if (alle.length && !targets.length) return { sent: false, reason: "Für diese Erinnerung ist kein Handy ausgewählt" };
   if (!targets.length) return { sent: false, reason: "Keine Mitteilungs-Adresse eingestellt (Einstellungen → Personen)" };
   const data = {};
   if (actions.length) data.actions = actions;
@@ -186,4 +201,4 @@ async function notify(personIds, title, message, { actions = [], image = null, t
   return { sent: results.some((r) => r.ok), results };
 }
 
-module.exports = { list, get, register, update, remove, ofPerson, phonesOf, call, notify, notifyServices, notifyDevices };
+module.exports = { list, get, register, update, remove, ofPerson, phonesOf, call, notify, notifyServices, notifyDevices, geraete, kennung };

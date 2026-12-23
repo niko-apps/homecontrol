@@ -20,7 +20,7 @@ window.HCMasse = (() => {
     const kam = c.classList.contains("kamera"), bild = [...c.children].find(istBild), quer = w / h >= 1.22, gross = c.classList.contains("h2"), fit = +(bild?.dataset.fit || 1), ohne = !bild || (kam && (!quer || w < 330)) || (quer && w < 190);
     c.classList.toggle("quer", quer); c.classList.toggle("hochk", !quer); c.classList.toggle("mitbild", !ohne); c.classList.toggle("ohnebild", !!bild && ohne);
     if (!ohne && quer) c.style.setProperty("--bb", Math.round(grenz(h * fit * .84, w * .26, w * (gross || fit > 1.2 ? .46 : .42))) + "px");
-    const [gw, gh] = c.classList.contains("musik") ? (quer ? [760, 228] : [380, 420]) : quer ? (gross ? [560, 228] : [400, 228]) : gross ? [400, 472] : bild ? [250, 300] : [300, 228], kopf = K.filter((e) => e.matches(".titel,.ak")), rest = K.filter((e) => !kopf.includes(e));
+    const [gw, gh] = c.classList.contains("musik") ? (quer ? [760, 228] : [380, 420]) : quer ? (gross ? [560, 228] : [400, 228]) : gross ? [400, 472] : bild ? [250, 300] : [300, 228], kopf = K.filter((e) => e.matches(".titel,.ak,.kwer")), rest = K.filter((e) => !kopf.includes(e));
     const zmax = grenz(Math.min(w / gw, h / gh), .7, 1.6), rand = () => parseFloat(getComputedStyle(c).paddingBottom) || 0;
     const luecke = () => { const u = Math.max(0, ...kopf.filter(sicht).map((e) => e.offsetTop + e.offsetHeight)), r = rest.find(sicht); return [u, (r ? r.offsetTop : h - rand()) - u]; };
     // Knöpfe gleichmäßig auf Reihen verteilen: fünf auf zwei Reihen werden 3 + 2, nicht 4 + 1

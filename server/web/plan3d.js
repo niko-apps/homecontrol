@@ -5,7 +5,7 @@
 import * as THREE from "./vendor/three-0.187/three.module.js";
 import { OrbitControls } from "./vendor/three-0.187/OrbitControls.js";
 import { furnish, largestRect, roomType, FURN_CATALOG, FURN_COLORS, makePiece, applyLook, furnName } from "./furniture3d.js";
-import { H, M, box, flat, facade, openingsFor, buildSite, buildUpper, glowSprite, buildFences, defaultFences, fenceLengths, fenceAt, FENCE_TYPES, buildItems, defaultItems, defaultBins, itemDefaults, ITEM_TYPES, ROOF_COLORS, ROOF_ITEMS, SHUTTER_COLORS, FRAME_COLORS, DOOR_COLORS, WALLS, DECKUNG, FLACH_DECKUNG, DACHFORMEN, MIT_GAUBE, setFotos, wandFarbe, setLook, echteOG, buildNachbarn, buildingOf, defaultRoofItems, siteBounds } from "./site3d.js";
+import { H, M, box, flat, facade, openingsFor, buildSite, buildUpper, glowSprite, buildFences, defaultFences, fenceLengths, fenceAt, FENCE_TYPES, buildItems, defaultItems, defaultBins, itemDefaults, ITEM_TYPES, ROOF_COLORS, ROOF_ITEMS, SHUTTER_COLORS, FRAME_COLORS, GLASS_COLORS, DOOR_COLORS, WALLS, DECKUNG, FLACH_DECKUNG, DACHFORMEN, MIT_GAUBE, setFotos, wandFarbe, setLook, echteOG, buildNachbarn, buildingOf, defaultRoofItems, siteBounds } from "./site3d.js";
 
 const WALL_T = 0.1;
 const LIFT = 18;                 // so weit hebt sich ein Stockwerk beim Öffnen
@@ -1258,7 +1258,7 @@ export async function mount(el, { load, onRoom, onToggle, onPlace, onUnplace, on
   }
   // Haus-Hülle und Grundstück neu bauen (ohne die Ansicht zu verändern)
   let shellPend = 0, gebaut = "";
-  const huelle = (m) => { const b = buildingOf(m); return JSON.stringify([b.wall, b.wallUp, b.frameColor, b.doorColor, b.shutterColor, b.base, b.neighbors, b.upper]); };
+  const huelle = (m) => { const b = buildingOf(m); return JSON.stringify([b.wall, b.wallUp, b.frameColor, b.glassColor, b.doorColor, b.shutterColor, b.base, b.neighbors, b.upper]); };
   function rebuildShell() {
     if (shellPend) return;
     shellPend = requestAnimationFrame(() => {
@@ -1311,7 +1311,7 @@ export async function mount(el, { load, onRoom, onToggle, onPlace, onUnplace, on
     if (a === "roof") bau({ roof: v, ...(v === "pult" && B.pitch > 25 ? { pitch: 12 } : v !== "pult" && v !== "flach" && v !== "ohne" && B.pitch < 15 ? { pitch: 38 } : {}), ...(v === "flach" && !FLACH_DECKUNG.includes(B.roofMat) ? { roofMat: null } : {}) });
     if (a === "first") bau({ first: v }); if (a === "dreh") bau({ dreh: B.dreh ? null : true });
     if (a === "roofMat") bau({ roofMat: v });
-    if (["roofColor", "shutterColor", "frameColor", "doorColor"].includes(a)) bau({ [a]: v });
+    if (["roofColor", "shutterColor", "frameColor", "glassColor", "doorColor"].includes(a)) bau({ [a]: v });
     if (a === "wmat") wand({ mat: v, color: v === "foto" ? null : WALLS[v].colors[0][0] });
     if (a === "wcolor") wand({ color: v });
     if (a === "wgleich") { hoben = false; bau({ wallUp: null }); }
@@ -1343,7 +1343,7 @@ export async function mount(el, { load, onRoom, onToggle, onPlace, onUnplace, on
     const val = Number(t.value), B = buildingOf(house);
     if (k === "pitch") house.building = { ...B, pitch: val };
     else if (k === "roofColor") house.building = { ...B, roofColor: t.value };
-    else if (["shutterColor", "frameColor", "doorColor"].includes(k)) house.building = { ...B, [k]: t.value };
+    else if (["shutterColor", "frameColor", "glassColor", "doorColor"].includes(k)) house.building = { ...B, [k]: t.value };
     else if (k === "wcolor" || k === "wsize") { const key = hoben ? "wallUp" : "wall"; house.building = { ...B, [key]: { mat: "klinker", ...(B[key] || B.wall || {}), ...(k === "wsize" ? { size: val } : { color: t.value }) } }; }
     else if (k === "base" || k === "roofSize") house.building = { ...B, [k]: val };
     else if (["left", "right", "front", "back"].includes(k)) house.plot = { ...plotNow(), [k]: val };
@@ -1369,7 +1369,7 @@ export async function mount(el, { load, onRoom, onToggle, onPlace, onUnplace, on
       else h += swatches("wcolor", t.colors, w.color || t.colors[0][0], "Farbe", wandFarbe(w));
       return h;
     }
-    if (htab === "farbe") return h + swatches("frameColor", FRAME_COLORS, B.frameColor || "", "Fenster") + swatches("shutterColor", SHUTTER_COLORS, B.shutterColor, "Rollos") + swatches("doorColor", DOOR_COLORS, B.doorColor || "#1c1d21", "Haustür");
+    if (htab === "farbe") return h + swatches("frameColor", FRAME_COLORS, B.frameColor || "", "Fensterrahmen") + swatches("glassColor", GLASS_COLORS, B.glassColor || "", "Fensterglas") + swatches("shutterColor", SHUTTER_COLORS, B.shutterColor, "Rollos") + swatches("doorColor", DOOR_COLORS, B.doorColor || "#1c1d21", "Haustür");
     if (htab === "form") {
       const n = echteOG(model), base = B.base ?? 0.9;
       h += `<div class="fb"><span class="sl0">Haustyp</span>${chips("btype", [["efh", "Einfamilienhaus"], ["doppel", "Doppelhaus"], ["reihen", "Reihenhaus"], ["mfh", "Mehrfamilienhaus"], ["wohnung", "Wohnung"]], B.type || "")}</div>`;

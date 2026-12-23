@@ -219,6 +219,14 @@ async function appRoute(req, res, url, key) {
       return json(res, { ok: true, entity_id: id, service });
     }
 
+    // Eigenes Konto auf diesem Gerät: wer bin ich, abmelden, eigenes Passwort ändern
+    case "GET /konto": return json(res, require("./konto").view(who, { ingress: isIngress(req), eigen: !!sessionOf(req) }));
+    case "POST /konto/abmelden": return json(res, require("./konto").abmelden(who, tokenOf(req, url)));
+    case "POST /konto/anmelden": case "POST /konto/passwort": {
+      try { return json(res, require("./konto")[key.endsWith("passwort") ? "passwort" : "anmelden"](who, body, tokenOf(req, url))); }
+      catch (e) { if (e.falsch) noteFailed(req, key.endsWith("passwort") ? "Passwort ändern" : "Anmeldung am Tablet", e.falsch); throw new HttpError(e.status || 400, e.message); }
+    }
+
     case "GET /tablet/config": {
       const c = await require("./tablets").config(who);
       if (!c) throw new HttpError(404, "Dieses Gerät ist nicht als Tablet angemeldet");
@@ -300,7 +308,11 @@ async function appRoute(req, res, url, key) {
     case "POST /lights/mode": try { return json(res, await extras.setMode(who.personId, String(body.mode || ""), String(body.room || ""))); } catch (e) { throw new HttpError(403, e.message); }
     case "POST /lights/brightness": try { return json(res, await extras.setBrightness(who.personId, String(body.entity_id || ""), body.brightness)); } catch (e) { throw new HttpError(403, e.message); }
     // Kalender: Mit vollen Rechten sieht man alle eingeschalteten Kalender, sonst nur die freigegebenen
-    case "GET /calendar": return json(res, kalender.view({ from: url.searchParams.get("from"), to: url.searchParams.get("to"), who: await reader(req) }));
+    case "GET /calendar": { const w = await reader(req); return json(res, { ...kalender.view({ from: url.searchParams.get("from"), to: url.searchParams.get("to"), who: w }), personen: kalender.personen(await personsCached(), w, who.personId || null) }); }
+    case "GET /calendar/handys": {   // wen und welche Handys man beim Erinnern auswählen kann
+      const w = await reader(req), l = kalender.personen(await personsCached(), w, who.personId || null); if (!kalender.load().calendars.some((c) => kalender.mayEdit(c, w))) return json(res, { personen: [] });
+      const g = await phones.geraete(l.map((p) => p.id)); return json(res, { personen: l.map((p) => ({ id: p.id, name: p.name, geraete: g[p.id] })) });
+    }
     case "POST /calendar/event": return json(res, await kalender.saveEvent(body, await reader(req)));
     case "POST /calendar/event/delete": return json(res, await kalender.deleteEvent(body, await reader(req)));
     case "POST /calendar/ack": return json(res, require("./calremind").ack(body.id, await reader(req), who.personId || null));
@@ -433,13 +445,15 @@ async function adminRoute(req, res, url, key) {
         if (body.default && gids.has(body.default) && !p.groups.find((g) => g.id === body.default).admin) p.default = body.default;
         if (!gids.has(p.default)) p.default = p.groups.find((g) => !g.admin)?.id || p.groups[0].id;
         if (body.person) {
-          const r = { ...(p.persons[body.person] || {}), ...(body.rights || {}) };
-          if (r.role !== undefined && r.role !== null && !gids.has(r.role)) throw new Error("Unbekannte Gruppe");
+          const alt = p.persons[body.person] || {}, neu = body.rights || {}, r = { ...alt, ...neu };
+          if (r.role !== undefined && r.role !== null && r.role !== house.OHNE.id && !gids.has(r.role)) throw new Error("Unbekannte Gruppe");
+          if (neu.role === house.OHNE.id && alt.role !== house.OHNE.id) Object.assign(r, house.loesen(body.person));
+          else if (alt.role === house.OHNE.id && neu.role !== undefined && neu.role !== house.OHNE.id) for (const k of ["rooms", "devices", "allow", "deny", "limits", "categories", "rules", ...house.MAY]) delete r[k];   // zurück in eine Gruppe: Es gilt wieder die Gruppe
           if (r.role === null) delete r.role;
           if (body.rights?.rules !== undefined) r.rules = house.cleanRules(body.rights.rules);
           if (body.rights?.rooms !== undefined) r.rooms = house.cleanRooms(body.rights.rooms);
           if (body.rights?.devices !== undefined) r.devices = house.cleanDevices(body.rights.devices);
-          for (const k of ["categories", "locks", "cameras"]) if (body.rights?.[k] === null) delete r[k];   // null = wieder wie die Gruppe
+          for (const k of ["categories", ...house.MAY]) if (body.rights?.[k] === null) delete r[k];   // null = wieder wie die Gruppe
           if (body.rights?.limits !== undefined) r.limits = house.cleanLimits(body.rights.limits);
           if (body.rights?.alerts !== undefined) { const a = house.cleanAlerts(body.rights.alerts); if (a) r.alerts = a; else delete r.alerts; }
           delete r.block;                                     // Sperre nur über /api/admin/block
@@ -459,6 +473,7 @@ async function adminRoute(req, res, url, key) {
       const M = require("./music");
       try {
         if (body.action === "browse") return json(res, await M.browse(String(body.entity || ""), body.contentId, body.contentType));
+        if (body.action === "abgleich") { const A = require("./musikabgleich"); if (body.los) await A.jetzt("alles"); else if ("takt" in body || "quelle" in body) A.setze(body); return json(res, await A.view()); }
         if (body.action === "library") return json(res, { items: await M.library(body) });
         if (body.action === "search") return json(res, await M.searchAll(String(body.q || ""), body.person || null));
         if (body.action === "playUri") return json(res, { ok: true, ...(await M.playOn(body)) });
@@ -595,12 +610,12 @@ async function adminRoute(req, res, url, key) {
     case "GET /api/admin/home": return json(res, await mitAnzeige(req, await require("./homeview").view(null, { all: true })));
     case "POST /api/admin/view": return json(res, await setzAnzeige(req, body));
     case "GET /api/admin/looks": { const L = require("./looks"), v = await mitAnzeige(req, await require("./homeview").view(null, { all: true })); const da = new Map(v.rooms.map((r) => [r.name, r])), alle = await ha.areas().catch(() => []);
-      return json(res, { farben: { shutter: v.shutter, frame: v.frame }, rooms: L.arrange([...new Set([...v.rooms.map((r) => r.name), ...alle.map((a) => a.name)])].map((name) => da.get(name) || { name, empty: true, devices: 0 }).map((r) => ({ name: r.name, empty: !v.devices.some((d) => d.room === r.name) && !r.speaker, devices: v.devices.filter((d) => d.room === r.name).length })), { all: true }), home: L.lookOf(""), devices: v.devices.map((d) => ({ id: d.id, name: d.name, room: d.room, kind: d.kind, art: d.art || "", image: d.image, imageV: d.imageV, on: !!d.on, level: d.level, pos: d.pos, locked: d.locked, ok: d.ok })), guard: L.load().guard, start: v.start, anzeige: v.anzeige, motion: L.load().motion }); }
+      return json(res, { farben: { shutter: v.shutter, frame: v.frame, glass: v.glass }, rooms: L.arrange([...new Set([...v.rooms.map((r) => r.name), ...alle.map((a) => a.name)])].map((name) => da.get(name) || { name, empty: true, devices: 0 }).map((r) => ({ name: r.name, empty: !v.devices.some((d) => d.room === r.name) && !r.speaker, devices: v.devices.filter((d) => d.room === r.name).length })), { all: true }), home: L.lookOf(""), devices: v.devices.map((d) => ({ id: d.id, name: d.name, room: d.room, kind: d.kind, art: d.art || "", image: d.image, imageV: d.imageV, on: !!d.on, level: d.level, pos: d.pos, locked: d.locked, ok: d.ok })), guard: L.load().guard, start: v.start, anzeige: v.anzeige, motion: L.load().motion }); }
     case "POST /api/admin/looks": {
       await needAdmin(req, "Räume und Bilder ändern"); const L = require("./looks");
       try {
         if (body.action === "room") L.setRoom(body.name, body); else if (body.action === "order") L.setOrder(body.rooms); else if (body.action === "device") L.setDevice(body.id, body.art);
-        else if (body.action === "guard") L.setGuard(body.id); else if (body.action === "hausfarbe") L.setHausfarbe(body);  else if (body.action === "motion") L.setMotion(body.id, body.value); else if (body.action === "tone") return json(res, { ok: true, tone: L.setTone(body.tone).tone }); else if (body.action === "create") return json(res, { ok: true, ...(await L.createRoom(body.name)) }); else throw new Error("Unbekannte Aktion");
+        else if (body.action === "icon") L.setIcon(body.id, body.icon); else if (body.action === "guard") L.setGuard(body.id); else if (body.action === "hausfarbe") L.setHausfarbe(body);  else if (body.action === "motion") L.setMotion(body.id, body.value); else if (body.action === "tone") return json(res, { ok: true, tone: L.setTone(body.tone).tone }); else if (body.action === "create") return json(res, { ok: true, ...(await L.createRoom(body.name)) }); else throw new Error("Unbekannte Aktion");
         return json(res, { ok: true });
       } catch (e) { throw new HttpError(400, e.message); }
     }
@@ -747,15 +762,17 @@ async function adminRoute(req, res, url, key) {
       return json(res, await extras.setBrightness(await actor(req), String(body.entity_id || ""), body.brightness));
     }
     case "POST /api/admin/task-cancel": return json(res, tasks.cancel(String(body.id || ""), null));
+    case "GET /api/admin/climate-makers": return json(res, await require("./klimahersteller").view(url.searchParams.get("q")));
+    case "POST /api/admin/climate-makers": { const K = require("./klimahersteller"); if (body.action === "add") K.dazu(body); else if (body.action === "remove") K.weg(body.name); else throw new HttpError(400, "Unbekannte Aktion"); return json(res, await K.view("")); }
     case "GET /api/admin/entities": {
       const [states, areas] = await Promise.all([ha.states(), ha.areas().catch(() => [])]);
       const areaOf = new Map();
       for (const a of areas) for (const id of a.entities) areaOf.set(id, a.name);
       const inMap = new Map(house.all().map((e) => [e.id, e]));
-      const technical = await ha.technicalIds();
+      const technical = await ha.technicalIds(), L = require("./looks").load();
       const list = states.filter((s) => !/^(sun|zone|person|device_tracker|update|automation|conversation|tts|stt|event|weather|todo|calendar|image|ai_task|wake_word|assist_satellite|tag)\./.test(s.entity_id))
         .map((s) => ({ id: s.entity_id, name: s.attributes.friendly_name || s.entity_id, state: s.state, area: areaOf.get(s.entity_id) || "",
-          deviceClass: s.attributes.device_class || null, technical: technical.has(s.entity_id), picture: s.attributes.entity_picture || null, inMap: inMap.has(s.entity_id), map: inMap.get(s.entity_id) || null }));
+          deviceClass: s.attributes.device_class || null, technical: technical.has(s.entity_id), picture: s.attributes.entity_picture || null, inMap: inMap.has(s.entity_id), map: inMap.get(s.entity_id) || null, icon: L.icons[s.entity_id] || "", art: L.devices[s.entity_id] || "" }));
       return json(res, { entities: list, areas: areas.map((a) => a.name) });
     }
     case "POST /api/admin/housemap": {
@@ -788,7 +805,9 @@ function serveStatic(res, file, req, cache = "no-cache") {
 const APP_KEYS = new Set(["GET /backdrop", "GET /housephoto", "GET /tablet/config", "POST /tablet/assist", "POST /tablet/unlock", "POST /tablet/status", "GET /locks", "POST /chat", "POST /lock/action", "POST /voip/register", "POST /event", "GET /ui-settings",
   "POST /ui-settings", "GET /persons", "POST /voip/test", "GET /status", "GET /devices", "POST /control", "GET /tasks", "POST /tasks/cancel",
   "GET /home", "POST /view", "GET /wx", "POST /climate", "GET /music", "POST /music", "GET /guard", "POST /guard", "POST /announce", "GET /floorplan", "POST /floorplan/place", "GET /house-model", "GET /weather", "GET /lights", "POST /lights/mode",
-  "POST /lights/brightness", "GET /calendar", "POST /calendar/event", "POST /calendar/event/delete", "POST /calendar/ack"]);
+  "POST /lights/brightness", "GET /calendar", "GET /calendar/handys", "POST /calendar/event", "POST /calendar/event/delete", "POST /calendar/ack", "GET /konto", "POST /konto/abmelden", "POST /konto/anmelden", "POST /konto/passwort"]);
+// Ein abgemeldetes Wand-Tablet bekommt nur noch das, was es für die Anmeldung braucht
+const ABGEMELDET_OK = new Set(["GET /konto", "POST /konto/anmelden", "GET /tablet/config", "POST /tablet/status", "POST /tablet/unlock"]);
 
 async function handle(req, res) {
   const url = new URL(req.url, "http://x");
@@ -816,8 +835,9 @@ async function handle(req, res) {
   if (req.method === "GET" && /^\/vendor\/three-[0-9.]+\/(three\.module|three\.core|OrbitControls|GLTFLoader|BufferGeometryUtils|SkeletonUtils|RoundedBoxGeometry|RoomEnvironment)\.js$/.test(p)) return serveStatic(res, p.slice(1), req, "max-age=31536000, immutable");
   // Raumansicht: Pflanzen-Modelle und Oberflächen (Poly Haven, CC0)
   if (req.method === "GET" && /^\/assets3d\/([a-z0-9_]+\/)?(textures\/)?[a-z0-9_]+\.(jpg|bin|gltf)$/.test(p)) return serveStatic(res, p.slice(1), req, "max-age=86400");
+  if (req.method === "GET" && /^\/glas\/[a-z0-9-]+\.webp$/.test(p)) return serveStatic(res, p.slice(1), req, "max-age=604800");
   if (req.method === "GET" && /^\/lang\/[a-z]{2}\.js$/.test(p)) return serveStatic(res, p.slice(1), req);
-  if (req.method === "GET" && /^\/(app\.js|start\.js|start\.css|weather\.js|kalender\.js|kalender2\.js|geraete3d\.js|hintergrund\.js|grundriss\.js|raumbau\.js|meinhaus\.js|looks\.js|ordnen\.js|filme\.js|filme\/[a-z0-9_]+\.(?:mp4|png|webp)|wetter\/[a-z_]+\.webp|rights\.js|rooms\.js|editor\.js|automations\.js|music\.js|plan3d\.js|furniture3d\.js|site3d\.js|bau3d\.js|garten3d\.js|housegen\.js|roomview\.js|roomview\.css|roomfurn\.js|klima\.js|klima\.css|style\.css|glass\.css|glass\.js|overview\.js|devart\.js|music2\.js|music3\.js|accounts\.js|walltabs\.js|tablet\.js|tablet\.css|devart\.css|autoai\.js|logo\.svg|i18n\.js|help\.js|glyphs\.js)$/.test(p)) return serveStatic(res, p.slice(1), req);
+  if (req.method === "GET" && /^\/(app\.js|start\.js|start\.css|weather\.js|kalender\.js|kalender2\.js|glas\.js|konto\.js|geraete3d\.js|hintergrund\.js|grundriss\.js|raumbau\.js|meinhaus\.js|looks\.js|ordnen\.js|filme\.js|filme\/[a-z0-9_]+\.(?:mp4|png|webp)|wetter\/[a-z_]+\.webp|rights\.js|rooms\.js|editor\.js|automations\.js|music\.js|plan3d\.js|furniture3d\.js|site3d\.js|bau3d\.js|garten3d\.js|housegen\.js|roomview\.js|roomview\.css|roomfurn\.js|klima\.js|klima\.css|style\.css|glass\.css|glass\.js|overview\.js|devart\.js|music2\.js|music3\.js|accounts\.js|walltabs\.js|tablet\.js|tablet\.css|devart\.css|autoai\.js|logo\.svg|i18n\.js|help\.js|glyphs\.js)$/.test(p)) return serveStatic(res, p.slice(1), req);
 
   // Anmeldung in der App: „Wer bist du?“ und Passwort. Namen gibt es nur im eigenen Netz (Heimnetz, Tailscale).
   if (key === "GET /login/persons" || key === "POST /login") {
@@ -839,12 +859,14 @@ async function handle(req, res) {
       throw new HttpError(429, `Zu viele falsche Passwörter von diesem Gerät – noch ${m} Min. gesperrt. Entsperren: Home Control über die Home-Assistant-Seitenleiste öffnen → Home Guard → Zugang.`);
     }
     if (!authorized(req, url)) { noteFailed(req, p.startsWith("/api/admin/") ? "Weboberfläche" : "App", tokenOf(req, url)); throw new HttpError(401, "Ungültiges Passwort"); }
+    const dieses = phones.get(String(req.headers["x-homecontrol-phone"] || url.searchParams.get("phone") || ""));
+    if (dieses && !isIngress(req) && require("./konto").istAbgemeldet(dieses) && !ABGEMELDET_OK.has(key)) throw new HttpError(403, "Dieses Tablet ist abgemeldet.");
     if (req.method === "GET" && p.startsWith("/camera/")) {
       const id = decodeURIComponent(p.slice(8));
       const who = await whoIs(req, { phone_id: url.searchParams.get("phone") || undefined });   // Bilder können keine Kopfzeilen senden
       if (!id.startsWith("camera.") || !house.canSee(who.personId, id)) throw new HttpError(403, "Nicht freigegeben");
-      const img = await ha.cameraImage(id);
-      return send(res, 200, img.data, img.type);
+      const img = await require("./cams").bild(id);
+      return send(res, 200, img.data, img.type, { "x-bild-alter": String(img.alter) });
     }
     if (key === "GET /backdrop") { const b = url.searchParams.has("room") ? require("./looks").foto(url.searchParams.get("room")) : require("./backdrop").read(); return b ? send(res, 200, b, "image/jpeg", { "cache-control": "private, max-age=86400" }) : send(res, 404, "Kein Bild", "text/plain"); }
     if (key === "GET /housephoto") { const b = model.housePhoto(url.searchParams.get("id")); return b ? send(res, 200, b, "image/jpeg", { "cache-control": "private, max-age=2592000, immutable" }) : send(res, 404, "Kein Bild", "text/plain"); }
@@ -898,6 +920,7 @@ function start(port) {
     }
     const phoneId = url.searchParams.get("phone_id") || null;
     const who = await whoIs(req, { phone_id: phoneId });
+    if (phoneId && require("./konto").istAbgemeldet(phones.get(phoneId))) { log("[TELEFON] Verbindung abgelehnt (Tablet ist abgemeldet)"); socket.write("HTTP/1.1 403 Forbidden\r\n\r\n"); socket.destroy(); return; }
     wss.handleUpgrade(req, socket, head, (ws) => {
       log(`[TELEFON START] Handy verbunden (${url.searchParams.get("kind") || "-"})${who.personName ? " – " + who.personName : ""}`);
       const call = new VoiceCall(ws, { kind: url.searchParams.get("kind") || "", details: url.searchParams.get("details") || "",

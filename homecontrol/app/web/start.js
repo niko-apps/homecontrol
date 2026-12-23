@@ -60,8 +60,8 @@ const HCHome = (() => {
   const drei = (c, k, f) => { if (window.HCFilm?.hat(k)) return HCFilm.an(c, k, f); if (tot) return ersatz(c, k, f); if (G) G.attach(c, k, f); else { c.dataset.neu = "1"; wartet.push([c, k, f]); } };
   const los = (r) => { G?.detachAll(r); window.HCFilm?.los(r); };
   // Ein Bild nach Wahl: 3D-Art („decke“, „lamp“ …) oder „foto“ (hochgeladen, auch GIF). stand() liefert das Gerät mit seinem Zustand
-  const FARBEN = { rollo: "", rahmen: "" };   // Farbe der Rollläden und Fensterrahmen (Seite „Räume und Bilder“)
-  const stand3d = (d) => ({ on: d.on ?? (d.kind === "lock" ? !!d.locked : d.kind === "camera" ? d.ok : (d.pos ?? 0) > 0), b: d.level != null ? d.level / 100 : 1, k: d.kelvin || 3000, color: d.color || (d.kind === "climate" ? (MODI[d.mode] || MODI.cool)[2] : null), locked: d.locked ?? !d.on, p: d.pos ?? (d.on ? 100 : 0), pos: 0, vol: .6, speed: .5, dir: 0, label: "", alarm: false, mode: d.on ? "away" : "off", farbe: FARBEN.rollo, rahmen: FARBEN.rahmen });
+  const FARBEN = { rollo: "", rahmen: "", glas: "" };   // Farbe der Rollläden und Fensterrahmen (Seite „Räume und Bilder“)
+  const stand3d = (d) => ({ on: d.on ?? (d.kind === "lock" ? !!d.locked : d.kind === "camera" ? d.ok : (d.pos ?? 0) > 0), b: d.level != null ? d.level / 100 : 1, k: d.kelvin || 3000, color: d.color || (d.kind === "climate" ? (MODI[d.mode] || MODI.cool)[2] : null), locked: d.locked ?? !d.on, p: d.pos ?? (d.on ? 100 : 0), pos: 0, vol: .6, speed: .5, dir: 0, label: "", alarm: false, mode: d.on ? "away" : "off", farbe: FARBEN.rollo, rahmen: FARBEN.rahmen, glas: FARBEN.glas });
   // Schalter und Steckdosen, deren Name verrät, was daran hängt, bekommen gleich das passende Bild
   const NAME = [[/heizdecke|w[äa]rmedecke|heizmatte/i, "decke"], [/ventilator|\bfan\b/i, "venti"], [/kaffee|espresso/i, "kaffee"], [/waschmasch|trockner/i, "wama"], [/heizung|heizk[öo]rper|radiator|heizl[üu]fter/i, "heizung"], [/computer|monitor|\bpc\b|\bmac\b/i, "pc"], [/stehlampe|leselampe/i, "stehlampe"], [/fernseher|\btv\b/i, "tv"], [/\bled\b|lichterkette/i, "led"]];
   const autoArt = (d) => { if (d.kind === "climate") return d.modes?.length && !d.modes.some((m) => /cool|dry|fan/.test(m.id)) && kann("heizk") ? "heizk" : ""; const n = d.name + " " + d.id.replace(/[._]/g, " "); return ["switch", "fan"].includes(d.kind) && !/steckdose|stecker/i.test(n) ? NAME.find(([r, a]) => kann(a) && r.test(n))?.[1] || "" : ""; };
@@ -69,6 +69,7 @@ const HCHome = (() => {
   function bewegSetz(r, v) {
     for (const c of $$("canvas", r)) if (c.dataset.mv !== String(v)) c.dataset.mv = v;
     for (const e of $$("img.eigenbild", r)) {
+      if (e.classList.contains("glasbild")) { e.style.setProperty("--mv", (v / 50).toFixed(2)); continue; }
       if (+v) { if (e.dataset.echt) { e.src = e.dataset.echt; delete e.dataset.echt; } continue; } if (e.dataset.echt) continue;
       if (!e.complete || !e.naturalWidth) { e.addEventListener("load", () => bewegSetz(r, v), { once: true }); continue; }
       const c = document.createElement("canvas"); c.width = e.naturalWidth; c.height = e.naturalHeight; c.getContext("2d").drawImage(e, 0, 0); e.dataset.echt = e.src; e.src = c.toDataURL();
@@ -76,6 +77,7 @@ const HCHome = (() => {
   }
   function bildEl(art, d, stand) {
     if (art === "foto") { if (!d.image) return null; const e = document.createElement("img"); e.className = "eigenbild"; e.alt = ""; e.draggable = false; e.src = "images/" + encodeURIComponent(d.image) + "?v=" + (d.imageV || 1); return { el: e, start() {} }; }
+    if (/^g_/.test(art)) { const e = document.createElement("img"); e.className = "eigenbild glasbild"; e.alt = ""; e.draggable = false; e.src = `glas/${art.slice(2).replace(/_/g, "-")}.webp`; const f = () => { if (e.isConnected) e.dataset.lebt = "1"; else if (e.dataset.lebt) return takt.delete(f); const an = !!stand3d(stand()).on; if (e._an !== an) e.classList.toggle("an", (e._an = an)); }; return { el: e, start: () => takt.add(f) }; }
     if (!kann(art)) return null;
     const c = document.createElement("canvas"); c.setAttribute("aria-hidden", "true"); c.dataset.fit = FIT[art] || 1; return { el: c, start: () => drei(c, art, () => stand3d(stand())) };
   }
@@ -105,6 +107,20 @@ const HCHome = (() => {
   // ---------- Bausteine ----------
   const schalter = (t) => `<button class="sw" role="switch" aria-checked="false" aria-label="${esc(t)}"></button>`;
   const akku = (p) => (p == null ? "" : `<span class="akku${p <= 20 ? " leer" : ""}"><span>${[1, 2, 3, 4, 5].map((i) => `<em class="${p >= i * 20 - 12 ? "v" : ""}"></em>`).join("")}</span>${Math.round(p)} %</span>`);
+  // Kamerabild holen. Fällt die Kamera kurz aus, schickt der Server das letzte gute Bild und in „x-bild-alter“ dessen Alter in Sekunden.
+  // b = Fläche für das Bild, darin .rec („Live“ oder die Uhrzeit des letzten Bildes). → Alter in Sekunden, null = noch gar kein Bild
+  const uhr = (t, s) => new Date(t).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit", ...(s ? { second: "2-digit" } : {}) });
+  async function kamHol(b, url) {
+    if (b.holt) return b.stand; b.holt = true;
+    try {
+      const r = await fetch(url, { cache: "no-store" }); if (!r.ok) throw new Error(r.status); const alter = +r.headers.get("x-bild-alter") || 0, u = URL.createObjectURL(await r.blob()), im = new Image(); im.src = u; await im.decode();
+      const alt = b.bildUrl; b.style.backgroundImage = `url("${u}")`; b.bildUrl = u; b.vom = Date.now() - alter * 1000; if (alt) setTimeout(() => URL.revokeObjectURL(alt), 1500);
+    } catch { /* das letzte Bild bleibt stehen, unten steht dann seine Uhrzeit */ } finally { b.holt = false; }
+    b.stand = b.vom ? Math.round((Date.now() - b.vom) / 1000) : null; b.classList.toggle("ohne", b.stand == null); const rec = $(".rec", b), steht = b.stand != null && b.stand > 20; rec.hidden = b.stand == null; rec.classList.toggle("alt", steht); const t = steht ? uhr(b.vom) : "Live"; if (rec.dataset.t !== t) { rec.dataset.t = t; rec.textContent = t; }
+    return b.stand;
+  }
+  const kamWeg = (r) => $$(".bild", r).forEach((b) => { if (b.bildUrl) URL.revokeObjectURL(b.bildUrl); });
+
   function karte(kl, html, art, st, fit = 1) { const c = el(`<article class="k g ${kl}"><div class="licht"></div><div class="streif"></div>${art ? `<canvas data-fit="${fit}" aria-hidden="true"></canvas>` : ""}${html}</article>`); $(".titel b", c)?.setAttribute("lang", "de"); if (art) drei($("canvas", c), art, st); return c; }   // lang: Gerätenamen richtig trennen
   const schein = (c, farbe, an, streif = 0) => { c.style.setProperty("--lc", farbe); c.style.setProperty("--lo", an); c.style.setProperty("--so", streif); };
   const setSw = (c, on, can = true) => { const s = $(".sw", c); if (!s) return; s.classList.toggle("on", !!on); s.setAttribute("aria-checked", !!on); s.disabled = !can; };
@@ -141,7 +157,7 @@ const HCHome = (() => {
   // ==================== Startbildschirm ====================
   function mount(o) {
     const P = { calendar: "calendar", home: "home", control: "control", climate: "climate", music: "music", wx: "wx", lights: "lights", mode: "lights/mode", view: "view", ...o.paths };
-    const S = { d: null, mu: null, wx: null, li: null, raum: o.room || "", karten: new Map(), halt: new Map(), libs: null, libAt: 0, muHalt: 0, sig: "", offen: null };
+    const S = { d: null, mu: null, wx: null, li: null, raum: o.room || "", karten: new Map(), halt: new Map(), libs: null, libAt: 0, muHalt: 0, sig: "", offen: null, klima: (() => { try { return localStorage.getItem("hc_klima") || ""; } catch { return ""; } })() };
     const root = o.root; root.classList.add("hc2");
     root.innerHTML = `<header class="kopf"><div class="kuhr"><div class="uhr"></div><div class="datum"></div></div><button class="kwetter" hidden aria-label="Wetter öffnen"></button><div class="kstatus"></div></header>
       <div class="kraum"><div class="raeume" role="tablist" aria-label="Räume"></div><button class="schub l" aria-label="Räume nach links" tabindex="-1">${ic("auf")}</button><button class="schub r" aria-label="Räume nach rechts" tabindex="-1">${ic("auf")}</button><div class="punkte" aria-hidden="true"></div></div><div class="karten"></div>`;
@@ -184,6 +200,7 @@ const HCHome = (() => {
 
     // Hintergrund: der des Raums, sonst der von „Zuhause“, sonst eigenes Foto oder das gezeichnete Zimmer
     function hinten() {
+      document.documentElement.dataset.leute = S.d?.bilder || "farbe";
       if (window.HCBg && S.d?.tone && !HCBg.zieht) HCBg.farbe(S.d.tone);
       if (!window.HCBg || !S.d) return; const r = S.raum && o.aktiv?.() !== false && S.d.rooms.find((x) => x.name === S.raum), l = r?.bg ? r : S.d.home || {}, n = r?.bg ? S.raum : "";   // auf anderen Seiten gilt „Zuhause“
       HCBg.zeig(l.bg || "", l.bg === "foto" && l.photo ? o.art("backdrop?room=" + encodeURIComponent(n) + "&v=" + l.photo) : !l.bg && S.d.backdrop ? o.art("backdrop?v=" + S.d.backdrop) : "", l.fade);
@@ -193,41 +210,55 @@ const HCHome = (() => {
     const GR = { climate: 0, light: 1, cover: 2, camera: 3, lock: 4, vacuum: 6, tv: 7, motor: 8, switch: 9, fan: 9 };
     const bewegt = (k) => String(S.d?.motion?.[k] ?? S.d?.motion?.["*"] ?? 50);   // Bewegungsstärke je Gerät
     const kurzKey = (k) => (k.startsWith("u:") ? k.split(":").slice(0, 2).join(":") : k);
+    // Mehrere Klimageräte liegen auf der Startseite zusammen in einer Karte (ids = alle darin). Welches sie zeigt, wählt man oben in der Karte.
+    function klimaEins(L) {
+      const l = L.filter((x) => x.d.kind === "climate"); if (l.length < 2) return L; const w = l.find((x) => x.d.id === S.klima) || l.find((x) => x.d.on) || l[0]; S.klima ||= w.d.id;
+      return L.flatMap((x) => (x === l[0] ? [{ ...w, key: x.key, ids: l.map((y) => y.key) }] : l.includes(x) ? [] : [x]));
+    }
     function auswahl() {
       const all = (S.d?.devices || []).filter((d) => BAU[d.kind] && d.ok), L = [];
       const wahl = S.probe || S.d?.start; if (!S.raum && wahl) {   // selbst ausgesucht (Einstellungen → Startseite)
         const U = o.unten?.() || [], box = musikBox(), sz = (S.d.scenes || []).filter((x) => x.art === "ha" || !o.unten), F = { musik: box && { key: "musik", bau: BAU.musik, d: box }, stimmung: S.li?.modes?.length && { key: "stimmung", bau: BAU.stimmung, d: {} }, szenen: sz.length && { key: "szenen", bau: BAU.szenen, d: sz }, kalender: (S.kal?.calendars.length || o.unten) && window.HCKal && { key: "kalender", bau: BAU.kalender, d: {} } };
-        return wahl.map((k) => { if (k in F) return F[k]; if (k.startsWith("u:")) { const u = U.find((x) => kurzKey(x.key) === k); return u && { key: u.key, bau: u.bau, d: {} }; } const d = all.find((x) => x.id === k); return d && { key: k, bau: BAU[d.kind], d }; }).filter(Boolean);
+        return klimaEins(wahl.map((k) => { if (k in F) return F[k]; if (k.startsWith("u:")) { const u = U.find((x) => kurzKey(x.key) === k); return u && { key: u.key, bau: u.bau, d: {} }; } const d = all.find((x) => x.id === k); return d && { key: k, bau: BAU[d.kind], d }; }).filter(Boolean));
       }
       if (S.raum) { L.push(...all.filter((d) => d.room === S.raum).sort((a, b) => GR[a.kind] - GR[b.kind] || a.name.localeCompare(b.name, "de"))); }
       else {   // „Zuhause“: von jeder Art das Wichtigste, Laufendes zuerst
         const nimm = (k, n, f = () => true) => L.push(...all.filter((d) => d.kind === k && f(d)).sort((a, b) => !!b.on - !!a.on || a.name.localeCompare(b.name, "de")).slice(0, n));
-        nimm("climate", 1); nimm("light", 3); nimm("cover", 1); nimm("camera", 1); nimm("lock", 2); nimm("vacuum", 1); nimm("tv", 1, (d) => d.on); nimm("switch", 2, (d) => d.on); nimm("motor", 1, () => L.length < 5);
+        const steuerbar = all.some((d) => d.kind === "climate" && d.can); nimm("climate", 99, (d) => d.can || !steuerbar); L.sort((a, b) => a.name.localeCompare(b.name, "de")); nimm("light", 3); nimm("cover", 1); nimm("camera", 1); nimm("lock", 2); nimm("vacuum", 1); nimm("tv", 1, (d) => d.on); nimm("switch", 2, (d) => d.on); nimm("motor", 1, () => L.filter((d) => d.kind !== "climate").length < 4);
       }
-      const box = musikBox(), out = L.map((d) => ({ key: d.id, bau: BAU[d.kind], d })), sz = S.raum ? (S.d.scenes || []).filter((x) => x.room === S.raum) : (S.d.scenes || []).filter((x) => x.art === "ha" || !o.unten); if (box) { const at = S.raum ? Math.min(out.length, 3) : Math.min(out.length, 4); out.splice(at, 0, { key: "musik", bau: BAU.musik, d: box }); }
+      const box = musikBox(), einzeln = L.map((d) => ({ key: d.id, bau: BAU[d.kind], d })), out = S.raum ? einzeln : klimaEins(einzeln), sz = S.raum ? (S.d.scenes || []).filter((x) => x.room === S.raum) : (S.d.scenes || []).filter((x) => x.art === "ha" || !o.unten); if (box) { const at = S.raum ? Math.min(out.length, 3) : Math.min(out.length, 4); out.splice(at, 0, { key: "musik", bau: BAU.musik, d: box }); }
       if (all.some((d) => d.kind === "light" && d.can && (!S.raum || d.room === S.raum)) && S.li?.modes?.length) out.push({ key: "stimmung", bau: BAU.stimmung, d: {} });
       if (S.raum ? sz.length || (o.onScene && out.length) : sz.length) out.splice(S.raum ? Math.min(out.length, 1) : out.length, 0, { key: "szenen", bau: BAU.szenen, d: sz });
       if (!S.raum && S.kal?.calendars.length && window.HCKal) out.splice(Math.min(out.length, 3), 0, { key: "kalender", bau: BAU.kalender, d: {} });
       if (!S.raum && o.unten) out.push(...o.unten().map((u) => ({ key: u.key, bau: u.bau, d: {} })));
       return out;
     }
+    const sigVon = (L) => S.raum + "|" + L.map((x) => x.key + (x.d.art || "") + (x.ids ? x.d.id + x.ids.join("+") : "")).join();
+    const neueKarte = (x) => { const k = x.bau(x.d, x); if (x.d.kind) eigenBild(k, x.d); k.art = x.d.art; k.raum = S.raum; k.wer = x.d.id; k.ids = x.ids; return k; };
+    // Anderes Klimagerät in der gemeinsamen Karte: nur diese eine Karte neu zeichnen
+    function klimaWahl(id) {
+      S.klima = id; try { localStorage.setItem("hc_klima", id); } catch { /* ohne Speicher gilt die Wahl bis zum Neuladen */ }
+      const L = auswahl(), x = L.find((y) => y.ids?.includes(id)), alt = x && S.karten.get(x.key); if (!alt || alt.wer === id) return;
+      const n = neueKarte(x); n.el.style.animation = "none"; los(alt.el); alt.weg?.(); alt.el.replaceWith(n.el); S.karten.set(x.key, n); bewegSetz(n.el, bewegt(id)); n.zeig(x.d); S.sig = sigVon(L); fuellen();
+    }
+    const karteVon = (id) => [...S.karten.values()].find((k) => k.wer === id);
     function karten() {
-      if (!S.d) return; const L = auswahl(), sig = S.raum + "|" + L.map((x) => x.key + (x.d.art || "")).join();
+      if (!S.d) return; const L = auswahl(), sig = sigVon(L);
       if (sig !== S.sig && !(S.sig && window.HCOrdnen?.laeuft())) {   // während „Bewegen“ bleibt die Anordnung stehen
         S.sig = sig; const alt = S.karten; S.karten = new Map(); let i = 0;
-        for (const x of L) { let k = alt.get(x.key); if (k && k.raum === S.raum && k.art === x.d.art) alt.delete(x.key); else { k = x.bau(x.d); if (x.d.kind) eigenBild(k, x.d); k.art = x.d.art; k.raum = S.raum; k.el.style.animationDelay = i * 45 + "ms"; } S.karten.set(x.key, k); i++; }
+        for (const x of L) { let k = alt.get(x.key); if (k && k.raum === S.raum && k.art === x.d.art && k.wer === x.d.id && String(k.ids) === String(x.ids)) alt.delete(x.key); else { k = neueKarte(x); k.el.style.animationDelay = i * 45 + "ms"; } S.karten.set(x.key, k); i++; }
         for (const k of alt.values()) { los(k.el); k.weg?.(); k.el.remove(); }
-        K.replaceChildren(...[...S.karten.values()].map((k) => k.el)); for (const x of L) if (!haelt(x.key)) S.karten.get(x.key)?.zeig(x.d);
+        K.replaceChildren(...[...S.karten.values()].map((k) => k.el)); for (const x of L) if (!haelt(x.d.id || x.key)) S.karten.get(x.key)?.zeig(x.d);
         fuellen();
         $(".kwahlz", root)?.remove(); const frei = !S.raum && L.length && S.d.anzeige?.ich;
         if (frei || (!S.raum && o.onCards)) { const z = el(`<div class="kwahlz">${frei ? `<button class="kwahl g" data-bew>${ic("hoch")}<span>Karten bewegen</span></button>` : ""}${o.onCards ? `<button class="kwahl g" data-wahl>${ic("gear")}<span>Karten auswählen</span></button>` : ""}</div>`), b = $("[data-bew]", z), w = $("[data-wahl]", z); if (b) b.onclick = kartenBewegen; if (w) w.onclick = o.onCards; root.append(z); }
         if (!L.length) K.append(el(`<article class="k g leerk">${S.raum && o.admin ? `<b>In diesem Raum ist noch kein Gerät.</b><small>Weise in Home Assistant ein Gerät diesem Bereich zu, oder wähle unter „Mehr → Geräte“ ein vorhandenes aus und stelle dort den Raum ein. Danach erscheint es hier von selbst.</small><div class="chips"><button class="chip on" data-geraete>Geräte wählen</button><button class="chip" data-raeume>Räume einrichten</button></div>` : `<b>Hier ist noch nichts freigegeben.</b><small>Geräte wählst du unter „Mehr → Geräte“ aus. Was jede Person sieht, stellst du unter „Personen“ ein.</small>`}</article>`)); $$("[data-geraete]", K).forEach((b) => (b.onclick = () => o.onDevices?.())); $$("[data-raeume]", K).forEach((b) => (b.onclick = () => o.onLooks?.()));
       }
-      for (const x of L) { const k = S.karten.get(x.key), m = bewegt(kurzKey(x.key)); if (!k) continue; bewegSetz(k.el, m); if (x.key === "musik" ? Date.now() > S.muHalt : !haelt(x.key)) k.zeig(x.d); if (k.el.classList.contains("mass")) HCMasse.passe(k.el); }
+      for (const x of L) { const k = S.karten.get(x.key), m = bewegt(x.d.id || kurzKey(x.key)); if (!k) continue; bewegSetz(k.el, m); if (x.key === "musik" ? Date.now() > S.muHalt : !haelt(x.d.id || x.key)) k.zeig(x.d); if (k.el.classList.contains("mass")) HCMasse.passe(k.el); }
     }
     // Karten verschieben, größer oder kleiner ziehen, entfernen, dazunehmen und wieder festsetzen: für dieses Gerät oder (Admin) als Vorgabe für alle
     function kartenBewegen() {
-      const els = () => [...K.children].filter((c) => !c.classList.contains("leerk")), keyVon = (e) => { for (const [k, v] of S.karten) if (v.el === e) return kurzKey(k); }, jetzt = () => els().map(keyVon).filter(Boolean);
+      const els = () => [...K.children].filter((c) => !c.classList.contains("leerk")), keyVon = (e) => { for (const [k, v] of S.karten) if (v.el === e) return kurzKey(k); }, idsVon = (e) => { for (const v of S.karten.values()) if (v.el === e && v.ids) return v.ids; return [keyVon(e)]; }, jetzt = () => els().flatMap(idsVon).filter(Boolean);
       const bau = (l) => { S.probe = l; S.sig = ""; karten(); }, setz = async (fuer, start, mass) => { await o.post(P.view, { fuer, start, mass }); S.probe = S.mass = null; const n = await o.get(P.home); S.d = { ...S.d, start: n.start, mass: n.mass, anzeige: n.anzeige }; S.sig = ""; karten(); };
       S.mass = { ...S.d.mass }; bau(jetzt()); HCOrdnen.an({ raster: K, karten: els, packen: fuellen, anzeige: S.d.anzeige, hinweis: "Karten ziehen zum Verschieben, am Rand ziehen für die Größe",
         groesse: {
@@ -235,7 +266,7 @@ const HCHome = (() => {
           zieh: (c, s, k, dx, dy) => { const b = s.b + (k.includes("r") ? dx : k === "l" ? -dx : 0); setzMass(keyVon(c), k === "u" ? s.w : (b + luft()) / s.col, s.h + (k.includes("u") ? dy : 0)); },
           taste: (c, dw, dh) => setzMass(keyVon(c), (massVon(keyVon(c))?.w || normal(c)) + dw, c.offsetHeight + dh * 16),
         },
-        weg: (k) => { const l = jetzt().filter((x) => x !== keyVon(k)); if (!l.length) return; bau(l); HCOrdnen.neu(); },
+        weg: (k) => { const raus = idsVon(k), l = jetzt().filter((x) => !raus.includes(x)); if (!l.length) return; bau(l); HCOrdnen.neu(); },
         dazu: () => {
           const da = new Set(jetzt()), kann = { kalender: !!window.HCKal && (!!S.kal?.calendars.length || !!o.unten), musik: !!musikBox(), stimmung: !!S.li?.modes?.length, szenen: !!(S.d.scenes || []).filter((x) => x.art === "ha" || !o.unten).length }; let q = "";
           const alle = [...Object.keys(FESTE).filter((k) => (k.startsWith("u:") ? !!o.unten : kann[k])).map((k) => [k, FESTE[k][0], "", FESTE[k][1]]), ...S.d.devices.filter((d) => BAU[d.kind] && d.ok).map((d) => [d.id, d.name, d.room || "Ohne Raum", GERAET[d.kind] || "cube"])].filter(([k]) => !da.has(k));
@@ -272,15 +303,19 @@ const HCHome = (() => {
 
     // ---------- Karten ----------
     const BAU = {
-      climate(d0) {
-        let d = d0; const c = karte("klima h2", `<div class="titel"><div><b></b><small></small></div><button class="auf" aria-label="Alle Einstellungen">${ic("pfeil")}</button>${schalter("Klima an oder aus")}</div><div class="temp"><button class="rnd m" aria-label="kälter">${ic("minus")}</button><div><strong><span></span><sup>°C</sup></strong><small class="rt"></small></div><button class="rnd p" aria-label="wärmer">${ic("plus")}</button></div><div class="chips"></div>`, "ac", () => klimaBild(d), 1.42);
+      climate(d0, x0) {
+        const ids = x0?.ids, G = () => (ids || []).map((id) => S.d.devices.find((y) => y.id === id)).filter(Boolean), wo = (g, l) => (g.room && l.filter((y) => y.room === g.room).length < 2 ? g.room : g.name);
+        let d = d0; const c = karte("klima h2" + (ids ? " mehr" : ""), `<div class="titel"><div><b></b><small></small></div><button class="auf" aria-label="Alle Einstellungen">${ic("pfeil")}</button>${schalter("Klima an oder aus")}</div>${ids ? `<div class="kwer" role="group" aria-label="Klimagerät wählen">${G().map((g, i, l) => `<button class="chip${g.id === d0.id ? " on" : ""}" data-g="${esc(g.id)}" aria-pressed="${g.id === d0.id}"><i></i><span data-noi18n>${esc(wo(g, l))}</span></button>`).join("")}</div>` : ""}<div class="temp"><button class="rnd m" aria-label="kälter">${ic("minus")}</button><div><strong><span></span><sup>°C</sup></strong><small class="rt"></small></div><button class="rnd p" aria-label="wärmer">${ic("plus")}</button></div><div class="chips"></div>`, "ac", () => klimaBild(d), 1.42);
         const send = drossel((v) => klimaTu(d, "temp", v), 500), temp = (v) => { d.target = Math.max(d.min, Math.min(d.max, Math.round(v / d.step) * d.step)); zeig(d); halt(d.id, 6000); send(d.target); S.offen?.(); };
         $(".chips", c).innerHTML = d.modes.filter((m) => MODI[m.id]).slice(0, 5).map((m) => `<button class="chip" data-f="${m.id}" aria-label="${MODI[m.id][0]}" title="${MODI[m.id][0]}">${ic(MODI[m.id][1])}</button>`).join("");
         $(".sw", c).onclick = () => { d.on = !d.on; if (!d.on) d.mode = "off"; else if (d.mode === "off") d.mode = d.lastMode || "cool"; zeig(d); klimaTu(d, "power", d.on); };
         $(".m", c).onclick = () => temp((d.target ?? 21) - d.step); $(".p", c).onclick = () => temp((d.target ?? 21) + d.step); $(".auf", c).onclick = () => klimaFenster(d.id);
-        $$(".chip", c).forEach((b) => (b.onclick = () => { d.on = true; d.mode = b.dataset.f; zeig(d); klimaTu(d, "mode", d.mode); }));
-        function zeig(n) { d = n; if (d.mode !== "off") d.lastMode = d.mode; const m = MODI[d.mode] || MODI.cool; $(".titel b", c).textContent = kurz(d, "Klima"); txt($(".titel small", c), d.on ? m[3] : "Aus", d.on && d.target != null && /auf$/.test(m[3]) ? ` ${de(d.target)}°` : ""); $("strong span", c).textContent = d.target == null && d.low != null && d.high != null ? `${de(d.low, 0)}–${de(d.high, 0)}` : de(d.target); $$(".temp .rnd", c).forEach((x) => (x.hidden = d.target == null)); txt($(".rt", c), "Raum", d.inside != null ? ` ${de(d.inside)}°` : " –");
-          setSw(c, d.on, d.can); fest(c, d); $$(".chip", c).forEach((b) => b.classList.toggle("on", d.on && b.dataset.f === d.mode)); schein(c, m[2], d.on ? .95 : 0, d.on && ["cool", "heat"].includes(d.mode) ? 1 : 0); }
+        $$(".chips .chip", c).forEach((b) => (b.onclick = () => { d.on = true; d.mode = b.dataset.f; zeig(d); klimaTu(d, "mode", d.mode); }));
+        if (ids) { const B = dragBand($(".kwer", c), "kwer"); $$("[data-g]", B).forEach((b) => (b.onclick = () => klimaWahl(b.dataset.g))); requestAnimationFrame(() => { const a = $(".on", B); if (a) B.scrollLeft = a.offsetLeft - (B.clientWidth - a.offsetWidth) / 2; });
+          // Das Bild sitzt zwischen Auswahl und Temperatur, auch wenn der Name zwei Zeilen braucht
+          const T = $(".temp", c), platz = () => { if (c.classList.contains("mass") || !B.offsetHeight) return; const o = B.offsetTop + B.offsetHeight - 14; c.style.setProperty("--kt", o + "px"); c.style.setProperty("--kb", Math.max(150, T.offsetTop - o + 34) + "px"); }; new ResizeObserver(platz).observe(c); new ResizeObserver(platz).observe($(".titel", c)); }
+        function zeig(n) { d = n; if (ids) for (const g of G()) { const i = $(`[data-g="${CSS.escape(g.id)}"] i`, c); if (i) i.style.setProperty("--kp", g.on ? (MODI[g.mode] || MODI.cool)[2] : ""); } if (d.mode !== "off") d.lastMode = d.mode; const m = MODI[d.mode] || MODI.cool; $(".titel b", c).textContent = kurz(d, "Klima"); txt($(".titel small", c), d.on ? m[3] : "Aus", d.on && d.target != null && /auf$/.test(m[3]) ? ` ${de(d.target)}°` : ""); $("strong span", c).textContent = d.target == null && d.low != null && d.high != null ? `${de(d.low, 0)}–${de(d.high, 0)}` : de(d.target); $$(".temp .rnd", c).forEach((x) => (x.hidden = d.target == null)); txt($(".rt", c), "Raum", d.inside != null ? ` ${de(d.inside)}°` : " –");
+          setSw(c, d.on, d.can); fest(c, d); $$(".chips .chip", c).forEach((b) => b.classList.toggle("on", d.on && b.dataset.f === d.mode)); schein(c, m[2], d.on ? .95 : 0, d.on && ["cool", "heat"].includes(d.mode) ? 1 : 0); }
         return { el: c, zeig };
       },
       light(d0) {
@@ -294,12 +329,12 @@ const HCHome = (() => {
         return { el: c, zeig };
       },
       cover(d0) {
-        let d = d0; const st = { p: d.pos ?? (d.state === "closed" ? 0 : 100), farbe: S.d?.shutter, rahmen: S.d?.frame }, c = karte("rollo h2", `<div class="titel"><div><b></b><small></small></div><button class="auf ho" aria-label="ganz auf">${ic("auf")}</button><button class="auf stopp" aria-label="Stopp">${ic("halt")}</button><button class="auf ru" aria-label="ganz zu">${ic("ab")}</button></div><div class="unten"><div class="reg"><div class="dots" role="slider" aria-label="Öffnung" tabindex="0"></div><output></output></div><div class="chips">${[0, 25, 50, 75, 100].map((p) => `<button class="chip" data-p="${p}">${p === 0 ? "Zu" : p === 100 ? "Auf" : p + " %"}</button>`).join("")}</div></div>`, "shutter", () => st, .86);
+        let d = d0; const st = { p: d.pos ?? (d.state === "closed" ? 0 : 100), farbe: S.d?.shutter, rahmen: S.d?.frame, glas: S.d?.glass }, c = karte("rollo h2", `<div class="titel"><div><b></b><small></small></div><button class="auf ho" aria-label="ganz auf">${ic("auf")}</button><button class="auf stopp" aria-label="Stopp">${ic("halt")}</button><button class="auf ru" aria-label="ganz zu">${ic("ab")}</button></div><div class="unten"><div class="reg"><div class="dots" role="slider" aria-label="Öffnung" tabindex="0"></div><output></output></div><div class="chips">${[0, 25, 50, 75, 100].map((p) => `<button class="chip" data-p="${p}">${p === 0 ? "Zu" : p === 100 ? "Auf" : p + " %"}</button>`).join("")}</div></div>`, "shutter", () => st, .86);
         const fahr = (p) => { st.p = p; halt(d.id, 9000); mal(); d.canPos && p % 100 ? tu(d, "set_cover_position", { position: p }) : tu(d, p >= 50 ? "open_cover" : "close_cover"); halt(d.id, 9000); };
         const r = regler($(".dots", c), st.p, (v, f) => { st.p = v; halt(d.id, 9000); mal(true); if (f) fahr(v); }, { farbe: "#ffc27a", n: 20 });
         $$(".chip", c).forEach((b) => (b.onclick = () => fahr(+b.dataset.p))); $(".ho", c).onclick = () => fahr(100); $(".ru", c).onclick = () => fahr(0); $(".stopp", c).onclick = () => { st.p = st.now ?? st.p; mal(); tu(d, "stop_cover"); };
         function mal(z) { const p = st.p; txt($("small", c), p <= 0 ? "Geschlossen" : p >= 100 ? "Ganz offen" : Math.round(p) + " %", p > 0 && p < 100 ? " offen" : ""); $("output", c).textContent = Math.round(p) + " %"; if (!z) r.set(p); $$(".chip", c).forEach((b) => b.classList.toggle("on", Math.abs(+b.dataset.p - p) < 1)); schein(c, "#ff9c55", .12 + p / 150); }
-        function zeig(n) { d = n; st.farbe = S.d?.shutter; st.rahmen = S.d?.frame; $(".titel b", c).textContent = kurz(d, "Rollladen"); fest(c, d); if (!r.zieht) { st.p = d.pos ?? (d.state === "closed" ? 0 : d.state === "open" ? 100 : st.p); mal(); } $$('.chip[data-p="25"],.chip[data-p="50"],.chip[data-p="75"]', c).forEach((b) => (b.hidden = !d.canPos)); $(".reg", c).hidden = !d.canPos; }
+        function zeig(n) { d = n; st.farbe = S.d?.shutter; st.rahmen = S.d?.frame; st.glas = S.d?.glass; $(".titel b", c).textContent = kurz(d, "Rollladen"); fest(c, d); if (!r.zieht) { st.p = d.pos ?? (d.state === "closed" ? 0 : d.state === "open" ? 100 : st.p); mal(); } $$('.chip[data-p="25"],.chip[data-p="50"],.chip[data-p="75"]', c).forEach((b) => (b.hidden = !d.canPos)); $(".reg", c).hidden = !d.canPos; }
         return { el: c, zeig };
       },
       motor(d0) {   // Lattenrost, Sessel, Tisch: fährt, solange nicht gestoppt wird
@@ -309,10 +344,10 @@ const HCHome = (() => {
         return { el: c, zeig };
       },
       camera(d0) {
-        let d = d0; const c = karte("kamera", `<div class="titel"><div><b></b><small></small></div></div><div class="bild"><span class="rec">Live</span></div>`, "cam", () => ({ on: d.ok }), 1), b = $(".bild", c); let t = 0;
-        const neu = () => { if (document.hidden || !b.isConnected || !o.cam) return; const u = o.cam(d.id), im = new Image(); im.onload = () => { b.style.backgroundImage = `url("${im.src}")`; b.classList.remove("ohne"); }; im.onerror = () => b.classList.add("ohne"); im.src = u; }; t = setInterval(neu, 6000); setTimeout(neu, 60); c.onclick = () => o.onCameras?.(d.id);
-        function zeig(n) { d = n; $("b", c).textContent = kurz(d, "Kamera"); const s = $("small", c), k = String(d.battery); if (s.dataset.k !== k) { s.dataset.k = k; s.innerHTML = d.battery != null ? akku(d.battery) : "<span>Online</span>"; } schein(c, "#ff5a48", d.ok ? .38 : 0); }
-        return { el: c, zeig, weg: () => clearInterval(t) };
+        let d = d0; const c = karte("kamera", `<div class="titel"><div><b></b><small></small></div></div><div class="bild"><span class="rec">Live</span></div>`, "cam", () => ({ on: d.ok }), 1), b = $(".bild", c); let t = 0, wort = "Online";
+        const neu = async () => { if (document.hidden || !b.isConnected || !o.cam) return; const a = await kamHol(b, o.cam(d.id)), w = a == null ? "Gerade kein Bild" : a > 20 ? "Letztes Bild" : "Online"; if (w !== wort) { wort = w; zeig(d); } }; t = setInterval(neu, 6000); setTimeout(neu, 60); c.onclick = () => o.onCameras?.(d.id);
+        function zeig(n) { d = n; $("b", c).textContent = kurz(d, "Kamera"); const s = $("small", c), k = d.battery + wort; if (s.dataset.k !== k) { s.dataset.k = k; s.innerHTML = d.battery != null && wort === "Online" ? akku(d.battery) : `<span>${wort}</span>`; } schein(c, "#ff5a48", d.ok ? .38 : 0); }
+        return { el: c, zeig, weg: () => { clearInterval(t); kamWeg(c); } };
       },
       vacuum(d0) {
         let d = d0; const c = karte("robo", `<div class="titel"><div><b></b><small></small></div>${schalter("Saugroboter an oder aus")}</div><span class="ak"></span><div class="chips"><button class="chip st">Station</button><button class="chip rm">Pause</button></div>`, "vac", () => ({ on: d.on }), 1.05);
@@ -450,7 +485,7 @@ const HCHome = (() => {
         <div class="gr"><h3>Ausschalten nach</h3><div class="chips">${[[0, "Nie"], [30, "30 Min."], [60, "1 Std."], [120, "2 Std."], [240, "4 Std."]].map(([m, t]) => chip("timer", m, t)).join("")}</div></div>
         <div class="werte"><div><b class="wr">–</b><small>Raum</small></div><div><b class="wd">–</b><small>Draußen</small></div><div class="wfb"><b class="wf">–</b><small>Luftfeuchte</small></div></div></div></div>`;
       b.hidden = false; const f = $(".fenster", b), rad = $(".rad", b), x = $("canvas", rad).getContext("2d"); { const cv = $(".fl>canvas", b), art = d.art || autoArt(d), n = art && bildEl(art, d, () => D() || d); if (n) { cv.replaceWith(n.el); n.start(); } else drei(cv, "ac", () => klimaBild(D() || d)); }
-      const send = drossel((v) => klimaTu(D(), "temp", v), 500), karteZeig = () => S.karten.get(id)?.zeig(D()), exVon = (k, eid) => k.extras?.find((e) => e.id === eid), sendB = { low: drossel((v) => klimaTu(D(), "low", v), 500), high: drossel((v) => klimaTu(D(), "high", v), 500) };
+      const send = drossel((v) => klimaTu(D(), "temp", v), 500), karteZeig = () => karteVon(id)?.zeig(D()), exVon = (k, eid) => k.extras?.find((e) => e.id === eid), sendB = { low: drossel((v) => klimaTu(D(), "low", v), 500), high: drossel((v) => klimaTu(D(), "high", v), 500) };
       function zeig() {
         const k = D(); if (!k) return zu(); const m = MODI[k.mode] || MODI.cool, sw = schwenk(k); setSw(f, k.on, k.can); fest(f, k); txt($(".wo", b), k.on ? m[3] : "Aus", k.on && /auf$/.test(m[3]) ? ` ${de(k.target)}°` : ""); { const nur = k.target == null; $("strong span", rad).textContent = !nur ? de(k.target) : k.low != null && k.high != null ? `${de(k.low, 0)}–${de(k.high, 0)}` : "–"; rad.classList.toggle("nurz", nur); } schein(f, m[2], k.on ? 1 : 0, k.on && ["cool", "heat"].includes(k.mode) ? 1 : 0);
         $(".wr", b).textContent = k.inside != null ? de(k.inside) + "°" : "–"; const dr = k.outside ?? S.wx?.places?.find((p) => p.home)?.now?.t; $(".wd", b).textContent = dr != null ? de(dr) + "°" : "–"; $(".wfb", b).hidden = k.humidity == null; $(".wf", b).textContent = k.humidity != null ? k.humidity + " %" : "";
@@ -472,7 +507,7 @@ const HCHome = (() => {
         if (k.swingHModes?.length && v === "h") { const n = an ? k.swingHModes.find((m) => !AUS.test(m)) : k.swingHModes.find((m) => AUS.test(m)); k.swingH = n; zeig(); return n != null && klimaTu(k, "swingH", n); }
         const V = v === "v" ? an : s.v, H = v === "h" ? an : s.h, such = (r) => k.swingModes.find((m) => r.test(m)), n = k.swingHModes?.length ? (an ? such(/^(swing|on|vertical|auto)$/i) || k.swingModes.find((m) => !AUS.test(m)) : such(AUS)) : V && H ? such(/both|3d/i) || such(/vert/i) : V ? such(/^vert/i) || such(/^(on|swing|auto)$/i) : H ? such(/horiz/i) : such(AUS); if (n != null) { k.swing = n; zeig(); klimaTu(k, "swing", n); }
       }));
-      $$(".raumw", b).forEach((c) => (c.onclick = () => klimaFenster(c.dataset.r)));
+      $$(".raumw", b).forEach((c) => (c.onclick = () => { klimaWahl(c.dataset.r); klimaFenster(c.dataset.r); }));
       const t = (v) => { const k = D(); if (!k.can) return; k.target = Math.min(k.max, Math.max(k.min, Math.round(v / k.step) * k.step)); halt(id, 6000); zeig(); send(k.target); }; $(".m", rad).onclick = () => t(D().target - D().step); $(".p", rad).onclick = () => t(D().target + D().step);
       rad.onkeydown = (e) => { const s = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1 }[e.key]; if (s) { e.preventDefault(); t(D().target + s * D().step); } };
       const dreh = (e) => { const k = D(), r = rad.getBoundingClientRect(); let a = Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2) - Math.PI * .75; while (a < 0) a += Math.PI * 2; if (a > Math.PI * 1.5) a = a > Math.PI * 1.75 ? 0 : Math.PI * 1.5; t(k.min + a / (Math.PI * 1.5) * (k.max - k.min)); };
@@ -488,7 +523,7 @@ const HCHome = (() => {
         const alt = new Map((S.d?.devices || []).map((d) => [d.id, d])), n = await o.get(P.home);
         // Gerade bedientes Gerät: eigenen Stand behalten, bis Home Assistant nachgekommen ist
         n.devices = n.devices.map((d) => { const a = alt.get(d.id); return a && haelt(d.id) ? a : a?.lastMode ? { ...d, lastMode: a.lastMode } : d; });
-        S.d = n; FARBEN.rollo = n.shutter; FARBEN.rahmen = n.frame; if (S.raum && !n.rooms.some((r) => r.name === S.raum)) S.raum = "";
+        S.d = n; FARBEN.rollo = n.shutter; FARBEN.rahmen = n.frame; FARBEN.glas = n.glass; if (S.raum && !n.rooms.some((r) => r.name === S.raum)) S.raum = "";
         if (!S.li && n.devices.some((d) => d.kind === "light")) S.li = await o.get(P.lights).catch(() => null);
         hinten(); leiste(); kopf(); karten(); S.offen?.(); o.ok?.();
       } catch (e) { o.offline?.(e.message); } laedt = false;
@@ -501,7 +536,7 @@ const HCHome = (() => {
     kopf(); schleife(); wetterLaden(); musikLaden().then(laden).then(() => kalLaden());
     const T1 = setInterval(() => { kopf(); if (sichtbar()) { laden(); wetterLaden(); kalLaden(); } }, o.takt || 5000), T2 = setInterval(() => { if (sichtbar()) musikLaden(); }, 4000);
     document.addEventListener("visibilitychange", () => { if (sichtbar()) { laden(); musikLaden(); } });
-    return { laden, musikLaden, geh, hinten, wetterNeu: () => { wxAt = 0; wetterLaden(); }, kalNeu: () => kalLaden(true), raum: () => S.raum, S, bewegt, startKarten: () => { if (!S.d) return []; const r = S.raum, s = S.d.start; S.raum = ""; S.d.start = null; try { return auswahl().map((x) => kurzKey(x.key)); } finally { S.raum = r; S.d.start = s; } }, klimaFenster, neu: () => { S.sig = ""; S.libs = null; karten(); }, ende: () => { tot = true; clearInterval(T1); clearInterval(T2); } };
+    return { laden, musikLaden, geh, hinten, wetterNeu: () => { wxAt = 0; wetterLaden(); }, kalNeu: () => kalLaden(true), raum: () => S.raum, S, bewegt, startKarten: () => { if (!S.d) return []; const r = S.raum, s = S.d.start; S.raum = ""; S.d.start = null; try { return auswahl().flatMap((x) => x.ids || [kurzKey(x.key)]); } finally { S.raum = r; S.d.start = s; } }, klimaFenster, neu: () => { S.sig = ""; S.libs = null; karten(); }, ende: () => { tot = true; clearInterval(T1); clearInterval(T2); } };
   }
 
   // ==================== Kamera-Seite ====================
@@ -515,12 +550,12 @@ const HCHome = (() => {
     const packen = () => { if (!$(".kameras.frei", root)) return; for (const c of kamEl()) c.style.gridRowEnd = "span " + Math.ceil((c.offsetHeight + 16) / 4); };
     const mal = () => {
       const frei = Array.isArray(cams) && cams.length, pos = new Map((cams || []).map((c, i) => [c.id, i])), folge = frei ? [...list.keys()].sort((a, b) => (pos.get(list[a].id) ?? 99) - (pos.get(list[b].id) ?? 99)) : [h, ...list.keys()].filter((i, n, a) => list[i] && a.indexOf(i) === n);
-      los(root); root.innerHTML = `<div class="kamkopf g"><div class="licht"></div><canvas data-fit="1.1" data-mv="${mvAlle()}"></canvas><div class="kamt"><b>Kameras</b><small>${list.length ? `<span>${list.length}</span> <span>verbunden</span>, <span>${list.filter((k) => k.ok).length}</span> <span>online</span>` : "Noch keine Kamera verbunden"}${gefunden.length ? `, <span class="kamneu"><span>${gefunden.length}</span> <span>neu gefunden</span></span>` : ""}</small></div><div class="chips kamk">${list.length && sichern && anzeige.ich ? `<button class="chip" data-bew>${ic("hoch")}<span>Bewegen</span></button>` : ""}${admin ? `<button class="chip on" data-dazu>${ic("plus")}<span>Kamera hinzufügen</span></button>` : ""}</div></div><div class="kameras${frei ? " frei" : ""}">${folge.map((i, n) => `<article class="kam g${n || frei ? "" : " haupt"}" data-i="${i}"><div class="bild" data-id="${esc(list[i].id)}"><span class="rec">Live</span><time></time></div><div class="fuss"><div><b>${esc(list[i].name)}</b><small>${esc(list[i].room || "")}</small></div>${akku(list[i].battery)}</div></article>`).join("")}${!list.length && admin ? `<article class="kam g leer"><div class="bild"><span>${ic("camera")}<b>Noch keine Kamera</b><small>Tippe oben auf „Kamera hinzufügen“. Dort steht Schritt für Schritt, wie es geht.</small></span></div></article>` : ""}</div>`;
+      los(root); kamWeg(root); root.innerHTML = `<div class="kamkopf g"><div class="licht"></div><canvas data-fit="1.1" data-mv="${mvAlle()}"></canvas><div class="kamt"><b>Kameras</b><small>${list.length ? `<span>${list.length}</span> <span>verbunden</span>, <span>${list.filter((k) => k.ok).length}</span> <span>online</span>` : "Noch keine Kamera verbunden"}${gefunden.length ? `, <span class="kamneu"><span>${gefunden.length}</span> <span>neu gefunden</span></span>` : ""}</small></div><div class="chips kamk">${list.length && sichern && anzeige.ich ? `<button class="chip" data-bew>${ic("hoch")}<span>Bewegen</span></button>` : ""}${admin ? `<button class="chip on" data-dazu>${ic("plus")}<span>Kamera hinzufügen</span></button>` : ""}</div></div><div class="kameras${frei ? " frei" : ""}">${folge.map((i, n) => `<article class="kam g${n || frei ? "" : " haupt"}" data-i="${i}"><div class="bild" data-id="${esc(list[i].id)}"><span class="rec">Live</span><time></time></div><div class="fuss"><div><b>${esc(list[i].name)}</b><small>${esc(list[i].room || "")}</small></div>${akku(list[i].battery)}</div></article>`).join("")}${!list.length && admin ? `<article class="kam g leer"><div class="bild"><span>${ic("camera")}<b>Noch keine Kamera</b><small>Tippe oben auf „Kamera hinzufügen“. Dort steht Schritt für Schritt, wie es geht.</small></span></div></article>` : ""}</div>`;
       drei($(".kamkopf canvas", root), "cam", () => ({ on: true })); schein($(".kamkopf", root), "#ff5a48", .4); const d = $("[data-dazu]", root), b = $("[data-bew]", root); if (d) d.onclick = hinzu; if (b) b.onclick = bewegen;
       if (frei) kamEl().forEach((c) => { const m = cams[pos.get(kamId(c))] || { w: 6, r: 56 }; M.set(kamId(c), { w: m.w, r: m.r }); zeigMass(c, m.w, m.r); });
       kamEl().forEach((c) => (c.onclick = () => { if (HCOrdnen.laeuft()) return; if ($(".kameras.frei", root)) { c.classList.toggle("gross"); packen(); if (c.classList.contains("gross")) c.scrollIntoView({ block: "nearest", behavior: "smooth" }); return; } if (c.classList.contains("haupt")) return; h = +c.dataset.i; mal(); }));
       root._ro?.disconnect(); root._ro = new ResizeObserver(() => packen()); root._ro.observe($(".kameras", root)); packen();
-      let n = 0; const neu = () => { if (document.hidden || root.offsetParent === null) return; n++; $$(".bild[data-id]", root).forEach((b, i) => { if (i && n % 3 !== 1) return; const im = new Image(); im.onload = () => { b.style.backgroundImage = `url("${im.src}")`; b.classList.remove("ohne"); $("time", b).textContent = new Date().toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit", second: "2-digit" }); }; im.onerror = () => b.classList.add("ohne"); im.src = cam(b.dataset.id); }); }; clearInterval(root._t); root._t = setInterval(neu, 2000); neu();
+      let n = 0; const neu = () => { if (document.hidden || root.offsetParent === null) return; n++; $$(".bild[data-id]", root).forEach(async (b, i) => { if (i && n % 3 !== 1) return; if (await kamHol(b, cam(b.dataset.id)) != null) $("time", b).textContent = uhr(b.vom, true); }); }; clearInterval(root._t); root._t = setInterval(neu, 2000); neu();
     };
     function bewegen() {
       const R = $(".kameras", root), vorher = cams;

@@ -36,7 +36,7 @@ function rightsEditor(who, onChange) {
   const geraet = (id, v) => { const r = raw(); return sichern({ devices: { ...(r.devices || {}), [id]: v }, allow: (r.allow || []).filter((x) => x !== id), deny: (r.deny || []).filter((x) => x !== id) }); };
   const alleGleich = (v) => sichern({ rooms: { "*": { "*": v } }, ...ohneGeraete(() => true) });
   const nurRaum = (room) => sichern({ rooms: { [room]: { "*": "use" }, "*": { "*": "off" } }, ...ohneGeraete(() => true) });
-  const wieGruppe = () => sichern({ rooms: {}, devices: {}, allow: [], deny: [], limits: {}, categories: null, locks: null, cameras: null });
+  const wieGruppe = () => sichern({ rooms: {}, devices: {}, allow: [], deny: [], limits: {}, categories: null, locks: null, cameras: null, tasks: null, automations: null, delete: null }).then(() => renderPeople());
 
   const stufe = (l, name, onclick, own) => h("button", { class: "rz " + l + (own ? " eigen" : ""), "aria-label": name + ": " + HC_I18N.t(RI.lv[l][0]), title: RI.lv[l][0], onclick }, riIcon(l));
   // Gesamtstufe einer Zeile: gleich in allen Arten → diese, sonst gemischt
@@ -45,8 +45,8 @@ function rightsEditor(who, onChange) {
     box.replaceChildren();
     if (T.admin) { box.append(h("p", { class: "muted" }, "Admins dürfen immer alles.")); return; }
     const raum = h("select", { class: "rraum" }); raum.append(h("option", { value: "" }, "Nur ein Zimmer …"), ...T.rows.filter((z) => z.room).map((z) => h("option", { value: z.room }, z.room))); raum.onchange = () => raum.value && nurRaum(raum.value);
-    box.append(h("div", { class: "rvor" }, h("span", { class: "muted" }, "Schnell:"), h("button", { class: "sec small", onclick: () => alleGleich("use") }, "Alles schalten"), h("button", { class: "sec small", onclick: () => alleGleich("see") }, "Alles nur sehen"), raum,
-      who.group ? null : h("button", { class: "sec small", onclick: () => confirm(`Eigene Einstellungen von ${who.name} löschen? Dann gilt nur noch die Gruppe „${T.group.name}“.`) && wieGruppe() }, "Wie die Gruppe")));
+    box.append(h("div", { class: "rvor" }, h("span", { class: "muted" }, "Schnell:"), h("button", { class: "sec small", onclick: () => alleGleich("use") }, "Alles schalten"), h("button", { class: "sec small", onclick: () => alleGleich("see") }, "Alles nur sehen"), h("button", { class: "sec small", onclick: () => alleGleich("off") }, "Nichts"), raum,
+      who.group || T.group.id === "-" ? null : h("button", { class: "sec small", onclick: () => confirm(`Eigene Einstellungen von ${who.name} löschen? Dann gilt nur noch die Gruppe „${T.group.name}“.`) && wieGruppe() }, "Wie die Gruppe")));
     box.append(h("div", { class: "rleg" }, ...["off", "see", "use"].map((l) => h("span", {}, h("i", { class: "rz " + l }, riIcon(l)), h("span", {}, RI.lv[l][0])))));
     const n = T.cats.length, tab = h("div", { class: "rtab", style: `--n:${n + 1}` });
     tab.append(h("div", { class: "rzeile rkopf" }, h("span", { class: "rname" }), h("span", { class: "rk" }, h("small", {}, "Alles")), ...T.cats.map((c) => { const g = [...new Set(T.rows.filter((z) => c in z.cats).map((z) => z.cats[c]))]; return h("button", { class: "rk", title: "Für alle Räume umschalten", onclick: () => spalte(c, g.length === 1 ? RI.next[g[0]] : "use") }, icoOf(RI.cat[c][0]), h("small", {}, RI.cat[c][1])); })));
@@ -71,3 +71,9 @@ function rightsEditor(who, onChange) {
 const icoOf = (n) => { const s = document.createElement("span"); s.className = "ri"; s.innerHTML = HCHome.ic(n); return s; };
 // Kurzfassung für die zugeklappte Zeile: „3 Räume · 2 nur sehen · Musik bis 40 %“
 function rightsShort(T) { const n = (l) => T.devices.filter((d) => d.level === l).length, p = []; for (const [l, w] of [["use", " schalten"], ["see", " nur sehen"], ["off", " unsichtbar"]]) if (n(l)) p.push(h("span", {}, h("b", {}, String(n(l))), h("span", {}, w))); return p; }
+// Vergleich mit der Gruppe, damit man sofort sieht, wer weniger darf als die anderen
+function rightsVergleich(T) {
+  if (T.admin) return []; if (T.group.id === "-") return [h("span", {}, "Ohne Gruppe: Es gilt nur, was hier eingestellt ist.")]; const v = T.vergleich || {}, z = (n, eins, viele) => [h("b", {}, String(n)), h("span", {}, n === 1 ? eins : viele)];
+  if (!v.weniger && !v.mehr) return [h("span", {}, "Darf genau so viel wie die Gruppe"), " ", h("b", { "data-noi18n": "" }, T.group.name)];
+  return [h("span", {}, "Gruppe"), " ", h("b", { "data-noi18n": "" }, T.group.name), " · ", ...(v.weniger ? z(v.weniger, " Gerät weniger erlaubt", " Geräte weniger erlaubt") : []), v.weniger && v.mehr ? " · " : "", ...(v.mehr ? z(v.mehr, " Gerät mehr erlaubt", " Geräte mehr erlaubt") : [])];
+}

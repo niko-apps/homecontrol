@@ -67,7 +67,7 @@
         "CODE_SIGN_ENTITLEMENTS": "HomeControl/HomeControl.entitlements",
         "CODE_SIGN_IDENTITY": "Apple Development",
         "CODE_SIGN_STYLE": "Automatic",
-        "CURRENT_PROJECT_VERSION": "57",
+        "CURRENT_PROJECT_VERSION": "58",
         "ENABLE_PREVIEWS": "YES",
         "GENERATE_INFOPLIST_FILE": "YES",
         "INFOPLIST_FILE": "HomeControl/Info.plist",

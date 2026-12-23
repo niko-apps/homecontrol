@@ -1,7 +1,7 @@
 // Home Control – © 2026 Niko.T (github.com/niko-apps) · MIT-Lizenz
 // Räume und Bilder: Symbol, Hintergrund, Reihenfolge und Sichtbarkeit je Raum, Bild je Gerät, Bild für Home Guard.
 // Räume selbst kommen aus Home Assistant (Bereiche). „Raum anlegen“ legt dort einen neuen Bereich an, damit beide gleich bleiben.
-// Gespeichert in looks.json: { rooms: { Name: { icon, bg, hide } }, order: [Name], devices: { "switch.x": "decke" }, guard: "schild", start: [Karte], mass: { Karte: { w, h, f } }, cams: [{ id, w, r }], views: { Person: { Gerät: { start, mass, cams, at } } } }
+// Gespeichert in looks.json: { rooms: { Name: { icon, bg, hide } }, order: [Name], devices: { "switch.x": "decke" }, icons: { "switch.x": "printer" }, guard: "schild", start: [Karte], mass: { Karte: { w, h, f } }, cams: [{ id, w, r }], views: { Person: { Gerät: { start, mass, cams, at } } } }
 "use strict";
 const fs = require("fs");
 const path = require("path");
@@ -12,7 +12,7 @@ const FILE = "looks.json", WORT = /^[a-z0-9_]{1,24}$/;
 const FADE = 30;                                   // Hintergrund liegt verblasst hinter dem Glas (Prozent)
 const TON = { hell: 50, ton: 20, licht: 50 };        // Regler: dunkel–hell, grau–braun, wenig–viel farbiges Licht (0–100)
 const HOME = "";                                   // Raumname "" = Seite „Zuhause“
-function load() { const l = readJSON(FILE, {}); return { rooms: l.rooms || {}, order: Array.isArray(l.order) ? l.order : [], devices: l.devices || {}, guard: l.guard || "", tone: { ...TON, ...(l.tone || {}) }, start: Array.isArray(l.start) ? l.start : null, mass: l.mass && typeof l.mass === "object" ? l.mass : null, cams: Array.isArray(l.cams) ? l.cams : null, views: l.views && typeof l.views === "object" ? l.views : {}, motion: l.motion || {} }; }
+function load() { const l = readJSON(FILE, {}); return { rooms: l.rooms || {}, order: Array.isArray(l.order) ? l.order : [], devices: l.devices || {}, icons: l.icons || {}, guard: l.guard || "", tone: { ...TON, ...(l.tone || {}) }, start: Array.isArray(l.start) ? l.start : null, mass: l.mass && typeof l.mass === "object" ? l.mass : null, cams: Array.isArray(l.cams) ? l.cams : null, views: l.views && typeof l.views === "object" ? l.views : {}, motion: l.motion || {} }; }
 function save(l) { writeJSON(FILE, l); return l; }
 
 // ---------- eigenes Foto je Raum ----------
@@ -42,15 +42,20 @@ function setRoom(name, p = {}) {
 function setOrder(names) { const l = load(); l.order = [...new Set((Array.isArray(names) ? names : []).map(nameOk).filter(Boolean))].slice(0, 200); return save(l); }
 function setDevice(id, art) {
   if (!/^[a-z_]+\.[a-z0-9_]+$/.test(String(id))) throw new Error("Unbekanntes Gerät");
-  const l = load(); if (art && !WORT.test(String(art))) throw new Error("Unbekanntes Bild");
+  const l = load(); if (art && !/^(?:[a-z0-9_]{1,24}|g_[a-z0-9_]{1,40})$/.test(String(art))) throw new Error("Unbekanntes Bild");   // g_… = Glas-Symbol
   if (art) l.devices[id] = String(art); else delete l.devices[id];
   return save(l);
+}
+// Kleines Symbol in der Geräteliste: Name aus der Glas-Sammlung, "auto" = automatisch trotz eigenem Bild, leer = eigenes Bild oder automatisch
+function setIcon(id, icon) {
+  if (!/^[a-z_]+\.[a-z0-9_]+$/.test(String(id))) throw new Error("Unbekanntes Gerät"); const l = load();
+  if (icon && !/^[a-z0-9-]{1,40}$/.test(String(icon))) throw new Error("Unbekanntes Symbol"); if (icon) l.icons[id] = String(icon); else delete l.icons[id]; return save(l);
 }
 // Farbe der Rollläden und Fensterrahmen: gehört zum Haus (house_model.json), gilt für Karten, Räume und 3D-Haus
 function setHausfarbe(b) {
   const M = require("./model"), jetzt = M.load().building || {}, neu = { ...jetzt };
-  for (const k of ["shutterColor", "frameColor"]) if (k in b) { if (b[k] && !/^#[0-9a-f]{6}$/i.test(String(b[k]))) throw new Error("Unbekannte Farbe"); if (b[k]) neu[k] = String(b[k]).toLowerCase(); else delete neu[k]; }
-  M.setHouse({ building: neu }); return { shutter: neu.shutterColor || "", frame: neu.frameColor || "" };
+  for (const k of ["shutterColor", "frameColor", "glassColor"]) if (k in b) { if (b[k] && !/^#[0-9a-f]{6}$/i.test(String(b[k]))) throw new Error("Unbekannte Farbe"); if (b[k]) neu[k] = String(b[k]).toLowerCase(); else delete neu[k]; }
+  M.setHouse({ building: neu }); return { shutter: neu.shutterColor || "", frame: neu.frameColor || "", glass: neu.glassColor || "" };
 }
 function setGuard(id) { const l = load(); if (id && !WORT.test(String(id))) throw new Error("Unbekanntes Bild"); l.guard = String(id || ""); return save(l); }
 
@@ -136,4 +141,4 @@ function arrange(rooms, { all = false } = {}) {
 }
 function lookOf(name, l = load()) { const r = Object.hasOwn(l.rooms, name) ? l.rooms[name] : {}; return { icon: r.icon || "", bg: r.bg || "", fade: r.fade ?? FADE, photo: r.bg === "foto" ? fotoStamp(name) : 0, hide: !!r.hide }; }
 
-module.exports = { setHausfarbe, setMotion, setTone, setStart, setMass, setCams, viewOf, setView, dropViews, load, setRoom, setOrder, setDevice, setGuard, createRoom, arrange, lookOf, foto };
+module.exports = { setHausfarbe, setMotion, setTone, setStart, setMass, setCams, viewOf, setView, dropViews, load, setRoom, setOrder, setDevice, setIcon, setGuard, createRoom, arrange, lookOf, foto };

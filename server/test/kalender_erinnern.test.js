@@ -9,9 +9,9 @@ core.saveSettings({ quietEnabled: false });
 ha.persons = async () => [{ id: "person.anna", name: "Anna" }, { id: "person.ben", name: "Ben" }, { id: "person.kind", name: "Kind" }];
 H.savePermissions({ default: "member", persons: { "person.anna": { role: "admin" }, "person.ben": { role: "member" }, "person.kind": { role: "child" } }, groups: H.BASE_GROUPS });
 const K = require("../src/calendar"), R = require("../src/calremind"), V = require("../src/voice");
-let now = 0, out = [], quiet = false, phonesOf = {}, callOk = true;
+let last = null, now = 0, out = [], quiet = false, phonesOf = {}, callOk = true;
 const env = { now: () => now, quiet: () => quiet, persons: async () => ["person.anna", "person.ben", "person.kind"], phonesOf: (id) => phonesOf[id] || [],
-  notify: async (p, title, text, o) => { out.push({ how: "notify", to: p[0], title, text, tag: o.tag, actions: o.actions.map((a) => a.action) }); return { sent: true }; },
+  notify: async (p, title, text, o) => { if (o.ohne) last = o.ohne; out.push({ how: "notify", to: p[0], title, text, tag: o.tag, actions: o.actions.map((a) => a.action) }); return { sent: true }; },
   call: async (kind, text, ph) => { out.push({ how: "call", kind, text, to: ph[0].id }); return callOk ? { sent: true } : { sent: false, reason: "aus" }; }, announce: async (text) => { out.push({ how: "announce", text }); return {}; } };
 const at = (s) => Date.parse(s + ":00+01:00"), go = async (s) => { now = at(s); out = []; await R.tick(); return out; }, short = (l) => l.map((x) => `${x.how}:${(x.to || "").replace("person.", "")}`).sort();
 const calNew = async (name, x) => (await K.saveCalendar({ create: true, name, ...x })).calendar.id;
@@ -23,6 +23,17 @@ test("Jede Stufe genau einmal, nur für Personen, die den Kalender sehen – auc
   assert.deepEqual(await go("2027-01-12T13:59"), []); const a = await go("2027-01-12T14:00"); assert.deepEqual(short(a), ["notify:anna", "notify:ben"]); assert.match(a[0].title, /Zahnarzt/); assert.equal(a[0].text, "Heute um 15:00 Uhr (in 1 Stunde) · Hauptstraße 1");
   assert.deepEqual(await go("2027-01-12T14:01"), []); R.reload(); K.reload(); assert.deepEqual(await go("2027-01-12T14:02"), []);
   const b = await go("2027-01-12T14:50"); assert.equal(b.length, 2); assert.equal(b[0].tag, a.find((x) => x.to === b[0].to).tag); assert.match(b[0].text, /in 10 Minuten/); assert.deepEqual(await go("2027-01-12T15:30"), []);
+});
+test("Je Termin: zweite Person dazu, nur bestimmte Handys, geht beim Verschieben mit und wirkt nicht rückwirkend", async () => {
+  const P = require("../src/phones"), a = P.kennung("t", "h1"), n = P.kennung("n", "notify.x"), c = await calNew("Arbeit", { see: ["person.ben"], remind: { timed: [{ how: "notify", min: 60 }, { how: "call", min: 10 }], allday: [] } }), d = await calNew("Privat", { see: ["person.ben"], remind: { timed: [{ how: "notify", min: 60 }, { how: "call", min: 10 }], allday: [] } });
+  phonesOf = { "person.ben": [{ id: "h1" }, { id: "h2" }], "person.anna": [{ id: "h3" }] }; now = at("2027-01-12T08:00"); const e = await add(c, "Messe", "2027-01-12T15:00", { wer: { persons: ["person.ben", "person.anna"], ohne: [a, n] } });
+  const v = (await K.saveEvent({ id: e.id, cal: d, scope: "all", title: "Messe" }, H.ADMIN)).event; assert.deepEqual(v.wer, { persons: ["person.ben", "person.anna"], ohne: [a, n] }); assert.equal(Object.keys(K.load().eventWho).length, 1);
+  assert.deepEqual(short(await go("2027-01-12T14:00")), ["notify:anna", "notify:ben"]); assert.deepEqual(last, [a, n]); assert.deepEqual(short(await go("2027-01-12T14:50")), ["call:h2", "call:h3"]);
+  now = at("2027-01-12T14:55"); await K.saveEvent({ id: v.id, wer: { persons: ["person.kind"] } }, H.ADMIN); assert.deepEqual(await go("2027-01-12T14:56"), [], "wer erst jetzt dazukommt, bekommt keine schon vergangene Stufe");
+  await K.deleteEvent({ id: v.id }, H.ADMIN); assert.equal(Object.keys(K.load().eventWho).length, 0);
+});
+test("Je Kalender: ein Handy ausnehmen gilt für alle Termine darin", async () => {
+  const P = require("../src/phones"), c = await calNew("Familie", { remind: { persons: ["person.ben"], ohne: [P.kennung("t", "h1")], timed: [{ how: "call", min: 10 }], allday: [] } }); phonesOf = { "person.ben": [{ id: "h1" }, { id: "h2" }] }; await add(c, "Zug", "2027-01-12T15:00"); assert.deepEqual(short(await go("2027-01-12T14:50")), ["call:h2"]);
 });
 test("Verpasste Stufen: bis 15 Minuten nachholen, ältere nicht, und nur die jüngste", async () => {
   const c = await calNew("Familie", { see: ["person.ben"], remind: { timed: [{ how: "notify", min: 60 }, { how: "notify", min: 55 }, { how: "notify", min: 5 }] } }); await add(c, "Sport", "2027-01-12T15:00");

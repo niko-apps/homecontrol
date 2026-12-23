@@ -272,6 +272,11 @@
         <div class="row2 mit3d" style="gap:8px;flex-wrap:wrap"><button class="sec" onclick="HCHaus.start()">🏗 Mein Haus anlegen</button><button class="sec" onclick="showTab('editor')">Räume bauen</button></div>
       </div>
       <div class="card tonk" id="tonKarte"></div>
+      <div class="card" id="kontoKarte"><h2>🔑 Abmelden und Personenbilder</h2>
+        <label class="row"><span class="grow">Abmelden-Knopf auf Handys und im Browser<br><small class="muted">Rot, über dem Mikrofon. Wer Home Control in Home Assistant öffnet, sieht ihn nicht.</small></span><input type="checkbox" data-set="logoutPhone"></label>
+        <label class="row"><span class="grow">Abmelden-Knopf auf Wand-Tablets<br><small class="muted">Nach dem Abmelden zeigt das Tablet nur noch das Passwort-Feld.</small></span><input type="checkbox" data-set="logoutTablet"></label>
+        <label class="row"><span class="grow">Bilder der Personen</span><select data-set="personPics"><option value="farbe">Immer farbig</option><option value="weg">Schwarz-weiß, wenn jemand unterwegs ist</option><option value="sw">Immer schwarz-weiß</option></select></label>
+      </div>
       <div class="card"><h2>🏠 Startseite <button data-help="start_page"></button></h2>
         <p class="muted">Welche Karten auf der Startseite stehen und in welcher Reihenfolge.</p>
         <div class="row2" style="gap:8px;flex-wrap:wrap"><button class="sec" onclick="looksZeigen('start')">Karten auswählen</button><button class="sec" onclick="looksZeigen('raeume')">Räume und Bilder</button><button class="sec" onclick="looksZeigen('geraete')">Bewegung einstellen</button></div>
@@ -357,6 +362,8 @@
 <script src="start.js"></script>
 <script src="kalender.js"></script>
 <script src="kalender2.js"></script>
+<script src="glas.js"></script>
+<script src="konto.js"></script>
 <script src="app.js"></script>
 <script src="rooms.js"></script>
 <script src="editor.js"></script>

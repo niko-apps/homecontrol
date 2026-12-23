@@ -264,7 +264,7 @@ final class HomeWeb: NSObject, ObservableObject {
           if (location.host !== C.host) return;
           sessionStorage.setItem("hc_token", C.token);
           const send = (name, more) => webkit.messageHandlers.hcApp.postMessage({ name, ...more });
-          window.HCApp = { settings: () => send("settings"), door: (id, label) => send("door", { id, label }) };
+          window.HCApp = { settings: () => send("settings"), signOut: () => send("signOut"), door: (id, label) => send("door", { id, label }) };
           document.addEventListener("click", (e) => {
             const t = e.target.closest ? e.target : null; if (!t) return;
             if (t.closest("#talkMic, #mic")) { e.preventDefault(); e.stopImmediatePropagation(); send("talk"); }
@@ -341,6 +341,7 @@ extension HomeWeb: WKScriptMessageHandler {
         case "ready": if phase == .loading { phase = .ready }
         case "talk": haptic.impactOccurred(); wishes.send(.talk)
         case "settings": wishes.send(.settings)
+        case "signOut": AppMode.shared.signOut()
         case "tick": haptic.impactOccurred(intensity: 0.6)
         case "door":
             let id = body["id"] as? String ?? "", label = body["label"] as? String ?? ""

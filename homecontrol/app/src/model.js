@@ -422,7 +422,7 @@ function cleanHouse(input) {
   const b = input.building;
   if (b && typeof b === "object") out.building = { upper: Math.round(num(b.upper ?? 1, "Obergeschosse", 0, 8)), roof: ROOFS.has(b.roof) ? b.roof : "sattel",
     roofColor: COLOR_RE.test(b.roofColor || "") ? b.roofColor.toLowerCase() : "#2a2c31", pitch: Math.round(num(b.pitch ?? 43, "Dachneigung", 3, 60)),
-    ...(COLOR_RE.test(b.shutterColor || "") ? { shutterColor: b.shutterColor.toLowerCase() } : {}), ...(COLOR_RE.test(b.frameColor || "") ? { frameColor: b.frameColor.toLowerCase() } : {}),
+    ...(COLOR_RE.test(b.shutterColor || "") ? { shutterColor: b.shutterColor.toLowerCase() } : {}), ...(COLOR_RE.test(b.frameColor || "") ? { frameColor: b.frameColor.toLowerCase() } : {}), ...(COLOR_RE.test(b.glassColor || "") ? { glassColor: b.glassColor.toLowerCase() } : {}),
     ...(COLOR_RE.test(b.doorColor || "") ? { doorColor: b.doorColor.toLowerCase() } : {}), ...(COVERS.has(b.roofMat) && b.roofMat !== "ziegel" ? { roofMat: b.roofMat } : {}), ...(PHOTO_RE.test(b.roofPhoto || "") ? { roofPhoto: b.roofPhoto } : {}), ...(b.roofSize != null ? { roofSize: num(b.roofSize, "Fotogröße", 0.2, 20) } : {}),
     ...(b.first === "quer" ? { first: "quer" } : {}), ...(b.dreh === true ? { dreh: true } : {}), ...(cleanWall(b.wall) ? { wall: cleanWall(b.wall) } : {}), ...(cleanWall(b.wallUp) ? { wallUp: cleanWall(b.wallUp) } : {}),
     ...(b.base != null ? { base: num(b.base, "Sockelhöhe", 0, 2) } : {}), ...(HOUSE_TYPES.has(b.type) ? { type: b.type } : {}), ...(b.real === true ? { real: true } : {}), ...(b.neighbors?.left || b.neighbors?.right ? { neighbors: { left: !!b.neighbors.left, right: !!b.neighbors.right } } : {}) };

@@ -106,7 +106,7 @@ const stoneTileTex = () => canvasTex("stoneTile", 512, (g, n) => {
 }, 1 / 1.2);
 
 // Aussehen des Hauses (Farbe der Fensterrahmen, Fassade …), gesetzt über setLook(model), bevor gebaut wird
-export const LOOK = { frame: "", door: "", wall: null, oben: null };
+export const LOOK = { glas: "", frame: "", door: "", wall: null, oben: null };
 const MAT = {};
 export function mat(name, make) { if (!MAT[name]) { MAT[name] = make(); MAT[name].userData.keep = true; } return MAT[name]; }
 export const M = {
@@ -117,7 +117,7 @@ export const M = {
   roof: () => mat("roof", () => new THREE.MeshStandardMaterial({ map: roofTex(), roughness: 0.8, metalness: 0.1 })),
   zinc: () => mat("zinc", () => new THREE.MeshStandardMaterial({ color: 0x3a3e45, roughness: 0.5, metalness: 0.4 })),
   frame: () => (LOOK.frame ? mat("frame" + LOOK.frame, () => new THREE.MeshStandardMaterial({ color: new THREE.Color(LOOK.frame), roughness: 0.6 })) : mat("frame", () => new THREE.MeshStandardMaterial({ color: 0xcdc2a6, roughness: 0.7 }))),
-  glass: () => mat("glass", () => new THREE.MeshStandardMaterial({ color: 0x1a2230, roughness: 0.15, metalness: 0.6, transparent: true, opacity: 0.85 })),
+  glass: () => (LOOK.glas ? mat("glass" + LOOK.glas, () => new THREE.MeshStandardMaterial({ color: new THREE.Color(LOOK.glas), roughness: 0.15, metalness: 0.45, transparent: true, opacity: 0.88 })) : mat("glass", () => new THREE.MeshStandardMaterial({ color: 0x1a2230, roughness: 0.15, metalness: 0.6, transparent: true, opacity: 0.85 }))),
   glassLit: () => mat("glassLit", () => new THREE.MeshStandardMaterial({ color: 0xffc98a, emissive: 0xffa24d, emissiveIntensity: 1.1, roughness: 0.3 })),
   solar: () => mat("solar", () => new THREE.MeshStandardMaterial({ color: 0x141a2a, roughness: 0.25, metalness: 0.7 })),
   door: () => mat("door", () => new THREE.MeshStandardMaterial({ color: 0x1c1d21, roughness: 0.6 })),
@@ -632,8 +632,9 @@ export const SHUTTER_COLORS = [["#6c6960", "Quarzgrau"], ["#383e42", "Anthrazit"
 // Echte Obergeschosse aus dem Hausmodell (mit eigenen Räumen); ein ausgebautes Dachgeschoss (attic) zählt nicht dazu
 export const echteOG = (model) => Math.max(0, ...(model.floors || []).filter((f) => !f.attic && f.level > 0).map((f) => f.level));
 export function buildingOf(model) { const b = { upper: 1, roof: "sattel", roofColor: "#2a2c31", pitch: 43, shutterColor: "#6c6960", ...(model.building || {}) }; b.upper = Math.max(b.upper, echteOG(model)); return b; }
+export const GLASS_COLORS = [["", "Klar"], ["#5b6168", "Grau"], ["#6b4a2c", "Bronze"], ["#2f5f86", "Blau"], ["#3a6e58", "Grün"], ["#eef1f2", "Milchglas"]];
 export const FRAME_COLORS = [["#f1f1f0", "Weiß"], ["#cdc2a6", "Creme"], ["#a5a8a6", "Silber"], ["#383e42", "Anthrazit"], ["#222426", "Schwarz"], ["#a87b4f", "Holz hell"], ["#6e4326", "Holz dunkel"], ["#35513f", "Grün"]];
-export function setLook(model) { const B = buildingOf(model); LOOK.frame = B.frameColor || ""; LOOK.door = B.doorColor || ""; LOOK.wall = wandMat(B.wall); LOOK.oben = B.wallUp ? wandMat(B.wallUp) || M.brick() : LOOK.wall; hoehen(B.base ?? 0.9); return B; }
+export function setLook(model) { const B = buildingOf(model); LOOK.frame = B.frameColor || ""; LOOK.glas = B.glassColor || ""; LOOK.door = B.doorColor || ""; LOOK.wall = wandMat(B.wall); LOOK.oben = B.wallUp ? wandMat(B.wallUp) || M.brick() : LOOK.wall; hoehen(B.base ?? 0.9); return B; }
 export const DOOR_COLORS = [["#1c1d21", "Anthrazit"], ["#e8e6e0", "Weiß"], ["#6e4326", "Holz dunkel"], ["#a87b4f", "Holz hell"], ["#7a1f1f", "Rot"], ["#1f3a63", "Blau"], ["#35513f", "Grün"]];
 export function defaultRoofItems(model) {
   const W = model.width, r = (v) => Math.round(v * 100) / 100;

@@ -58,8 +58,9 @@
   $("#voiceClose").onclick = () => { bridge?.stopListening?.(); window.hcVoice({ state: "idle" }); };
   $("#sleep").onclick = touch; document.addEventListener("pointerdown", touch, true); addEventListener("contextmenu", (e) => e.preventDefault());
 
-  if (window.HCApp) { start(); setInterval(() => { if (!document.hidden && !$("#wetter").hidden) WX?.show(); }, 60000); return; }   // iPhone-App: kein Wand-Tablet, keine Rückkehr zum Raum
-  config().then(start); setInterval(config, 30000);   // alle 30 s: Einstellungen aus Home Control (auch „Einstellungen am Tablet öffnen“)
+  const konto = () => HCKonto.start({ get: api, post: api, weg: () => location.reload(), wieder: () => { H?.laden(); H?.musikLaden(); } });
+  if (window.HCApp) { start(); konto(); setInterval(() => { if (!document.hidden && !$("#wetter").hidden) WX?.show(); }, 60000); return; }   // iPhone-App: kein Wand-Tablet, keine Rückkehr zum Raum
+  config().then(start).then(konto); setInterval(() => config().then(() => HCKonto.laden()), 30000);   // alle 30 s: Einstellungen aus Home Control (auch „Einstellungen am Tablet öffnen“)
   // Nach 3 Minuten Ruhe zurück auf den Raum des Tablets, damit an der Wand immer das Richtige steht
   setInterval(() => { if (Date.now() - letzte < 180000 || !H) return; if ($("#start").hidden) seite("start"); if (H.raum() !== (CFG?.room || "")) H.geh(CFG?.room || ""); }, 20000);
   setInterval(() => { if (!document.hidden && !$("#wetter").hidden) WX?.show(); }, 60000);

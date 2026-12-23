@@ -210,7 +210,7 @@ const muShelf = new Map();   // kurz gemerkte Listen, damit die Leiste beim Neuz
 async function shelf(type) {
   const person = curProfile()?.personId || null, key = type + "|" + (person || ""), c = muShelf.get(key);
   if (c && Date.now() - c.at < 120000) return c.items;
-  const items = (await post("api/admin/music", { action: "library", type, limit: 200, person })).items;
+  const items = (await post("api/admin/music", { action: "library", type, limit: 200, person, sonos: true })).items; await muAbHolen().catch(() => {});
   muShelf.set(key, { at: Date.now(), items }); return items;
 }
 function musicTile(it, entity, onPlay) {
@@ -234,7 +234,7 @@ function musicStrip(cur, { onPlay, small = false } = {}) {
   if (!MU?.musicAssistant && !small) { box.hidden = true; return box; }
   const fill = (items) => {
     const prof = curProfile(), first = prof?.playlists || [], seen = new Set(first.map((x) => x.uri));
-    const list = [...first, ...items.filter((x) => !seen.has(x.uri))];
+    const list = [...first, ...muPasst(items).filter((x) => !seen.has(x.uri))];
     row.innerHTML = ""; row.append(...list.slice(0, 24).map((it) => musicTile(it, cur.id, onPlay)));
     if (!list.length) row.append(h("p", { class: "muted small" }, "Noch keine Playlists. Unter „Musik-Konten“ kannst du Spotify verbinden."));
     row.scrollLeft = muStripX[pos] || 0;
@@ -253,7 +253,7 @@ function musicChooser(cur, onPlay) {
   const done = (it) => { dlg.close(); onPlay?.(it); };
   const q = h("input", { type: "search", placeholder: "Suchen – Titel, Künstler, Playlist …", "aria-label": "Suchen" });
   let qt; q.oninput = () => { clearTimeout(qt); qt = setTimeout(load, 350); };
-  const tabs = h("div", { class: "mpick-tabs" }), who = h("div", { class: "mpick-who" }), grid = h("div", { class: "mugrid big" });
+  const tabs = h("div", { class: "mpick-tabs" }), who = h("div", { class: "mpick-who" }), quelle = h("div", { class: "mpick-q" }), grid = h("div", { class: "mugrid big" });
   const paint = () => {
     tabs.innerHTML = ""; tabs.append(...TABS.map(([t, l]) => h("button", { class: "chip" + (t === tab ? " on" : ""), onclick: () => { tab = t; localStorage.setItem("hc_mu_pick", t); q.value = ""; paint(); load(); } }, l)));
     const ps = MU?.profiles || []; who.innerHTML = ""; who.hidden = !ps.length || tab === "fav";
@@ -281,18 +281,21 @@ function musicChooser(cur, onPlay) {
     if (!r.children.length) grid.append(h("p", { class: "muted full" }, "Hier ist nichts."));
   };
   async function load() {
-    if (tab === "fav") return folder();
-    const n = ++run; grid.innerHTML = ""; grid.append(h("p", { class: "muted full" }, "Lädt …"));
+    const n = ++run; grid.innerHTML = ""; quelle.replaceChildren(); grid.append(h("p", { class: "muted full" }, "Lädt …"));
+    if (tab === "fav") {   // Playlists und Favoriten aus der Sonos-App; ohne Sonos die Ordner der Box
+      const l = await post("api/admin/music", { action: "library", type: "sonos" }).then((r) => r.items, () => []); if (n !== run) return; if (!l.length) return folder();
+      grid.innerHTML = ""; for (const [t, name] of [["playlist", "Playlists"], ["radio", "Radio"], ["album", "Alben"], ["track", "Titel"]]) { const x = l.filter((y) => y.type === t); if (x.length) grid.append(h("div", { class: "aulabel full" }, name), ...x.map((it) => musicTile(it, cur.id, done))); } return;
+    }
     try {
       const txt = q.value.trim(), prof = curProfile(); let groups;
       if (txt) {
         const r = await post("api/admin/music", { action: "search", q: txt, person: prof?.personId || null });
         groups = [["Playlists", r.playlists], ["Titel", r.tracks], ["Alben", r.albums], ["Künstler", r.artists], ["Radio", r.radio]];
       } else {
-        const items = await shelf(tab), own = tab === "playlist" ? prof?.playlists || [] : [], seen = new Set(own.map((x) => x.uri));
+        const alle = await shelf(tab), items = muPasst(alle), own = tab === "playlist" ? prof?.playlists || [] : [], seen = new Set(own.map((x) => x.uri));
         groups = own.length ? [["Lieblings-Playlists", own], ["Alle Playlists", items.filter((x) => !seen.has(x.uri))]] : [[null, items]];
       }
-      if (n !== run) return; grid.innerHTML = "";
+      if (n !== run) return; grid.innerHTML = ""; if (!txt) quelle.append(muQuellen(await shelf(tab), load));
       for (const [name, items] of groups) if (items?.length) { if (name) grid.append(h("div", { class: "aulabel full" }, name)); grid.append(...items.map((it) => musicTile(it, cur.id, done))); }
       if (!grid.childElementCount) grid.append(h("p", { class: "muted full" }, txt ? "Nichts gefunden." : "Hier ist noch nichts."));
     } catch (e) { if (n === run) { grid.innerHTML = ""; grid.append(h("p", { class: "muted full" }, "Konnte nicht laden: " + e.message)); } }

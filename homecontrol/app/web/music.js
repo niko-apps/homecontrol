@@ -131,6 +131,44 @@ function drawProfiles() {
     chips,
     h("p", { class: "muted small" }, curProfile() ? `Oben siehst du die Lieblings-Playlists von ${curProfile().name}. Mit ☆ auf einer Playlist fügst du sie hinzu.` : "Wähle eine Person, dann siehst du ihre Lieblings-Playlists zuerst. Mit ☆ merkst du dir eine Playlist für diese Person."));
 }
+// ---------- Wessen Musik? Auswahl nach Konto, dazu die Sonos-App; Abgleich von Hand oder im Takt ----------
+let muAb = null, muAbAt = 0;   // Stand vom Server: { quellen, takt, takte, at, error, laeuft }
+const muTakt = { 0: "von selbst, etwa alle 12 Stunden", 5: "alle 5 Minuten", 10: "alle 10 Minuten", 15: "alle 15 Minuten", 30: "alle 30 Minuten", 60: "jede Stunde", 180: "alle 3 Stunden", 360: "alle 6 Stunden", 720: "alle 12 Stunden", 1440: "einmal am Tag" };
+const muMerk = () => { try { return JSON.parse(localStorage.getItem("hc_mu_quelle") || "{}"); } catch { return {}; } };
+const muWahl = () => ({ q: "", eigen: false, ...muMerk()[muLib.profile || "alle"] });
+function muSetz(x) { const m = muMerk(); m[muLib.profile || "alle"] = { ...muWahl(), ...x }; try { localStorage.setItem("hc_mu_quelle", JSON.stringify(m)); } catch { /* nicht schlimm */ } }
+async function muAbHolen(neu) { if (neu || !muAb || Date.now() - muAbAt > 60000) { muAb = await post("api/admin/music", { action: "abgleich", ...(neu || {}) }); muAbAt = Date.now(); if (neu) muShelf.clear(); } return muAb; }
+const muQName = (q) => (q.name ? (muAb.quellen.filter((x) => x.name === q.name).length > 1 ? q.name + " · " + q.dienst : q.name) : q.dienst);
+// Nur was zur Auswahl passt. Gibt es das gemerkte Konto nicht mehr, zählt „Alle“.
+function muPasst(items) {
+  const w = muWahl(), q = w.q && items.some((x) => x.von?.includes(w.q)) ? w.q : "", selbst = w.eigen && items.some((x) => x.eigen);
+  return items.filter((x) => (!q || x.von?.includes(q)) && (!selbst || x.eigen || !x.von));
+}
+function muQuellen(items, neu) {
+  const row = h("div", { class: "chips muq", role: "group", "aria-label": "Wessen Musik?" }), da = (muAb?.quellen || []).filter((q) => q.an && items.some((x) => x.von?.includes(q.id))), w = muWahl(), q0 = da.some((q) => q.id === w.q) ? w.q : "";
+  const chip = (an, tu, ...t) => h("button", { class: "chip" + (an ? " on" : ""), "aria-pressed": String(an), onclick: () => { tu(); neu(); } }, ...t);
+  if (da.length > 1) row.append(chip(!q0, () => muSetz({ q: "" }), h("span", {}, "Alle Konten")), ...da.map((q) => chip(q0 === q.id, () => muSetz({ q: q.id }), h("span", q.name ? { "data-noi18n": "" } : {}, muQName(q)), h("small", {}, String(items.filter((x) => x.von?.includes(q.id)).length)))));
+  if (items.some((x) => x.eigen) && items.some((x) => !x.eigen)) row.append(chip(w.eigen, () => muSetz({ eigen: !w.eigen }), h("span", {}, "Nur selbst erstellte")));
+  row.hidden = !row.childElementCount; return row;
+}
+// Zeile „Zuletzt abgeglichen“ mit Knopf und Einstellungen
+let muAbAuf = false;
+function muAbgleich(fertig) {
+  const box = h("div", { class: "muab" }), err = h("p", { class: "ka-fehler", role: "alert" });
+  const mal = () => {
+    if (!muAb) return; const zeit = muAb.at ? new Date(muAb.at) : null, tag = zeit && zeit.toDateString() !== new Date().toDateString();
+    const los = h("button", { class: "sec small", disabled: muAb.laeuft }, muAb.laeuft ? "Gleicht ab …" : "Jetzt abgleichen");
+    los.onclick = async () => { los.disabled = true; los.textContent = "Gleicht ab …"; err.textContent = ""; try { await muAbHolen({ los: true }); } catch (e) { err.textContent = e.message; } mal(); fertig(); for (const s of [8, 25]) setTimeout(() => { if (box.isConnected) { muShelf.clear(); fertig(); } }, s * 1000); };   // Music Assistant arbeitet im Hintergrund weiter
+    const takt = h("select", { "aria-label": "Wie oft abgleichen?" }, ...muAb.takte.map((t) => h("option", { value: t, selected: t === muAb.takt }, muTakt[t]))), setz = async (b) => { err.textContent = ""; try { await muAbHolen(b); mal(); fertig(); } catch (e) { err.textContent = e.message; } };
+    takt.onchange = () => setz({ takt: Number(takt.value) });
+    const d = h("details", { open: muAbAuf }, h("summary", {}, "Abgleich einstellen"), h("label", { class: "row" }, h("span", { class: "grow" }, "Neue Playlists holen"), takt),
+      h("p", { class: "muted small" }, "Im Takt werden nur die Playlists geholt, der Knopf holt alles. Bei sehr kurzem Takt kann Spotify bremsen, eine Stunde reicht meistens."),
+      h("h4", {}, "Diese Konten anzeigen und abgleichen"), ...muAb.quellen.map((q) => { const i = h("input", { type: "checkbox", checked: q.an }); i.onchange = () => setz({ quelle: q.id, an: i.checked }); return h("label", { class: "row" }, h("span", { class: "grow" }, h("span", q.name ? { "data-noi18n": "" } : {}, muQName(q)), q.name ? h("small", { class: "muted", "data-noi18n": "" }, " " + q.dienst) : null), i); }));
+    d.ontoggle = () => { muAbAuf = d.open; };
+    box.replaceChildren(h("div", { class: "row" }, h("span", { class: "grow muted small" }, ...(zeit ? [h("span", {}, "Zuletzt abgeglichen:"), " ", h("span", { "data-noi18n": "" }, (tag ? zeit.toLocaleDateString(document.documentElement.lang || "de", { day: "numeric", month: "short" }) + " " : "") + zeit.toLocaleTimeString(document.documentElement.lang || "de", { hour: "2-digit", minute: "2-digit" }))] : [h("span", {}, "Noch nicht abgeglichen")]), " · ", h("span", {}, muTakt[muAb.takt])), los), ...(muAb.error ? [h("p", { class: "ka-fehler", role: "alert" }, muAb.error)] : []), err, d);
+  };
+  mal(); muAbHolen().then(mal).catch(() => {}); return box;
+}
 async function drawLibrary() {
   const box = $("#muLibrary"); if (!box) return; box.innerHTML = "";
   if (!MU?.musicAssistant) {
@@ -143,9 +181,9 @@ async function drawLibrary() {
   const q = h("input", { type: "search", placeholder: "Suchen – Titel, Künstler, Playlist …", value: muLib.q, class: "grow" });
   let qt; q.oninput = () => { clearTimeout(qt); qt = setTimeout(() => { muLib.q = q.value.trim(); fill(); }, 350); };
   const target = h("div", { class: "muted small" });
-  const grid = h("div", { class: "mugrid big" });
+  const grid = h("div", { class: "mugrid big" }), quelle = h("div");
   box.append(h("div", { class: "rhead" }, h("h2", { class: "grow" }, "📚 Meine Musik"), target,
-    h("button", { class: "sec small", onclick: () => $("#muServices")?.scrollIntoView({ behavior: "smooth" }) }, "＋ Dienst verbinden")), tabs, h("div", { class: "row" }, q), grid);
+    h("button", { class: "sec small", onclick: () => $("#muServices")?.scrollIntoView({ behavior: "smooth" }) }, "＋ Dienst verbinden")), tabs, h("div", { class: "row" }, q), quelle, grid, muAbgleich(() => fill()));
   const cur = () => (MU.speakers || []).find((s) => s.id === muSel);
   target.textContent = cur() ? "spielt auf: 🔊 " + cur().name : "";
   const tile = (it) => {
@@ -173,14 +211,15 @@ async function drawLibrary() {
     try {
       const person = prof?.personId || null;
       if (muLib.q) { const r = await post("api/admin/music", { action: "search", q: muLib.q, person }); items = [...r.playlists, ...r.artists, ...r.albums, ...r.tracks, ...r.radio]; }
-      else items = (await post("api/admin/music", { action: "library", type: muLib.type, limit: 200, person })).items;
+      else items = (await post("api/admin/music", { action: "library", type: muLib.type, limit: 200, person, sonos: true })).items;
+      await muAbHolen().catch(() => {});
     } catch (e) { grid.innerHTML = ""; grid.append(h("p", { class: "muted" }, "Konnte nicht laden: " + e.message)); return; }
-    grid.innerHTML = "";
+    grid.innerHTML = ""; quelle.replaceChildren(); if (!muLib.q) { quelle.append(muQuellen(items, fill)); items = muPasst(items); }
     if (prof && !muLib.q && muLib.type === "playlist" && prof.playlists.length) {
       grid.append(h("div", { class: "aulabel full" }, "⭐ " + prof.name), ...prof.playlists.map(tile), h("div", { class: "aulabel full" }, "Alle Playlists"));
     }
     grid.append(...items.map(tile));
-    if (!items.length) grid.append(h("p", { class: "muted" }, muLib.q ? "Nichts gefunden." : "Hier ist noch nichts. Neue Playlists vom Handy/PC erscheinen nach dem nächsten Abgleich (Music Assistant gleicht regelmäßig ab)."));
+    if (!items.length) grid.append(h("p", { class: "muted" }, muLib.q ? "Nichts gefunden." : "Hier ist noch nichts. Neue Playlists vom Handy oder PC erscheinen nach dem nächsten Abgleich."));
   }
   fill();
 }
@@ -191,7 +230,7 @@ function drawServices() {
     ["🟢 Spotify (auch Familien-Abo)", "„Music Assistant öffnen“ antippen → links ⚙️ Einstellungen → Anbieter (Providers) → ＋ Hinzufügen → „Spotify“. Jede Person meldet sich selbst auf der Spotify-Seite an. Für jedes Familienmitglied einfach noch einmal „Spotify“ hinzufügen – bis zu 6 Konten. Ihre Playlists erscheinen dann hier, auch neue vom Handy oder PC."],
     ["🔴 YouTube Music", "In Music Assistant → Musikanbieter → ＋ „YouTube Music“, dann selbst anmelden."],
     ["🔵 Amazon Music", "Amazon Music in der Sonos-App verbinden (Einstellungen → Dienste). Danach findest du es oben unter „📚 Musik wählen“ bei den Sonos-Favoriten."],
-    ["⚫ Sonos-App", "Sonos-Favoriten und Playlists aus der Sonos-App findest du in der Karte oben unter „📚 Musik wählen“."],
+    ["⚫ Sonos-App", "Playlists und Favoriten aus der Sonos-App stehen von selbst unter „Meine Musik“. Dort filterst du sie mit „Sonos-App“."],
     ["📻 Radio, Podcasts, eigene Musik", "Radio ist schon dabei. Musik vom NAS: in Music Assistant „Dateisystem (SMB)“ hinzufügen."],
   ];
   box.append(h("div", { class: "rhead" }, h("h2", { class: "grow" }, "🔌 Musikdienste verbinden"), link("Music Assistant öffnen ↗", maUrl())),

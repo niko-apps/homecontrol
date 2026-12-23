@@ -50,7 +50,7 @@ test("Eintragen und Löschen nur, wo es erlaubt ist – fremde Kalender verraten
   const ev = { title: "Test", start: "2027-03-02T10:00", end: "2027-03-02T11:00" };
   assert.equal((await call("kind", "POST", "/calendar/event", { ...ev, cal: cal.kind })).code, 403); assert.equal((await call("kind", "POST", "/calendar/event", { ...ev, cal: cal.familie })).code, 404); assert.equal((await call("ben", "POST", "/calendar/event", { ...ev, cal: cal.anna })).code, 404);
   const a = (await call("anna", "POST", "/calendar/event", { ...ev, cal: cal.anna, place: "Praxis", note: "Zeile 1\nZeile 2" })).body.event;
-  assert.deepEqual({ ...a, id: 0, uid: 0 }, { id: 0, cal: cal.anna, uid: 0, start: "2027-03-02T10:00:00+01:00", end: "2027-03-02T11:00:00+01:00", allDay: false, title: "Test", place: "Praxis", note: "Zeile 1\nZeile 2", repeat: null, repeatText: "", instance: null, birthday: false, age: null, canEdit: true, canDelete: true, remind: null, guests: 0 });
+  assert.deepEqual({ ...a, id: 0, uid: 0 }, { id: 0, cal: cal.anna, uid: 0, start: "2027-03-02T10:00:00+01:00", end: "2027-03-02T11:00:00+01:00", allDay: false, title: "Test", place: "Praxis", note: "Zeile 1\nZeile 2", repeat: null, repeatText: "", instance: null, birthday: false, age: null, canEdit: true, canDelete: true, remind: null, wer: null, guests: 0 });
   for (const w of ["ben", "kind"]) { assert.equal((await call(w, "POST", "/calendar/event/delete", { id: a.id })).code, 404); assert.equal((await call(w, "POST", "/calendar/event", { id: a.id, title: "x" })).code, 404); assert.equal((await call(w, "POST", "/calendar/ack", { id: a.id })).code, 404); }
   const s = (await call("anna", "POST", "/calendar/event", { ...ev, cal: cal.kind })).body.event; const seen = (await list("kind")).events; assert.deepEqual(seen.map((e) => [e.title, e.canEdit]), [["Test", false]]);
   assert.equal((await call("kind", "POST", "/calendar/event/delete", { id: s.id })).code, 403); assert.equal((await call("ben", "POST", "/calendar/event", { id: s.id, remind: [{ how: "notify", min: 5 }] })).code, 403);
@@ -93,8 +93,29 @@ test("Eigene Erinnerungen je Termin und Standard je Kalender", async () => {
   assert.deepEqual((await call("ben", "POST", "/calendar/event", { id: e.id, remind: null })).body.event.remind, null);
   const c = (await call("anna", "POST", "/api/admin/calendar/calendar", { id: cal.familie, remind: { persons: ["person.ben"], timed: Array.from({ length: 9 }, (_, i) => ({ how: "notify", min: i })), allday: [{ how: "announce", days: 1, at: "18:00" }] } })).body.calendar;
   assert.equal(c.remind.timed.length, 6); assert.deepEqual(c.remind.persons, ["person.ben"]); assert.deepEqual(c.remind.allday, [{ how: "announce", days: 1, at: "18:00" }]); assert.equal(c.remindOwn, true);
-  const d = (await call("anna", "POST", "/api/admin/calendar/calendar", { id: cal.familie, remind: null })).body.calendar; assert.deepEqual(d.remind, { persons: "wie sehen", timed: [{ how: "notify", min: 60 }], allday: [{ how: "notify", days: 0, at: "08:00" }] });
+  const d = (await call("anna", "POST", "/api/admin/calendar/calendar", { id: cal.familie, remind: null })).body.calendar; assert.deepEqual(d.remind, { persons: "wie sehen", ohne: [], timed: [{ how: "notify", min: 60 }], allday: [{ how: "notify", days: 0, at: "08:00" }] });
   assert.equal((await call("anna", "POST", "/api/admin/calendar/defaults", { every: 2 })).code, 400); assert.equal((await call("anna", "POST", "/api/admin/calendar/defaults", { every: 30 })).body.defaults.every, 30);
+});
+test("Personen und Handys je Termin: wer erinnert wird, darf nur bestimmen, wer eintragen darf", async () => {
+  const P = require("../src/phones"), ev = { cal: cal.familie, title: "Elternabend", start: "2027-04-22T19:00" }, w = { persons: ["person.anna", "person.ben"], ohne: [P.kennung("n", "notify.mobile_app_ben"), "quatsch"] };
+  const e = (await call("ben", "POST", "/calendar/event", { ...ev, wer: w })).body.event; assert.deepEqual(e.wer, { persons: w.persons, ohne: [w.ohne[0]] }); assert.equal(e.end, "2027-04-22T20:00:00+02:00");
+  assert.equal((await call("ben", "POST", "/calendar/event", { id: e.id, wer: { persons: [] } })).body.event.wer, null); assert.equal((await call("kind", "POST", "/calendar/event", { id: e.id, wer: w })).code, 404);
+  // Kinder dürfen in ihrem Kalender eintragen, aber niemanden erinnern lassen, der ihn nicht sieht
+  await call("anna", "POST", "/api/admin/calendar/calendar", { id: cal.kind, see: ["person.kind", "person.anna"], edit: ["person.kind", "person.anna"] }); const k = (x) => call("kind", "POST", "/calendar/event", { cal: cal.kind, title: "Turnen", start: "2027-04-23T15:00", wer: { persons: x } });
+  assert.equal((await k(["person.ben"])).code, 403); const t = await k(["person.anna", "person.kind"]); assert.equal(t.code, 200); assert.equal((await call("kind", "POST", "/calendar/event", { id: t.body.event.id, wer: { persons: ["person.gast"] } })).code, 403);
+  await call("anna", "POST", "/calendar/event/delete", { id: t.body.event.id }); await call("anna", "POST", "/calendar/event/delete", { id: e.id });
+  await call("anna", "POST", "/api/admin/calendar/calendar", { id: cal.kind, edit: ["person.anna"] });
+  // Auswahl der Handys: nur Kennungen, nie die echten – und nur für Leute, die eintragen dürfen
+  core.writeJSON("notify_targets.json", { "person.ben": ["notify.mobile_app_ben", "notify.mobile_app_ben_alt"] }); P.register({ phone_id: "handy-ben-geheim-1", phone_name: "Ben", person_id: "person.ben" }); P.register({ phone_id: "handy-anna-geheim-1", phone_name: "Annas iPhone", person_id: "person.anna" });
+  const h = await call("ben", "GET", "/calendar/handys"), b = h.body.personen.find((p) => p.id === "person.ben"); assert.deepEqual(b.geraete.map((g) => [g.name, g.art]), [["ben", ["notify", "call"]], ["ben alt", ["notify"]]]); assert.doesNotMatch(JSON.stringify(h.body), /geheim|mobile_app/);
+  assert.deepEqual((await call("gast", "GET", "/calendar/handys")).body.personen, []); assert.ok(!(await call("kind", "GET", "/calendar/handys")).body.personen.some((p) => p.id === "person.gast"));
+});
+test("Personen mit Farbe, Dauer neuer Termine", async () => {
+  await call("anna", "POST", "/api/admin/calendar/calendar", { id: cal.anna, owner: "person.anna" }); const a = await list("anna"); assert.deepEqual(a.personen.map((p) => [p.name, p.ich, p.kalender]).slice(0, 2), [["Anna", true, true], ["Ben", false, false]]); assert.match(a.personen[1].color, /^#[0-9A-Fa-f]{6}$/); assert.equal(a.dauer, 60);
+  assert.deepEqual((await list("gast")).personen.map((p) => p.name), ["Gast"]);
+  await call("anna", "POST", "/api/admin/calendar/defaults", { dauer: 30, farben: { "person.ben": "#123456", "person.anna": "rot" } }); const b = await list("ben"); assert.equal(b.personen.find((p) => p.name === "Ben").color.toLowerCase(), "#123456"); assert.equal(b.dauer, 30);
+  const e = (await call("ben", "POST", "/calendar/event", { cal: cal.familie, title: "Kurz", start: "2027-04-22T19:00" })).body.event; assert.equal(e.end, "2027-04-22T19:30:00+02:00"); await call("ben", "POST", "/calendar/event/delete", { id: e.id });
+  assert.equal((await call("anna", "POST", "/api/admin/calendar/defaults", { dauer: 2 })).code, 400); await call("anna", "POST", "/api/admin/calendar/defaults", { dauer: 60 }); assert.equal((await call("ben", "POST", "/api/admin/calendar/defaults", { dauer: 60 })).code, 403);
 });
 test("Nach einem Neustart ist alles noch da", async () => { const a = await list("ben"); K.reload(); assert.deepEqual(await list("ben"), a); assert.ok(a.events.length > 3); });
 

@@ -74,9 +74,11 @@ const CATEGORIES = {
   switch: ["switch", "input_boolean", "vacuum", "lawn_mower", "button", "number", "select", "scene", "script"],
 };
 const CAT_NAMES = { light: "Licht", climate: "Klima", cover: "Rollos & Fenster", lock: "Türen & Alarm", camera: "Kameras", media: "Musik & TV", switch: "Schalter & Szenen" };
-const MAY = ["tasks", "automations", "delete", "locks", "cameras"];
+const MAY = ["tasks", "automations", "delete", "locks", "cameras", "password"];
+// Person ohne Gruppe: Es gilt nur, was bei ihr selbst eingestellt ist. Alles andere ist aus.
+const OHNE = Object.freeze({ id: "-", name: "Ohne Gruppe", icon: "🔑", base: "none", categories: {}, may: {}, rules: [], rooms: {}, limits: {} });
 const BASE_GROUPS = [
-  { id: "admin", name: "Admin", icon: "👑", base: "all", admin: true, categories: {}, may: { tasks: true, automations: true, delete: true, locks: true, cameras: true }, rules: [] },
+  { id: "admin", name: "Admin", icon: "👑", base: "all", admin: true, categories: {}, may: { tasks: true, automations: true, delete: true, locks: true, cameras: true, password: true }, rules: [] },
   { id: "member", name: "Familie", icon: "🏠", base: "all", categories: {}, may: { tasks: true, automations: false, delete: false, locks: true, cameras: true }, rules: [] },
   { id: "child", name: "Kinder", icon: "🧒", base: "none", categories: { light: true, media: true }, may: { tasks: true, automations: false, delete: false, locks: false, cameras: false }, rules: [] },
   { id: "guest", name: "Gäste", icon: "🧳", base: "none", categories: { light: true }, may: { tasks: false, automations: false, delete: false, locks: false, cameras: false }, rules: [] },
@@ -107,7 +109,7 @@ function cleanGroups(list) {
   if (!Array.isArray(list)) throw new Error("Gruppen fehlen");
   const ids = new Set(), out = [];
   for (const g of list.slice(0, 30)) {
-    let id = GID_RE.test(g?.id || "") ? g.id : "g" + Math.random().toString(36).slice(2, 8);
+    let id = GID_RE.test(g?.id || "") && g.id !== OHNE.id ? g.id : "g" + Math.random().toString(36).slice(2, 8);
     if (ids.has(id)) continue; ids.add(id);
     const name = String(g?.name || "").trim().slice(0, 40) || "Gruppe";
     const admin = id === "admin" || g?.admin === true;
@@ -119,7 +121,7 @@ function cleanGroups(list) {
   if (!out.some((g) => g.admin)) out.unshift(JSON.parse(JSON.stringify(BASE_GROUPS[0])));
   return out;
 }
-function groupOf(p, id) { return p.groups.find((g) => g.id === id) || p.groups.find((g) => g.id === p.default) || p.groups.find((g) => !g.admin) || p.groups[0]; }
+function groupOf(p, id) { if (id === OHNE.id) return OHNE; return p.groups.find((g) => g.id === id) || p.groups.find((g) => g.id === p.default) || p.groups.find((g) => !g.admin) || p.groups[0]; }
 // Ausweis der Verwaltung (Weboberfläche mit vollen Rechten, Automationen). Ein Objekt statt Text: So kann ihn niemand von außen mitschicken.
 // „null“ heißt dagegen „unbekannte Person“ und bekommt nur die Rechte der Standard-Gruppe.
 const ADMIN = Object.freeze({ toString: () => "Verwaltung", toJSON: () => null });
@@ -131,7 +133,7 @@ function rightsOf(personId) {
   return {
     role: g.admin ? "admin" : g.id, group: g, admin: !!g.admin,
     allow: r.allow || [], deny: r.deny || [],
-    locks: flag("locks"), tasks: flag("tasks"), cameras: flag("cameras"), automations: flag("automations"), delete: flag("delete"),
+    locks: flag("locks"), tasks: flag("tasks"), cameras: flag("cameras"), automations: flag("automations"), delete: flag("delete"), password: !!g.admin || flag("password"),
     // Gruppen: true = ganze Gruppe erlaubt, false = gesperrt, fehlt = nach Gruppe
     categories: { ...(g.categories || {}), ...(r.categories || {}) },
     rules: [...(g.rules || []), ...cleanRules(r.rules)],
@@ -241,9 +243,21 @@ function rightsTable({ person = null, group = null }, { technical = new Set(), n
     r = { admin: !!g.admin, group: g, devices: {}, allow: [], deny: [], rooms: {}, limits: g.limits || {}, categories: g.categories || {}, locks: !!g.may?.locks, cameras: !!g.may?.cameras };
   } else r = rightsOf(person);
   const devices = all().filter((e) => categoryOf(e.id) && !technical.has(e.id)).map((e) => { const cat = categoryOf(e.id), room = roomOf(e.id); return { id: e.id, name: (e.name && e.name !== e.id ? e.name : nameOf(e.id)) || e.id, room, cat, level: levelFor(r, { id: e.id, cat, room }), own: !!(r.devices[e.id] || r.allow.includes(e.id) || r.deny.includes(e.id)) }; });
+  // Vergleich mit der eigenen Gruppe: Wie viele Geräte darf die Person weniger bzw. mehr als die anderen in der Gruppe?
+  let vergleich = null;
+  if (person && !r.admin && r.group.id !== OHNE.id) {
+    const g = r.group, gr = { admin: false, group: g, devices: {}, allow: [], deny: [], rooms: {}, categories: g.categories || {}, locks: !!g.may?.locks, cameras: !!g.may?.cameras };
+    vergleich = { weniger: 0, mehr: 0 }; for (const d of devices) { const x = LEVELS.indexOf(d.level) - LEVELS.indexOf(levelFor(gr, { id: d.id, cat: d.cat, room: d.room })); if (x < 0) vergleich.weniger++; else if (x > 0) vergleich.mehr++; }
+  }
   const cats = Object.keys(CATEGORIES).filter((c) => devices.some((d) => d.cat === c)), rooms = [...new Set(devices.map((d) => d.room).filter(Boolean))].sort((a, b) => a.localeCompare(b, "de"));
   const row = (room) => ({ room, own: (group ? r.group.rooms : r.rooms)?.[room || "*"] || {}, cats: Object.fromEntries(cats.filter((c) => !room || devices.some((d) => d.room === room && d.cat === c)).map((c) => [c, levelFor(r, { cat: c, room })])) });
-  return { admin: r.admin, group: { id: r.group.id, name: r.group.name }, cats, rows: [...rooms.map(row), row("")], devices, limits: r.limits, ownLimits: group ? r.group.limits || {} : permissions().persons[person]?.limits || {} };
+  return { admin: r.admin, group: { id: r.group.id, name: r.group.name }, vergleich, cats, rows: [...rooms.map(row), row("")], devices, limits: r.limits, ownLimits: group ? r.group.limits || {} : permissions().persons[person]?.limits || {} };
+}
+// Aus der Gruppe herauslösen: Was die Person bisher durfte, wird zu ihren eigenen Rechten. So ändert sich erst etwas, wenn man es einstellt.
+function loesen(personId) {
+  const r = rightsOf(personId), t = rightsTable({ person: personId }), rooms = {};
+  for (const z of t.rows) rooms[z.room || "*"] = { ...z.cats };
+  return { role: OHNE.id, rooms: cleanRooms(rooms), devices: { ...r.devices }, limits: cleanLimits(r.limits), rules: cleanRules(r.rules), ...Object.fromEntries(MAY.map((k) => [k, k === "password" && r.admin ? true : !!r[k]])) };
 }
 function applyLimits(personId, service, data) {
   const l = rightsOf(personId).admin ? {} : rightsOf(personId).limits, d = { ...data };
@@ -359,6 +373,6 @@ function deleteImage(name) { const p = imagePath(name); if (p) fs.unlinkSync(p);
 module.exports = {
   ADMIN, load, save, all, find, allowedIds, locks, setEntity, removeEntity, forPrompt,
   onAccess, inWindow, cleanAlerts, LEVELS, setAreaIndex, roomOf, cleanRooms, cleanDevices, cleanLimits, levelOf, rightsTable, applyLimits,
-  WRITE_DOMAINS, FACE_ID_DOMAINS, ROLES, CATEGORIES, CAT_NAMES, MAY, BASE_GROUPS, cleanGroups, cleanRules, blockedNow, accessLog, logAccess, noteLogin, setBlock, categoryOf, localPersons, addLocalPerson, removeLocalPerson, permissions, savePermissions, rightsOf, canSee, canControl, checkControl,
+  WRITE_DOMAINS, FACE_ID_DOMAINS, ROLES, CATEGORIES, CAT_NAMES, MAY, OHNE, loesen, BASE_GROUPS, cleanGroups, cleanRules, blockedNow, accessLog, logAccess, noteLogin, setBlock, categoryOf, localPersons, addLocalPerson, removeLocalPerson, permissions, savePermissions, rightsOf, canSee, canControl, checkControl,
   saveImage, imagePath, deleteImage, IMG_TYPES,
 };

@@ -93,6 +93,7 @@ async function load() {
   try {
     D = await api("api/admin/overview");
     $("#login").hidden = true; $("#tabs").hidden = false; $("#app").hidden = false; document.body.classList.add("drin"); hintergrund();
+    HCKonto.start({ get: api, post, weg: () => { token = ""; sessionStorage.removeItem("hc_token"); location.reload(); } });
     renderAll();
   } catch (e) {
     if (e.status === 401) { $("#login").hidden = false; $("#tabs").hidden = true; $("#app").hidden = true; document.body.classList.remove("drin"); $("#loginerr").textContent = token ? "Falsches Passwort." : ""; }
@@ -190,14 +191,25 @@ $("#climAdd").onclick = () => {
   const box = $("#climAddBox"); box.hidden = !box.hidden; if (box.hidden) return;
   const inHA = /hassio_ingress|\/api\/hassio/.test(location.pathname);
   const ha = inHA ? location.origin : (D.settings?.haUrl || "").replace(/\/$/, "");
-  const link = (domain, label) => ha ? h("a", { class: "navbtn", target: "_blank", href: `${ha}/config/integrations/dashboard/add?domain=${domain}` }, label + " ↗") : h("b", {}, label);
-  box.innerHTML = "";
-  box.append(h("p", {}, h("b", {}, "So kommt ein Klimagerät dazu:")),
-    h("ol", {}, h("li", {}, "In Home Assistant die passende Integration hinzufügen (Knopf unten öffnet sie direkt)."),
-      h("li", {}, "Dort dem Gerät einen Raum geben (z. B. Wohnzimmer)."),
-      h("li", {}, "Fertig – es erscheint hier automatisch mit Temperatur, Betriebsart und an/aus. Damit auch die Sprache es kennt: unter „📋 Alle Geräte & Auswahl“ das Häkchen setzen.")),
-    h("div", { class: "chips" }, link("daikin", "Daikin"), link("onecta", "Daikin Onecta (Cloud)"), link("mitsubishi", "Mitsubishi"), link("tado", "tado°"), link("sensibo", "Sensibo"), link("gree", "Gree"), link("midea_ac_lan", "Midea")),
-    ha ? null : h("p", { class: "muted small" }, "Tipp: Öffne Home Control über die Home-Assistant-Seitenleiste, dann führen die Knöpfe direkt hin."));
+  box.innerHTML = ""; const L = h("div", { class: "kh-liste" }), such = h("input", { type: "search", class: "lksuche", placeholder: "Hersteller suchen, zum Beispiel Samsung", "aria-label": "Hersteller suchen" }), err = h("p", { class: "ka-fehler", role: "alert" }); let stand = null, uhr;
+  // Einrichten öffnet Home Assistant an der richtigen Stelle. Was über HACS kommt, wird zuerst dort geladen.
+  const adresse = (m) => !ha ? "" : !m.domain ? `${ha}/config/integrations/dashboard` : m.repo && !m.bereit ? `${ha}/_my_redirect/hacs_repository?owner=${m.repo.split("/")[0]}&repository=${m.repo.split("/")[1]}&category=integration` : `${ha}/config/integrations/dashboard/add?domain=${encodeURIComponent(m.domain)}`;
+  const knopf = (m) => h("span", { class: "kh" + (m.da ? " da" : "") }, h(ha ? "a" : "span", { class: "navbtn", ...(ha ? { target: "_blank", rel: "noopener", href: adresse(m) } : {}) }, h("b", { "data-noi18n": "" }, m.name), m.da ? h("small", {}, "✓ eingerichtet") : m.repo && !m.bereit ? h("small", {}, "über HACS") : null),
+    m.eigen ? h("button", { class: "sec small", title: "Entfernen", "aria-label": "Entfernen", onclick: () => senden({ action: "remove", name: m.name }) }, "✕") : null);
+  const senden = async (b) => { err.textContent = ""; try { stand = await post("api/admin/climate-makers", b); such.value = ""; mal(); return true; } catch (e) { err.textContent = e.message; return false; } };
+  const mal = () => {
+    const q = such.value.trim().toLowerCase(), hat = (m) => !q || (m.name + " " + m.domain).toLowerCase().includes(q), A = [["Deine Hersteller", stand.eigene.filter(hat)], ["Bekannte Hersteller", stand.liste.filter(hat)], ["Weitere aus Home Assistant", q.length > 1 ? stand.treffer : []]].filter(([, l]) => l.length);
+    L.replaceChildren(...A.flatMap(([t, l]) => [h("h4", {}, t), h("div", { class: "chips" }, ...l.map(knopf))])); if (!A.length) L.append(h("p", { class: "muted" }, "Kein Hersteller gefunden. Trage ihn unten selbst ein."));
+  };
+  const laden = async () => { try { stand = await api("api/admin/climate-makers?q=" + encodeURIComponent(such.value.trim())); mal(); } catch (e) { err.textContent = e.message; } };
+  such.oninput = () => { if (stand) mal(); clearTimeout(uhr); uhr = setTimeout(laden, 300); };
+  const name = h("input", { placeholder: "Name, zum Beispiel Klima Keller", "aria-label": "Name des Herstellers" }), dom = h("input", { placeholder: "Kennung in Home Assistant (freiwillig)", "aria-label": "Kennung in Home Assistant", autocapitalize: "off", spellcheck: "false" });
+  box.append(h("p", {}, h("b", {}, "Home Control bedient jedes Klimagerät, das in Home Assistant angelegt ist, egal von welchem Hersteller.")),
+    h("ol", {}, h("li", {}, "Hersteller suchen und antippen. Home Assistant öffnet sich an der richtigen Stelle."), h("li", {}, "Dort anmelden und dem Gerät einen Raum geben, zum Beispiel Wohnzimmer."), h("li", {}, "Fertig. Das Gerät erscheint hier von selbst. Damit auch die Sprache es kennt, setze unter Mehr → Geräte → Alle Geräte das Häkchen.")),
+    such, L, h("details", {}, h("summary", {}, "Eigenen Hersteller eintragen"), h("p", { class: "muted small" }, "Die Kennung steht in der Anleitung der Erweiterung, zum Beispiel midea_ac_lan. Ohne Kennung öffnet der Knopf die Liste der Integrationen in Home Assistant."), h("div", { class: "kh-neu" }, name, dom, h("button", { onclick: async () => { if (await senden({ action: "add", name: name.value, domain: dom.value })) { name.value = ""; dom.value = ""; } } }, "Eintragen"))), err,
+    h("p", { class: "muted small" }, "„Über HACS“ heißt: Diese Erweiterung kommt aus dem Zusatz-Verzeichnis HACS und wird dort zuerst geladen."),
+    ...(ha ? [] : [h("p", { class: "muted small" }, "Tipp: Öffne Home Control über die Home-Assistant-Seitenleiste, dann führen die Knöpfe direkt hin.")]));
+  laden();
 };
 
 // ---------- Home Guard: Zugang (Anmeldungen, Sperren, abgelehnte Versuche) ----------
@@ -263,8 +275,6 @@ async function openRoomView(id) {
 }
 
 // ---------- Haus-Karte ----------
-const DOMAIN_ICON = { light: "💡", switch: "🔌", climate: "🌡️", cover: "🪟", fan: "🌀", media_player: "🔊", lock: "🔒", camera: "📷",
-  sensor: "📈", binary_sensor: "🚪", scene: "🎬", script: "📜", vacuum: "🧹", alarm_control_panel: "🚨", input_boolean: "🔘", button: "⏺", humidifier: "💧" };
 const KINDS = [["light", "💡 Licht", ["light"]], ["switch", "🔌 Schalter", ["switch", "input_boolean"]], ["cover", "🪟 Rollos & Tore", ["cover", "valve"]],
   ["climate", "❄️ Klima", ["climate", "fan", "humidifier", "water_heater"]], ["media", "🔊 Medien", ["media_player", "remote"]], ["lock", "🔒 Schlösser & Alarm", ["lock", "alarm_control_panel"]],
   ["camera", "📷 Kameras", ["camera"]], ["bs", "🚪 Melder (Tür, Bewegung)", ["binary_sensor"]], ["sensor", "📟 Messwerte", ["sensor"]], ["scene", "🎬 Szenen & Skripte", ["scene", "script"]]];
@@ -295,14 +305,14 @@ function renderMap() {
   for (const r of rooms) {
     const items = byRoom.get(r).sort((a, b) => (b.inMap - a.inMap) || KINDS.findIndex(([k]) => k === kindOf(a)) - KINDS.findIndex(([k]) => k === kindOf(b)) || nameOfEnt(a).localeCompare(nameOfEnt(b), "de"));
     const sel = items.filter((e) => e.inMap).length;
-    const icons = [...new Set(items.map((e) => DOMAIN_ICON[e.id.split(".")[0]] || "▫️"))].slice(0, 8).join(" ");
+    const icons = [...new Set([...items].sort((a, b) => b.inMap - a.inMap).map((e) => (HCGlas.hat(e.icon) ? e.icon : HCGlas.fuer(e))))].slice(0, 8).map((n) => h("img", { class: "glasb", src: HCGlas.bild(n), alt: "", loading: "lazy" }));
     const d = h("details", { class: "maproom", open: auto || mapOpen.has(r) });
     d.ontoggle = () => { d.open ? mapOpen.add(r) : mapOpen.delete(r); if (d.open && !d.dataset.drawn) fill(); };
     const all = h("button", { class: "sec small", title: "Alle in diesem Raum an-/abhaken" }, sel === items.length ? "Alle abwählen" : "Alle auswählen");
     all.onclick = async (ev) => { ev.preventDefault(); const on = sel !== items.length;
       await save("api/admin/housemap/bulk", { items: items.map((e) => on ? { id: e.id, name: nameOfEnt(e), area: roomOfEnt(e) } : { id: e.id, include: false }) });
       for (const e of items) { e.inMap = on; e.map = on ? { ...(e.map || {}), name: nameOfEnt(e), area: roomOfEnt(e) } : null; } renderMap(); };
-    d.append(h("summary", {}, h("b", {}, r), h("span", { class: "badge" + (sel ? " on" : "") }, `${sel}/${items.length}`), h("span", { class: "muted small grow" }, icons), all));
+    d.append(h("summary", {}, h("b", {}, r), h("span", { class: "badge" + (sel ? " on" : "") }, `${sel}/${items.length}`), h("span", { class: "muted small grow gl-zeile" }, ...icons), all));
     const fill = () => { d.dataset.drawn = 1; const inner = h("div", { class: "mapitems" }); for (const e of items.slice(0, 400)) inner.append(mapItem(e)); d.append(inner); };
     if (d.open) fill();
     box.append(d);
@@ -310,10 +320,8 @@ function renderMap() {
   if (!rooms.length) box.append(h("p", { class: "muted" }, "Nichts gefunden."));
 }
 function mapItem(e) {
-  const domain = e.id.split(".")[0];
-  const img = e.map?.image;
-  const thumb = h("div", { class: "thumb", title: "Eigenes Bild wählen" }, img ? h("img", { src: "images/" + img + "?t=" + Date.now() }) : DOMAIN_ICON[domain] || "▫️");
-  thumb.onclick = () => pickImage(e, thumb);
+  const thumb = h("button", { class: "thumb", title: "Symbol oder Bild wählen", "aria-label": "Symbol oder Bild wählen" }, HCGlas.klein(e));
+  thumb.onclick = () => pickSymbol(e, thumb);
   const chk = h("input", { type: "checkbox", checked: e.inMap });
   const name = h("input", { value: e.map?.name || e.name, disabled: !e.inMap, placeholder: "Name" });
   const area = h("input", { value: e.map?.area || e.area, disabled: !e.inMap, placeholder: "Raum", list: "areas" });
@@ -329,21 +337,21 @@ function mapItem(e) {
     h("div", { class: "meta" }, name, h("div", { class: "row2" }, area, note), h("div", { class: "id" }, e.id)),
     h("div", { class: "side" }, h("span", { class: "state" + (["on", "open", "home", "playing", "unlocked"].includes(e.state) ? " on" : "") }, e.state)));
 }
-function pickImage(e, thumb) {
-  if (!e.inMap) return alert("Bitte das Gerät zuerst mit Häkchen auswählen.");
-  const input = h("input", { type: "file", accept: "image/png,image/jpeg,image/webp,image/gif,image/svg+xml" });
-  input.onchange = async () => {
-    const f = input.files[0]; if (!f) return;
-    if (f.size > 4_000_000) return alert("Bild zu groß (max. 4 MB)");
+// Kleines Bild vor dem Gerät: Glas-Symbol aus der Sammlung, eigenes Bild oder automatisch nach dem Namen
+function pickSymbol(e, thumb) {
+  const neu = () => thumb.replaceChildren(HCGlas.klein(e)), looks = (b) => save("api/admin/looks", b), g = (n) => "g_" + n.replace(/-/g, "_"), kann = e.inMap && ["light", "switch", "input_boolean", "cover", "climate", "lock", "camera", "vacuum", "lawn_mower", "fan", "humidifier", "valve"].includes(e.id.split(".")[0]);
+  HCGlas.waehlen({ titel: nameOfEnt(e), jetzt: e.icon, auto: HCGlas.fuer(e), zeig: () => HCGlas.klein(e),
+    setz: async (n) => { const icon = n || (e.map?.image ? "auto" : ""); await looks({ action: "icon", id: e.id, icon }); e.icon = icon; neu(); },
+    eigenes: e.inMap ? async (f) => { await ladeBild(e, f); await looks({ action: "icon", id: e.id, icon: "" }); e.icon = ""; neu(); } : null,
+    karte: kann ? { an: /^g_/.test(e.art || ""), setz: async (an, n) => { e.art = an ? g(n) : ""; await looks({ action: "device", id: e.id, art: e.art }); HOME?.laden?.(); } } : null });
+}
+async function ladeBild(e, f) {
+    if (f.size > 4_000_000) throw new Error("Das Bild ist zu groß (höchstens 4 MB)");
     const headers = { "content-type": f.type }; if (token) headers["x-homecontrol-token"] = token;
     const r = await fetch(`api/admin/image?key=${encodeURIComponent(e.id)}&entity=${encodeURIComponent(e.id)}`, { method: "POST", headers, body: f });
     const j = await r.json();
-    if (!r.ok) return alert(j.detail || "Fehler");
-    e.map = { ...(e.map || {}), image: j.image };
-    thumb.innerHTML = ""; thumb.append(h("img", { src: "images/" + j.image + "?t=" + Date.now() }));
-    flash();
-  };
-  input.click();
+    if (!r.ok) throw new Error(j.detail || j.error || "Hochladen hat nicht geklappt");
+    e.map = { ...(e.map || {}), image: j.image }; e.imageV = Date.now();
 }
 $("#mapSearch").oninput = $("#mapArea").onchange = $("#mapOnly").onchange = $("#mapTech").onchange = () => renderMap();
 
@@ -351,8 +359,9 @@ $("#mapSearch").oninput = $("#mapArea").onchange = $("#mapOnly").onchange = $("#
 // ---------- Personen & Rechte: frei benennbare Gruppen + schnelle Sperre je Person ----------
 const DAYS = [["1", "Mo"], ["2", "Di"], ["3", "Mi"], ["4", "Do"], ["5", "Fr"], ["6", "Sa"], ["0", "So"]];
 const MAY_NAMES = { tasks: "Aufgaben anlegen („Ruf mich an, wenn …“)", automations: "Automationen anlegen und ändern", delete: "Fremde Aufgaben/Automationen löschen",
-  locks: "Türen & Alarm (nur mit Face ID)", cameras: "Kameras ansehen" };
-const groupById = (id) => D.permissions.groups.find((g) => g.id === id) || D.permissions.groups.find((g) => g.id === D.permissions.default);
+  locks: "Türen & Alarm (nur mit Face ID)", cameras: "Kameras ansehen", password: "Das eigene Passwort ändern" };
+const OHNE = { id: "-", name: "Ohne Gruppe", icon: "🔑", base: "none", categories: {}, may: {}, rules: [] };   // Person ohne Gruppe: Es gilt nur, was bei ihr eingestellt ist
+const groupById = (id) => id === OHNE.id ? OHNE : D.permissions.groups.find((g) => g.id === id) || D.permissions.groups.find((g) => g.id === D.permissions.default);
 let openGroup = null;
 // Nach dem Speichern immer frisch zeichnen – sonst arbeitet die Seite mit alten Daten weiter (Uhrzeiten gingen verloren)
 function saveGroups(redraw = true) { return save("api/admin/permissions", { groups: D.permissions.groups }).then((r) => { D.permissions = r.permissions; if (redraw) renderPeople(); }); }
@@ -401,7 +410,8 @@ function rulesEditor(rules, onChange) {
 function groupsCard() {
   const gs = D.permissions.groups;
   const card = h("div", { class: "card" }, h("h2", {}, "👥 Gruppen"),
-    h("p", { class: "muted" }, "Gruppen benennst du selbst (z. B. Familie, Teenager, Pflegedienst). Jede Person gehört zu einer Gruppe. Home Guard prüft bei jedem Schalten Gruppe, Sperrzeiten und Sperren."));
+    h("p", { class: "muted" }, "Gruppen benennst du selbst (z. B. Familie, Teenager, Pflegedienst). Home Guard prüft bei jedem Schalten Gruppe, Sperrzeiten und Sperren."),
+    h("p", { class: "muted" }, "In derselben Gruppe darf trotzdem jeder etwas anderes dürfen, zum Beispiel ein Kind in der Familie weniger als die Mutter. Das stellst du unten bei der Person ein. Eine Person kann auch ganz ohne Gruppe sein. Dann gilt nur, was bei ihr eingestellt ist."));
   const row = h("div", { class: "tiles groups" });
   for (const g of gs) {
     const n = D.persons.filter((p) => (D.permissions.persons[p.id]?.role || D.permissions.default) === g.id).length;
@@ -522,8 +532,26 @@ function alertsEditor(p, r) {
 // „Was Emil darf“: zugeklappt eine Kurzfassung, aufgeklappt die Tabelle Raum × Geräteart (rights.js)
 const rightsOpen = new Set();
 function personRights(p, g) {
-  const kurz = h("small", { class: "muted rkurz" }), d = h("details", { class: "rdet", open: rightsOpen.has(p.id) }, h("summary", {}, h("b", {}, "Rechte: Räume und Geräte"), kurz), rightsEditor({ person: p.id, name: p.name }, (T) => kurz.replaceChildren(...rightsShort(T))));
-  d.ontoggle = () => (d.open ? rightsOpen.add(p.id) : rightsOpen.delete(p.id)); return d;
+  const kurz = h("small", { class: "muted rkurz" }), vgl = h("p", { class: "muted rvgl" }), d = h("details", { class: "rdet", open: rightsOpen.has(p.id) }, h("summary", {}, h("b", {}, "Rechte: Räume und Geräte"), kurz), rightsEditor({ person: p.id, name: p.name }, (T) => { kurz.replaceChildren(...rightsShort(T)); vgl.replaceChildren(...rightsVergleich(T)); }));
+  d.ontoggle = () => (d.open ? rightsOpen.add(p.id) : rightsOpen.delete(p.id)); return h("div", {}, vgl, d);
+}
+// Was die Person außer Schalten darf: eigene Häkchen gehen vor der Gruppe. Gleich wie die Gruppe = nichts Eigenes gespeichert.
+const mayOpen = new Set();
+function mayBox(p, g, k, label) {
+  const own = () => (D.permissions.persons[p.id] || {})[k], gr = !!g?.may?.[k], i = h("input", { type: "checkbox", checked: own() ?? gr });
+  i.onchange = () => save("api/admin/permissions", { person: p.id, rights: { [k]: i.checked === gr ? null : i.checked } }).then((x) => { D.permissions = x.permissions; }).catch(() => { i.checked = own() ?? gr; });
+  return h("label", {}, i, label);
+}
+function personMay(p, g) {
+  const d = h("details", { open: mayOpen.has(p.id) }, h("summary", {}, "✓ Darf außerdem"), h("div", { class: "checks" }, ...Object.entries(MAY_NAMES).filter(([k]) => k !== "password").map(([k, n]) => mayBox(p, g, k, n))));
+  d.ontoggle = () => (d.open ? mayOpen.add(p.id) : mayOpen.delete(p.id)); return d;
+}
+// Gruppe wechseln: Beim Herauslösen bleiben die bisherigen Rechte als eigene Rechte stehen, beim Zurückgehen gilt wieder die Gruppe.
+function gruppeWechseln(p, r, sel) {
+  const v = sel.value, n = groupById(v)?.name;
+  const frage = v === OHNE.id ? `${p.name} aus der Gruppe nehmen? Die bisherigen Rechte bleiben erst einmal gleich, danach stellst du sie einzeln ein.` : r.role === OHNE.id ? `${p.name} in die Gruppe „${n}“ aufnehmen? Dann gelten die Rechte der Gruppe, die einzeln eingestellten werden gelöscht.` : "";
+  if (frage && !confirm(frage)) { sel.value = r.role; return; }
+  if (v === OHNE.id) rightsOpen.add(p.id); save("api/admin/permissions", { person: p.id, rights: { role: v } }).then(reload);
 }
 // Eigenes Passwort einer Person für die App. Danach meldet sie sich dort mit ihrem Namen und diesem Passwort an.
 const pwOpen = new Set();
@@ -534,7 +562,8 @@ function personPassword(p) {
     h("p", { class: "muted" }, "Damit meldet sich diese Person in der iPhone-App an und sieht nur, was sie darf."),
     h("div", { class: "btns" }, inp, h("button", { onclick: () => send(inp.value.trim()) }, p.hasPassword ? "Passwort ändern" : "Passwort speichern"),
       p.hasPassword ? h("button", { class: "sec", onclick: () => confirm("Eigenes Passwort entfernen? Die Handys dieser Person werden abgemeldet.") && send(null) }, "Entfernen") : null),
-    err, p.hasPassword ? h("p", { class: "muted small" }, "Nach dem Ändern muss sich die Person auf ihrem Handy neu anmelden.") : null);
+    err, h("div", { class: "checks" }, groupById((D.permissions.persons[p.id] || {}).role)?.admin ? h("p", { class: "muted small" }, "Admins dürfen ihr Passwort immer selbst ändern.") : mayBox(p, groupById((D.permissions.persons[p.id] || {}).role), "password", "Darf das eigene Passwort selbst ändern")),
+    h("p", { class: "muted small" }, "Zum Ändern tippt die Person auf den roten Abmelden-Knopf und dann auf „Passwort ändern“."), p.hasPassword ? h("p", { class: "muted small" }, "Nach dem Ändern muss sich die Person auf ihrem Handy neu anmelden.") : null);
   d.ontoggle = () => (d.open ? pwOpen.add(p.id) : pwOpen.delete(p.id)); return d;
 }
 // Handys, die noch niemandem gehören: ohne Person gibt es dort keine Rechte und keine Anrufe „wer zuletzt gegangen ist“
@@ -551,8 +580,8 @@ function renderPeople() {
     const r = { ...(D.permissions.persons[p.id] || {}) };
     r.role = r.role || D.permissions.default;
     const g = groupById(r.role);
-    const roleSel = h("select", {}); options(roleSel, D.permissions.groups.map((x) => [x.id, x.icon + " " + x.name]), r.role, null);
-    roleSel.onchange = () => save("api/admin/permissions", { person: p.id, rights: { role: roleSel.value } }).then(reload);
+    const roleSel = h("select", {}); options(roleSel, [...D.permissions.groups, OHNE].map((x) => [x.id, x.icon + " " + x.name]), r.role, null);
+    roleSel.onchange = () => gruppeWechseln(p, r, roleSel);
     const ownRules = (r.rules || []).map((x) => ({ ...x }));
     box.append(h("div", { class: "card person" },
       h("div", { class: "head" }, avatarSrc(p) ? h("img", { src: avatarSrc(p), class: "pava" }) : h("span", { class: "avatar" }, (p.name || "?").slice(0, 1)), h("span", { class: "dot" + (p.home ? " on" : "") }), h("b", {}, p.name),
@@ -562,7 +591,8 @@ function renderPeople() {
       blockButtons(p, r),
       personPassword(p),
       g?.admin ? null : personRights(p, g),
-      g?.admin ? null : h("details", {}, h("summary", {}, `⏰ Eigene Sperrzeiten für ${p.name} (${ownRules.length}) – zusätzlich zu denen der Gruppe`),
+      g?.admin ? null : personMay(p, g),
+      g?.admin ? null : h("details", {}, h("summary", {}, g?.id === OHNE.id ? `⏰ Eigene Sperrzeiten für ${p.name} (${ownRules.length})` : `⏰ Eigene Sperrzeiten für ${p.name} (${ownRules.length}) – zusätzlich zu denen der Gruppe`),
         rulesEditor(ownRules, () => save("api/admin/permissions", { person: p.id, rights: { rules: ownRules } }).then((x) => { D.permissions = x.permissions; }))),
       g?.admin ? null : h("details", {}, h("summary", {}, `🔔 Mich benachrichtigen, wenn ${p.name} … ${r.alerts && (r.alerts.unlock || r.alerts.denied) ? "(an)" : "(aus)"}`), alertsEditor(p, r)),
       h("details", {}, h("summary", {}, `📱 Geräte von ${p.name}: ${D.phones.filter((x) => x.personId === p.id).length} für Anrufe, ${[].concat(D.notifyTargets[p.id] || []).length} für Mitteilungen`), deviceTargets(p))));
@@ -867,7 +897,7 @@ function renderSettings() {
   else loadEntities().then(() => options($("#ttsPlayer"), entOf("media_player.").map((e) => [e.id, e.name]), D.settings.ttsPlayer));
   fillModelSelects(sec);
   fillLocalModels();
-  bindInputs(sec, "data-set", D.settings, (p) => save("api/admin/settings", p).then((r) => (D.settings = r.settings)));
+  bindInputs(sec, "data-set", D.settings, (p) => save("api/admin/settings", p).then((r) => { D.settings = r.settings; if (/logout|personPics/.test(Object.keys(p)[0])) { HCKonto.laden(); HOME?.laden?.(); } }));
   if (!MODELS) api("api/admin/models").then((m) => { MODELS = m; fillModelSelects(sec); }).catch(() => {});
   bindVoiceTests(sec);
   const lsel = $("#localModelSel");

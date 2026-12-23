@@ -35,8 +35,21 @@ Home Control fragt Home Assistant, was dein Gerät kann, und zeigt genau diese K
 
 - **Kann dein Gerät etwas nicht**, erscheint der Knopf nicht.
 - **Fehlt etwas**, dann meldet der Hersteller es nicht an Home Assistant. Home Control kann es dann auch nicht zeigen.
-- **Bild ändern:** Mehr → Einstellungen → 🏠 Startseite → „Bewegung einstellen“ → beim Gerät ein eigenes Bild wählen.
+- **Bild ändern:** Mehr → Geräte → Alle Geräte → beim Gerät auf das kleine Bild tippen.
+- **Mehrere Klimageräte** liegen auf der Startseite in einer Karte. Oben in der Karte wählst du, welches du bedienst. Wer nur ein Klimagerät sehen darf, bekommt die Karte ohne Auswahl, zum Beispiel ein Kind am eigenen Wand-Tablet.
+- **Neuer Hersteller:** Mehr → Geräte → Klima → „Klimagerät hinzufügen“. Dort suchst du den Hersteller. Fehlt er, trägst du ihn selbst ein.
+
+## Passendes Symbol für jedes Gerät
+1. **Mehr → Geräte → Alle Geräte** öffnen.
+2. Hinter dem Gerät auf das kleine Bild tippen.
+3. Ein Glas-Symbol aussuchen. Oben kannst du suchen, zum Beispiel „Drucker“ oder „Laptop“.
+4. Oder **Eigenes Bild wählen** und ein Foto nehmen.
+
+Mit **„Auch auf der Karte zeigen“** steht das Symbol auch auf der Startseite und im Raum. Sonst bleibt dort das bewegte Bild.
+
+## Bilder der Personen
+Die Farbe der Seite färbt die Personenbilder nicht mehr mit. Unter **Mehr → Einstellungen → Abmelden und Personenbilder** wählst du: immer farbig, immer schwarz-weiß, oder schwarz-weiß, wenn jemand unterwegs ist.
 
 ## Farbe von Rollos und Fenstern
 **Mehr → Einstellungen → 🏠 Startseite → „Bewegung einstellen“**, dort **„Farbe von Rollläden und Fenstern“**.
-Beide Farben sind getrennt, zum Beispiel Rollos quarzgrau und Fenster weiß. Sie gelten für die Karten, die Räume und das 3D-Haus.
+Alle Farben sind getrennt, zum Beispiel Rollos quarzgrau, Fensterrahmen weiß und das Fensterglas leicht grau getönt. Sie gelten für die Karten, die Räume und das 3D-Haus.

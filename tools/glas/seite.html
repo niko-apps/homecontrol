@@ -1,0 +1,32 @@
+<!DOCTYPE html><meta charset="utf-8"><body style="margin:0;background:#2b2b2c"><script type="importmap">{"imports":{"three":"/vendor/three.module.js"}}</script>
+<script type="module">
+import * as THREE from "three"; import { SVGLoader } from "/SVGLoader.js";
+// Zeichnet ein Symbol als durchscheinendes, geschliffenes Glas: Körper aus dem Umriss, hintere Kanten scheinen durch, helle Lichtkanten vorn.
+const Q = +(new URLSearchParams(location.search).get("q") || 192), F = 4, R = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true, premultipliedAlpha: true });
+R.setPixelRatio(1); R.setSize(Q * F, Q * F, false); R.setClearColor(0, 0); R.sortObjects = true;
+const cam = new THREE.PerspectiveCamera(22, 1, .1, 100); cam.position.set(-13, 12, 64); cam.lookAt(0, -.1, 0);
+// hell (oben links), satt (Mitte), tief (unten rechts)
+const TON = { tuerkis: ["#c9fff6", "#3df5d3", "#0aa28c"], bernstein: ["#fff0cf", "#ffb84d", "#e8700f"], klar: ["#ffffff", "#dfe8ec", "#94a6ae"], blau: ["#e2f5ff", "#5cc0ff", "#1c78dc"], rot: ["#ffdcd3", "#ff7560", "#d42f1f"] };
+const VS = "varying vec3 n; varying vec3 p; varying vec3 v; void main(){ n = normalize(normalMatrix * normal); vec4 w = modelMatrix * vec4(position, 1.); p = w.xyz; vec4 e = viewMatrix * w; v = normalize(-e.xyz); gl_Position = projectionMatrix * e; }";
+const FS = `varying vec3 n; varying vec3 p; varying vec3 v; uniform vec3 hell, satt, tief; uniform float hinten;
+void main(){ vec3 N = normalize(n) * (hinten > .5 ? -1. : 1.); float f = pow(1. - clamp(dot(N, v), 0., 1.), 1.7); vec3 r = reflect(-v, N);
+  float t = clamp((p.y - p.x * .55) / 21. + .5, 0., 1.); vec3 c = mix(tief, satt, smoothstep(0., .55, t)); c = mix(c, hell, smoothstep(.55, 1.12, t) * .62);
+  if (hinten > .5) { float k = smoothstep(.12, .8, f); gl_FragColor = vec4(mix(tief * .72, hell, k * .8 * smoothstep(-.5,.6,-N.y)), .42 + .4 * k); return; }
+  float oben = smoothstep(.35, .95, N.y) , links = smoothstep(.45, .95, -N.x), unten = smoothstep(.5, .95, -N.y), rechts = smoothstep(.5, .95, N.x);
+  float bogen = smoothstep(.35, -.35, length((p.xy - vec2(-9., 17.)) / vec2(19., 15.)) - 1.) * smoothstep(.8, 1., N.z);       // breiter Lichtbogen auf der Vorderseite
+  float kante = clamp(oben * 1.05 + links * .85 + rechts * .2 + unten * .42, 0., 1.), brenn = exp(-pow(length((p.xy - vec2(6.5, -7.5)) / vec2(8., 5.5)), 2.)) * smoothstep(.8, 1., N.z);   // unten rechts sammelt sich das Licht
+  c = mix(c, hell, brenn * .5); c = mix(c, vec3(1.), bogen * .36); c = mix(c, vec3(1.), kante * .95); c = mix(c, tief * .75, clamp(unten + rechts, 0., 1.) * .22 * (1. - kante));
+  float a = .68 + .2 * bogen + .16 * brenn + .36 * f + kante * .5; gl_FragColor = vec4(c, clamp(a, 0., 1.)); }`;
+const MAT = Object.fromEntries(Object.entries(TON).map(([k, v]) => { const u = (h) => ({ hell: { value: new THREE.Color(v[0]).convertLinearToSRGB() }, satt: { value: new THREE.Color(v[1]).convertLinearToSRGB() }, tief: { value: new THREE.Color(v[2]).convertLinearToSRGB() }, hinten: { value: h } }); return [k, [new THREE.ShaderMaterial({ uniforms: u(1), vertexShader: VS, fragmentShader: FS, side: THREE.BackSide, transparent: true, depthWrite: false }), new THREE.ShaderMaterial({ uniforms: u(0), vertexShader: VS, fragmentShader: FS, side: THREE.FrontSide, transparent: true, depthWrite: true })]]; }));
+function form(d) {
+  const l = []; for (const p of new SVGLoader().parse(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="${d}"/></svg>`).paths) for (const sh of SVGLoader.createShapes(p)) { const x = new THREE.ExtrudeGeometry(sh, { depth: 2.2, bevelEnabled: true, bevelThickness: .5, bevelSize: .4, bevelOffset: -.27, bevelSegments: 6, curveSegments: 20 }); x.scale(1, -1, 1); const i = x.index, a = x.attributes.position; if (!i) for (let k = 0; k < a.count; k += 3) for (const q of Object.values(x.attributes)) { const n = q.itemSize; for (let j = 0; j < n; j++) { const t = q.array[(k + 1) * n + j]; q.array[(k + 1) * n + j] = q.array[(k + 2) * n + j]; q.array[(k + 2) * n + j] = t; } } x.translate(-12, 12, -1.1); l.push(x); }
+  return l;
+}
+const aus = document.createElement("canvas"); aus.width = aus.height = Q; const X = aus.getContext("2d");
+window.zeichne = (d, ton = "tuerkis") => {
+  const l = form(d), g = new THREE.Group(), s = new THREE.Scene(); for (const x of l) for (const i of [0, 1]) { const m = new THREE.Mesh(x, MAT[ton][i]); m.renderOrder = i; g.add(m); } s.add(g);
+  const box = new THREE.Box3().setFromObject(g), m = box.getCenter(new THREE.Vector3()), gr = box.getSize(new THREE.Vector3()), f = 21.8 / Math.max(gr.x, gr.y); g.scale.set(f, f, 1); g.position.set(-m.x * f, -m.y * f, 0);
+  R.render(s, cam); X.clearRect(0, 0, Q, Q); X.imageSmoothingQuality = "high"; X.drawImage(R.domElement, 0, 0, Q, Q); for (const x of l) x.dispose(); return aus.toDataURL("image/webp", .9);
+};
+window.fertig = true;
+</script>

@@ -58,6 +58,8 @@ async function hiddenProviders(personId) {
   }
   return hidden;
 }
+// Sonos-Boxen aus der Sonos-Anbindung von Home Assistant (für Playlists und Favoriten aus der Sonos-App)
+const sonosBoxen = async () => (await ma()).sonos || [];
 const visible = (hidden) => (x) => !hidden.size || !(x.provider_mappings || []).length || x.provider_mappings.some((m) => !hidden.has(m.provider_instance));
 // Bild eines Eintrags direkt aus Music Assistant: Spotify/Radio-Bilder liegen im Internet, eigene über Home Control weitergereicht
 function maImage(x) {
@@ -69,14 +71,20 @@ function maImage(x) {
 }
 const maItem = (x) => ({ uri: x.uri, name: x.name, type: x.media_type, image: maImage(x),
   artist: Array.isArray(x.artists) ? x.artists.map((a) => a.name).join(", ") : "", owner: x.owner || "",
-  service: domainOf((x.provider_mappings || [])[0]) });
+  service: domainOf((x.provider_mappings || [])[0]), von: (x.provider_mappings || []).map((m) => m.provider_instance).filter(Boolean), eigen: x.is_editable === true });
 // „spotify--AbC“ → „spotify“
 const domainOf = (m) => (m ? m.provider_domain || String(m.provider_instance || "").replace(/--.*$/, "") : "");
 const useMaApi = () => !!settings().maToken;
 
 // Bibliothek: Playlists usw. (Spotify-Playlists, die du am Handy/PC anlegst, kommen nach dem Abgleich von selbst).
 // Mit Music-Assistant-Schlüssel direkt aus Music Assistant – Home Assistant sieht private Spotify-Konten nicht.
-async function library({ type = "playlist", search = "", favorite = false, limit = 60, offset = 0, person = null } = {}) {
+async function library(o = {}) {
+  const A = require("./musikabgleich"); if (o.type === "sonos") return A.versteckt().has("sonos") ? [] : A.sonosListe();
+  const weg = A.versteckt(), l = (await bibliothek(o)).filter((x) => !weg.size || !x.von?.length || x.von.some((v) => !weg.has(v)));   // Quellen, die unter „Abgleich“ abgewählt sind, erscheinen nirgends
+  if (!o.sonos || o.search || o.offset || weg.has("sonos")) return l;
+  const s = await A.sonosListe().catch(() => []); return [...l, ...s.filter((x) => x.type === (o.type || "playlist"))];
+}
+async function bibliothek({ type = "playlist", search = "", favorite = false, limit = 60, offset = 0, person = null } = {}) {
   const t = MEDIA_TYPES.has(type) ? type : "playlist";
   const lim = Math.min(200, Number(limit) || 60), off = Math.max(0, Number(offset) || 0);
   if (useMaApi()) {
@@ -185,6 +193,13 @@ async function queueOf(entity) {
 async function playOn({ entity, uri, type, volume, enqueue = "replace", radio = false, person = null }) {
   if (!ID.test(entity || "")) throw new Error("Unbekannter Lautsprecher");
   if (!/^[a-zA-Z0-9_-]+:\/\/[^\s]{1,300}$/.test(uri || "")) throw new Error("Unbekannter Titel");
+  // Aus der Sonos-App: spielt die Box selbst, ohne Music Assistant
+  const son = require("./musikabgleich").sonosZiel(uri);
+  if (son) {
+    const m = await ma(), box = m.native[entity] || (m.sonos?.includes(entity) ? entity : null); if (!box) throw new Error("Playlists aus der Sonos-App spielen nur auf Sonos-Boxen.");
+    if (volume != null && volume !== "") await setLevel(entity, volume);
+    await ha.callService("media_player", "play_media", { entity_id: box, ...son, ...(son.media_content_type === "playlist" && enqueue !== "replace" ? { enqueue } : {}) }); return { slow: false };
+  }
   const option = ["replace", "next", "add", "play"].includes(enqueue) ? enqueue : "replace";
   // Mit Music-Assistant-Schlüssel direkt abspielen: Home Assistant darf private Spotify-Konten nicht benutzen
   const queue = useMaApi() ? await queueOf(entity) : null;
@@ -391,4 +406,4 @@ async function art(entity) {
   return { type: res.headers.get("content-type") || "image/jpeg", data: Buffer.from(await res.arrayBuffer()) };
 }
 
-module.exports = { services, nativeOf: async (id) => (await ma()).native[id] || id, view, control, browse, art, library, searchAll, maImg, playOn, profiles, saveProfile, removeProfile, savePhoto, readPhoto, setLevel, setCalibration, calibration, toActual, toLevel, ma };
+module.exports = { musicProviders, sonosBoxen, services, nativeOf: async (id) => (await ma()).native[id] || id, view, control, browse, art, library, searchAll, maImg, playOn, profiles, saveProfile, removeProfile, savePhoto, readPhoto, setLevel, setCalibration, calibration, toActual, toLevel, ma };

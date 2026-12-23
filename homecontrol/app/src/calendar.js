@@ -16,10 +16,10 @@ const COLORS = ["#4C8DDE", "#E0884A", "#4FA36B", "#B26BC7", "#D9605F", "#3FA9A5"
 class CalError extends Error { constructor(status, msg) { super(msg); this.status = status; } }
 
 // ---------- Gespeichertes ----------
-const START = { timed: [{ how: "notify", min: 60 }], allday: [{ how: "notify", days: 0, at: "08:00" }], every: 15 };
+const START = { timed: [{ how: "notify", min: 60 }], allday: [{ how: "notify", days: 0, at: "08:00" }], every: 15, dauer: 60 };
 let db = null, cache = null, own = null, rev = 1;
 function load() {
-  if (!db) { const r = readKept(FILE), d = r.value || {}; if (r.state === "kopie" || r.state === "kaputt") log(`[KALENDER] ${FILE} war beschädigt – ${r.state === "kopie" ? "die Sicherheitskopie gilt" : "die Konten müssen neu eingetragen werden"}`); db = { accounts: [], calendars: [], eventRemind: {}, server: { on: false }, ...d, defaults: { ...START, ...(d.defaults || {}) } }; }
+  if (!db) { const r = readKept(FILE), d = r.value || {}; if (r.state === "kopie" || r.state === "kaputt") log(`[KALENDER] ${FILE} war beschädigt – ${r.state === "kopie" ? "die Sicherheitskopie gilt" : "die Konten müssen neu eingetragen werden"}`); db = { accounts: [], calendars: [], eventRemind: {}, eventWho: {}, farben: {}, server: { on: false }, ...d, defaults: { ...START, ...(d.defaults || {}) } }; }
   return db;
 }
 const save = () => { rev++; writeKept(FILE, load()); };
@@ -67,7 +67,20 @@ const persons = (v) => [...new Set((Array.isArray(v) ? v : []).map(String).filte
 const people = (v) => (v === "alle" ? "alle" : persons(v));
 function remindOf(cal) {
   const d = load().defaults, r = cal.remind || {};
-  return { persons: r.persons || "wie sehen", timed: r.timed || d.timed, allday: r.allday || d.allday };
+  return { persons: r.persons || "wie sehen", ohne: r.ohne || [], timed: r.timed || d.timed, allday: r.allday || d.allday };
+}
+
+// Wer wird an diesen einen Termin erinnert, und auf welchen Handys nicht? { persons: [...], ohne: [Kennungen aus phones.js] }, null = wie im Kalender
+const geraete = (v) => [...new Set((Array.isArray(v) ? v : []).map(String).filter((x) => /^[nt]-[0-9a-f]{12}$/.test(x)))].slice(0, 60);
+const cleanWer = (w) => { const p = persons(w?.persons); return p.length ? { persons: p, ohne: geraete(w.ohne) } : null; };
+// Kinder und Gäste dürfen nur Personen erinnern lassen, die den Kalender ohnehin sehen – sonst könnten sie anderen Anrufe schicken
+const freieWahl = (who) => who === house.ADMIN || (!!who && house.rightsOf(who).group.base !== "none");
+function needWer(cal, wer, who) { if (wer && !freieWahl(who) && wer.persons.some((p) => p !== who && !sees(cal, p))) throw new CalError(403, "Du kannst nur Personen auswählen, die diesen Kalender auch sehen."); }
+const PFARBEN = ["#4C8DDE", "#D9605F", "#4FA36B", "#E0884A", "#B26BC7", "#3FA9A5", "#C7689B", "#C9A227"];
+// Personen mit ihrer Farbe. „kalender“ = dieser Person gehört mindestens einer der sichtbaren Kalender
+function personen(everyone, who, ich = null) {
+  const da = new Set(load().calendars.filter((c) => c.owner && sees(c, who)).map((c) => c.owner));
+  return everyone.map((p, i) => ({ id: p.id, name: p.name, color: load().farben[p.id] || PFARBEN[i % PFARBEN.length], ich: p.id === ich, kalender: da.has(p.id) })).filter((p) => freieWahl(who) || p.kalender || p.ich || p.id === who).sort((a, b) => b.ich - a.ich);
 }
 
 // ---------- Termine finden ----------
@@ -132,6 +145,7 @@ function ownStages(cal, o) {
   const e = load().eventRemind, l = e[remindKey(cal, o, true)] ?? e[remindKey(cal, o, false)] ?? null; if (!l) return null; const c = cleanStages(l, o.allDay);
   return c.length || !l.length ? c : null;                          // am Handy von „mit Uhrzeit“ auf „ganzer Tag“ gestellt: Die eigenen Stufen passen nicht mehr → es gilt der Kalender, nicht „keine“
 }
+function ownWer(cal, o) { const e = load().eventWho; return cleanWer(e[remindKey(cal, o, true)] ?? e[remindKey(cal, o, false)]); }
 const field = (o, name) => (o.haEvent ? String(o.haEvent[{ SUMMARY: "summary", LOCATION: "location", DESCRIPTION: "description" }[name]] || "").trim() : I.text(o.ev, name));
 function ageOf(cal, o, rule) {
   const year = new Date(o.allDay ? o.start : I.toLocal(I.houseZone(), o.start)).getUTCFullYear();
@@ -145,7 +159,7 @@ function toEvent(cal, o, who) {
   const z = I.houseZone(), rule = ruleFor(o), title = field(o, "SUMMARY") || "(ohne Titel)", birthday = !!cal.birthdays || BIRTHDAY.test(title), e = edits(cal, who), h = o.haEvent ? haMay(cal, o) : { edit: true, del: true };
   return { id: idOf(cal, o), cal: cal.id, uid: o.uid, start: o.allDay ? I.dateStr(o.start) : I.isoIn(z, o.start), end: o.allDay ? I.dateStr(o.end) : I.isoIn(z, o.end), allDay: o.allDay,
     title, place: field(o, "LOCATION"), note: field(o, "DESCRIPTION"), repeat: rule.repeat, repeatText: rule.text, instance: o.key || null,
-    birthday, age: birthday ? ageOf(cal, o, rule) : null, canEdit: e && h.edit, canDelete: e && h.del, remind: ownStages(cal, o), guests: o.haEvent ? 0 : I.propsOf(o.ev, "ATTENDEE").length };
+    birthday, age: birthday ? ageOf(cal, o, rule) : null, canEdit: e && h.edit, canDelete: e && h.del, remind: ownStages(cal, o), wer: ownWer(cal, o), guests: o.haEvent ? 0 : I.propsOf(o.ev, "ATTENDEE").length };
 }
 const dayStart = (d) => I.toUtc(I.houseZone(), d);
 // Termine von … bis … (beide Tage zählen mit)
@@ -159,7 +173,7 @@ function view({ from, to, who = null } = {}) {
   const at = (e) => (e.allDay ? dayStart(I.dayOf(e.start)) - 1 : Date.parse(e.start));
   events.sort((x, y) => at(x) - at(y) || x.title.localeCompare(y.title, "de"));
   const syncs = cals.map((c) => account(c.accountId)).filter((x) => x && x.type !== "local" && x.lastSync).map((x) => x.lastSync).sort();
-  return { calendars: cals.map((c) => ({ id: c.id, type: typeOf(c), name: c.name, color: c.color, stages: (({ timed, allday }) => ({ timed, allday }))(remindOf(c)), canEdit: edits(c, who), canRemind: mayEdit(c, who), birthdays: !!c.birthdays, owner: c.owner || null, stale: !!errorOf(c) })), events, synced: syncs[syncs.length - 1] || null };
+  return { calendars: cals.map((c) => ({ id: c.id, type: typeOf(c), name: c.name, color: c.color, stages: (({ timed, allday }) => ({ timed, allday }))(remindOf(c)), canEdit: edits(c, who), canRemind: mayEdit(c, who), birthdays: !!c.birthdays, owner: c.owner || null, werStd: remindOf(c).persons, stale: !!errorOf(c) })), events, dauer: load().defaults.dauer, synced: syncs[syncs.length - 1] || null };
 }
 
 // ---------- Eigene Kalender (liegen nur hier) ----------
@@ -237,13 +251,17 @@ const onMove = (fn) => movers.push(fn);                           // calremind.j
 function setStages(key, list, allDay) {
   const e = load().eventRemind; if (JSON.stringify(e[key] ?? null) !== JSON.stringify(list == null ? null : cleanStages(list, allDay))) begin(key.split("~").slice(0, 2).join("~"));
   if (list == null) delete e[key]; else e[key] = cleanStages(list, allDay); save(); }
+function setWer(key, wer) {
+  const e = load().eventWho, w = cleanWer(wer); if (JSON.stringify(e[key] ?? null) === JSON.stringify(w)) return;
+  begin(key.split("~").slice(0, 2).join("~")); if (w) e[key] = w; else delete e[key]; save();
+}
 // Termin in einen anderen Kalender gewandert: seine eigenen Erinnerungen gehen mit
 function moveStages(from, to, uid) {
-  const e = load().eventRemind, a = `${from.id}~${hash(uid)}`, b = `${to.id}~${hash(uid)}`; let n = 0;
-  for (const k of Object.keys(e)) if (k === a || k.startsWith(a + "~")) { e[b + k.slice(a.length)] = e[k]; delete e[k]; n++; } if (n) save();
+  const a = `${from.id}~${hash(uid)}`, b = `${to.id}~${hash(uid)}`; let n = 0;
+  for (const e of [load().eventRemind, load().eventWho]) for (const k of Object.keys(e)) if (k === a || k.startsWith(a + "~")) { e[b + k.slice(a.length)] = e[k]; delete e[k]; n++; } if (n) save();
   begin(b); for (const fn of movers) fn(a, b);
 }
-function dropStages(prefix) { const e = load().eventRemind; let n = 0; for (const k of Object.keys(e)) if (k === prefix || k.startsWith(prefix + "~")) { delete e[k]; n++; } if (n) save(); }
+function dropStages(prefix) { let n = 0; for (const e of [load().eventRemind, load().eventWho]) for (const k of Object.keys(e)) if (k === prefix || k.startsWith(prefix + "~")) { delete e[k]; n++; } if (n) save(); }
 
 // Zeitangabe aus der Oberfläche: „2026-12-24“, „2026-12-24T18:00“ (Zeit am Haus) oder mit Zeitabstand („…+01:00“, „…Z“)
 function when(v, allDay) {
@@ -263,7 +281,7 @@ function times(body, before = null) {
   if (body.end) end = when(body.end, allDay);
   else if (before && before.allDay === allDay) { const len = allDay ? I.dayOf(before.end) - I.dayOf(before.start) : Date.parse(before.end) - Date.parse(before.start); end = allDay ? { allDay, day: start.day + len } : { allDay, utc: start.utc + len }; }
   if (allDay) { if (!end || end.day <= start.day) end = { allDay, day: start.day + DAY }; }
-  else if (!end) end = { allDay, utc: start.utc + I.HOUR };
+  else if (!end) end = { allDay, utc: start.utc + load().defaults.dauer * I.MIN };
   else if (end.utc < start.utc) throw new CalError(400, "Das Ende liegt vor dem Anfang.");
   if (before && before.allDay === allDay && (allDay ? I.dateStr(start.day) === before.start && I.dateStr(end.day) === before.end : start.utc === Date.parse(before.start) && end.utc === Date.parse(before.end))) return {};
   if ((allDay ? end.day - start.day : end.utc - start.utc) > 366 * DAY) throw new CalError(400, "Ein Termin kann höchstens ein Jahr lang sein.");
@@ -290,36 +308,40 @@ function after(cal, uid, key, start, who) {
 }
 
 async function saveEvent(body = {}, who = null) {
+  if (body.wer !== undefined) body = { ...body, wer: cleanWer(body.wer) };
   if (!body.id) {
-    const cal = myCal(body.cal, who); needEdit(cal, who);
+    const cal = myCal(body.cal, who); needEdit(cal, who); needWer(cal, body.wer, who);
     const ch = changes(body, null); if (!ch.start) throw new CalError(400, "Bitte Datum und Uhrzeit angeben.");
     ch.repeat = body.repeat ?? null; plainError(() => I.cleanRepeat(ch.repeat));
     if (typeOf(cal) === "ha") return { ok: true, event: await haCreate(cal, ch, body, who) };
     const { root, uid } = plainError(() => I.create(ch)); await writeRoot(cal, null, root, uid); begin(`${cal.id}~${hash(uid)}`);
     const event = after(cal, uid, null, ch.start, who);
     if (Array.isArray(body.remind)) { setStages(`${cal.id}~${hash(uid)}`, body.remind, ch.start.allDay); if (event) event.remind = cleanStages(body.remind, ch.start.allDay); }
+    if (body.wer) { setWer(`${cal.id}~${hash(uid)}`, body.wer); if (event) event.wer = body.wer; }
     log(`[KALENDER] neuer Termin in „${cal.name}“`);
     return { ok: true, event };
   }
   const f = find(body.id); if (!f || !sees(f.cal, who)) throw new CalError(404, "Diesen Termin gibt es nicht mehr. Bitte die Ansicht neu laden.");
   const { cal, o } = f, before = toEvent(cal, o, who), one = o.series && body.scope !== "all";
-  const only = body.remind !== undefined && Object.keys(body).every((k) => ["id", "cal", "scope", "remind"].includes(k)) && (!body.cal || body.cal === cal.id);
+  const only = (body.remind !== undefined || body.wer !== undefined) && Object.keys(body).every((k) => ["id", "cal", "scope", "remind", "wer"].includes(k)) && (!body.cal || body.cal === cal.id);
   if (only) {                                                      // nur die Erinnerung: geht auch bei Kalendern zum Nur-Lesen
     if (!mayEdit(cal, who)) throw new CalError(403, `Du darfst im Kalender „${cal.name}“ nichts ändern.`);
-    setStages(remindKey(cal, o, one), body.remind ?? null, o.allDay); return { ok: true, event: toEvent(cal, o, who) };
+    needWer(cal, body.wer, who); if (body.remind !== undefined) setStages(remindKey(cal, o, one), body.remind ?? null, o.allDay); if (body.wer !== undefined) setWer(remindKey(cal, o, one), body.wer);
+    return { ok: true, event: toEvent(cal, o, who) };
   }
   needEdit(cal, who);
   const goal = body.cal && body.cal !== cal.id ? myCal(body.cal, who) : cal, ch = changes(body, before);
   if (goal !== cal) { needEdit(goal, who); if (one) throw new CalError(400, "Ein einzelner Termin einer Serie kann nicht in einen anderen Kalender. Bitte „alle Termine der Serie“ wählen."); if ([goal, cal].some((c) => typeOf(c) === "ha")) throw new CalError(400, "Termine lassen sich nicht von oder nach Home Assistant verschieben. Bitte neu anlegen und den alten löschen."); }
-  if (!one && body.repeat !== undefined) ch.repeat = body.repeat;
+  if (!one && body.repeat !== undefined) ch.repeat = body.repeat; needWer(goal, body.wer, who);
   const allDay = ch.start ? ch.start.allDay : o.allDay;
-  if (typeOf(cal) === "ha") { const event = await haUpdate(cal, o, ch, one, who); if (ch.start) begin(`${cal.id}~${hash(o.uid)}`); if (body.remind !== undefined) setStages(remindKey(cal, o, one), body.remind, allDay); return { ok: true, event }; }
+  if (typeOf(cal) === "ha") { const event = await haUpdate(cal, o, ch, one, who); if (ch.start) begin(`${cal.id}~${hash(o.uid)}`); if (body.remind !== undefined) setStages(remindKey(cal, o, one), body.remind, allDay); if (body.wer !== undefined) setWer(remindKey(cal, o, one), body.wer); return { ok: true, event }; }
   const root = rootOf(cal, o.path, objsOf(cal)[o.path]), uid = I.value(o.ev, "UID");
   const next = plainError(() => (one ? I.editOne(root, uid, o.key, ch) : I.editAll(root, uid, o.key, ch)));
   if (goal !== cal) { await writeRoot(goal, null, next, uid, { merge: true }); await eraseObj(cal, o.path); moveStages(cal, goal, uid); }
   else await writeRoot(cal, o.path, next, uid);
   if (ch.start || ch.repeat !== undefined && !I.sameRepeat(before.repeat, ch.repeat) && (before.repeat || ch.repeat)) begin(`${goal.id}~${hash(uid)}`);
   if (body.remind !== undefined) setStages(remindKey(goal, o, one), body.remind, allDay);
+  if (body.wer !== undefined) setWer(remindKey(goal, o, one), body.wer);
   log(`[KALENDER] Termin in „${goal.name}“ geändert${one ? " (nur dieser eine)" : ""}`);
   return { ok: true, event: after(goal, uid, ch.start && !one ? null : o.key, ch.start || when(before.start, before.allDay), who) };
 }
@@ -381,6 +403,7 @@ async function haCreate(cal, ch, body, who) {
   const at = ch.start.allDay ? ch.start.day : ch.start.utc, o = haList(cal).find((x) => x.start === at && field(x, "SUMMARY") === d.summary) || haList(cal).filter((x) => x.start >= at && field(x, "SUMMARY") === d.summary).sort((a, b) => a.start - b.start)[0];
   if (o) begin(`${cal.id}~${hash(o.uid)}`);
   if (o && Array.isArray(body.remind)) setStages(remindKey(cal, o, false), body.remind, o.allDay);
+  if (o && body.wer) setWer(remindKey(cal, o, false), body.wer);
   log(`[KALENDER] neuer Termin in „${cal.name}“ (Home Assistant)`);
   return o ? toEvent(cal, o, who) : null;
 }
@@ -456,7 +479,7 @@ async function davSync(acc, cal) {
   if (r.skipped) log(`[KALENDER] ${cal.name}: ${r.skipped} Termin${r.skipped === 1 ? "" : "e"} beim Anbieter gerade nicht lesbar – alles andere ist aktuell`);
   // Erinnerungen von Terminen, die es nicht mehr gibt, vergessen – aber erst nach einer Woche: Manchmal antwortet ein Anbieter kurz mit einer leeren Liste
   const uids = new Set(Object.values(objs).map((o) => o.u && hash(o.u))), away = (load().away ??= {}); let n = 0;
-  for (const k of Object.keys(load().eventRemind)) {
+  for (const k of new Set([...Object.keys(load().eventRemind), ...Object.keys(load().eventWho)])) {
     const m = ID.exec(k); if (!m || m[1] !== cal.id) continue; const a = `${m[1]}~${m[2]}`;
     if (uids.has(m[2])) { if (away[a]) { delete away[a]; n++; } } else if (!away[a]) { away[a] = Date.now(); n++; } else if (Date.now() - away[a] > 7 * DAY) { delete away[a]; dropStages(a); }
   }
@@ -597,7 +620,7 @@ async function saveCalendar(body = {}) {
   if (body.remind === null) c.remind = null;                       // wieder die Standard-Erinnerungen
   else if (body.remind && typeof body.remind === "object") {
     const r = body.remind, was = c.remind || {};
-    c.remind = { persons: r.persons === undefined ? was.persons || "wie sehen" : Array.isArray(r.persons) ? persons(r.persons) : "wie sehen",
+    c.remind = { persons: r.persons === undefined ? was.persons || "wie sehen" : Array.isArray(r.persons) ? persons(r.persons) : "wie sehen", ohne: r.ohne === undefined ? was.ohne || [] : geraete(r.ohne),
       timed: r.timed === undefined ? was.timed || null : r.timed && cleanStages(r.timed, false), allday: r.allday === undefined ? was.allday || null : r.allday && cleanStages(r.allday, true) };
   }
   const was = c.on; if (typeof body.on === "boolean") c.on = body.on;
@@ -615,6 +638,8 @@ function saveDefaults(body = {}) {
   if (body.timed !== undefined) d.defaults.timed = cleanStages(body.timed, false);
   if (body.allday !== undefined) d.defaults.allday = cleanStages(body.allday, true);
   if (body.timed !== undefined || body.allday !== undefined) begin("*");
+  if (body.dauer !== undefined) { const n = Math.round(Number(body.dauer)); if (!(n >= 5 && n <= 1440)) throw new CalError(400, "Bitte 5 bis 1440 Minuten."); d.defaults.dauer = n; }
+  if (body.farben && typeof body.farben === "object") for (const [p, f] of Object.entries(body.farben)) if (persons([p]).length && D.color(f)) d.farben[p] = D.color(f);
   if (body.every !== undefined) { const n = Math.round(Number(body.every)); if (!(n >= 5 && n <= 1440)) throw new CalError(400, "Bitte 5 bis 1440 Minuten."); d.defaults.every = n; for (const a of d.accounts) next.set(a.id, Math.min(next.get(a.id) ?? Infinity, Date.now() + n * I.MIN)); }
   const on = typeof body.server === "boolean" ? body.server : body.server?.on ?? body.serverOn;
   if (typeof on === "boolean" && on !== d.server.on) { d.server.on = on; log(`[KALENDER] Zugang für Handys (CalDAV) ${on ? "eingeschaltet" : "ausgeschaltet"}`); }
@@ -624,11 +649,11 @@ function saveDefaults(body = {}) {
 const serverOn = () => !!load().server.on;
 async function adminView(everyone = []) {
   const d = load(), logins = require("./logins"), base = await require("./tts").baseUrl().catch(() => "");
-  return { accounts: d.accounts.map(pubAccount), calendars: d.calendars.map(pubCalendar), defaults: { ...d.defaults, every: every() }, haCalendars: await haCalendars(),
+  return { accounts: d.accounts.map(pubAccount), calendars: d.calendars.map(pubCalendar), defaults: { ...d.defaults, every: every() }, haCalendars: await haCalendars(), personen: personen(everyone, house.ADMIN),
     server: { on: serverOn(), url: base ? base + "/dav/" : "/dav/", users: everyone.map((p) => ({ person: p.id, name: p.name, user: p.name, passwordSet: logins.hasPassword(p.id) })) } };
 }
 
 module.exports = {
-  CalError, load, reload, isBroken, hash, moveStages, begunAt, onMove, setClock, account, calendar, typeOf, objsOf, rootOf, sees, edits, mayEdit, remindOf, cleanStages, view, find, hits, toEvent, idOf, ownStages, saveEvent, deleteEvent,
+  CalError, load, reload, isBroken, hash, moveStages, begunAt, onMove, setClock, account, calendar, typeOf, objsOf, rootOf, sees, edits, mayEdit, remindOf, personen, freieWahl, ownWer, cleanStages, view, find, hits, toEvent, idOf, ownStages, saveEvent, deleteEvent,
   localBox, localPut, localDelete, saveAccount, saveCalendar, saveDefaults, adminView, syncAccount, syncNow, start, serverOn, revision: () => rev, dayStart, haCalendars,
 };

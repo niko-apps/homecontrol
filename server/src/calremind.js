@@ -67,7 +67,7 @@ function planned(now) {
     for (const o of cal.hits(c, from - DAY, until + far + DAY)) {
       const list = cal.ownStages(c, o) ?? (o.allDay ? base.allday : base.timed);
       const begun = cal.begunAt(c, o);          // Stufen, die beim Eintragen oder Ändern schon vorbei waren, kommen nicht mehr
-      for (const s of list) { const at = dueAt(o, s); if (at >= from && at < until && at >= begun) items.push({ at, stage: s, calId: c.id, key: evKey(c, o), id: cal.idOf(c, o), event: cal.toEvent(c, o, house.ADMIN), start: startOf(o) }); }
+      for (const s of list) { const at = dueAt(o, s); if (at >= from && at < until && at >= begun) items.push({ at, stage: s, calId: c.id, key: evKey(c, o), id: cal.idOf(c, o), event: cal.toEvent(c, o, house.ADMIN), start: startOf(o), wer: cal.ownWer(c, o), ohne: (cal.ownWer(c, o) || base).ohne }); }
     }
   }
   plan = { rev: cal.revision(), from: now - MIN, until, items: items.sort((a, b) => a.at - b.at) };
@@ -97,18 +97,18 @@ const spoken = (e, start, now) => `${e.title}: ${textFor(e, start, now).replace(
 const ringing = [];                        // gerade klingelnde Erinnerungs-Anrufe: { phones, at, person, key, until, text }
 function tokenFor(item, person) {
   const st = load(), old = Object.entries(st.tokens).find(([, t]) => t.key === item.key && t.person === person); if (old) return old[0];
-  const t = randomId(12); st.tokens[t] = { key: item.key, person, start: item.start, until: item.start + 2 * DAY, event: { title: item.event.title, place: item.event.place, allDay: item.event.allDay, birthday: item.event.birthday, age: item.event.age } };
+  const t = randomId(12); st.tokens[t] = { key: item.key, person, ohne: item.ohne || [], start: item.start, until: item.start + 2 * DAY, event: { title: item.event.title, place: item.event.place, allDay: item.event.allDay, birthday: item.event.birthday, age: item.event.age } };
   return t;
 }
 async function sendNote(item, person, now) {
-  const tok = tokenFor(item, person); save();
+  const tok = tokenFor(item, person); load().tokens[tok].ohne = item.ohne || []; save();
   const r = await env.notify([person], `${item.event.birthday ? "🎂" : "📅"} ${item.event.title}`, textFor(item.event, item.start, now),
-    { tag: "homecontrol-cal-" + tok, actions: [{ action: "HC_CAL_OK_" + tok, title: "Erledigt" }, { action: "HC_CAL_LATER_" + tok, title: "In 10 Minuten" }] });
+    { ...(item.ohne?.length ? { ohne: item.ohne } : {}), tag: "homecontrol-cal-" + tok, actions: [{ action: "HC_CAL_OK_" + tok, title: "Erledigt" }, { action: "HC_CAL_LATER_" + tok, title: "In 10 Minuten" }] });
   log(`[TERMIN] Mitteilung an ${person}: ${item.event.title} → ${r.sent ? "raus" : r.reason || "nicht zugestellt"}`);
   return { how: "notify", ...r };
 }
 async function sendCall(item, person, now) {
-  const why = env.quiet(new Date(env.now())) ? "Ruhezeit" : dailyCount("calls") >= events.rules().maxCallsPerDay ? "Tageslimit für Anrufe erreicht" : null, ph = why ? [] : env.phonesOf(person), text = spoken(item.event, item.start, now);
+  const why = env.quiet(new Date(env.now())) ? "Ruhezeit" : dailyCount("calls") >= events.rules().maxCallsPerDay ? "Tageslimit für Anrufe erreicht" : null, ph = why ? [] : env.phonesOf(person).filter((p) => !item.ohne?.includes(phones.kennung("t", p.id))), text = spoken(item.event, item.start, now);
   if (!why && ph.length) {
     const ring = { phones: new Set(ph.map((p) => p.id)), at: now, person, key: item.key, until: item.start + DAY, text }; ringing.push(ring);      // schon vor dem Senden: Abnehmen geht manchmal schneller als die Antwort
     const r = await env.call("calendar", text, ph);
@@ -138,7 +138,7 @@ async function tick() {
       const everyone = await env.persons();
       for (const i of due) {
         const c = cal.calendar(i.calId); if (!c) continue;
-        const r = cal.remindOf(c), who = Array.isArray(r.persons) ? r.persons : everyone.filter((p) => cal.sees(c, p));
+        const r = i.wer || cal.remindOf(c), who = Array.isArray(r.persons) ? r.persons : everyone.filter((p) => cal.sees(c, p));
         const open = who.filter((p) => !acked(i.key, p));
         for (const p of i.stage.how === "announce" ? (open.length ? ["*"] : []) : open) {
           const f = `${i.key}|${sign(i.stage)}|${p}`; if (st.fired[f] || again.get(f) > now) continue;
@@ -167,7 +167,7 @@ async function tick() {
     }
     for (const s of later) {
       const due = s.due ?? s.at, t = st.tokens[s.token]; if (now - due > LATE || !t || acked(t.key, t.person)) continue;
-      const r = await sendNote({ key: t.key, start: t.start, event: t.event }, t.person, now).catch((e) => { log("[TERMIN FEHLER] " + e.message); return { sent: false, results: [e] }; });
+      const r = await sendNote({ key: t.key, start: t.start, event: t.event, ohne: t.ohne }, t.person, now).catch((e) => { log("[TERMIN FEHLER] " + e.message); return { sent: false, results: [e] }; });
       if (!r.sent && r.results?.length && !st.snoozed.some((x) => x.token === s.token)) { st.snoozed.push({ ...s, due, at: now + MIN }); save(); }
     }
   } finally { busy = false; }

@@ -61,7 +61,7 @@ async function view(personId, { all = false } = {}) {
     rooms.push({ name, empty, temp: t ? roomTemp(t) : null, hum: hu ? Math.round(num(hu.state)) : null, speaker: spk, on: devices.filter((d) => d.room === name && d.on && ["light", "climate", "switch", "fan"].includes(d.kind)).length });
   }
   const guard = require("./guard"), g = guard.load(), r = house.rightsOf(personId), photos = require("./photos");
-  return { rooms: L.arrange(rooms), home: L.lookOf(""), scenes: scenes(personId, all, devices), devices, speakers, backdrop: require("./backdrop").stamp(), tone: looks.tone, motion: Object.fromEntries(Object.entries(looks.motion).filter(([k]) => !k.includes(".") || devices.some((d) => d.id === k))), ...farben(), guard: { mode: g.mode, look: looks.guard, alarm: guard.alarmNow() }, admin: all || r.admin, limits: all || r.admin ? {} : r.limits,
+  return { rooms: L.arrange(rooms), home: L.lookOf(""), scenes: scenes(personId, all, devices), devices, speakers, backdrop: require("./backdrop").stamp(), tone: looks.tone, bilder: ["sw", "weg"].includes(require("./core").settings().personPics) ? require("./core").settings().personPics : "farbe", motion: Object.fromEntries(Object.entries(looks.motion).filter(([k]) => !k.includes(".") || devices.some((d) => d.id === k))), ...farben(), guard: { mode: g.mode, look: looks.guard, alarm: guard.alarmNow() }, admin: all || r.admin, limits: all || r.admin ? {} : r.limits,
     people: [...persons, ...(all ? house.localPersons() : [])].filter((p) => p.home !== null).map((p) => ({ id: p.id, name: p.name, home: !!p.home, avatar: photos.avatar(p) })) };
 }
 
@@ -139,5 +139,5 @@ async function musicFor(personId, b) {
 }
 
 // Farbe der Rollläden (Standard Quarzgrau) und Fensterrahmen (Standard Weiß), dieselbe wie am 3D-Haus
-function farben() { let b = {}; try { b = require("./model").load().building || {}; } catch {} return { shutter: b.shutterColor || "#6c6960", frame: b.frameColor || "#f1f1f0" }; }
+function farben() { let b = {}; try { b = require("./model").load().building || {}; } catch {} return { shutter: b.shutterColor || "#6c6960", frame: b.frameColor || "#f1f1f0", glass: b.glassColor || "" }; }
 module.exports = { view, control, limited, climateFor, musicView, musicFor, device };

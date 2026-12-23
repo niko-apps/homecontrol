@@ -1,6 +1,6 @@
 # Kalender: verbinden, freigeben, erinnern lassen
 
-Gilt ab Home Control 0.11.0. Du findest alles unter **Mehr → Kalender**.
+Gilt ab Home Control 0.12.0. Du findest alles unter **Mehr → Kalender**.
 
 ## Was geht mit welchem Kalender?
 
@@ -42,7 +42,21 @@ Der Weg ist derselbe: **Kalender hinzufügen**, dann den Anbieter antippen. Home
 - „Alle“ gilt nicht für Kinder und Gäste. Wähle sie mit Namen aus.
 - Neue fremde Kalender sind zuerst ausgeschaltet. Erst wenn du sie einschaltest, erscheinen sie.
 
-## Teil 4: Erinnern lassen
+## Teil 4: Für jede Person ein eigenes Blatt
+1. **Mehr → Kalender → Zahnrad**, dann auf der Karte **Personen** eine Person antippen.
+2. Die Kalender auswählen, die ihr gehören, zum Beispiel „Arbeit“ und „Privat“. Eine Farbe wählen → **Speichern**.
+3. Das für jede Person wiederholen. Kalender ohne Person stehen unter **Familie**.
+
+Danach wischst du im Kalender nach links oder rechts von Person zu Person. Am Computer tippst du oben auf den Namen.
+
+- **Alle zusammen** zeigt alle Termine in einem Kalender.
+- **Farbe je Person** färbt alle Termine nach der Person. Ausgeschaltet behält jeder Kalender seine eigene Farbe.
+- Ein neuer Termin landet im Kalender der Person, deren Blatt gerade offen ist. Du kannst das im Termin ändern.
+- Kinder und Gäste sehen nur Blätter mit Kalendern, die du ihnen freigegeben hast.
+
+**Dauer neuer Termine:** 1 Stunde ist voreingestellt. Ändern kannst du das auf der Karte **Neue Termine**.
+
+## Teil 5: Erinnern lassen
 Jeder Termin kann bis zu **sechs Stufen** haben. Für jede Stufe wählst du:
 
 - **Mitteilung** auf dem Handy
@@ -56,16 +70,18 @@ Du stellst das an drei Stellen ein. Das Genauere gewinnt:
 2. für einen Kalender (auf den Kalender tippen)
 3. für einen einzelnen Termin (Termin öffnen → **Erinnern**)
 
+**Wer wird erinnert, und auf welchem Handy?** Öffne den Termin → **Erinnern**. Dort wählst du eine oder mehrere Personen und bei jeder Person die Handys. Beim Kalender geht das genauso, dann gilt es für alle seine Termine. Ohne Auswahl werden alle erinnert, die den Kalender sehen.
+
 **Schluss mit Erinnern:** Wer „Erledigt“ antippt oder den Anruf annimmt, wird an diesen Termin nicht mehr erinnert. „In 10 Minuten“ verschiebt die Erinnerung.
 
 **Ruhezeit:** Statt eines Anrufs kommt eine Mitteilung, Durchsagen gibt es dann nicht.
 
 **Ausprobieren:** Auf der Karte „Erinnerungen“ kannst du jede Art sofort testen.
 
-## Teil 5: Per Sprache
+## Teil 6: Per Sprache
 „Was steht morgen an?“ oder „Trag am Freitag um 15 Uhr Zahnarzt ein.“ Jeder hört und ändert nur, was er darf.
 
-## Teil 6: Eigene Kalender auf dem Handy
+## Teil 7: Eigene Kalender auf dem Handy
 Kalender, die nur in Home Control liegen, kannst du auch in der Kalender-App eines Handys einbinden: **Mehr → Kalender → Zahnrad → Zugang für Handys** einschalten und den Schritten folgen.
 
 - Die Person braucht ein eigenes Passwort (siehe [Personen und Passwörter](HowTo_Personen_und_Passwoerter.md)).
