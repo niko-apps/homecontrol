@@ -354,6 +354,7 @@ async function appRoute(req, res, url, key) {
 
 // ---------- Einstellungsseite ----------
 const PATCHABLE = new Set(Object.keys(core.DEFAULTS).concat(["apnsKeyId", "apnsTeamId", "iosBundleId", "apnsSandbox", "ttsEngine"]));
+PATCHABLE.delete("ghToken");   // nur über „Öffentliche Seiten“, mit Prüfung bei GitHub
 
 async function adminRoute(req, res, url, key) {
   const body = req.method === "POST" ? await readJSONBody(req, key === "POST /api/admin/house-ai" ? 8_000_000 : 1_000_000) : {};
@@ -395,6 +396,17 @@ async function adminRoute(req, res, url, key) {
       return json(res, { ...(await A.info()), settings: publicSettings() });
     }
     case "POST /api/admin/adressen/pruefen": return json(res, await require("./adressen").pruefe(body.adresse));
+    // Öffentliche Seiten (Datenschutz, Hilfe, Impressum) auf GitHub
+    case "GET /api/admin/seiten": case "POST /api/admin/seiten": case "POST /api/admin/seiten/schluessel": case "POST /api/admin/seiten/vorschau": case "POST /api/admin/seiten/hoch": case "POST /api/admin/seiten/pruefen": {
+      await needAdmin(req, "die öffentlichen Seiten ändern");
+      const S = require("./seiten"), tu = key.split("/api/admin/seiten")[1].slice(1);
+      try {
+        if (tu === "vorschau") return json(res, { seiten: S.baue(S.daten()) });
+        if (tu === "pruefen") return json(res, { online: await S.pruefe() });
+        if (tu === "schluessel") await S.setzeSchluessel(body.schluessel); else if (tu === "hoch") await S.hoch(); else if (req.method === "POST") S.speichere(body);
+      } catch (e) { throw new HttpError(422, e.message); }
+      return json(res, S.info());
+    }
     case "GET /api/admin/log": return json(res, { log: logLines.slice(-200) });
     case "POST /api/admin/settings": {
       const patch = {};
@@ -871,7 +883,7 @@ async function handle(req, res) {
   if (req.method === "GET" && /^\/assets3d\/([a-z0-9_]+\/)?(textures\/)?[a-z0-9_]+\.(jpg|bin|gltf)$/.test(p)) return serveStatic(res, p.slice(1), req, "max-age=86400");
   if (req.method === "GET" && /^\/glas\/[a-z0-9-]+\.webp$/.test(p)) return serveStatic(res, p.slice(1), req, "max-age=604800");
   if (req.method === "GET" && /^\/lang\/[a-z]{2}\.js$/.test(p)) return serveStatic(res, p.slice(1), req);
-  if (req.method === "GET" && /^\/(app\.js|start\.js|start\.css|weather\.js|kalender\.js|kalender2\.js|kalender3\.js|kalender4\.js|glas\.js|konto\.js|geraete3d\.js|hintergrund\.js|grundriss\.js|raumbau\.js|meinhaus\.js|looks\.js|menue\.js|ordnen\.js|filme\.js|filme\/[a-z0-9_]+\.(?:mp4|png|webp)|wetter\/[a-z_]+\.webp|rights\.js|rooms\.js|editor\.js|automations\.js|music\.js|plan3d\.js|furniture3d\.js|site3d\.js|bau3d\.js|garten3d\.js|housegen\.js|roomview\.js|roomview\.css|roomfurn\.js|klima\.js|klima\.css|style\.css|glass\.css|glass\.js|overview\.js|devart\.js|music2\.js|music3\.js|accounts\.js|walltabs\.js|tablet\.js|tablet\.css|devart\.css|autoai\.js|logo\.svg|i18n\.js|help\.js|glyphs\.js)$/.test(p)) return serveStatic(res, p.slice(1), req);
+  if (req.method === "GET" && /^\/(app\.js|start\.js|start\.css|weather\.js|kalender\.js|kalender2\.js|kalender3\.js|kalender4\.js|glas\.js|konto\.js|geraete3d\.js|hintergrund\.js|grundriss\.js|raumbau\.js|meinhaus\.js|looks\.js|menue\.js|seiten\.js|ordnen\.js|filme\.js|filme\/[a-z0-9_]+\.(?:mp4|png|webp)|wetter\/[a-z_]+\.webp|rights\.js|rooms\.js|editor\.js|automations\.js|music\.js|plan3d\.js|furniture3d\.js|site3d\.js|bau3d\.js|garten3d\.js|housegen\.js|roomview\.js|roomview\.css|roomfurn\.js|klima\.js|klima\.css|style\.css|glass\.css|glass\.js|overview\.js|devart\.js|music2\.js|music3\.js|accounts\.js|walltabs\.js|tablet\.js|tablet\.css|devart\.css|autoai\.js|logo\.svg|i18n\.js|help\.js|glyphs\.js)$/.test(p)) return serveStatic(res, p.slice(1), req);
 
   // Anmeldung in der App: „Wer bist du?“ und Passwort. Namen gibt es nur im eigenen Netz (Heimnetz, Tailscale).
   if (key === "GET /login/persons" || key === "POST /login") {

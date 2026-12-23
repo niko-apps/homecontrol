@@ -4168,7 +4168,58 @@
   "App & Anrufe": "Aplikace a hovory",
   "Abmelden und Personenbilder": "Odhlášení a obrázky osob",
   "Speicher": "Úložiště",
-  "z. B. http://100.64.0.10:8000": "např. http://100.64.0.10:8000"
+  "z. B. http://100.64.0.10:8000": "např. http://100.64.0.10:8000",
+  "Auf Deutsch": "Německy",
+  "Auf Englisch": "Anglicky",
+  "Bei „Repository access“ den Punkt „Only select repositories“ wählen und dieses Projekt anklicken:": "V části „Repository access“ vyber „Only select repositories“ a klikni na tento projekt:",
+  "Damit darf Home Control die Seiten für dich hochladen. Du brauchst ihn nur einmal im Jahr.": "Díky němu může Home Control nahrávat stránky za tebe. Potřebuješ ho jen jednou za rok.",
+  "Datenschutz": "Ochrana údajů",
+  "Deine Änderungen sind noch nicht veröffentlicht.": "Tvoje změny ještě nejsou zveřejněné.",
+  "Der Schlüssel gilt bis:": "Klíč platí do:",
+  "Der Schlüssel ist gespeichert.": "Klíč je uložený.",
+  "Der Schlüssel läuft bald ab:": "Klíči brzy skončí platnost:",
+  "Deutschland": "Německo",
+  "Fast alles ist dort schon ausgefüllt.": "Skoro všechno je tam už vyplněné.",
+  "GitHub braucht noch etwas. Schau in ein paar Minuten noch einmal nach.": "GitHub ještě chvíli potřebuje. Podívej se znovu za pár minut.",
+  "GitHub prüft den Schlüssel …": "GitHub ověřuje klíč …",
+  "GitHub öffnen ↗": "Otevřít GitHub ↗",
+  "GitHub-Schlüssel hier entfernen? Die Seiten bleiben im Internet.": "Odstranit odsud klíč GitHub? Stránky zůstanou na internetu.",
+  "Hilfe": "Nápověda",
+  "Hochgeladen. GitHub stellt die Seiten jetzt um, das dauert meist ein bis zwei Minuten.": "Nahráno. GitHub teď stránky aktualizuje, obvykle to trvá minutu nebo dvě.",
+  "Im Internet, neuester Stand": "Na internetu, nejnovější verze",
+  "Im Internet, noch der vorige Stand": "Na internetu, zatím předchozí verze",
+  "Impressum": "Právní informace",
+  "Jetzt veröffentlichen": "Zveřejnit teď",
+  "Noch kein Schlüssel eingetragen.": "Zatím není zadán žádný klíč.",
+  "Noch nicht im Internet": "Zatím není na internetu",
+  "PLZ und Ort": "PSČ a město",
+  "Schlüssel entfernen": "Odstranit klíč",
+  "Seiten jetzt veröffentlichen? Danach kann sie jeder im Internet lesen, auch deine Angaben.": "Zveřejnit stránky teď? Potom si je na internetu může přečíst kdokoli, i tvoje údaje.",
+  "Sie stehen später auf den Seiten Impressum und Datenschutz. Alles ist freiwillig, leere Felder erscheinen dort nicht.": "Objeví se na stránkách s právními informacemi a ochranou údajů. Všechno je dobrovolné; prázdná pole se tam nezobrazí.",
+  "So sehen die Seiten aus. Noch ist nichts veröffentlicht.": "Takhle stránky vypadají. Zatím nic nebylo zveřejněno.",
+  "Straße und Hausnummer": "Ulice a číslo domu",
+  "Unten auf „Generate token“ tippen, den Schlüssel kopieren und hier einfügen.": "Dole klepni na „Generate token“, zkopíruj klíč a vlož ho sem.",
+  "Vor- und Nachname": "Jméno a příjmení",
+  "Vorschau": "Náhled",
+  "Wird hochgeladen …": "Nahrává se …",
+  "Zuletzt veröffentlicht:": "Naposledy zveřejněno:",
+  "Zum Veröffentlichen fehlt noch der GitHub-Schlüssel.": "Ke zveřejnění ještě chybí klíč GitHub.",
+  "Zusatz fürs Impressum": "Dodatek k právním informacím",
+  "Öffentliche Seiten": "Veřejné stránky",
+  "Öffnen ↗": "Otevřít ↗",
+  "👤 Deine Angaben": "👤 Tvoje údaje",
+  "📖 Veröffentlichen": "📖 Zveřejnění",
+  "🔑 GitHub-Schlüssel": "🔑 Klíč GitHub",
+  "Das ist keine gültige E-Mail-Adresse.": "To není platná e-mailová adresa.",
+  "Das ist keine gültige Telefonnummer.": "To není platné telefonní číslo.",
+  "GitHub ist gerade nicht erreichbar. Versuche es in ein paar Minuten noch einmal.": "GitHub teď není dostupný. Zkus to znovu za pár minut.",
+  "GitHub nimmt den Schlüssel nicht an. Er ist falsch oder abgelaufen.": "GitHub klíč nepřijímá. Je chybný nebo mu skončila platnost.",
+  "GitHub findet das Projekt mit diesem Schlüssel nicht. Wähle beim Erstellen „Only select repositories“ und dort dein Projekt aus.": "GitHub s tímto klíčem projekt nenajde. Při vytváření vyber „Only select repositories“ a tam svůj projekt.",
+  "Der Schlüssel darf nicht hochladen. Er braucht bei „Contents“ das Recht „Read and write“.": "Klíč nesmí nahrávat. Potřebuje u „Contents“ oprávnění „Read and write“.",
+  "Es ist kein GitHub-Projekt eingestellt.": "Není nastavený žádný projekt GitHub.",
+  "Das ist kein GitHub-Schlüssel. Er beginnt mit „github_pat_“.": "To není klíč GitHub. Začíná na „github_pat_“.",
+  "Trage zuerst den GitHub-Schlüssel ein.": "Nejdřív zadej klíč GitHub.",
+  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "GitHub hlásí chybu ({0}). Zkus to znovu za pár minut."
  },
  "help": {
   "overview": [
@@ -4374,6 +4425,14 @@
   "konto": [
    "Odhlášení a obrázky osob",
    "• **Odhlásit** – červené tlačítko je v **Více**. Tady určíš, na kterých zařízeních je vidět.\n• **Obrázky osob** – vždy barevně, vždy černobíle, nebo černobíle jen tehdy, když je někdo mimo domov."
+  ],
+  "seiten": [
+   "Veřejné stránky",
+   "Aplikace v App Store potřebuje na internetu tři stránky: **Ochrana údajů**, **Nápověda** a **Právní informace**. Tady zadáš své údaje jen jednou. Zbytek textu napíše Home Control německy a anglicky.\n\n• **Náhled** – ukáže stránky, aniž by se něco zveřejnilo.\n• **Zveřejnit teď** – nahraje je na GitHub. Potom si je může přečíst kdokoli.\n\nZměnilo se něco? Zapiš to a zveřejni znovu. Stará verze se přitom úplně nahradí.\n\nJestli musíš uvést adresu, záleží na tom, zda aplikaci nabízíš soukromě, nebo jako podnikání. Když si nevíš rady, zeptej se někoho, kdo se vyzná v právu."
+  ],
+  "seiten_key": [
+   "Klíč GitHub",
+   "S tímto klíčem může Home Control zapisovat do jediného projektu GitHub a nikam jinam. Zůstává na tvém serveru a tady se už nikdy nezobrazí.\n\n1. Klepni na **Otevřít GitHub** a přihlas se.\n2. V části „Repository access“ vyber **Only select repositories** a tam svůj projekt.\n3. Dole klepni na **Generate token**, zkopíruj klíč a vlož ho sem.\n\nKlíč platí nejdéle rok. Dva týdny před koncem platnosti tento řádek zoranžoví."
   ]
  }
 }

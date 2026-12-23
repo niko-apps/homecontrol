@@ -90,4 +90,5 @@ Before every commit: `python3 tools/geheim_pruefen.py`. Third-party parts and th
 ---
 
 <p align="center"><b>Home Control</b> · © 2026 <a href="https://github.com/niko-apps">Niko.T (@niko-apps)</a> · MIT licence<br>
-<sub>Independent project, not affiliated with Home Assistant or any manufacturer named here.</sub></p>
+<sub>Independent project, not affiliated with Home Assistant or any manufacturer named here.<br>
+<a href="https://niko-apps.github.io/homecontrol/support.html">Help</a> · <a href="https://niko-apps.github.io/homecontrol/privacy.html">Privacy</a> · <a href="https://niko-apps.github.io/homecontrol/impressum.html">Legal notice</a></sub></p>

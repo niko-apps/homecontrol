@@ -28,6 +28,7 @@ function register(body) {
   if (!p.name) p.name = name || "Handy";
   p.sentName = name;
   p.platform = body.platform === "android" ? "android" : "ios";
+  const altRelay = p.relay;
   if (body.relay && typeof body.relay === "object") {
     const r = body.relay;
     const url = String(r.url || ""), deviceId = String(r.device_id || ""), secret = String(r.secret || "");
@@ -45,7 +46,7 @@ function register(body) {
   // App neu installiert → neue Kennung, aber dasselbe Handy (gleiches Geheimnis oder gleiche Anruf-Adresse): alten Eintrag übernehmen
   const same = (o) => o.id !== id && o.kind !== "tablet" && p.kind !== "tablet" && ((p.relay && o.relay?.secret === p.relay.secret) || (p.voipToken && o.voipToken === p.voipToken));
   for (const o of l.filter(same)) { if (!p.personId && o.personId) p.personId = o.personId; if (isNew) for (const k of ["call", "notify", "notifyService"]) if (k in o) p[k] = o[k]; }
-  save(l.filter((o) => !same(o)));
+  const weg = l.filter(same); save(l.filter((o) => !same(o))); if (altRelay) weg.push({ relay: altRelay }); for (const o of weg) relayWeg(o.relay);
   return p;
 }
 
@@ -57,7 +58,13 @@ function update(id, fields) {
   save(l);
   return p;
 }
-function remove(id) { save(list().filter((p) => p.id !== id)); }
+function remove(id) { const weg = list().filter((p) => p.id === id); save(list().filter((p) => p.id !== id)); for (const p of weg) relayWeg(p.relay); }
+// Entfernte Handys auch beim Relay löschen, sonst bliebe ihre Push-Kennung dort bis zu 400 Tage stehen (steht so in der Datenschutzerklärung)
+function relayWeg(r) {
+  if (!r || list().some((p) => p.relay?.deviceId === r.deviceId)) return;
+  fetch(r.url + "/v1/unregister", { method: "POST", headers: { authorization: "Bearer " + r.secret, "content-type": "application/json" }, body: JSON.stringify({ device_id: r.deviceId }), signal: AbortSignal.timeout(15000) })
+    .then((a) => log(a.ok || a.status === 401 ? "[RELAY] Handy abgemeldet" : "[RELAY] Abmelden nicht möglich: " + a.status), (e) => log("[RELAY] Abmelden nicht möglich: " + e.message));
+}
 function ofPerson(personId) { return list().find((p) => p.personId === personId) || null; }
 // Alle Handys einer Person, bei denen es klingeln darf (eine Person kann mehrere Geräte haben)
 function phonesOf(personId) { return list().filter((p) => p.personId === personId && p.call !== false && p.kind !== "tablet"); }

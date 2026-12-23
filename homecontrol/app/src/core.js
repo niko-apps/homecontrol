@@ -6,7 +6,7 @@ const path = require("path");
 const crypto = require("crypto");
 
 const APP_NAME = "Home Control";
-const VERSION = "0.13.3";
+const VERSION = "0.13.4";
 
 // Als Home-Assistant-Add-on liegt alles in /data (wird mitgesichert).
 // Als Docker-Container: Ordner per HOMECONTROL_DATA_DIR (Standard /data), lokal zum Testen ./data.
@@ -78,10 +78,11 @@ const DEFAULTS = {
   relayUrl: "https://homecontrol-relay.nikoapps.workers.dev",
   publicUrl: "", remoteUrl: "",   // Adresse dieses Servers zu Hause (leer = automatisch) und unterwegs, z. B. Tailscale (siehe adressen.js)
   volMin: 5, volCal: {},   // Lautstärke: leiseste hörbare Stufe (in % an der Box) und Ausgleich je Box (Faktor in %, 100 = unverändert)
+  seitenRepo: "", ghToken: "",   // Öffentliche Seiten: GitHub-Projekt („name/projekt“, leer = Funktion ist unsichtbar) und Schlüssel dafür (siehe seiten.js)
   maUrl: "", maToken: "", maPeople: {},   // Music Assistant: Adresse (leer = automatisch) und Schlüssel für die Wiedergabe-Qualität
   port: 8000,
 };
-const SECRET_KEYS = ["apiSecret", "haToken", "anthropicKey", "openaiKey", "geminiKey", "localKey", "tabletPinHash", "maToken"];
+const SECRET_KEYS = ["apiSecret", "haToken", "anthropicKey", "openaiKey", "geminiKey", "localKey", "tabletPinHash", "maToken", "ghToken"];
 
 let settingsCache = null;
 function settings() {

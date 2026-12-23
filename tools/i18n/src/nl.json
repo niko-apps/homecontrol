@@ -4168,7 +4168,58 @@
   "App & Anrufe": "App en oproepen",
   "Abmelden und Personenbilder": "Uitloggen en foto's van personen",
   "Speicher": "Opslag",
-  "z. B. http://100.64.0.10:8000": "bijv. http://100.64.0.10:8000"
+  "z. B. http://100.64.0.10:8000": "bijv. http://100.64.0.10:8000",
+  "Auf Deutsch": "In het Duits",
+  "Auf Englisch": "In het Engels",
+  "Bei „Repository access“ den Punkt „Only select repositories“ wählen und dieses Projekt anklicken:": "Kies bij „Repository access” de optie „Only select repositories” en klik op dit project:",
+  "Damit darf Home Control die Seiten für dich hochladen. Du brauchst ihn nur einmal im Jahr.": "Daarmee mag Home Control de pagina's voor je uploaden. Je hebt hem maar één keer per jaar nodig.",
+  "Datenschutz": "Privacy",
+  "Deine Änderungen sind noch nicht veröffentlicht.": "Je wijzigingen zijn nog niet gepubliceerd.",
+  "Der Schlüssel gilt bis:": "De sleutel is geldig tot:",
+  "Der Schlüssel ist gespeichert.": "De sleutel is opgeslagen.",
+  "Der Schlüssel läuft bald ab:": "De sleutel verloopt binnenkort:",
+  "Deutschland": "Duitsland",
+  "Fast alles ist dort schon ausgefüllt.": "Bijna alles is daar al ingevuld.",
+  "GitHub braucht noch etwas. Schau in ein paar Minuten noch einmal nach.": "GitHub heeft nog even nodig. Kijk over een paar minuten nog eens.",
+  "GitHub prüft den Schlüssel …": "GitHub controleert de sleutel …",
+  "GitHub öffnen ↗": "GitHub openen ↗",
+  "GitHub-Schlüssel hier entfernen? Die Seiten bleiben im Internet.": "GitHub-sleutel hier verwijderen? De pagina's blijven op internet staan.",
+  "Hilfe": "Help",
+  "Hochgeladen. GitHub stellt die Seiten jetzt um, das dauert meist ein bis zwei Minuten.": "Geüpload. GitHub zet de pagina's nu om, dat duurt meestal één tot twee minuten.",
+  "Im Internet, neuester Stand": "Online, nieuwste versie",
+  "Im Internet, noch der vorige Stand": "Online, nog de vorige versie",
+  "Impressum": "Colofon",
+  "Jetzt veröffentlichen": "Nu publiceren",
+  "Noch kein Schlüssel eingetragen.": "Nog geen sleutel ingevoerd.",
+  "Noch nicht im Internet": "Nog niet online",
+  "PLZ und Ort": "Postcode en plaats",
+  "Schlüssel entfernen": "Sleutel verwijderen",
+  "Seiten jetzt veröffentlichen? Danach kann sie jeder im Internet lesen, auch deine Angaben.": "Pagina's nu publiceren? Daarna kan iedereen op internet ze lezen, ook jouw gegevens.",
+  "Sie stehen später auf den Seiten Impressum und Datenschutz. Alles ist freiwillig, leere Felder erscheinen dort nicht.": "Ze komen later op de pagina's Colofon en Privacy te staan. Alles is vrijwillig, lege velden verschijnen daar niet.",
+  "So sehen die Seiten aus. Noch ist nichts veröffentlicht.": "Zo zien de pagina's eruit. Er is nog niets gepubliceerd.",
+  "Straße und Hausnummer": "Straat en huisnummer",
+  "Unten auf „Generate token“ tippen, den Schlüssel kopieren und hier einfügen.": "Tik onderaan op „Generate token”, kopieer de sleutel en plak hem hier.",
+  "Vor- und Nachname": "Voor- en achternaam",
+  "Vorschau": "Voorbeeld",
+  "Wird hochgeladen …": "Bezig met uploaden …",
+  "Zuletzt veröffentlicht:": "Laatst gepubliceerd:",
+  "Zum Veröffentlichen fehlt noch der GitHub-Schlüssel.": "Voor het publiceren ontbreekt nog de GitHub-sleutel.",
+  "Zusatz fürs Impressum": "Aanvulling voor het colofon",
+  "Öffentliche Seiten": "Openbare pagina's",
+  "Öffnen ↗": "Openen ↗",
+  "👤 Deine Angaben": "👤 Jouw gegevens",
+  "📖 Veröffentlichen": "📖 Publiceren",
+  "🔑 GitHub-Schlüssel": "🔑 GitHub-sleutel",
+  "Das ist keine gültige E-Mail-Adresse.": "Dat is geen geldig e-mailadres.",
+  "Das ist keine gültige Telefonnummer.": "Dat is geen geldig telefoonnummer.",
+  "GitHub ist gerade nicht erreichbar. Versuche es in ein paar Minuten noch einmal.": "GitHub is nu niet bereikbaar. Probeer het over een paar minuten opnieuw.",
+  "GitHub nimmt den Schlüssel nicht an. Er ist falsch oder abgelaufen.": "GitHub accepteert de sleutel niet. Hij is fout of verlopen.",
+  "GitHub findet das Projekt mit diesem Schlüssel nicht. Wähle beim Erstellen „Only select repositories“ und dort dein Projekt aus.": "GitHub vindt het project niet met deze sleutel. Kies bij het aanmaken „Only select repositories” en daar je project.",
+  "Der Schlüssel darf nicht hochladen. Er braucht bei „Contents“ das Recht „Read and write“.": "De sleutel mag niet uploaden. Hij heeft bij „Contents” het recht „Read and write” nodig.",
+  "Es ist kein GitHub-Projekt eingestellt.": "Er is geen GitHub-project ingesteld.",
+  "Das ist kein GitHub-Schlüssel. Er beginnt mit „github_pat_“.": "Dat is geen GitHub-sleutel. Hij begint met „github_pat_”.",
+  "Trage zuerst den GitHub-Schlüssel ein.": "Voer eerst de GitHub-sleutel in.",
+  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "GitHub meldt een fout ({0}). Probeer het over een paar minuten opnieuw."
  },
  "help": {
   "overview": [
@@ -4374,6 +4425,14 @@
   "konto": [
    "Uitloggen en foto's van personen",
    "• **Uitloggen** – de rode knop staat onder **Meer**. Hier bepaal je op welke apparaten hij te zien is.\n• **Foto's van de personen** – altijd in kleur, altijd zwart-wit of alleen zwart-wit als iemand onderweg is."
+  ],
+  "seiten": [
+   "Openbare pagina's",
+   "Een app in de App Store heeft drie pagina's op internet nodig: **Privacy**, **Help** en **Colofon**. Hier voer je jouw gegevens één keer in. De rest van de tekst schrijft Home Control in het Duits en Engels.\n\n• **Voorbeeld** – toont de pagina's zonder iets te publiceren.\n• **Nu publiceren** – uploadt ze naar GitHub. Daarna kan iedereen ze lezen.\n\nIs er iets veranderd? Voer het in en publiceer nog een keer. De oude versie wordt dan helemaal vervangen.\n\nOf je een adres moet opgeven, hangt ervan af of je de app privé of zakelijk aanbiedt. Twijfel je, vraag dan iemand die verstand heeft van recht."
+  ],
+  "seiten_key": [
+   "GitHub-sleutel",
+   "Met deze sleutel mag Home Control in precies één GitHub-project schrijven, verder niets. Hij blijft op je server en wordt hier nooit meer getoond.\n\n1. Tik op **GitHub openen** en meld je aan.\n2. Kies bij „Repository access” de optie **Only select repositories** en daar je project.\n3. Tik onderaan op **Generate token**, kopieer de sleutel en plak hem hier.\n\nEen sleutel is hoogstens een jaar geldig. Twee weken voor het verlopen wordt de regel hier oranje."
   ]
  }
 }

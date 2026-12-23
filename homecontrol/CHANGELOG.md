@@ -2,6 +2,14 @@
 
 Home Control by Niko.T · [github.com/niko-apps/homecontrol](https://github.com/niko-apps/homecontrol)
 
+## 0.13.4 – 2026-12-24
+
+- Wide screens: every page uses the full width, with more cards side by side. / Breite Bildschirme: Jede Seite nutzt die ganze Breite, mit mehr Karten nebeneinander.
+- Start page: door, guard, lights and people sit further left. More than four people get their own row that can be swiped. / Startseite: Tür, Guard, Lampen und Personen stehen weiter links. Mehr als vier Personen bekommen eine eigene Reihe zum Schieben.
+- Selected buttons keep their colour in slower browsers. / Gewählte Knöpfe behalten in langsameren Browsern ihre Farbe.
+- A phone removed in Home Control is now also deleted from the call relay. / Ein in Home Control entferntes Handy wird jetzt auch im Anruf-Relay gelöscht.
+- For publishers: enter privacy, help and legal notice once and publish them on GitHub Pages. / Für Herausgeber: Datenschutz, Hilfe und Impressum einmal eintragen und auf GitHub Pages veröffentlichen.
+
 ## 0.13.3 – 2026-12-23
 
 - Help texts (ⓘ) for the whisper level, menu bar, addresses and sign-out, in 30 languages. / Hilfetexte (ⓘ) für Flüster-Stufe, Menüleiste, Adressen und Abmelden, in 30 Sprachen.

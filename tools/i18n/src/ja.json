@@ -4168,7 +4168,58 @@
   "App & Anrufe": "アプリと通話",
   "Abmelden und Personenbilder": "ログアウトと人物の画像",
   "Speicher": "ストレージ",
-  "z. B. http://100.64.0.10:8000": "例：http://100.64.0.10:8000"
+  "z. B. http://100.64.0.10:8000": "例：http://100.64.0.10:8000",
+  "Auf Deutsch": "ドイツ語で",
+  "Auf Englisch": "英語で",
+  "Bei „Repository access“ den Punkt „Only select repositories“ wählen und dieses Projekt anklicken:": "「Repository access」で「Only select repositories」を選び、このプロジェクトをクリックします：",
+  "Damit darf Home Control die Seiten für dich hochladen. Du brauchst ihn nur einmal im Jahr.": "これで Home Control があなたの代わりにページをアップロードできます。必要なのは年に1回だけです。",
+  "Datenschutz": "プライバシー",
+  "Deine Änderungen sind noch nicht veröffentlicht.": "変更はまだ公開されていません。",
+  "Der Schlüssel gilt bis:": "キーの有効期限：",
+  "Der Schlüssel ist gespeichert.": "キーを保存しました。",
+  "Der Schlüssel läuft bald ab:": "キーの有効期限がもうすぐ切れます：",
+  "Deutschland": "ドイツ",
+  "Fast alles ist dort schon ausgefüllt.": "そこではほとんどの項目が入力済みです。",
+  "GitHub braucht noch etwas. Schau in ein paar Minuten noch einmal nach.": "GitHub にはもう少し時間が必要です。数分後にもう一度確認してください。",
+  "GitHub prüft den Schlüssel …": "GitHub がキーを確認しています …",
+  "GitHub öffnen ↗": "GitHub を開く ↗",
+  "GitHub-Schlüssel hier entfernen? Die Seiten bleiben im Internet.": "ここの GitHub キーを削除しますか？ページはインターネットに残ります。",
+  "Hilfe": "ヘルプ",
+  "Hochgeladen. GitHub stellt die Seiten jetzt um, das dauert meist ein bis zwei Minuten.": "アップロードしました。GitHub がページを切り替えています。通常1～2分かかります。",
+  "Im Internet, neuester Stand": "公開中、最新版",
+  "Im Internet, noch der vorige Stand": "公開中、まだ前の版",
+  "Impressum": "法的表示",
+  "Jetzt veröffentlichen": "今すぐ公開",
+  "Noch kein Schlüssel eingetragen.": "キーはまだ登録されていません。",
+  "Noch nicht im Internet": "まだ公開されていません",
+  "PLZ und Ort": "郵便番号と市区町村",
+  "Schlüssel entfernen": "キーを削除",
+  "Seiten jetzt veröffentlichen? Danach kann sie jeder im Internet lesen, auch deine Angaben.": "ページを今すぐ公開しますか？公開すると、あなたの情報も含めて、インターネット上の誰でも読めるようになります。",
+  "Sie stehen später auf den Seiten Impressum und Datenschutz. Alles ist freiwillig, leere Felder erscheinen dort nicht.": "入力内容は法的表示とプライバシーのページに表示されます。すべて任意で、空欄は表示されません。",
+  "So sehen die Seiten aus. Noch ist nichts veröffentlicht.": "ページはこのように表示されます。まだ何も公開されていません。",
+  "Straße und Hausnummer": "通りと番地",
+  "Unten auf „Generate token“ tippen, den Schlüssel kopieren und hier einfügen.": "一番下の「Generate token」をタップし、キーをコピーしてここに貼り付けます。",
+  "Vor- und Nachname": "氏名",
+  "Vorschau": "プレビュー",
+  "Wird hochgeladen …": "アップロード中 …",
+  "Zuletzt veröffentlicht:": "最後の公開：",
+  "Zum Veröffentlichen fehlt noch der GitHub-Schlüssel.": "公開するには、まだ GitHub キーが必要です。",
+  "Zusatz fürs Impressum": "法的表示への追記",
+  "Öffentliche Seiten": "公開ページ",
+  "Öffnen ↗": "開く ↗",
+  "👤 Deine Angaben": "👤 あなたの情報",
+  "📖 Veröffentlichen": "📖 公開",
+  "🔑 GitHub-Schlüssel": "🔑 GitHub キー",
+  "Das ist keine gültige E-Mail-Adresse.": "有効なメールアドレスではありません。",
+  "Das ist keine gültige Telefonnummer.": "有効な電話番号ではありません。",
+  "GitHub ist gerade nicht erreichbar. Versuche es in ein paar Minuten noch einmal.": "今 GitHub に接続できません。数分後にもう一度お試しください。",
+  "GitHub nimmt den Schlüssel nicht an. Er ist falsch oder abgelaufen.": "GitHub がキーを受け付けません。キーが間違っているか、期限切れです。",
+  "GitHub findet das Projekt mit diesem Schlüssel nicht. Wähle beim Erstellen „Only select repositories“ und dort dein Projekt aus.": "このキーでは GitHub がプロジェクトを見つけられません。作成時に「Only select repositories」を選び、自分のプロジェクトを指定してください。",
+  "Der Schlüssel darf nicht hochladen. Er braucht bei „Contents“ das Recht „Read and write“.": "このキーではアップロードできません。「Contents」に「Read and write」の権限が必要です。",
+  "Es ist kein GitHub-Projekt eingestellt.": "GitHub プロジェクトが設定されていません。",
+  "Das ist kein GitHub-Schlüssel. Er beginnt mit „github_pat_“.": "これは GitHub キーではありません。キーは「github_pat_」で始まります。",
+  "Trage zuerst den GitHub-Schlüssel ein.": "先に GitHub キーを入力してください。",
+  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "GitHub がエラーを返しました（{0}）。数分後にもう一度お試しください。"
  },
  "help": {
   "overview": [
@@ -4374,6 +4425,14 @@
   "konto": [
    "ログアウトと人物の画像",
    "• **ログアウト** – 赤いボタンは **その他** の中にあります。どの端末に表示するかをここで決めます。\n• **人物の画像** – 常にカラー、常に白黒、または誰かが外出中のときだけ白黒。"
+  ],
+  "seiten": [
+   "公開ページ",
+   "App Store のアプリには、インターネット上に3つのページが必要です：**プライバシー**、**ヘルプ**、**法的表示**。ここで自分の情報を一度入力します。残りの文章は Home Control がドイツ語と英語で書きます。\n\n• **プレビュー** – 何も公開せずにページを表示します。\n• **今すぐ公開** – ページを GitHub にアップロードします。その後は誰でも読めます。\n\n何か変わりましたか？入力して、もう一度公開してください。古い内容はすべて置き換えられます。\n\n住所の記載が必要かどうかは、アプリを個人として提供するか、事業として提供するかによります。迷ったら、法律に詳しい人に聞いてください。"
+  ],
+  "seiten_key": [
+   "GitHub キー",
+   "このキーで Home Control が書き込めるのは、1つの GitHub プロジェクトだけです。キーはあなたのサーバーに保存され、ここに再び表示されることはありません。\n\n1. **GitHub を開く** をタップして、ログインします。\n2. 「Repository access」で **Only select repositories** を選び、自分のプロジェクトを指定します。\n3. 一番下の **Generate token** をタップし、キーをコピーしてここに貼り付けます。\n\nキーの有効期間は最長1年です。期限の2週間前になると、ここの行がオレンジ色になります。"
   ]
  }
 }

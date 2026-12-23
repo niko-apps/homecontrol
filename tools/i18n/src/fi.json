@@ -4168,7 +4168,58 @@
   "App & Anrufe": "Sovellus ja puhelut",
   "Abmelden und Personenbilder": "Uloskirjautuminen ja henkilökuvat",
   "Speicher": "Tallennustila",
-  "z. B. http://100.64.0.10:8000": "esim. http://100.64.0.10:8000"
+  "z. B. http://100.64.0.10:8000": "esim. http://100.64.0.10:8000",
+  "Auf Deutsch": "Saksaksi",
+  "Auf Englisch": "Englanniksi",
+  "Bei „Repository access“ den Punkt „Only select repositories“ wählen und dieses Projekt anklicken:": "Valitse kohdassa ”Repository access” vaihtoehto ”Only select repositories” ja napsauta tätä projektia:",
+  "Damit darf Home Control die Seiten für dich hochladen. Du brauchst ihn nur einmal im Jahr.": "Näin Home Control saa ladata sivut puolestasi. Tarvitset sitä vain kerran vuodessa.",
+  "Datenschutz": "Tietosuoja",
+  "Deine Änderungen sind noch nicht veröffentlicht.": "Muutoksiasi ei ole vielä julkaistu.",
+  "Der Schlüssel gilt bis:": "Avain on voimassa:",
+  "Der Schlüssel ist gespeichert.": "Avain on tallennettu.",
+  "Der Schlüssel läuft bald ab:": "Avain vanhenee pian:",
+  "Deutschland": "Saksa",
+  "Fast alles ist dort schon ausgefüllt.": "Lähes kaikki on siellä jo täytetty.",
+  "GitHub braucht noch etwas. Schau in ein paar Minuten noch einmal nach.": "GitHub tarvitsee vielä hetken. Katso uudelleen muutaman minuutin kuluttua.",
+  "GitHub prüft den Schlüssel …": "GitHub tarkistaa avainta …",
+  "GitHub öffnen ↗": "Avaa GitHub ↗",
+  "GitHub-Schlüssel hier entfernen? Die Seiten bleiben im Internet.": "Poistetaanko GitHub-avain täältä? Sivut pysyvät internetissä.",
+  "Hilfe": "Ohje",
+  "Hochgeladen. GitHub stellt die Seiten jetzt um, das dauert meist ein bis zwei Minuten.": "Ladattu. GitHub päivittää nyt sivut, se kestää yleensä yhdestä kahteen minuuttia.",
+  "Im Internet, neuester Stand": "Internetissä, uusin versio",
+  "Im Internet, noch der vorige Stand": "Internetissä, vielä edellinen versio",
+  "Impressum": "Julkaisijan tiedot",
+  "Jetzt veröffentlichen": "Julkaise nyt",
+  "Noch kein Schlüssel eingetragen.": "Avainta ei ole vielä syötetty.",
+  "Noch nicht im Internet": "Ei vielä internetissä",
+  "PLZ und Ort": "Postinumero ja paikkakunta",
+  "Schlüssel entfernen": "Poista avain",
+  "Seiten jetzt veröffentlichen? Danach kann sie jeder im Internet lesen, auch deine Angaben.": "Julkaistaanko sivut nyt? Sen jälkeen kuka tahansa internetissä voi lukea ne, myös tietosi.",
+  "Sie stehen später auf den Seiten Impressum und Datenschutz. Alles ist freiwillig, leere Felder erscheinen dort nicht.": "Ne näkyvät myöhemmin sivuilla Julkaisijan tiedot ja Tietosuoja. Kaikki on vapaaehtoista, tyhjät kentät eivät näy siellä.",
+  "So sehen die Seiten aus. Noch ist nichts veröffentlicht.": "Tältä sivut näyttävät. Mitään ei ole vielä julkaistu.",
+  "Straße und Hausnummer": "Katuosoite ja talon numero",
+  "Unten auf „Generate token“ tippen, den Schlüssel kopieren und hier einfügen.": "Napauta alhaalla ”Generate token”, kopioi avain ja liitä se tähän.",
+  "Vor- und Nachname": "Etu- ja sukunimi",
+  "Vorschau": "Esikatselu",
+  "Wird hochgeladen …": "Ladataan …",
+  "Zuletzt veröffentlicht:": "Viimeksi julkaistu:",
+  "Zum Veröffentlichen fehlt noch der GitHub-Schlüssel.": "Julkaisemiseen tarvitaan vielä GitHub-avain.",
+  "Zusatz fürs Impressum": "Lisäys julkaisijan tietoihin",
+  "Öffentliche Seiten": "Julkiset sivut",
+  "Öffnen ↗": "Avaa ↗",
+  "👤 Deine Angaben": "👤 Omat tietosi",
+  "📖 Veröffentlichen": "📖 Julkaise",
+  "🔑 GitHub-Schlüssel": "🔑 GitHub-avain",
+  "Das ist keine gültige E-Mail-Adresse.": "Tämä ei ole kelvollinen sähköpostiosoite.",
+  "Das ist keine gültige Telefonnummer.": "Tämä ei ole kelvollinen puhelinnumero.",
+  "GitHub ist gerade nicht erreichbar. Versuche es in ein paar Minuten noch einmal.": "GitHubiin ei juuri nyt saada yhteyttä. Yritä uudelleen muutaman minuutin kuluttua.",
+  "GitHub nimmt den Schlüssel nicht an. Er ist falsch oder abgelaufen.": "GitHub ei hyväksy avainta. Se on väärä tai vanhentunut.",
+  "GitHub findet das Projekt mit diesem Schlüssel nicht. Wähle beim Erstellen „Only select repositories“ und dort dein Projekt aus.": "GitHub ei löydä projektia tällä avaimella. Valitse avainta luodessasi ”Only select repositories” ja sitten projektisi.",
+  "Der Schlüssel darf nicht hochladen. Er braucht bei „Contents“ das Recht „Read and write“.": "Avaimella ei saa ladata. Se tarvitsee kohdassa ”Contents” oikeuden ”Read and write”.",
+  "Es ist kein GitHub-Projekt eingestellt.": "GitHub-projektia ei ole asetettu.",
+  "Das ist kein GitHub-Schlüssel. Er beginnt mit „github_pat_“.": "Tämä ei ole GitHub-avain. Se alkaa merkeillä ”github_pat_”.",
+  "Trage zuerst den GitHub-Schlüssel ein.": "Syötä ensin GitHub-avain.",
+  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "GitHub ilmoittaa virheestä ({0}). Yritä uudelleen muutaman minuutin kuluttua."
  },
  "help": {
   "overview": [
@@ -4374,6 +4425,14 @@
   "konto": [
    "Uloskirjautuminen ja henkilökuvat",
    "• **Kirjaudu ulos** – punainen painike on kohdassa **Lisää**. Tässä päätät, millä laitteilla se näkyy.\n• **Henkilöiden kuvat** – aina värillisinä, aina mustavalkoisina tai mustavalkoisina vain silloin, kun joku on poissa kotoa."
+  ],
+  "seiten": [
+   "Julkiset sivut",
+   "App Storessa oleva sovellus tarvitsee internetiin kolme sivua: **Tietosuoja**, **Ohje** ja **Julkaisijan tiedot**. Tähän kirjoitat tietosi kerran. Muun tekstin Home Control kirjoittaa saksaksi ja englanniksi.\n\n• **Esikatselu** – näyttää sivut julkaisematta mitään.\n• **Julkaise nyt** – lataa ne GitHubiin. Sen jälkeen kuka tahansa voi lukea ne.\n\nOnko jokin muuttunut? Kirjoita se ja julkaise uudelleen. Vanha versio korvataan kokonaan.\n\nSe, pitääkö sinun ilmoittaa osoite, riippuu siitä, tarjoatko sovellusta yksityishenkilönä vai yrityksenä. Jos olet epävarma, kysy joltakulta, joka tuntee lakia."
+  ],
+  "seiten_key": [
+   "GitHub-avain",
+   "Tällä avaimella Home Control saa kirjoittaa täsmälleen yhteen GitHub-projektiin, ei muuhun. Se pysyy palvelimellasi, eikä sitä näytetä tässä enää koskaan.\n\n1. Napauta **Avaa GitHub** ja kirjaudu sisään.\n2. Valitse kohdassa ”Repository access” vaihtoehto **Only select repositories** ja sitten projektisi.\n3. Napauta alhaalla **Generate token**, kopioi avain ja liitä se tähän.\n\nAvain on voimassa enintään vuoden. Kaksi viikkoa ennen vanhenemista tämä rivi muuttuu oranssiksi."
   ]
  }
 }

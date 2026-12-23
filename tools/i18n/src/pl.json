@@ -4168,7 +4168,58 @@
   "App & Anrufe": "Aplikacja i połączenia",
   "Abmelden und Personenbilder": "Wylogowanie i zdjęcia osób",
   "Speicher": "Pamięć",
-  "z. B. http://100.64.0.10:8000": "np. http://100.64.0.10:8000"
+  "z. B. http://100.64.0.10:8000": "np. http://100.64.0.10:8000",
+  "Auf Deutsch": "Po niemiecku",
+  "Auf Englisch": "Po angielsku",
+  "Bei „Repository access“ den Punkt „Only select repositories“ wählen und dieses Projekt anklicken:": "W sekcji „Repository access” wybierz „Only select repositories” i kliknij ten projekt:",
+  "Damit darf Home Control die Seiten für dich hochladen. Du brauchst ihn nur einmal im Jahr.": "Dzięki niemu Home Control może przesyłać strony za ciebie. Potrzebujesz go tylko raz w roku.",
+  "Datenschutz": "Prywatność",
+  "Deine Änderungen sind noch nicht veröffentlicht.": "Twoje zmiany nie są jeszcze opublikowane.",
+  "Der Schlüssel gilt bis:": "Klucz jest ważny do:",
+  "Der Schlüssel ist gespeichert.": "Klucz został zapisany.",
+  "Der Schlüssel läuft bald ab:": "Klucz wkrótce wygaśnie:",
+  "Deutschland": "Niemcy",
+  "Fast alles ist dort schon ausgefüllt.": "Prawie wszystko jest tam już wypełnione.",
+  "GitHub braucht noch etwas. Schau in ein paar Minuten noch einmal nach.": "GitHub potrzebuje jeszcze chwili. Sprawdź ponownie za kilka minut.",
+  "GitHub prüft den Schlüssel …": "GitHub sprawdza klucz …",
+  "GitHub öffnen ↗": "Otwórz GitHub ↗",
+  "GitHub-Schlüssel hier entfernen? Die Seiten bleiben im Internet.": "Usunąć stąd klucz GitHub? Strony zostaną w internecie.",
+  "Hilfe": "Pomoc",
+  "Hochgeladen. GitHub stellt die Seiten jetzt um, das dauert meist ein bis zwei Minuten.": "Przesłano. GitHub aktualizuje teraz strony, zwykle trwa to minutę lub dwie.",
+  "Im Internet, neuester Stand": "W internecie, najnowsza wersja",
+  "Im Internet, noch der vorige Stand": "W internecie, jeszcze poprzednia wersja",
+  "Impressum": "Nota prawna",
+  "Jetzt veröffentlichen": "Opublikuj teraz",
+  "Noch kein Schlüssel eingetragen.": "Nie wpisano jeszcze klucza.",
+  "Noch nicht im Internet": "Jeszcze nie ma w internecie",
+  "PLZ und Ort": "Kod pocztowy i miejscowość",
+  "Schlüssel entfernen": "Usuń klucz",
+  "Seiten jetzt veröffentlichen? Danach kann sie jeder im Internet lesen, auch deine Angaben.": "Opublikować strony teraz? Potem każdy w internecie będzie mógł je przeczytać, także twoje dane.",
+  "Sie stehen später auf den Seiten Impressum und Datenschutz. Alles ist freiwillig, leere Felder erscheinen dort nicht.": "Pojawią się na stronach z notą prawną i prywatnością. Wszystko jest dobrowolne; puste pola nie są tam pokazywane.",
+  "So sehen die Seiten aus. Noch ist nichts veröffentlicht.": "Tak wyglądają strony. Nic nie zostało jeszcze opublikowane.",
+  "Straße und Hausnummer": "Ulica i numer domu",
+  "Unten auf „Generate token“ tippen, den Schlüssel kopieren und hier einfügen.": "Na dole dotknij „Generate token”, skopiuj klucz i wklej go tutaj.",
+  "Vor- und Nachname": "Imię i nazwisko",
+  "Vorschau": "Podgląd",
+  "Wird hochgeladen …": "Przesyłanie …",
+  "Zuletzt veröffentlicht:": "Ostatnia publikacja:",
+  "Zum Veröffentlichen fehlt noch der GitHub-Schlüssel.": "Do publikacji brakuje jeszcze klucza GitHub.",
+  "Zusatz fürs Impressum": "Dodatek do noty prawnej",
+  "Öffentliche Seiten": "Strony publiczne",
+  "Öffnen ↗": "Otwórz ↗",
+  "👤 Deine Angaben": "👤 Twoje dane",
+  "📖 Veröffentlichen": "📖 Publikowanie",
+  "🔑 GitHub-Schlüssel": "🔑 Klucz GitHub",
+  "Das ist keine gültige E-Mail-Adresse.": "To nie jest prawidłowy adres e-mail.",
+  "Das ist keine gültige Telefonnummer.": "To nie jest prawidłowy numer telefonu.",
+  "GitHub ist gerade nicht erreichbar. Versuche es in ein paar Minuten noch einmal.": "GitHub jest teraz niedostępny. Spróbuj ponownie za kilka minut.",
+  "GitHub nimmt den Schlüssel nicht an. Er ist falsch oder abgelaufen.": "GitHub nie przyjmuje klucza. Jest błędny lub wygasł.",
+  "GitHub findet das Projekt mit diesem Schlüssel nicht. Wähle beim Erstellen „Only select repositories“ und dort dein Projekt aus.": "GitHub nie znajduje projektu z tym kluczem. Przy tworzeniu wybierz „Only select repositories”, a potem swój projekt.",
+  "Der Schlüssel darf nicht hochladen. Er braucht bei „Contents“ das Recht „Read and write“.": "Klucz nie ma prawa przesyłać plików. Potrzebuje uprawnienia „Read and write” przy „Contents”.",
+  "Es ist kein GitHub-Projekt eingestellt.": "Nie ustawiono żadnego projektu GitHub.",
+  "Das ist kein GitHub-Schlüssel. Er beginnt mit „github_pat_“.": "To nie jest klucz GitHub. Zaczyna się od „github_pat_”.",
+  "Trage zuerst den GitHub-Schlüssel ein.": "Najpierw wpisz klucz GitHub.",
+  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "GitHub zgłasza błąd ({0}). Spróbuj ponownie za kilka minut."
  },
  "help": {
   "overview": [
@@ -4374,6 +4425,14 @@
   "konto": [
    "Wylogowanie i zdjęcia osób",
    "• **Wyloguj się** – czerwony przycisk jest w **Więcej**. Tutaj ustalasz, na których urządzeniach go widać.\n• **Zdjęcia osób** – zawsze kolorowe, zawsze czarno-białe albo czarno-białe tylko wtedy, gdy ktoś jest poza domem."
+  ],
+  "seiten": [
+   "Strony publiczne",
+   "Aplikacja w App Store potrzebuje trzech stron w internecie: **Prywatność**, **Pomoc** i **Nota prawna**. Tutaj wpisujesz swoje dane tylko raz. Resztę tekstu pisze Home Control po niemiecku i angielsku.\n\n• **Podgląd** – pokazuje strony bez publikowania.\n• **Opublikuj teraz** – przesyła je na GitHub. Potem każdy może je przeczytać.\n\nCoś się zmieniło? Wpisz to i opublikuj jeszcze raz. Stara wersja zostanie całkowicie zastąpiona.\n\nTo, czy musisz podać adres, zależy od tego, czy udostępniasz aplikację prywatnie, czy w ramach działalności. W razie wątpliwości zapytaj kogoś, kto zna się na prawie."
+  ],
+  "seiten_key": [
+   "Klucz GitHub",
+   "Z tym kluczem Home Control może zapisywać dokładnie w jednym projekcie GitHub i nigdzie więcej. Klucz zostaje na twoim serwerze i nie jest tu już nigdy pokazywany.\n\n1. Dotknij **Otwórz GitHub** i zaloguj się.\n2. W sekcji „Repository access” wybierz **Only select repositories**, a potem swój projekt.\n3. Na dole dotknij **Generate token**, skopiuj klucz i wklej go tutaj.\n\nKlucz jest ważny najwyżej rok. Dwa tygodnie przed wygaśnięciem ten wiersz zrobi się pomarańczowy."
   ]
  }
 }

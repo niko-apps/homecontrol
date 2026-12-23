@@ -4168,7 +4168,58 @@
   "App & Anrufe": "Застосунок і дзвінки",
   "Abmelden und Personenbilder": "Вихід і фото людей",
   "Speicher": "Сховище",
-  "z. B. http://100.64.0.10:8000": "напр. http://100.64.0.10:8000"
+  "z. B. http://100.64.0.10:8000": "напр. http://100.64.0.10:8000",
+  "Auf Deutsch": "Німецькою",
+  "Auf Englisch": "Англійською",
+  "Bei „Repository access“ den Punkt „Only select repositories“ wählen und dieses Projekt anklicken:": "У розділі «Repository access» вибери «Only select repositories» і натисни на цей проєкт:",
+  "Damit darf Home Control die Seiten für dich hochladen. Du brauchst ihn nur einmal im Jahr.": "Так Home Control зможе завантажувати сторінки за тебе. Він потрібен лише раз на рік.",
+  "Datenschutz": "Конфіденційність",
+  "Deine Änderungen sind noch nicht veröffentlicht.": "Твої зміни ще не опубліковано.",
+  "Der Schlüssel gilt bis:": "Ключ дійсний до:",
+  "Der Schlüssel ist gespeichert.": "Ключ збережено.",
+  "Der Schlüssel läuft bald ab:": "Термін дії ключа скоро спливає:",
+  "Deutschland": "Німеччина",
+  "Fast alles ist dort schon ausgefüllt.": "Там майже все вже заповнено.",
+  "GitHub braucht noch etwas. Schau in ein paar Minuten noch einmal nach.": "GitHub потрібно ще трохи часу. Перевір знову за кілька хвилин.",
+  "GitHub prüft den Schlüssel …": "GitHub перевіряє ключ …",
+  "GitHub öffnen ↗": "Відкрити GitHub ↗",
+  "GitHub-Schlüssel hier entfernen? Die Seiten bleiben im Internet.": "Видалити ключ GitHub звідси? Сторінки залишаться в інтернеті.",
+  "Hilfe": "Допомога",
+  "Hochgeladen. GitHub stellt die Seiten jetzt um, das dauert meist ein bis zwei Minuten.": "Завантажено. GitHub зараз оновлює сторінки, зазвичай це триває одну-дві хвилини.",
+  "Im Internet, neuester Stand": "В інтернеті, найновіша версія",
+  "Im Internet, noch der vorige Stand": "В інтернеті, поки що попередня версія",
+  "Impressum": "Правова інформація",
+  "Jetzt veröffentlichen": "Опублікувати зараз",
+  "Noch kein Schlüssel eingetragen.": "Ключ ще не введено.",
+  "Noch nicht im Internet": "Ще не в інтернеті",
+  "PLZ und Ort": "Індекс і місто",
+  "Schlüssel entfernen": "Видалити ключ",
+  "Seiten jetzt veröffentlichen? Danach kann sie jeder im Internet lesen, auch deine Angaben.": "Опублікувати сторінки зараз? Після цього їх зможе читати будь-хто в інтернеті, разом із твоїми даними.",
+  "Sie stehen später auf den Seiten Impressum und Datenschutz. Alles ist freiwillig, leere Felder erscheinen dort nicht.": "Вони з’являться на сторінках «Правова інформація» та «Конфіденційність». Усе за бажанням, порожні поля там не показуються.",
+  "So sehen die Seiten aus. Noch ist nichts veröffentlicht.": "Так виглядають сторінки. Ще нічого не опубліковано.",
+  "Straße und Hausnummer": "Вулиця та номер будинку",
+  "Unten auf „Generate token“ tippen, den Schlüssel kopieren und hier einfügen.": "Унизу торкнись «Generate token», скопіюй ключ і встав його сюди.",
+  "Vor- und Nachname": "Ім’я та прізвище",
+  "Vorschau": "Попередній перегляд",
+  "Wird hochgeladen …": "Завантаження …",
+  "Zuletzt veröffentlicht:": "Востаннє опубліковано:",
+  "Zum Veröffentlichen fehlt noch der GitHub-Schlüssel.": "Для публікації ще бракує ключа GitHub.",
+  "Zusatz fürs Impressum": "Доповнення до правової інформації",
+  "Öffentliche Seiten": "Публічні сторінки",
+  "Öffnen ↗": "Відкрити ↗",
+  "👤 Deine Angaben": "👤 Твої дані",
+  "📖 Veröffentlichen": "📖 Публікація",
+  "🔑 GitHub-Schlüssel": "🔑 Ключ GitHub",
+  "Das ist keine gültige E-Mail-Adresse.": "Це недійсна адреса електронної пошти.",
+  "Das ist keine gültige Telefonnummer.": "Це недійсний номер телефону.",
+  "GitHub ist gerade nicht erreichbar. Versuche es in ein paar Minuten noch einmal.": "GitHub зараз недоступний. Спробуй ще раз за кілька хвилин.",
+  "GitHub nimmt den Schlüssel nicht an. Er ist falsch oder abgelaufen.": "GitHub не приймає ключ. Він неправильний або прострочений.",
+  "GitHub findet das Projekt mit diesem Schlüssel nicht. Wähle beim Erstellen „Only select repositories“ und dort dein Projekt aus.": "GitHub не знаходить проєкт із цим ключем. Під час створення вибери «Only select repositories» і там свій проєкт.",
+  "Der Schlüssel darf nicht hochladen. Er braucht bei „Contents“ das Recht „Read and write“.": "Цьому ключу не дозволено завантажувати. Йому потрібне право «Read and write» у розділі «Contents».",
+  "Es ist kein GitHub-Projekt eingestellt.": "Проєкт GitHub не вказано.",
+  "Das ist kein GitHub-Schlüssel. Er beginnt mit „github_pat_“.": "Це не ключ GitHub. Він починається з «github_pat_».",
+  "Trage zuerst den GitHub-Schlüssel ein.": "Спочатку введи ключ GitHub.",
+  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "GitHub повідомляє про помилку ({0}). Спробуй ще раз за кілька хвилин."
  },
  "help": {
   "overview": [
@@ -4374,6 +4425,14 @@
   "konto": [
    "Вихід і фото людей",
    "• **Вийти** – червона кнопка є в розділі **Більше**. Тут ти вирішуєш, на яких пристроях її видно.\n• **Фото людей** – завжди кольорові, завжди чорно-білі або чорно-білі, лише коли когось немає вдома."
+  ],
+  "seiten": [
+   "Публічні сторінки",
+   "Застосунку в App Store потрібні три сторінки в інтернеті: **Конфіденційність**, **Допомога** та **Правова інформація**. Тут ти один раз вводиш свої дані. Решту тексту Home Control пише німецькою та англійською.\n\n• **Попередній перегляд** – показує сторінки, нічого не публікуючи.\n• **Опублікувати зараз** – завантажує їх на GitHub. Після цього їх може читати будь-хто.\n\nЩось змінилося? Введи це й опублікуй ще раз. Стара версія повністю замінюється.\n\nЧи треба вказувати адресу, залежить від того, пропонуєш ти застосунок як приватна особа чи як бізнес. Якщо сумніваєшся, запитай того, хто розуміється на праві."
+  ],
+  "seiten_key": [
+   "Ключ GitHub",
+   "Із цим ключем Home Control може записувати лише в один проєкт GitHub і більше нікуди. Ключ залишається на твоєму сервері й тут більше ніколи не показується.\n\n1. Торкнись **Відкрити GitHub** і увійди.\n2. У розділі «Repository access» вибери **Only select repositories** і там свій проєкт.\n3. Унизу торкнись **Generate token**, скопіюй ключ і встав його сюди.\n\nКлюч дійсний щонайбільше рік. За два тижні до кінця терміну рядок тут стане помаранчевим."
   ]
  }
 }

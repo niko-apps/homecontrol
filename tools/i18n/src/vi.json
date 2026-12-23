@@ -4168,7 +4168,58 @@
   "App & Anrufe": "Ứng dụng & cuộc gọi",
   "Abmelden und Personenbilder": "Đăng xuất và hình của mọi người",
   "Speicher": "Dung lượng",
-  "z. B. http://100.64.0.10:8000": "ví dụ http://100.64.0.10:8000"
+  "z. B. http://100.64.0.10:8000": "ví dụ http://100.64.0.10:8000",
+  "Auf Deutsch": "Bằng tiếng Đức",
+  "Auf Englisch": "Bằng tiếng Anh",
+  "Bei „Repository access“ den Punkt „Only select repositories“ wählen und dieses Projekt anklicken:": "Ở “Repository access”, chọn “Only select repositories” rồi nhấp vào dự án này:",
+  "Damit darf Home Control die Seiten für dich hochladen. Du brauchst ihn nur einmal im Jahr.": "Nhờ đó Home Control được phép tải các trang lên cho bạn. Bạn chỉ cần nó mỗi năm một lần.",
+  "Datenschutz": "Quyền riêng tư",
+  "Deine Änderungen sind noch nicht veröffentlicht.": "Các thay đổi của bạn chưa được xuất bản.",
+  "Der Schlüssel gilt bis:": "Khóa có hiệu lực đến:",
+  "Der Schlüssel ist gespeichert.": "Khóa đã được lưu.",
+  "Der Schlüssel läuft bald ab:": "Khóa sắp hết hạn:",
+  "Deutschland": "Đức",
+  "Fast alles ist dort schon ausgefüllt.": "Ở đó hầu như mọi thứ đã được điền sẵn.",
+  "GitHub braucht noch etwas. Schau in ein paar Minuten noch einmal nach.": "GitHub cần thêm một chút thời gian. Hãy xem lại sau vài phút.",
+  "GitHub prüft den Schlüssel …": "GitHub đang kiểm tra khóa …",
+  "GitHub öffnen ↗": "Mở GitHub ↗",
+  "GitHub-Schlüssel hier entfernen? Die Seiten bleiben im Internet.": "Xóa khóa GitHub ở đây? Các trang vẫn còn trên internet.",
+  "Hilfe": "Trợ giúp",
+  "Hochgeladen. GitHub stellt die Seiten jetzt um, das dauert meist ein bis zwei Minuten.": "Đã tải lên. GitHub đang chuyển đổi các trang, thường mất một đến hai phút.",
+  "Im Internet, neuester Stand": "Đã lên mạng, bản mới nhất",
+  "Im Internet, noch der vorige Stand": "Đã lên mạng, vẫn là bản trước",
+  "Impressum": "Thông tin pháp lý",
+  "Jetzt veröffentlichen": "Xuất bản ngay",
+  "Noch kein Schlüssel eingetragen.": "Chưa nhập khóa nào.",
+  "Noch nicht im Internet": "Chưa có trên internet",
+  "PLZ und Ort": "Mã bưu điện và thành phố",
+  "Schlüssel entfernen": "Xóa khóa",
+  "Seiten jetzt veröffentlichen? Danach kann sie jeder im Internet lesen, auch deine Angaben.": "Xuất bản các trang ngay? Sau đó bất kỳ ai trên internet đều đọc được, kể cả thông tin của bạn.",
+  "Sie stehen später auf den Seiten Impressum und Datenschutz. Alles ist freiwillig, leere Felder erscheinen dort nicht.": "Các thông tin này sẽ hiện trên trang Thông tin pháp lý và Quyền riêng tư. Tất cả đều không bắt buộc, ô trống sẽ không hiện ở đó.",
+  "So sehen die Seiten aus. Noch ist nichts veröffentlicht.": "Các trang trông như thế này. Chưa có gì được xuất bản.",
+  "Straße und Hausnummer": "Tên đường và số nhà",
+  "Unten auf „Generate token“ tippen, den Schlüssel kopieren und hier einfügen.": "Chạm vào “Generate token” ở cuối trang, sao chép khóa rồi dán vào đây.",
+  "Vor- und Nachname": "Họ và tên",
+  "Vorschau": "Xem trước",
+  "Wird hochgeladen …": "Đang tải lên …",
+  "Zuletzt veröffentlicht:": "Xuất bản lần cuối:",
+  "Zum Veröffentlichen fehlt noch der GitHub-Schlüssel.": "Để xuất bản, vẫn còn thiếu khóa GitHub.",
+  "Zusatz fürs Impressum": "Phần bổ sung cho thông tin pháp lý",
+  "Öffentliche Seiten": "Trang công khai",
+  "Öffnen ↗": "Mở ↗",
+  "👤 Deine Angaben": "👤 Thông tin của bạn",
+  "📖 Veröffentlichen": "📖 Xuất bản",
+  "🔑 GitHub-Schlüssel": "🔑 Khóa GitHub",
+  "Das ist keine gültige E-Mail-Adresse.": "Đó không phải địa chỉ email hợp lệ.",
+  "Das ist keine gültige Telefonnummer.": "Đó không phải số điện thoại hợp lệ.",
+  "GitHub ist gerade nicht erreichbar. Versuche es in ein paar Minuten noch einmal.": "Hiện không kết nối được GitHub. Hãy thử lại sau vài phút.",
+  "GitHub nimmt den Schlüssel nicht an. Er ist falsch oder abgelaufen.": "GitHub không chấp nhận khóa này. Khóa bị sai hoặc đã hết hạn.",
+  "GitHub findet das Projekt mit diesem Schlüssel nicht. Wähle beim Erstellen „Only select repositories“ und dort dein Projekt aus.": "GitHub không tìm thấy dự án bằng khóa này. Khi tạo khóa, hãy chọn “Only select repositories” rồi chọn dự án của bạn.",
+  "Der Schlüssel darf nicht hochladen. Er braucht bei „Contents“ das Recht „Read and write“.": "Khóa này không được phép tải lên. Nó cần quyền “Read and write” ở mục “Contents”.",
+  "Es ist kein GitHub-Projekt eingestellt.": "Chưa cài đặt dự án GitHub nào.",
+  "Das ist kein GitHub-Schlüssel. Er beginnt mit „github_pat_“.": "Đó không phải khóa GitHub. Khóa bắt đầu bằng “github_pat_”.",
+  "Trage zuerst den GitHub-Schlüssel ein.": "Hãy nhập khóa GitHub trước.",
+  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "GitHub báo lỗi ({0}). Hãy thử lại sau vài phút."
  },
  "help": {
   "overview": [
@@ -4374,6 +4425,14 @@
   "konto": [
    "Đăng xuất và hình của mọi người",
    "• **Đăng xuất** – nút đỏ nằm trong **Thêm**. Tại đây bạn quyết định nút này hiện trên thiết bị nào.\n• **Hình của mọi người** – luôn có màu, luôn đen trắng, hoặc chỉ đen trắng khi có người đi vắng."
+  ],
+  "seiten": [
+   "Trang công khai",
+   "Ứng dụng trên App Store cần ba trang trên internet: **Quyền riêng tư**, **Trợ giúp** và **Thông tin pháp lý**. Tại đây bạn nhập thông tin của mình một lần. Phần còn lại Home Control viết bằng tiếng Đức và tiếng Anh.\n\n• **Xem trước** – hiển thị các trang mà không xuất bản gì.\n• **Xuất bản ngay** – tải chúng lên GitHub. Sau đó ai cũng đọc được.\n\nCó gì thay đổi? Hãy nhập vào và xuất bản lại. Bản cũ sẽ được thay thế hoàn toàn.\n\nBạn có phải ghi địa chỉ hay không tùy thuộc vào việc bạn cung cấp ứng dụng với tư cách cá nhân hay kinh doanh. Nếu không chắc, hãy hỏi người am hiểu pháp luật."
+  ],
+  "seiten_key": [
+   "Khóa GitHub",
+   "Với khóa này, Home Control chỉ được ghi vào đúng một dự án GitHub, ngoài ra không gì khác. Khóa nằm trên máy chủ của bạn và không bao giờ hiển thị lại ở đây.\n\n1. Chạm vào **Mở GitHub** rồi đăng nhập.\n2. Ở “Repository access”, chọn **Only select repositories** rồi chọn dự án của bạn.\n3. Chạm vào **Generate token** ở cuối trang, sao chép khóa rồi dán vào đây.\n\nMột khóa có hiệu lực tối đa một năm. Hai tuần trước khi hết hạn, dòng ở đây sẽ chuyển sang màu cam."
   ]
  }
 }

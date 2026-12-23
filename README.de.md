@@ -90,4 +90,5 @@ Vor jedem Commit: `python3 tools/geheim_pruefen.py`. Für die iPhone-App in Xcod
 ---
 
 <p align="center"><b>Home Control</b> · © 2026 <a href="https://github.com/niko-apps">Niko.T (@niko-apps)</a> · MIT-Lizenz<br>
-<sub>Unabhängiges Projekt, nicht verbunden mit Home Assistant oder den genannten Herstellern.</sub></p>
+<sub>Unabhängiges Projekt, nicht verbunden mit Home Assistant oder den genannten Herstellern.<br>
+<a href="https://niko-apps.github.io/homecontrol/support.html">Hilfe</a> · <a href="https://niko-apps.github.io/homecontrol/privacy.html">Datenschutz</a> · <a href="https://niko-apps.github.io/homecontrol/impressum.html">Impressum</a></sub></p>

@@ -4168,7 +4168,58 @@
   "App & Anrufe": "App och samtal",
   "Abmelden und Personenbilder": "Logga ut och personbilder",
   "Speicher": "Lagring",
-  "z. B. http://100.64.0.10:8000": "t.ex. http://100.64.0.10:8000"
+  "z. B. http://100.64.0.10:8000": "t.ex. http://100.64.0.10:8000",
+  "Auf Deutsch": "På tyska",
+  "Auf Englisch": "På engelska",
+  "Bei „Repository access“ den Punkt „Only select repositories“ wählen und dieses Projekt anklicken:": "Under ”Repository access” väljer du ”Only select repositories” och klickar på det här projektet:",
+  "Damit darf Home Control die Seiten für dich hochladen. Du brauchst ihn nur einmal im Jahr.": "Då får Home Control ladda upp sidorna åt dig. Du behöver den bara en gång om året.",
+  "Datenschutz": "Integritet",
+  "Deine Änderungen sind noch nicht veröffentlicht.": "Dina ändringar är inte publicerade ännu.",
+  "Der Schlüssel gilt bis:": "Nyckeln gäller till:",
+  "Der Schlüssel ist gespeichert.": "Nyckeln är sparad.",
+  "Der Schlüssel läuft bald ab:": "Nyckeln går snart ut:",
+  "Deutschland": "Tyskland",
+  "Fast alles ist dort schon ausgefüllt.": "Nästan allt är redan ifyllt där.",
+  "GitHub braucht noch etwas. Schau in ein paar Minuten noch einmal nach.": "GitHub behöver lite mer tid. Titta igen om några minuter.",
+  "GitHub prüft den Schlüssel …": "GitHub kontrollerar nyckeln …",
+  "GitHub öffnen ↗": "Öppna GitHub ↗",
+  "GitHub-Schlüssel hier entfernen? Die Seiten bleiben im Internet.": "Ta bort GitHub-nyckeln här? Sidorna ligger kvar på internet.",
+  "Hilfe": "Hjälp",
+  "Hochgeladen. GitHub stellt die Seiten jetzt um, das dauert meist ein bis zwei Minuten.": "Uppladdat. GitHub byter nu ut sidorna, det tar oftast en till två minuter.",
+  "Im Internet, neuester Stand": "På internet, senaste versionen",
+  "Im Internet, noch der vorige Stand": "På internet, fortfarande förra versionen",
+  "Impressum": "Juridisk information",
+  "Jetzt veröffentlichen": "Publicera nu",
+  "Noch kein Schlüssel eingetragen.": "Ingen nyckel är angiven ännu.",
+  "Noch nicht im Internet": "Inte på internet ännu",
+  "PLZ und Ort": "Postnummer och ort",
+  "Schlüssel entfernen": "Ta bort nyckeln",
+  "Seiten jetzt veröffentlichen? Danach kann sie jeder im Internet lesen, auch deine Angaben.": "Publicera sidorna nu? Sedan kan alla på internet läsa dem, även dina uppgifter.",
+  "Sie stehen später auf den Seiten Impressum und Datenschutz. Alles ist freiwillig, leere Felder erscheinen dort nicht.": "De visas senare på sidorna Juridisk information och Integritet. Allt är frivilligt, tomma fält visas inte där.",
+  "So sehen die Seiten aus. Noch ist nichts veröffentlicht.": "Så här ser sidorna ut. Inget är publicerat ännu.",
+  "Straße und Hausnummer": "Gata och husnummer",
+  "Unten auf „Generate token“ tippen, den Schlüssel kopieren und hier einfügen.": "Tryck på ”Generate token” längst ner, kopiera nyckeln och klistra in den här.",
+  "Vor- und Nachname": "För- och efternamn",
+  "Vorschau": "Förhandsvisning",
+  "Wird hochgeladen …": "Laddar upp …",
+  "Zuletzt veröffentlicht:": "Senast publicerat:",
+  "Zum Veröffentlichen fehlt noch der GitHub-Schlüssel.": "GitHub-nyckeln saknas fortfarande innan du kan publicera.",
+  "Zusatz fürs Impressum": "Tillägg till den juridiska informationen",
+  "Öffentliche Seiten": "Offentliga sidor",
+  "Öffnen ↗": "Öppna ↗",
+  "👤 Deine Angaben": "👤 Dina uppgifter",
+  "📖 Veröffentlichen": "📖 Publicera",
+  "🔑 GitHub-Schlüssel": "🔑 GitHub-nyckel",
+  "Das ist keine gültige E-Mail-Adresse.": "Det är ingen giltig e-postadress.",
+  "Das ist keine gültige Telefonnummer.": "Det är inget giltigt telefonnummer.",
+  "GitHub ist gerade nicht erreichbar. Versuche es in ein paar Minuten noch einmal.": "GitHub går inte att nå just nu. Försök igen om några minuter.",
+  "GitHub nimmt den Schlüssel nicht an. Er ist falsch oder abgelaufen.": "GitHub godtar inte nyckeln. Den är fel eller har gått ut.",
+  "GitHub findet das Projekt mit diesem Schlüssel nicht. Wähle beim Erstellen „Only select repositories“ und dort dein Projekt aus.": "GitHub hittar inte projektet med den här nyckeln. Välj ”Only select repositories” och ditt projekt när du skapar den.",
+  "Der Schlüssel darf nicht hochladen. Er braucht bei „Contents“ das Recht „Read and write“.": "Nyckeln får inte ladda upp. Den behöver rättigheten ”Read and write” under ”Contents”.",
+  "Es ist kein GitHub-Projekt eingestellt.": "Inget GitHub-projekt är inställt.",
+  "Das ist kein GitHub-Schlüssel. Er beginnt mit „github_pat_“.": "Det är ingen GitHub-nyckel. Den börjar med ”github_pat_”.",
+  "Trage zuerst den GitHub-Schlüssel ein.": "Ange GitHub-nyckeln först.",
+  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "GitHub rapporterar ett fel ({0}). Försök igen om några minuter."
  },
  "help": {
   "overview": [
@@ -4374,6 +4425,14 @@
   "konto": [
    "Logga ut och personbilder",
    "• **Logga ut** – den röda knappen finns under **Mer**. Här bestämmer du på vilka enheter den visas.\n• **Bilder på personerna** – alltid i färg, alltid svartvitt eller bara svartvitt när någon är på språng."
+  ],
+  "seiten": [
+   "Offentliga sidor",
+   "En app i App Store behöver tre sidor på internet: **Integritet**, **Hjälp** och **Juridisk information**. Här fyller du i dina uppgifter en gång. Resten av texten skriver Home Control på tyska och engelska.\n\n• **Förhandsvisning** – visar sidorna utan att publicera något.\n• **Publicera nu** – laddar upp dem till GitHub. Sedan kan alla läsa dem.\n\nHar något ändrats? Fyll i det och publicera igen. Den gamla versionen ersätts helt.\n\nOm du måste ange en adress beror på om du erbjuder appen privat eller som företag. Är du osäker, fråga någon som kan juridik."
+  ],
+  "seiten_key": [
+   "GitHub-nyckel",
+   "Med den här nyckeln får Home Control skriva till exakt ett GitHub-projekt, inget annat. Den ligger kvar på din server och visas aldrig här igen.\n\n1. Tryck på **Öppna GitHub** och logga in.\n2. Under ”Repository access” väljer du **Only select repositories** och sedan ditt projekt.\n3. Tryck på **Generate token** längst ner, kopiera nyckeln och klistra in den här.\n\nEn nyckel gäller i högst ett år. Två veckor innan den går ut blir raden här orange."
   ]
  }
 }

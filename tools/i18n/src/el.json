@@ -4168,7 +4168,58 @@
   "App & Anrufe": "Εφαρμογή και κλήσεις",
   "Abmelden und Personenbilder": "Αποσύνδεση και φωτογραφίες ατόμων",
   "Speicher": "Χώρος αποθήκευσης",
-  "z. B. http://100.64.0.10:8000": "π.χ. http://100.64.0.10:8000"
+  "z. B. http://100.64.0.10:8000": "π.χ. http://100.64.0.10:8000",
+  "Auf Deutsch": "Στα γερμανικά",
+  "Auf Englisch": "Στα αγγλικά",
+  "Bei „Repository access“ den Punkt „Only select repositories“ wählen und dieses Projekt anklicken:": "Στο «Repository access» επίλεξε «Only select repositories» και κάνε κλικ σε αυτό το έργο:",
+  "Damit darf Home Control die Seiten für dich hochladen. Du brauchst ihn nur einmal im Jahr.": "Έτσι το Home Control μπορεί να ανεβάζει τις σελίδες για σένα. Το χρειάζεσαι μόνο μία φορά τον χρόνο.",
+  "Datenschutz": "Απόρρητο",
+  "Deine Änderungen sind noch nicht veröffentlicht.": "Οι αλλαγές σου δεν έχουν δημοσιευτεί ακόμα.",
+  "Der Schlüssel gilt bis:": "Το κλειδί ισχύει έως:",
+  "Der Schlüssel ist gespeichert.": "Το κλειδί αποθηκεύτηκε.",
+  "Der Schlüssel läuft bald ab:": "Το κλειδί λήγει σύντομα:",
+  "Deutschland": "Γερμανία",
+  "Fast alles ist dort schon ausgefüllt.": "Εκεί σχεδόν όλα είναι ήδη συμπληρωμένα.",
+  "GitHub braucht noch etwas. Schau in ein paar Minuten noch einmal nach.": "Το GitHub χρειάζεται λίγο ακόμα. Έλεγξε ξανά σε λίγα λεπτά.",
+  "GitHub prüft den Schlüssel …": "Το GitHub ελέγχει το κλειδί …",
+  "GitHub öffnen ↗": "Άνοιγμα GitHub ↗",
+  "GitHub-Schlüssel hier entfernen? Die Seiten bleiben im Internet.": "Να αφαιρεθεί το κλειδί GitHub από εδώ; Οι σελίδες μένουν στο διαδίκτυο.",
+  "Hilfe": "Βοήθεια",
+  "Hochgeladen. GitHub stellt die Seiten jetzt um, das dauert meist ein bis zwei Minuten.": "Ανέβηκε. Το GitHub ενημερώνει τώρα τις σελίδες, συνήθως χρειάζεται ένα με δύο λεπτά.",
+  "Im Internet, neuester Stand": "Στο διαδίκτυο, τελευταία έκδοση",
+  "Im Internet, noch der vorige Stand": "Στο διαδίκτυο, ακόμα η προηγούμενη έκδοση",
+  "Impressum": "Νομική σημείωση",
+  "Jetzt veröffentlichen": "Δημοσίευση τώρα",
+  "Noch kein Schlüssel eingetragen.": "Δεν έχει καταχωριστεί ακόμα κλειδί.",
+  "Noch nicht im Internet": "Δεν είναι ακόμα στο διαδίκτυο",
+  "PLZ und Ort": "Τ.Κ. και πόλη",
+  "Schlüssel entfernen": "Αφαίρεση κλειδιού",
+  "Seiten jetzt veröffentlichen? Danach kann sie jeder im Internet lesen, auch deine Angaben.": "Να δημοσιευτούν τώρα οι σελίδες; Μετά μπορεί να τις διαβάσει οποιοσδήποτε στο διαδίκτυο, και τα στοιχεία σου.",
+  "Sie stehen später auf den Seiten Impressum und Datenschutz. Alles ist freiwillig, leere Felder erscheinen dort nicht.": "Θα εμφανιστούν αργότερα στις σελίδες Νομική σημείωση και Απόρρητο. Όλα είναι προαιρετικά, τα κενά πεδία δεν εμφανίζονται εκεί.",
+  "So sehen die Seiten aus. Noch ist nichts veröffentlicht.": "Έτσι φαίνονται οι σελίδες. Δεν έχει δημοσιευτεί τίποτα ακόμα.",
+  "Straße und Hausnummer": "Οδός και αριθμός",
+  "Unten auf „Generate token“ tippen, den Schlüssel kopieren und hier einfügen.": "Κάτω πάτα «Generate token», αντίγραψε το κλειδί και επικόλλησέ το εδώ.",
+  "Vor- und Nachname": "Όνομα και επώνυμο",
+  "Vorschau": "Προεπισκόπηση",
+  "Wird hochgeladen …": "Ανεβαίνει …",
+  "Zuletzt veröffentlicht:": "Τελευταία δημοσίευση:",
+  "Zum Veröffentlichen fehlt noch der GitHub-Schlüssel.": "Για τη δημοσίευση λείπει ακόμα το κλειδί GitHub.",
+  "Zusatz fürs Impressum": "Συμπλήρωμα για τη νομική σημείωση",
+  "Öffentliche Seiten": "Δημόσιες σελίδες",
+  "Öffnen ↗": "Άνοιγμα ↗",
+  "👤 Deine Angaben": "👤 Τα στοιχεία σου",
+  "📖 Veröffentlichen": "📖 Δημοσίευση",
+  "🔑 GitHub-Schlüssel": "🔑 Κλειδί GitHub",
+  "Das ist keine gültige E-Mail-Adresse.": "Αυτή δεν είναι έγκυρη διεύθυνση email.",
+  "Das ist keine gültige Telefonnummer.": "Αυτός δεν είναι έγκυρος αριθμός τηλεφώνου.",
+  "GitHub ist gerade nicht erreichbar. Versuche es in ein paar Minuten noch einmal.": "Το GitHub δεν είναι προσβάσιμο αυτή τη στιγμή. Δοκίμασε ξανά σε λίγα λεπτά.",
+  "GitHub nimmt den Schlüssel nicht an. Er ist falsch oder abgelaufen.": "Το GitHub δεν δέχεται το κλειδί. Είναι λάθος ή έχει λήξει.",
+  "GitHub findet das Projekt mit diesem Schlüssel nicht. Wähle beim Erstellen „Only select repositories“ und dort dein Projekt aus.": "Το GitHub δεν βρίσκει το έργο με αυτό το κλειδί. Κατά τη δημιουργία επίλεξε «Only select repositories» και εκεί το έργο σου.",
+  "Der Schlüssel darf nicht hochladen. Er braucht bei „Contents“ das Recht „Read and write“.": "Το κλειδί δεν επιτρέπεται να ανεβάζει. Χρειάζεται στο «Contents» το δικαίωμα «Read and write».",
+  "Es ist kein GitHub-Projekt eingestellt.": "Δεν έχει οριστεί έργο GitHub.",
+  "Das ist kein GitHub-Schlüssel. Er beginnt mit „github_pat_“.": "Αυτό δεν είναι κλειδί GitHub. Ξεκινά με «github_pat_».",
+  "Trage zuerst den GitHub-Schlüssel ein.": "Καταχώρισε πρώτα το κλειδί GitHub.",
+  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "Το GitHub αναφέρει σφάλμα ({0}). Δοκίμασε ξανά σε λίγα λεπτά."
  },
  "help": {
   "overview": [
@@ -4374,6 +4425,14 @@
   "konto": [
    "Αποσύνδεση και φωτογραφίες ατόμων",
    "• **Αποσύνδεση** – το κόκκινο κουμπί βρίσκεται στο **Περισσότερα**. Εδώ ορίζεις σε ποιες συσκευές φαίνεται.\n• **Φωτογραφίες ατόμων** – πάντα έγχρωμες, πάντα ασπρόμαυρες ή ασπρόμαυρες μόνο όταν κάποιος λείπει."
+  ],
+  "seiten": [
+   "Δημόσιες σελίδες",
+   "Μια εφαρμογή στο App Store χρειάζεται τρεις σελίδες στο διαδίκτυο: **Απόρρητο**, **Βοήθεια** και **Νομική σημείωση**. Εδώ γράφεις τα στοιχεία σου μία φορά. Το υπόλοιπο κείμενο το γράφει το Home Control στα γερμανικά και στα αγγλικά.\n\n• **Προεπισκόπηση** – δείχνει τις σελίδες χωρίς να δημοσιεύει τίποτα.\n• **Δημοσίευση τώρα** – τις ανεβάζει στο GitHub. Μετά μπορεί να τις διαβάσει ο καθένας.\n\nΆλλαξε κάτι; Γράψε το και δημοσίευσε ξανά. Η παλιά έκδοση αντικαθίσταται εντελώς.\n\nΤο αν πρέπει να δώσεις διεύθυνση εξαρτάται από το αν προσφέρεις την εφαρμογή ως ιδιώτης ή ως επιχείρηση. Αν δεν είσαι σίγουρος, ρώτα κάποιον που ξέρει από νομικά."
+  ],
+  "seiten_key": [
+   "Κλειδί GitHub",
+   "Με αυτό το κλειδί το Home Control μπορεί να γράφει σε ακριβώς ένα έργο GitHub και πουθενά αλλού. Το κλειδί μένει στον διακομιστή σου και δεν εμφανίζεται ποτέ ξανά εδώ.\n\n1. Πάτα **Άνοιγμα GitHub** και συνδέσου.\n2. Στο «Repository access» επίλεξε **Only select repositories** και εκεί το έργο σου.\n3. Κάτω πάτα **Generate token**, αντίγραψε το κλειδί και επικόλλησέ το εδώ.\n\nΈνα κλειδί ισχύει το πολύ έναν χρόνο. Δύο εβδομάδες πριν λήξει, η γραμμή εδώ γίνεται πορτοκαλί."
   ]
  }
 }

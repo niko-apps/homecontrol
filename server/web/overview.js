@@ -133,10 +133,10 @@ function renderCalendar() {
 }
 
 // ---------- Menü-Blatt: „Räume“ und „Mehr“ ----------
-const MEHR = [["looks", "Räume und Bilder", "image"], ["weather", "Wetter", "sun"], ["calendar", "Kalender", "kalender"], ["climate", "Klima", "snow"], ["lights", "Geräte", "bulb"], ["people", "Personen", "users"], ["calls", "Anrufe", "call"], ["cameras", "Kameras", "camera", 1], ["music", "Musik", "music", 1], ["automations", "Automationen", "zap", 1], ["house3d", "3D-Haus", "cube"], ["editor", "Räume bauen", "ruler"], ["tasks", "Aufgaben und Gedächtnis", "check"], ["settings", "Einstellungen", "gear"], ["log", "Protokoll", "file"]];
+const MEHR = [["looks", "Räume und Bilder", "image"], ["weather", "Wetter", "sun"], ["calendar", "Kalender", "kalender"], ["climate", "Klima", "snow"], ["lights", "Geräte", "bulb"], ["people", "Personen", "users"], ["calls", "Anrufe", "call"], ["cameras", "Kameras", "camera", 1], ["music", "Musik", "music", 1], ["automations", "Automationen", "zap", 1], ["house3d", "3D-Haus", "cube"], ["editor", "Räume bauen", "ruler"], ["tasks", "Aufgaben und Gedächtnis", "check"], ["settings", "Einstellungen", "gear"], ["seiten", "Öffentliche Seiten", "book"], ["log", "Protokoll", "file"]];
 // Unter „Mehr“ steht alles, was es sonst nirgends gibt: abgewählte Einträge kommen vorne dazu. Kameras, Musik und Automationen stehen am PC nur hier, wenn sie in der Leiste fehlen
 function mehrListe() {
-  const L = MEHR.filter(([t, , , doppelt]) => (!HCHaus.aus() || (t !== "house3d" && t !== "editor")) && !(doppelt && !HCMenue.schmal() && HCMenue.jetzt().includes(t)));
+  const L = MEHR.filter(([t, , , doppelt]) => (!HCHaus.aus() || (t !== "house3d" && t !== "editor")) && !(t === "seiten" && !HCSeiten.an()) && !(doppelt && !HCMenue.schmal() && HCMenue.jetzt().includes(t)));
   return [...HCMenue.fehlt().filter(([t]) => !L.some((x) => x[0] === t)), ...L];
 }
 function menueBlatt(art) {

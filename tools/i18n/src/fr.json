@@ -4168,7 +4168,58 @@
   "App & Anrufe": "Appli et appels",
   "Abmelden und Personenbilder": "Déconnexion et images des personnes",
   "Speicher": "Stockage",
-  "z. B. http://100.64.0.10:8000": "p. ex. http://100.64.0.10:8000"
+  "z. B. http://100.64.0.10:8000": "p. ex. http://100.64.0.10:8000",
+  "Auf Deutsch": "En allemand",
+  "Auf Englisch": "En anglais",
+  "Bei „Repository access“ den Punkt „Only select repositories“ wählen und dieses Projekt anklicken:": "Sous « Repository access », choisis « Only select repositories » et clique sur ce projet :",
+  "Damit darf Home Control die Seiten für dich hochladen. Du brauchst ihn nur einmal im Jahr.": "Home Control peut ainsi mettre les pages en ligne pour toi. Tu n’en as besoin qu’une fois par an.",
+  "Datenschutz": "Confidentialité",
+  "Deine Änderungen sind noch nicht veröffentlicht.": "Tes modifications ne sont pas encore publiées.",
+  "Der Schlüssel gilt bis:": "La clé est valable jusqu’au :",
+  "Der Schlüssel ist gespeichert.": "La clé est enregistrée.",
+  "Der Schlüssel läuft bald ab:": "La clé expire bientôt :",
+  "Deutschland": "Allemagne",
+  "Fast alles ist dort schon ausgefüllt.": "Presque tout y est déjà rempli.",
+  "GitHub braucht noch etwas. Schau in ein paar Minuten noch einmal nach.": "GitHub a encore besoin d’un moment. Reviens voir dans quelques minutes.",
+  "GitHub prüft den Schlüssel …": "GitHub vérifie la clé …",
+  "GitHub öffnen ↗": "Ouvrir GitHub ↗",
+  "GitHub-Schlüssel hier entfernen? Die Seiten bleiben im Internet.": "Retirer la clé GitHub d’ici ? Les pages restent sur Internet.",
+  "Hilfe": "Aide",
+  "Hochgeladen. GitHub stellt die Seiten jetzt um, das dauert meist ein bis zwei Minuten.": "Envoyé. GitHub met maintenant les pages à jour, cela prend en général une à deux minutes.",
+  "Im Internet, neuester Stand": "En ligne, dernière version",
+  "Im Internet, noch der vorige Stand": "En ligne, encore la version précédente",
+  "Impressum": "Mentions légales",
+  "Jetzt veröffentlichen": "Publier maintenant",
+  "Noch kein Schlüssel eingetragen.": "Aucune clé enregistrée pour l’instant.",
+  "Noch nicht im Internet": "Pas encore en ligne",
+  "PLZ und Ort": "Code postal et ville",
+  "Schlüssel entfernen": "Supprimer la clé",
+  "Seiten jetzt veröffentlichen? Danach kann sie jeder im Internet lesen, auch deine Angaben.": "Publier les pages maintenant ? Ensuite, tout le monde pourra les lire sur Internet, y compris tes coordonnées.",
+  "Sie stehen später auf den Seiten Impressum und Datenschutz. Alles ist freiwillig, leere Felder erscheinen dort nicht.": "Elles figureront plus tard sur les pages Mentions légales et Confidentialité. Tout est facultatif, les champs vides n’y apparaissent pas.",
+  "So sehen die Seiten aus. Noch ist nichts veröffentlicht.": "Voici à quoi ressemblent les pages. Rien n’est encore publié.",
+  "Straße und Hausnummer": "Rue et numéro",
+  "Unten auf „Generate token“ tippen, den Schlüssel kopieren und hier einfügen.": "Touche « Generate token » en bas, copie la clé et colle-la ici.",
+  "Vor- und Nachname": "Prénom et nom",
+  "Vorschau": "Aperçu",
+  "Wird hochgeladen …": "Envoi en cours …",
+  "Zuletzt veröffentlicht:": "Dernière publication :",
+  "Zum Veröffentlichen fehlt noch der GitHub-Schlüssel.": "Pour publier, il manque encore la clé GitHub.",
+  "Zusatz fürs Impressum": "Complément pour les mentions légales",
+  "Öffentliche Seiten": "Pages publiques",
+  "Öffnen ↗": "Ouvrir ↗",
+  "👤 Deine Angaben": "👤 Tes coordonnées",
+  "📖 Veröffentlichen": "📖 Publier",
+  "🔑 GitHub-Schlüssel": "🔑 Clé GitHub",
+  "Das ist keine gültige E-Mail-Adresse.": "Ce n’est pas une adresse e-mail valide.",
+  "Das ist keine gültige Telefonnummer.": "Ce n’est pas un numéro de téléphone valide.",
+  "GitHub ist gerade nicht erreichbar. Versuche es in ein paar Minuten noch einmal.": "GitHub est injoignable pour le moment. Réessaie dans quelques minutes.",
+  "GitHub nimmt den Schlüssel nicht an. Er ist falsch oder abgelaufen.": "GitHub n’accepte pas la clé. Elle est fausse ou a expiré.",
+  "GitHub findet das Projekt mit diesem Schlüssel nicht. Wähle beim Erstellen „Only select repositories“ und dort dein Projekt aus.": "GitHub ne trouve pas le projet avec cette clé. En la créant, choisis « Only select repositories » puis ton projet.",
+  "Der Schlüssel darf nicht hochladen. Er braucht bei „Contents“ das Recht „Read and write“.": "La clé n’a pas le droit d’envoyer. Il lui faut le droit « Read and write » sous « Contents ».",
+  "Es ist kein GitHub-Projekt eingestellt.": "Aucun projet GitHub n’est configuré.",
+  "Das ist kein GitHub-Schlüssel. Er beginnt mit „github_pat_“.": "Ce n’est pas une clé GitHub. Elle commence par « github_pat_ ».",
+  "Trage zuerst den GitHub-Schlüssel ein.": "Saisis d’abord la clé GitHub.",
+  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "GitHub signale une erreur ({0}). Réessaie dans quelques minutes."
  },
  "help": {
   "overview": [
@@ -4374,6 +4425,14 @@
   "konto": [
    "Déconnexion et images des personnes",
    "• **Se déconnecter** – le bouton rouge se trouve sous **Plus**. Ici, tu décides sur quels appareils il est visible.\n• **Images des personnes** – toujours en couleur, toujours en noir et blanc, ou en noir et blanc seulement quand quelqu’un est absent."
+  ],
+  "seiten": [
+   "Pages publiques",
+   "Une application dans l’App Store a besoin de trois pages sur Internet : **Confidentialité**, **Aide** et **Mentions légales**. Tu saisis tes coordonnées ici une seule fois. Home Control rédige le reste du texte en allemand et en anglais.\n\n• **Aperçu** – montre les pages sans rien publier.\n• **Publier maintenant** – les met en ligne sur GitHub. Ensuite, tout le monde peut les lire.\n\nQuelque chose a changé ? Saisis-le et publie à nouveau. L’ancienne version est entièrement remplacée.\n\nL’obligation d’indiquer une adresse dépend de la façon dont tu proposes l’application : à titre privé ou professionnel. En cas de doute, demande à quelqu’un qui connaît le droit."
+  ],
+  "seiten_key": [
+   "Clé GitHub",
+   "Avec cette clé, Home Control peut écrire dans un seul projet GitHub, rien d’autre. Elle reste sur ton serveur et ne sera plus jamais affichée ici.\n\n1. Touche **Ouvrir GitHub** et connecte-toi.\n2. Sous « Repository access », choisis **Only select repositories** puis ton projet.\n3. Touche **Generate token** en bas, copie la clé et colle-la ici.\n\nUne clé est valable un an au maximum. Deux semaines avant son expiration, la ligne ici devient orange."
   ]
  }
 }

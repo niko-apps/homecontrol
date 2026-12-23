@@ -4168,7 +4168,58 @@
   "App & Anrufe": "แอปและการโทร",
   "Abmelden und Personenbilder": "การออกจากระบบและรูปของบุคคล",
   "Speicher": "พื้นที่จัดเก็บ",
-  "z. B. http://100.64.0.10:8000": "เช่น http://100.64.0.10:8000"
+  "z. B. http://100.64.0.10:8000": "เช่น http://100.64.0.10:8000",
+  "Auf Deutsch": "ภาษาเยอรมัน",
+  "Auf Englisch": "ภาษาอังกฤษ",
+  "Bei „Repository access“ den Punkt „Only select repositories“ wählen und dieses Projekt anklicken:": "ที่ “Repository access” เลือก “Only select repositories” แล้วคลิกโปรเจกต์นี้:",
+  "Damit darf Home Control die Seiten für dich hochladen. Du brauchst ihn nur einmal im Jahr.": "สิ่งนี้ทำให้ Home Control อัปโหลดหน้าเว็บให้คุณได้ คุณต้องใช้เพียงปีละครั้ง",
+  "Datenschutz": "ความเป็นส่วนตัว",
+  "Deine Änderungen sind noch nicht veröffentlicht.": "การเปลี่ยนแปลงของคุณยังไม่ได้เผยแพร่",
+  "Der Schlüssel gilt bis:": "คีย์ใช้ได้ถึง:",
+  "Der Schlüssel ist gespeichert.": "บันทึกคีย์แล้ว",
+  "Der Schlüssel läuft bald ab:": "คีย์ใกล้หมดอายุ:",
+  "Deutschland": "เยอรมนี",
+  "Fast alles ist dort schon ausgefüllt.": "ที่นั่นกรอกไว้ให้เกือบครบแล้ว",
+  "GitHub braucht noch etwas. Schau in ein paar Minuten noch einmal nach.": "GitHub ต้องใช้เวลาอีกสักครู่ ลองดูอีกครั้งในอีกไม่กี่นาที",
+  "GitHub prüft den Schlüssel …": "GitHub กำลังตรวจสอบคีย์ …",
+  "GitHub öffnen ↗": "เปิด GitHub ↗",
+  "GitHub-Schlüssel hier entfernen? Die Seiten bleiben im Internet.": "ลบคีย์ GitHub ออกจากที่นี่ไหม หน้าเว็บจะยังอยู่บนอินเทอร์เน็ต",
+  "Hilfe": "ช่วยเหลือ",
+  "Hochgeladen. GitHub stellt die Seiten jetzt um, das dauert meist ein bis zwei Minuten.": "อัปโหลดแล้ว GitHub กำลังเปลี่ยนหน้าเว็บ ปกติใช้เวลาหนึ่งถึงสองนาที",
+  "Im Internet, neuester Stand": "ออนไลน์ เวอร์ชันล่าสุด",
+  "Im Internet, noch der vorige Stand": "ออนไลน์ ยังเป็นเวอร์ชันก่อนหน้า",
+  "Impressum": "ข้อมูลทางกฎหมาย",
+  "Jetzt veröffentlichen": "เผยแพร่เดี๋ยวนี้",
+  "Noch kein Schlüssel eingetragen.": "ยังไม่ได้ใส่คีย์",
+  "Noch nicht im Internet": "ยังไม่อยู่บนอินเทอร์เน็ต",
+  "PLZ und Ort": "รหัสไปรษณีย์และเมือง",
+  "Schlüssel entfernen": "ลบคีย์",
+  "Seiten jetzt veröffentlichen? Danach kann sie jeder im Internet lesen, auch deine Angaben.": "เผยแพร่หน้าเว็บตอนนี้ไหม หลังจากนั้นทุกคนบนอินเทอร์เน็ตจะอ่านได้ รวมถึงข้อมูลของคุณด้วย",
+  "Sie stehen später auf den Seiten Impressum und Datenschutz. Alles ist freiwillig, leere Felder erscheinen dort nicht.": "ข้อมูลเหล่านี้จะแสดงในหน้าข้อมูลทางกฎหมายและหน้าความเป็นส่วนตัว ทุกช่องไม่บังคับ ช่องว่างจะไม่แสดง",
+  "So sehen die Seiten aus. Noch ist nichts veröffentlicht.": "หน้าเว็บจะมีลักษณะแบบนี้ ยังไม่มีอะไรถูกเผยแพร่",
+  "Straße und Hausnummer": "ถนนและเลขที่บ้าน",
+  "Unten auf „Generate token“ tippen, den Schlüssel kopieren und hier einfügen.": "แตะ “Generate token” ที่ด้านล่าง คัดลอกคีย์แล้ววางที่นี่",
+  "Vor- und Nachname": "ชื่อและนามสกุล",
+  "Vorschau": "ดูตัวอย่าง",
+  "Wird hochgeladen …": "กำลังอัปโหลด …",
+  "Zuletzt veröffentlicht:": "เผยแพร่ล่าสุด:",
+  "Zum Veröffentlichen fehlt noch der GitHub-Schlüssel.": "ยังขาดคีย์ GitHub จึงยังเผยแพร่ไม่ได้",
+  "Zusatz fürs Impressum": "ข้อความเพิ่มเติมสำหรับข้อมูลทางกฎหมาย",
+  "Öffentliche Seiten": "หน้าเว็บสาธารณะ",
+  "Öffnen ↗": "เปิด ↗",
+  "👤 Deine Angaben": "👤 ข้อมูลของคุณ",
+  "📖 Veröffentlichen": "📖 เผยแพร่",
+  "🔑 GitHub-Schlüssel": "🔑 คีย์ GitHub",
+  "Das ist keine gültige E-Mail-Adresse.": "ที่อยู่อีเมลไม่ถูกต้อง",
+  "Das ist keine gültige Telefonnummer.": "หมายเลขโทรศัพท์ไม่ถูกต้อง",
+  "GitHub ist gerade nicht erreichbar. Versuche es in ein paar Minuten noch einmal.": "ตอนนี้ติดต่อ GitHub ไม่ได้ ลองอีกครั้งในอีกไม่กี่นาที",
+  "GitHub nimmt den Schlüssel nicht an. Er ist falsch oder abgelaufen.": "GitHub ไม่รับคีย์นี้ คีย์ผิดหรือหมดอายุแล้ว",
+  "GitHub findet das Projekt mit diesem Schlüssel nicht. Wähle beim Erstellen „Only select repositories“ und dort dein Projekt aus.": "GitHub ไม่พบโปรเจกต์ด้วยคีย์นี้ ตอนสร้างคีย์ให้เลือก “Only select repositories” แล้วเลือกโปรเจกต์ของคุณ",
+  "Der Schlüssel darf nicht hochladen. Er braucht bei „Contents“ das Recht „Read and write“.": "คีย์นี้ไม่มีสิทธิ์อัปโหลด ต้องมีสิทธิ์ “Read and write” ที่ “Contents”",
+  "Es ist kein GitHub-Projekt eingestellt.": "ยังไม่ได้ตั้งค่าโปรเจกต์ GitHub",
+  "Das ist kein GitHub-Schlüssel. Er beginnt mit „github_pat_“.": "นี่ไม่ใช่คีย์ GitHub คีย์จะขึ้นต้นด้วย “github_pat_”",
+  "Trage zuerst den GitHub-Schlüssel ein.": "ใส่คีย์ GitHub ก่อน",
+  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "GitHub แจ้งข้อผิดพลาด ({0}) ลองอีกครั้งในอีกไม่กี่นาที"
  },
  "help": {
   "overview": [
@@ -4374,6 +4425,14 @@
   "konto": [
    "การออกจากระบบและรูปของบุคคล",
    "• **ออกจากระบบ** – ปุ่มสีแดงอยู่ใน **เพิ่มเติม** ที่นี่คุณกำหนดได้ว่าจะให้เห็นบนอุปกรณ์ใด\n• **รูปของบุคคล** – สีเสมอ ขาวดำเสมอ หรือขาวดำเฉพาะตอนที่มีคนอยู่นอกบ้าน"
+  ],
+  "seiten": [
+   "หน้าเว็บสาธารณะ",
+   "แอปใน App Store ต้องมีหน้าเว็บสามหน้าบนอินเทอร์เน็ต: **ความเป็นส่วนตัว**, **ช่วยเหลือ** และ **ข้อมูลทางกฎหมาย** ที่นี่คุณกรอกข้อมูลของคุณเพียงครั้งเดียว ข้อความที่เหลือ Home Control จะเขียนเป็นภาษาเยอรมันและอังกฤษ\n\n• **ดูตัวอย่าง** – แสดงหน้าเว็บโดยไม่เผยแพร่อะไร\n• **เผยแพร่เดี๋ยวนี้** – อัปโหลดไปยัง GitHub หลังจากนั้นทุกคนอ่านได้\n\nมีอะไรเปลี่ยนไหม กรอกแล้วเผยแพร่อีกครั้ง เวอร์ชันเก่าจะถูกแทนที่ทั้งหมด\n\nคุณต้องระบุที่อยู่หรือไม่ ขึ้นอยู่กับว่าคุณให้บริการแอปแบบส่วนตัวหรือเชิงธุรกิจ หากไม่แน่ใจ ให้ถามคนที่รู้กฎหมาย"
+  ],
+  "seiten_key": [
+   "คีย์ GitHub",
+   "ด้วยคีย์นี้ Home Control เขียนได้ในโปรเจกต์ GitHub เพียงโปรเจกต์เดียวเท่านั้น คีย์จะอยู่บนเซิร์ฟเวอร์ของคุณและจะไม่แสดงที่นี่อีก\n\n1. แตะ **เปิด GitHub** แล้วเข้าสู่ระบบ\n2. ที่ “Repository access” เลือก **Only select repositories** แล้วเลือกโปรเจกต์ของคุณ\n3. แตะ **Generate token** ที่ด้านล่าง คัดลอกคีย์แล้ววางที่นี่\n\nคีย์ใช้ได้นานสุดหนึ่งปี สองสัปดาห์ก่อนหมดอายุ บรรทัดตรงนี้จะเป็นสีส้ม"
   ]
  }
 }

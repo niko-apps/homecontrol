@@ -4168,7 +4168,58 @@
   "App & Anrufe": "앱 및 통화",
   "Abmelden und Personenbilder": "로그아웃과 사람 사진",
   "Speicher": "저장 공간",
-  "z. B. http://100.64.0.10:8000": "예: http://100.64.0.10:8000"
+  "z. B. http://100.64.0.10:8000": "예: http://100.64.0.10:8000",
+  "Auf Deutsch": "독일어로",
+  "Auf Englisch": "영어로",
+  "Bei „Repository access“ den Punkt „Only select repositories“ wählen und dieses Projekt anklicken:": "“Repository access”에서 “Only select repositories”를 선택하고 이 프로젝트를 클릭하세요:",
+  "Damit darf Home Control die Seiten für dich hochladen. Du brauchst ihn nur einmal im Jahr.": "이렇게 하면 Home Control이 대신 페이지를 올릴 수 있어요. 일 년에 한 번만 필요해요.",
+  "Datenschutz": "개인정보 보호",
+  "Deine Änderungen sind noch nicht veröffentlicht.": "변경 내용이 아직 게시되지 않았어요.",
+  "Der Schlüssel gilt bis:": "키 유효 기간:",
+  "Der Schlüssel ist gespeichert.": "키가 저장되었어요.",
+  "Der Schlüssel läuft bald ab:": "키가 곧 만료돼요:",
+  "Deutschland": "독일",
+  "Fast alles ist dort schon ausgefüllt.": "거기에는 거의 모든 것이 이미 입력되어 있어요.",
+  "GitHub braucht noch etwas. Schau in ein paar Minuten noch einmal nach.": "GitHub에 시간이 조금 더 필요해요. 몇 분 뒤에 다시 확인하세요.",
+  "GitHub prüft den Schlüssel …": "GitHub에서 키를 확인하는 중 …",
+  "GitHub öffnen ↗": "GitHub 열기 ↗",
+  "GitHub-Schlüssel hier entfernen? Die Seiten bleiben im Internet.": "여기에서 GitHub 키를 삭제할까요? 페이지는 인터넷에 남아 있어요.",
+  "Hilfe": "도움말",
+  "Hochgeladen. GitHub stellt die Seiten jetzt um, das dauert meist ein bis zwei Minuten.": "업로드했어요. 이제 GitHub가 페이지를 바꾸는 중이며, 보통 1~2분 걸려요.",
+  "Im Internet, neuester Stand": "인터넷에 게시됨, 최신 버전",
+  "Im Internet, noch der vorige Stand": "인터넷에 게시됨, 아직 이전 버전",
+  "Impressum": "법적 고지",
+  "Jetzt veröffentlichen": "지금 게시",
+  "Noch kein Schlüssel eingetragen.": "아직 입력한 키가 없어요.",
+  "Noch nicht im Internet": "아직 인터넷에 없음",
+  "PLZ und Ort": "우편번호와 도시",
+  "Schlüssel entfernen": "키 삭제",
+  "Seiten jetzt veröffentlichen? Danach kann sie jeder im Internet lesen, auch deine Angaben.": "페이지를 지금 게시할까요? 게시하면 내 정보를 포함해 인터넷의 누구나 읽을 수 있어요.",
+  "Sie stehen später auf den Seiten Impressum und Datenschutz. Alles ist freiwillig, leere Felder erscheinen dort nicht.": "입력한 내용은 나중에 법적 고지와 개인정보 보호 페이지에 표시돼요. 모두 선택 사항이며, 빈 칸은 표시되지 않아요.",
+  "So sehen die Seiten aus. Noch ist nichts veröffentlicht.": "페이지는 이렇게 보여요. 아직 아무것도 게시되지 않았어요.",
+  "Straße und Hausnummer": "도로명과 번지",
+  "Unten auf „Generate token“ tippen, den Schlüssel kopieren und hier einfügen.": "맨 아래의 “Generate token”을 누르고, 키를 복사해 여기에 붙여넣으세요.",
+  "Vor- und Nachname": "이름과 성",
+  "Vorschau": "미리보기",
+  "Wird hochgeladen …": "업로드 중 …",
+  "Zuletzt veröffentlicht:": "마지막 게시:",
+  "Zum Veröffentlichen fehlt noch der GitHub-Schlüssel.": "게시하려면 GitHub 키가 아직 필요해요.",
+  "Zusatz fürs Impressum": "법적 고지 추가 내용",
+  "Öffentliche Seiten": "공개 페이지",
+  "Öffnen ↗": "열기 ↗",
+  "👤 Deine Angaben": "👤 내 정보",
+  "📖 Veröffentlichen": "📖 게시",
+  "🔑 GitHub-Schlüssel": "🔑 GitHub 키",
+  "Das ist keine gültige E-Mail-Adresse.": "올바른 이메일 주소가 아니에요.",
+  "Das ist keine gültige Telefonnummer.": "올바른 전화번호가 아니에요.",
+  "GitHub ist gerade nicht erreichbar. Versuche es in ein paar Minuten noch einmal.": "지금은 GitHub에 연결할 수 없어요. 몇 분 뒤에 다시 시도하세요.",
+  "GitHub nimmt den Schlüssel nicht an. Er ist falsch oder abgelaufen.": "GitHub에서 키를 받아들이지 않아요. 키가 틀렸거나 만료되었어요.",
+  "GitHub findet das Projekt mit diesem Schlüssel nicht. Wähle beim Erstellen „Only select repositories“ und dort dein Projekt aus.": "이 키로는 GitHub에서 프로젝트를 찾을 수 없어요. 키를 만들 때 “Only select repositories”를 선택하고 거기에서 내 프로젝트를 고르세요.",
+  "Der Schlüssel darf nicht hochladen. Er braucht bei „Contents“ das Recht „Read and write“.": "이 키는 업로드 권한이 없어요. “Contents”에 “Read and write” 권한이 필요해요.",
+  "Es ist kein GitHub-Projekt eingestellt.": "설정된 GitHub 프로젝트가 없어요.",
+  "Das ist kein GitHub-Schlüssel. Er beginnt mit „github_pat_“.": "GitHub 키가 아니에요. 키는 “github_pat_”로 시작해요.",
+  "Trage zuerst den GitHub-Schlüssel ein.": "먼저 GitHub 키를 입력하세요.",
+  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "GitHub에서 오류를 알려왔어요({0}). 몇 분 뒤에 다시 시도하세요."
  },
  "help": {
   "overview": [
@@ -4374,6 +4425,14 @@
   "konto": [
    "로그아웃과 사람 사진",
    "• **로그아웃** – 빨간 버튼은 **더보기** 안에 있습니다. 어떤 기기에 보일지 여기에서 정합니다.\n• **사람 사진** – 항상 컬러, 항상 흑백, 또는 누군가 외출 중일 때만 흑백."
+  ],
+  "seiten": [
+   "공개 페이지",
+   "App Store의 앱에는 인터넷에 세 개의 페이지가 필요해요: **개인정보 보호**, **도움말**, **법적 고지**. 여기에 내 정보를 한 번만 입력하세요. 나머지 글은 Home Control이 독일어와 영어로 작성해요.\n\n• **미리보기** – 아무것도 게시하지 않고 페이지를 보여줘요.\n• **지금 게시** – GitHub에 업로드해요. 그 뒤에는 누구나 읽을 수 있어요.\n\n바뀐 것이 있나요? 입력하고 다시 게시하세요. 이전 버전은 완전히 교체돼요.\n\n주소를 적어야 하는지는 앱을 개인으로 제공하는지, 사업으로 제공하는지에 따라 달라요. 잘 모르겠으면 법을 잘 아는 사람에게 물어보세요."
+  ],
+  "seiten_key": [
+   "GitHub 키",
+   "이 키로 Home Control은 딱 하나의 GitHub 프로젝트에만 쓸 수 있고, 그 밖에는 아무것도 할 수 없어요. 키는 내 서버에 남으며 여기에 다시는 표시되지 않아요.\n\n1. **GitHub 열기**를 누르고 로그인하세요.\n2. “Repository access”에서 **Only select repositories**를 선택한 다음 내 프로젝트를 고르세요.\n3. 맨 아래의 **Generate token**을 누르고, 키를 복사해 여기에 붙여넣으세요.\n\n키는 최대 1년 동안 유효해요. 만료 2주 전부터 여기의 줄이 주황색으로 바뀌어요."
   ]
  }
 }

@@ -4168,7 +4168,58 @@
   "App & Anrufe": "ऐप और कॉल",
   "Abmelden und Personenbilder": "लॉग आउट और लोगों की तस्वीरें",
   "Speicher": "स्टोरेज",
-  "z. B. http://100.64.0.10:8000": "जैसे http://100.64.0.10:8000"
+  "z. B. http://100.64.0.10:8000": "जैसे http://100.64.0.10:8000",
+  "Auf Deutsch": "जर्मन में",
+  "Auf Englisch": "अंग्रेज़ी में",
+  "Bei „Repository access“ den Punkt „Only select repositories“ wählen und dieses Projekt anklicken:": "“Repository access” में “Only select repositories” चुनें और इस प्रोजेक्ट पर क्लिक करें:",
+  "Damit darf Home Control die Seiten für dich hochladen. Du brauchst ihn nur einmal im Jahr.": "इससे Home Control आपके लिए पेज अपलोड कर सकता है। यह आपको साल में सिर्फ़ एक बार चाहिए।",
+  "Datenschutz": "गोपनीयता",
+  "Deine Änderungen sind noch nicht veröffentlicht.": "आपके बदलाव अभी प्रकाशित नहीं हुए हैं।",
+  "Der Schlüssel gilt bis:": "कुंजी इस तारीख तक मान्य है:",
+  "Der Schlüssel ist gespeichert.": "कुंजी सेव हो गई है।",
+  "Der Schlüssel läuft bald ab:": "कुंजी की अवधि जल्द खत्म होगी:",
+  "Deutschland": "जर्मनी",
+  "Fast alles ist dort schon ausgefüllt.": "वहाँ लगभग सब कुछ पहले से भरा हुआ है।",
+  "GitHub braucht noch etwas. Schau in ein paar Minuten noch einmal nach.": "GitHub को थोड़ा और समय चाहिए। कुछ मिनट बाद फिर देखें।",
+  "GitHub prüft den Schlüssel …": "GitHub कुंजी जाँच रहा है …",
+  "GitHub öffnen ↗": "GitHub खोलें ↗",
+  "GitHub-Schlüssel hier entfernen? Die Seiten bleiben im Internet.": "GitHub कुंजी यहाँ से हटाएँ? पेज इंटरनेट पर बने रहेंगे।",
+  "Hilfe": "सहायता",
+  "Hochgeladen. GitHub stellt die Seiten jetzt um, das dauert meist ein bis zwei Minuten.": "अपलोड हो गया। GitHub अब पेज बदल रहा है, इसमें आम तौर पर एक-दो मिनट लगते हैं।",
+  "Im Internet, neuester Stand": "इंटरनेट पर, नया संस्करण",
+  "Im Internet, noch der vorige Stand": "इंटरनेट पर, अभी पिछला संस्करण",
+  "Impressum": "कानूनी सूचना",
+  "Jetzt veröffentlichen": "अभी प्रकाशित करें",
+  "Noch kein Schlüssel eingetragen.": "अभी कोई कुंजी दर्ज नहीं है।",
+  "Noch nicht im Internet": "अभी इंटरनेट पर नहीं है",
+  "PLZ und Ort": "पिन कोड और शहर",
+  "Schlüssel entfernen": "कुंजी हटाएँ",
+  "Seiten jetzt veröffentlichen? Danach kann sie jeder im Internet lesen, auch deine Angaben.": "पेज अभी प्रकाशित करें? इसके बाद इंटरनेट पर कोई भी इन्हें पढ़ सकता है, आपकी जानकारी भी।",
+  "Sie stehen später auf den Seiten Impressum und Datenschutz. Alles ist freiwillig, leere Felder erscheinen dort nicht.": "यह जानकारी बाद में कानूनी सूचना और गोपनीयता पेज पर दिखेगी। सब कुछ वैकल्पिक है, खाली फ़ील्ड वहाँ नहीं दिखते।",
+  "So sehen die Seiten aus. Noch ist nichts veröffentlicht.": "पेज ऐसे दिखते हैं। अभी कुछ भी प्रकाशित नहीं हुआ है।",
+  "Straße und Hausnummer": "गली और मकान नंबर",
+  "Unten auf „Generate token“ tippen, den Schlüssel kopieren und hier einfügen.": "नीचे “Generate token” पर टैप करें, कुंजी कॉपी करें और यहाँ चिपकाएँ।",
+  "Vor- und Nachname": "पहला और आखिरी नाम",
+  "Vorschau": "प्रीव्यू",
+  "Wird hochgeladen …": "अपलोड हो रहा है …",
+  "Zuletzt veröffentlicht:": "आखिरी बार प्रकाशित:",
+  "Zum Veröffentlichen fehlt noch der GitHub-Schlüssel.": "प्रकाशित करने के लिए GitHub कुंजी अभी बाकी है।",
+  "Zusatz fürs Impressum": "कानूनी सूचना के लिए अतिरिक्त जानकारी",
+  "Öffentliche Seiten": "सार्वजनिक पेज",
+  "Öffnen ↗": "खोलें ↗",
+  "👤 Deine Angaben": "👤 आपकी जानकारी",
+  "📖 Veröffentlichen": "📖 प्रकाशित करें",
+  "🔑 GitHub-Schlüssel": "🔑 GitHub कुंजी",
+  "Das ist keine gültige E-Mail-Adresse.": "यह मान्य ईमेल पता नहीं है।",
+  "Das ist keine gültige Telefonnummer.": "यह मान्य फ़ोन नंबर नहीं है।",
+  "GitHub ist gerade nicht erreichbar. Versuche es in ein paar Minuten noch einmal.": "GitHub से अभी संपर्क नहीं हो पा रहा। कुछ मिनट बाद फिर कोशिश करें।",
+  "GitHub nimmt den Schlüssel nicht an. Er ist falsch oder abgelaufen.": "GitHub कुंजी स्वीकार नहीं कर रहा। यह गलत है या इसकी अवधि खत्म हो गई है।",
+  "GitHub findet das Projekt mit diesem Schlüssel nicht. Wähle beim Erstellen „Only select repositories“ und dort dein Projekt aus.": "इस कुंजी से GitHub को प्रोजेक्ट नहीं मिल रहा। कुंजी बनाते समय “Only select repositories” चुनें और उसमें अपना प्रोजेक्ट चुनें।",
+  "Der Schlüssel darf nicht hochladen. Er braucht bei „Contents“ das Recht „Read and write“.": "कुंजी को अपलोड करने की अनुमति नहीं है। इसे “Contents” में “Read and write” अधिकार चाहिए।",
+  "Es ist kein GitHub-Projekt eingestellt.": "कोई GitHub प्रोजेक्ट सेट नहीं है।",
+  "Das ist kein GitHub-Schlüssel. Er beginnt mit „github_pat_“.": "यह GitHub कुंजी नहीं है। यह “github_pat_” से शुरू होती है।",
+  "Trage zuerst den GitHub-Schlüssel ein.": "पहले GitHub कुंजी दर्ज करें।",
+  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "GitHub ने एक त्रुटि बताई है ({0})। कुछ मिनट बाद फिर कोशिश करें।"
  },
  "help": {
   "overview": [
@@ -4374,6 +4425,14 @@
   "konto": [
    "लॉग आउट और लोगों की तस्वीरें",
    "• **लॉग आउट करें** – लाल बटन **और** में है। यहाँ आप तय करते हैं कि वह किन डिवाइस पर दिखे।\n• **लोगों की तस्वीरें** – हमेशा रंगीन, हमेशा श्वेत-श्याम, या केवल तब श्वेत-श्याम जब कोई बाहर हो।"
+  ],
+  "seiten": [
+   "सार्वजनिक पेज",
+   "App Store की ऐप को इंटरनेट पर तीन पेज चाहिए: **गोपनीयता**, **सहायता** और **कानूनी सूचना**। यहाँ आप अपनी जानकारी एक बार दर्ज करते हैं। बाकी पाठ Home Control जर्मन और अंग्रेज़ी में लिखता है।\n\n• **प्रीव्यू** – कुछ प्रकाशित किए बिना पेज दिखाता है।\n• **अभी प्रकाशित करें** – उन्हें GitHub पर अपलोड करता है। इसके बाद कोई भी उन्हें पढ़ सकता है।\n\nकुछ बदल गया है? उसे दर्ज करें और फिर से प्रकाशित करें। पुराना संस्करण पूरी तरह बदल दिया जाता है।\n\nपता देना ज़रूरी है या नहीं, यह इस पर निर्भर है कि आप ऐप निजी तौर पर देते हैं या व्यापार के रूप में। शक हो तो कानून जानने वाले किसी व्यक्ति से पूछें।"
+  ],
+  "seiten_key": [
+   "GitHub कुंजी",
+   "इस कुंजी से Home Control सिर्फ़ एक GitHub प्रोजेक्ट में लिख सकता है, और कुछ नहीं। यह आपके सर्वर पर रहती है और यहाँ दोबारा कभी नहीं दिखाई जाती।\n\n1. **GitHub खोलें** पर टैप करें और साइन इन करें।\n2. “Repository access” में **Only select repositories** चुनें और फिर अपना प्रोजेक्ट।\n3. नीचे **Generate token** पर टैप करें, कुंजी कॉपी करें और यहाँ चिपकाएँ।\n\nकुंजी ज़्यादा से ज़्यादा एक साल तक मान्य रहती है। अवधि खत्म होने से दो हफ़्ते पहले यहाँ की पंक्ति नारंगी हो जाती है।"
   ]
  }
 }

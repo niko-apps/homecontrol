@@ -4168,7 +4168,58 @@
   "App & Anrufe": "应用与通话",
   "Abmelden und Personenbilder": "登出和人员图片",
   "Speicher": "存储空间",
-  "z. B. http://100.64.0.10:8000": "例如 http://100.64.0.10:8000"
+  "z. B. http://100.64.0.10:8000": "例如 http://100.64.0.10:8000",
+  "Auf Deutsch": "德语版",
+  "Auf Englisch": "英语版",
+  "Bei „Repository access“ den Punkt „Only select repositories“ wählen und dieses Projekt anklicken:": "在“Repository access”中选择“Only select repositories”，然后点击这个项目：",
+  "Damit darf Home Control die Seiten für dich hochladen. Du brauchst ihn nur einmal im Jahr.": "这样 Home Control 就可以替你上传页面。你每年只需要用一次。",
+  "Datenschutz": "隐私",
+  "Deine Änderungen sind noch nicht veröffentlicht.": "你的更改尚未发布。",
+  "Der Schlüssel gilt bis:": "密钥有效期至：",
+  "Der Schlüssel ist gespeichert.": "密钥已保存。",
+  "Der Schlüssel läuft bald ab:": "密钥即将过期：",
+  "Deutschland": "德国",
+  "Fast alles ist dort schon ausgefüllt.": "那里几乎所有内容都已填好。",
+  "GitHub braucht noch etwas. Schau in ein paar Minuten noch einmal nach.": "GitHub 还需要一点时间。几分钟后再看看。",
+  "GitHub prüft den Schlüssel …": "GitHub 正在验证密钥 …",
+  "GitHub öffnen ↗": "打开 GitHub ↗",
+  "GitHub-Schlüssel hier entfernen? Die Seiten bleiben im Internet.": "要在这里移除 GitHub 密钥吗？页面仍会保留在互联网上。",
+  "Hilfe": "帮助",
+  "Hochgeladen. GitHub stellt die Seiten jetzt um, das dauert meist ein bis zwei Minuten.": "已上传。GitHub 正在切换页面，通常需要一两分钟。",
+  "Im Internet, neuester Stand": "已上线，最新版本",
+  "Im Internet, noch der vorige Stand": "已上线，仍是上一版本",
+  "Impressum": "法律声明",
+  "Jetzt veröffentlichen": "立即发布",
+  "Noch kein Schlüssel eingetragen.": "尚未填写密钥。",
+  "Noch nicht im Internet": "尚未上线",
+  "PLZ und Ort": "邮编和城市",
+  "Schlüssel entfernen": "移除密钥",
+  "Seiten jetzt veröffentlichen? Danach kann sie jeder im Internet lesen, auch deine Angaben.": "现在发布页面吗？发布后，互联网上任何人都能阅读，包括你的信息。",
+  "Sie stehen später auf den Seiten Impressum und Datenschutz. Alles ist freiwillig, leere Felder erscheinen dort nicht.": "这些信息之后会显示在法律声明和隐私页面上。全部为选填，空白项不会显示。",
+  "So sehen die Seiten aus. Noch ist nichts veröffentlicht.": "页面看起来是这样的。目前还没有发布任何内容。",
+  "Straße und Hausnummer": "街道和门牌号",
+  "Unten auf „Generate token“ tippen, den Schlüssel kopieren und hier einfügen.": "点按底部的“Generate token”，复制密钥并粘贴到这里。",
+  "Vor- und Nachname": "名和姓",
+  "Vorschau": "预览",
+  "Wird hochgeladen …": "正在上传 …",
+  "Zuletzt veröffentlicht:": "上次发布：",
+  "Zum Veröffentlichen fehlt noch der GitHub-Schlüssel.": "发布前还缺少 GitHub 密钥。",
+  "Zusatz fürs Impressum": "法律声明的补充内容",
+  "Öffentliche Seiten": "公开页面",
+  "Öffnen ↗": "打开 ↗",
+  "👤 Deine Angaben": "👤 你的信息",
+  "📖 Veröffentlichen": "📖 发布",
+  "🔑 GitHub-Schlüssel": "🔑 GitHub 密钥",
+  "Das ist keine gültige E-Mail-Adresse.": "这不是有效的电子邮件地址。",
+  "Das ist keine gültige Telefonnummer.": "这不是有效的电话号码。",
+  "GitHub ist gerade nicht erreichbar. Versuche es in ein paar Minuten noch einmal.": "目前无法连接 GitHub。请几分钟后再试。",
+  "GitHub nimmt den Schlüssel nicht an. Er ist falsch oder abgelaufen.": "GitHub 不接受这个密钥。密钥错误或已过期。",
+  "GitHub findet das Projekt mit diesem Schlüssel nicht. Wähle beim Erstellen „Only select repositories“ und dort dein Projekt aus.": "GitHub 用这个密钥找不到项目。创建密钥时请选择“Only select repositories”，并在其中选中你的项目。",
+  "Der Schlüssel darf nicht hochladen. Er braucht bei „Contents“ das Recht „Read and write“.": "这个密钥无权上传。它需要“Contents”的“Read and write”权限。",
+  "Es ist kein GitHub-Projekt eingestellt.": "尚未设置 GitHub 项目。",
+  "Das ist kein GitHub-Schlüssel. Er beginnt mit „github_pat_“.": "这不是 GitHub 密钥。密钥以“github_pat_”开头。",
+  "Trage zuerst den GitHub-Schlüssel ein.": "请先填写 GitHub 密钥。",
+  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "GitHub 报告了一个错误（{0}）。请几分钟后再试。"
  },
  "help": {
   "overview": [
@@ -4374,6 +4425,14 @@
   "konto": [
    "登出和人员图片",
    "• **登出** – 红色按钮在 **更多** 里。在这里决定它显示在哪些设备上。\n• **人员图片** – 始终彩色、始终黑白，或仅在有人外出时黑白。"
+  ],
+  "seiten": [
+   "公开页面",
+   "App Store 中的应用需要在互联网上有三个页面：**隐私**、**帮助**和**法律声明**。你在这里填写一次自己的信息。其余文字由 Home Control 用德语和英语撰写。\n\n• **预览** – 显示页面，但不发布任何内容。\n• **立即发布** – 将页面上传到 GitHub。之后任何人都能阅读。\n\n内容有变化？填写后再发布一次。旧版本会被完全替换。\n\n是否必须提供地址，取决于你是以个人身份还是以商业身份提供应用。如有疑问，请咨询懂法律的人。"
+  ],
+  "seiten_key": [
+   "GitHub 密钥",
+   "有了这个密钥，Home Control 只能写入一个 GitHub 项目，别无其他。密钥保存在你的服务器上，这里永远不会再显示它。\n\n1. 点按**打开 GitHub** 并登录。\n2. 在“Repository access”中选择 **Only select repositories**，然后选中你的项目。\n3. 点按底部的 **Generate token**，复制密钥并粘贴到这里。\n\n密钥最长有效一年。到期前两周，这里的这一行会变成橙色。"
   ]
  }
 }

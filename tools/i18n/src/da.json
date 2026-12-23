@@ -4168,7 +4168,58 @@
   "App & Anrufe": "App og opkald",
   "Abmelden und Personenbilder": "Log ud og billeder af personer",
   "Speicher": "Lagerplads",
-  "z. B. http://100.64.0.10:8000": "f.eks. http://100.64.0.10:8000"
+  "z. B. http://100.64.0.10:8000": "f.eks. http://100.64.0.10:8000",
+  "Auf Deutsch": "På tysk",
+  "Auf Englisch": "På engelsk",
+  "Bei „Repository access“ den Punkt „Only select repositories“ wählen und dieses Projekt anklicken:": "Under „Repository access“ skal du vælge „Only select repositories“ og klikke på dette projekt:",
+  "Damit darf Home Control die Seiten für dich hochladen. Du brauchst ihn nur einmal im Jahr.": "Så må Home Control uploade siderne for dig. Du skal kun bruge den én gang om året.",
+  "Datenschutz": "Privatliv",
+  "Deine Änderungen sind noch nicht veröffentlicht.": "Dine ændringer er ikke udgivet endnu.",
+  "Der Schlüssel gilt bis:": "Nøglen gælder indtil:",
+  "Der Schlüssel ist gespeichert.": "Nøglen er gemt.",
+  "Der Schlüssel läuft bald ab:": "Nøglen udløber snart:",
+  "Deutschland": "Tyskland",
+  "Fast alles ist dort schon ausgefüllt.": "Næsten alt er allerede udfyldt der.",
+  "GitHub braucht noch etwas. Schau in ein paar Minuten noch einmal nach.": "GitHub skal bruge lidt mere tid. Kig igen om et par minutter.",
+  "GitHub prüft den Schlüssel …": "GitHub tjekker nøglen …",
+  "GitHub öffnen ↗": "Åbn GitHub ↗",
+  "GitHub-Schlüssel hier entfernen? Die Seiten bleiben im Internet.": "Vil du fjerne GitHub-nøglen her? Siderne bliver på internettet.",
+  "Hilfe": "Hjælp",
+  "Hochgeladen. GitHub stellt die Seiten jetzt um, das dauert meist ein bis zwei Minuten.": "Uploadet. GitHub skifter nu siderne ud, det tager som regel et til to minutter.",
+  "Im Internet, neuester Stand": "Online, nyeste version",
+  "Im Internet, noch der vorige Stand": "Online, stadig den forrige version",
+  "Impressum": "Kolofon",
+  "Jetzt veröffentlichen": "Udgiv nu",
+  "Noch kein Schlüssel eingetragen.": "Der er ikke indtastet nogen nøgle endnu.",
+  "Noch nicht im Internet": "Ikke online endnu",
+  "PLZ und Ort": "Postnummer og by",
+  "Schlüssel entfernen": "Fjern nøgle",
+  "Seiten jetzt veröffentlichen? Danach kann sie jeder im Internet lesen, auch deine Angaben.": "Vil du udgive siderne nu? Derefter kan alle på internettet læse dem, også dine oplysninger.",
+  "Sie stehen später auf den Seiten Impressum und Datenschutz. Alles ist freiwillig, leere Felder erscheinen dort nicht.": "De kommer senere til at stå på siderne Kolofon og Privatliv. Alt er frivilligt, tomme felter vises ikke der.",
+  "So sehen die Seiten aus. Noch ist nichts veröffentlicht.": "Sådan ser siderne ud. Intet er udgivet endnu.",
+  "Straße und Hausnummer": "Gade og husnummer",
+  "Unten auf „Generate token“ tippen, den Schlüssel kopieren und hier einfügen.": "Tryk på „Generate token“ nederst, kopiér nøglen, og indsæt den her.",
+  "Vor- und Nachname": "For- og efternavn",
+  "Vorschau": "Forhåndsvisning",
+  "Wird hochgeladen …": "Uploader …",
+  "Zuletzt veröffentlicht:": "Sidst udgivet:",
+  "Zum Veröffentlichen fehlt noch der GitHub-Schlüssel.": "GitHub-nøglen mangler stadig, før du kan udgive.",
+  "Zusatz fürs Impressum": "Tilføjelse til kolofonen",
+  "Öffentliche Seiten": "Offentlige sider",
+  "Öffnen ↗": "Åbn ↗",
+  "👤 Deine Angaben": "👤 Dine oplysninger",
+  "📖 Veröffentlichen": "📖 Udgiv",
+  "🔑 GitHub-Schlüssel": "🔑 GitHub-nøgle",
+  "Das ist keine gültige E-Mail-Adresse.": "Det er ikke en gyldig e-mailadresse.",
+  "Das ist keine gültige Telefonnummer.": "Det er ikke et gyldigt telefonnummer.",
+  "GitHub ist gerade nicht erreichbar. Versuche es in ein paar Minuten noch einmal.": "GitHub kan ikke nås lige nu. Prøv igen om et par minutter.",
+  "GitHub nimmt den Schlüssel nicht an. Er ist falsch oder abgelaufen.": "GitHub accepterer ikke nøglen. Den er forkert eller udløbet.",
+  "GitHub findet das Projekt mit diesem Schlüssel nicht. Wähle beim Erstellen „Only select repositories“ und dort dein Projekt aus.": "GitHub kan ikke finde projektet med denne nøgle. Vælg „Only select repositories“ og dit projekt, når du opretter den.",
+  "Der Schlüssel darf nicht hochladen. Er braucht bei „Contents“ das Recht „Read and write“.": "Nøglen må ikke uploade. Den skal have rettigheden „Read and write“ under „Contents“.",
+  "Es ist kein GitHub-Projekt eingestellt.": "Der er ikke valgt noget GitHub-projekt.",
+  "Das ist kein GitHub-Schlüssel. Er beginnt mit „github_pat_“.": "Det er ikke en GitHub-nøgle. Den begynder med „github_pat_“.",
+  "Trage zuerst den GitHub-Schlüssel ein.": "Indtast først GitHub-nøglen.",
+  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "GitHub melder en fejl ({0}). Prøv igen om et par minutter."
  },
  "help": {
   "overview": [
@@ -4374,6 +4425,14 @@
   "konto": [
    "Log ud og billeder af personer",
    "• **Log ud** – den røde knap står under **Mere**. Her bestemmer du, på hvilke enheder den vises.\n• **Billeder af personerne** – altid i farver, altid sort-hvid eller kun sort-hvid, når nogen er på farten."
+  ],
+  "seiten": [
+   "Offentlige sider",
+   "En app i App Store skal have tre sider på internettet: **Privatliv**, **Hjælp** og **Kolofon**. Her indtaster du dine oplysninger én gang. Resten af teksten skriver Home Control på tysk og engelsk.\n\n• **Forhåndsvisning** – viser siderne uden at udgive noget.\n• **Udgiv nu** – uploader dem til GitHub. Derefter kan alle læse dem.\n\nEr noget ændret? Skriv det ind, og udgiv igen. Den gamle version bliver erstattet helt.\n\nOm du skal oplyse en adresse, afhænger af, om du tilbyder appen privat eller erhvervsmæssigt. Er du i tvivl, så spørg en, der kender til jura."
+  ],
+  "seiten_key": [
+   "GitHub-nøgle",
+   "Med denne nøgle må Home Control skrive til præcis ét GitHub-projekt og intet andet. Den bliver på din server og vises aldrig her igen.\n\n1. Tryk på **Åbn GitHub**, og log ind.\n2. Under „Repository access“ skal du vælge **Only select repositories** og derefter dit projekt.\n3. Tryk på **Generate token** nederst, kopiér nøglen, og indsæt den her.\n\nEn nøgle gælder højst et år. To uger før den udløber, bliver linjen her orange."
   ]
  }
 }

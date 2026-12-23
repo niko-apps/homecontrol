@@ -4168,7 +4168,58 @@
   "App & Anrufe": "Апликација и позиви",
   "Abmelden und Personenbilder": "Одјава и слике особа",
   "Speicher": "Меморија",
-  "z. B. http://100.64.0.10:8000": "нпр. http://100.64.0.10:8000"
+  "z. B. http://100.64.0.10:8000": "нпр. http://100.64.0.10:8000",
+  "Auf Deutsch": "На немачком",
+  "Auf Englisch": "На енглеском",
+  "Bei „Repository access“ den Punkt „Only select repositories“ wählen und dieses Projekt anklicken:": "Под „Repository access“ изабери „Only select repositories“ и кликни на овај пројекат:",
+  "Damit darf Home Control die Seiten für dich hochladen. Du brauchst ihn nur einmal im Jahr.": "Тако Home Control може да отпреми странице за тебе. Треба ти само једном годишње.",
+  "Datenschutz": "Приватност",
+  "Deine Änderungen sind noch nicht veröffentlicht.": "Твоје измене још нису објављене.",
+  "Der Schlüssel gilt bis:": "Кључ важи до:",
+  "Der Schlüssel ist gespeichert.": "Кључ је сачуван.",
+  "Der Schlüssel läuft bald ab:": "Кључ ускоро истиче:",
+  "Deutschland": "Немачка",
+  "Fast alles ist dort schon ausgefüllt.": "Тамо је скоро све већ попуњено.",
+  "GitHub braucht noch etwas. Schau in ein paar Minuten noch einmal nach.": "GitHub-у треба још мало. Провери поново за неколико минута.",
+  "GitHub prüft den Schlüssel …": "GitHub проверава кључ …",
+  "GitHub öffnen ↗": "Отвори GitHub ↗",
+  "GitHub-Schlüssel hier entfernen? Die Seiten bleiben im Internet.": "Уклонити GitHub кључ одавде? Странице остају на интернету.",
+  "Hilfe": "Помоћ",
+  "Hochgeladen. GitHub stellt die Seiten jetzt um, das dauert meist ein bis zwei Minuten.": "Отпремљено. GitHub сада ажурира странице, то обично траје један до два минута.",
+  "Im Internet, neuester Stand": "На интернету, најновија верзија",
+  "Im Internet, noch der vorige Stand": "На интернету, још претходна верзија",
+  "Impressum": "Правне информације",
+  "Jetzt veröffentlichen": "Објави сада",
+  "Noch kein Schlüssel eingetragen.": "Још није унет кључ.",
+  "Noch nicht im Internet": "Још није на интернету",
+  "PLZ und Ort": "Поштански број и место",
+  "Schlüssel entfernen": "Уклони кључ",
+  "Seiten jetzt veröffentlichen? Danach kann sie jeder im Internet lesen, auch deine Angaben.": "Објавити странице сада? После тога свако на интернету може да их чита, и твоје податке.",
+  "Sie stehen später auf den Seiten Impressum und Datenschutz. Alles ist freiwillig, leere Felder erscheinen dort nicht.": "Они ће се касније појавити на страницама Правне информације и Приватност. Све је необавезно, празна поља се тамо не приказују.",
+  "So sehen die Seiten aus. Noch ist nichts veröffentlicht.": "Овако изгледају странице. Још ништа није објављено.",
+  "Straße und Hausnummer": "Улица и кућни број",
+  "Unten auf „Generate token“ tippen, den Schlüssel kopieren und hier einfügen.": "Доле додирни „Generate token“, копирај кључ и налепи га овде.",
+  "Vor- und Nachname": "Име и презиме",
+  "Vorschau": "Преглед",
+  "Wird hochgeladen …": "Отпремање …",
+  "Zuletzt veröffentlicht:": "Последњи пут објављено:",
+  "Zum Veröffentlichen fehlt noch der GitHub-Schlüssel.": "За објављивање још недостаје GitHub кључ.",
+  "Zusatz fürs Impressum": "Додатак за правне информације",
+  "Öffentliche Seiten": "Јавне странице",
+  "Öffnen ↗": "Отвори ↗",
+  "👤 Deine Angaben": "👤 Твоји подаци",
+  "📖 Veröffentlichen": "📖 Објављивање",
+  "🔑 GitHub-Schlüssel": "🔑 GitHub кључ",
+  "Das ist keine gültige E-Mail-Adresse.": "То није исправна имејл адреса.",
+  "Das ist keine gültige Telefonnummer.": "То није исправан број телефона.",
+  "GitHub ist gerade nicht erreichbar. Versuche es in ein paar Minuten noch einmal.": "GitHub тренутно није доступан. Покушај поново за неколико минута.",
+  "GitHub nimmt den Schlüssel nicht an. Er ist falsch oder abgelaufen.": "GitHub не прихвата кључ. Погрешан је или је истекао.",
+  "GitHub findet das Projekt mit diesem Schlüssel nicht. Wähle beim Erstellen „Only select repositories“ und dort dein Projekt aus.": "GitHub не налази пројекат са овим кључем. При прављењу кључа изабери „Only select repositories“ и тамо свој пројекат.",
+  "Der Schlüssel darf nicht hochladen. Er braucht bei „Contents“ das Recht „Read and write“.": "Кључ не сме да отпрема. За „Contents“ му треба право „Read and write“.",
+  "Es ist kein GitHub-Projekt eingestellt.": "Није подешен GitHub пројекат.",
+  "Das ist kein GitHub-Schlüssel. Er beginnt mit „github_pat_“.": "То није GitHub кључ. Он почиње са „github_pat_“.",
+  "Trage zuerst den GitHub-Schlüssel ein.": "Прво унеси GitHub кључ.",
+  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "GitHub јавља грешку ({0}). Покушај поново за неколико минута."
  },
  "help": {
   "overview": [
@@ -4374,6 +4425,14 @@
   "konto": [
    "Одјава и слике особа",
    "• **Одјава** – црвено дугме се налази под **Више**. Овде одређујеш на којим уређајима се види.\n• **Слике особа** – увек у боји, увек црно-бело или црно-бело само када је неко ван куће."
+  ],
+  "seiten": [
+   "Јавне странице",
+   "Апликацији у App Store-у требају три странице на интернету: **Приватност**, **Помоћ** и **Правне информације**. Овде једном унесеш своје податке. Остатак текста Home Control пише на немачком и енглеском.\n\n• **Преглед** – приказује странице, а ништа не објављује.\n• **Објави сада** – отпрема их на GitHub. После тога свако може да их чита.\n\nНешто се променило? Унеси то и објави поново. Стара верзија се тада потпуно замењује.\n\nДа ли мораш да наведеш адресу зависи од тога да ли апликацију нудиш приватно или пословно. Ако ниси сигуран, питај некога ко се разуме у право."
+  ],
+  "seiten_key": [
+   "GitHub кључ",
+   "Овим кључем Home Control сме да уписује у тачно један GitHub пројекат и нигде друго. Кључ остаје на твом серверу и овде се више никад не приказује.\n\n1. Додирни **Отвори GitHub** и пријави се.\n2. Под „Repository access“ изабери **Only select repositories** и тамо свој пројекат.\n3. Доле додирни **Generate token**, копирај кључ и налепи га овде.\n\nКључ важи највише годину дана. Две недеље пре истека ред овде постане наранџаст."
   ]
  }
 }

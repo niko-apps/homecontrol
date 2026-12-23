@@ -4168,7 +4168,58 @@
   "App & Anrufe": "Aplikacija i pozivi",
   "Abmelden und Personenbilder": "Odjava i slike osoba",
   "Speicher": "Pohrana",
-  "z. B. http://100.64.0.10:8000": "npr. http://100.64.0.10:8000"
+  "z. B. http://100.64.0.10:8000": "npr. http://100.64.0.10:8000",
+  "Auf Deutsch": "Na njemačkom",
+  "Auf Englisch": "Na engleskom",
+  "Bei „Repository access“ den Punkt „Only select repositories“ wählen und dieses Projekt anklicken:": "Pod „Repository access” odaberi „Only select repositories” i klikni na ovaj projekt:",
+  "Damit darf Home Control die Seiten für dich hochladen. Du brauchst ihn nur einmal im Jahr.": "Tako Home Control može prenijeti stranice umjesto tebe. Trebaš ga samo jednom godišnje.",
+  "Datenschutz": "Privatnost",
+  "Deine Änderungen sind noch nicht veröffentlicht.": "Tvoje promjene još nisu objavljene.",
+  "Der Schlüssel gilt bis:": "Ključ vrijedi do:",
+  "Der Schlüssel ist gespeichert.": "Ključ je spremljen.",
+  "Der Schlüssel läuft bald ab:": "Ključ uskoro istječe:",
+  "Deutschland": "Njemačka",
+  "Fast alles ist dort schon ausgefüllt.": "Tamo je gotovo sve već ispunjeno.",
+  "GitHub braucht noch etwas. Schau in ein paar Minuten noch einmal nach.": "GitHubu treba još malo. Pogledaj ponovno za nekoliko minuta.",
+  "GitHub prüft den Schlüssel …": "GitHub provjerava ključ …",
+  "GitHub öffnen ↗": "Otvori GitHub ↗",
+  "GitHub-Schlüssel hier entfernen? Die Seiten bleiben im Internet.": "Ukloniti GitHub ključ odavde? Stranice ostaju na internetu.",
+  "Hilfe": "Pomoć",
+  "Hochgeladen. GitHub stellt die Seiten jetzt um, das dauert meist ein bis zwei Minuten.": "Preneseno. GitHub sada ažurira stranice, to obično traje minutu ili dvije.",
+  "Im Internet, neuester Stand": "Na internetu, najnovija verzija",
+  "Im Internet, noch der vorige Stand": "Na internetu, još prethodna verzija",
+  "Impressum": "Impressum",
+  "Jetzt veröffentlichen": "Objavi sada",
+  "Noch kein Schlüssel eingetragen.": "Još nije unesen nijedan ključ.",
+  "Noch nicht im Internet": "Još nije na internetu",
+  "PLZ und Ort": "Poštanski broj i mjesto",
+  "Schlüssel entfernen": "Ukloni ključ",
+  "Seiten jetzt veröffentlichen? Danach kann sie jeder im Internet lesen, auch deine Angaben.": "Objaviti stranice sada? Nakon toga ih svatko na internetu može pročitati, i tvoje podatke.",
+  "Sie stehen später auf den Seiten Impressum und Datenschutz. Alles ist freiwillig, leere Felder erscheinen dort nicht.": "Pojavit će se na stranicama Impressum i Privatnost. Sve je dobrovoljno; prazna polja ondje se ne prikazuju.",
+  "So sehen die Seiten aus. Noch ist nichts veröffentlicht.": "Ovako izgledaju stranice. Još ništa nije objavljeno.",
+  "Straße und Hausnummer": "Ulica i kućni broj",
+  "Unten auf „Generate token“ tippen, den Schlüssel kopieren und hier einfügen.": "Na dnu dodirni „Generate token”, kopiraj ključ i zalijepi ga ovdje.",
+  "Vor- und Nachname": "Ime i prezime",
+  "Vorschau": "Pregled",
+  "Wird hochgeladen …": "Prijenos u tijeku …",
+  "Zuletzt veröffentlicht:": "Zadnja objava:",
+  "Zum Veröffentlichen fehlt noch der GitHub-Schlüssel.": "Za objavu još nedostaje GitHub ključ.",
+  "Zusatz fürs Impressum": "Dodatak za Impressum",
+  "Öffentliche Seiten": "Javne stranice",
+  "Öffnen ↗": "Otvori ↗",
+  "👤 Deine Angaben": "👤 Tvoji podaci",
+  "📖 Veröffentlichen": "📖 Objava",
+  "🔑 GitHub-Schlüssel": "🔑 GitHub ključ",
+  "Das ist keine gültige E-Mail-Adresse.": "To nije ispravna adresa e-pošte.",
+  "Das ist keine gültige Telefonnummer.": "To nije ispravan telefonski broj.",
+  "GitHub ist gerade nicht erreichbar. Versuche es in ein paar Minuten noch einmal.": "GitHub trenutačno nije dostupan. Pokušaj ponovno za nekoliko minuta.",
+  "GitHub nimmt den Schlüssel nicht an. Er ist falsch oder abgelaufen.": "GitHub ne prihvaća ključ. Pogrešan je ili je istekao.",
+  "GitHub findet das Projekt mit diesem Schlüssel nicht. Wähle beim Erstellen „Only select repositories“ und dort dein Projekt aus.": "GitHub ne pronalazi projekt s ovim ključem. Pri izradi odaberi „Only select repositories” i zatim svoj projekt.",
+  "Der Schlüssel darf nicht hochladen. Er braucht bei „Contents“ das Recht „Read and write“.": "Ključ ne smije prenositi. Treba mu pravo „Read and write” pod „Contents”.",
+  "Es ist kein GitHub-Projekt eingestellt.": "Nije postavljen nijedan GitHub projekt.",
+  "Das ist kein GitHub-Schlüssel. Er beginnt mit „github_pat_“.": "To nije GitHub ključ. Počinje s „github_pat_”.",
+  "Trage zuerst den GitHub-Schlüssel ein.": "Najprije unesi GitHub ključ.",
+  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "GitHub javlja pogrešku ({0}). Pokušaj ponovno za nekoliko minuta."
  },
  "help": {
   "overview": [
@@ -4374,6 +4425,14 @@
   "konto": [
    "Odjava i slike osoba",
    "• **Odjava** – crveni gumb nalazi se pod **Više**. Ovdje određuješ na kojim se uređajima vidi.\n• **Slike osoba** – uvijek u boji, uvijek crno-bijelo ili crno-bijelo samo kad je netko izvan kuće."
+  ],
+  "seiten": [
+   "Javne stranice",
+   "Aplikaciji u App Storeu trebaju tri stranice na internetu: **Privatnost**, **Pomoć** i **Impressum**. Ovdje svoje podatke uneseš samo jednom. Ostatak teksta Home Control piše na njemačkom i engleskom.\n\n• **Pregled** – prikazuje stranice, a ništa ne objavljuje.\n• **Objavi sada** – prenosi ih na GitHub. Nakon toga ih svatko može pročitati.\n\nNešto se promijenilo? Upiši to i objavi ponovno. Stara verzija se pritom potpuno zamjenjuje.\n\nMoraš li navesti adresu, ovisi o tome nudiš li aplikaciju privatno ili poslovno. Ako nisi siguran, pitaj nekoga tko se razumije u pravo."
+  ],
+  "seiten_key": [
+   "GitHub ključ",
+   "S ovim ključem Home Control smije pisati u točno jedan GitHub projekt i nigdje drugdje. Ostaje na tvom poslužitelju i ovdje se više nikad ne prikazuje.\n\n1. Dodirni **Otvori GitHub** i prijavi se.\n2. Pod „Repository access” odaberi **Only select repositories** i ondje svoj projekt.\n3. Na dnu dodirni **Generate token**, kopiraj ključ i zalijepi ga ovdje.\n\nKljuč vrijedi najviše godinu dana. Dva tjedna prije isteka ovaj redak postaje narančast."
   ]
  }
 }

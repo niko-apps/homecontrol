@@ -4168,7 +4168,58 @@
   "App & Anrufe": "Uygulama ve aramalar",
   "Abmelden und Personenbilder": "Çıkış ve kişi resimleri",
   "Speicher": "Depolama",
-  "z. B. http://100.64.0.10:8000": "örn. http://100.64.0.10:8000"
+  "z. B. http://100.64.0.10:8000": "örn. http://100.64.0.10:8000",
+  "Auf Deutsch": "Almanca",
+  "Auf Englisch": "İngilizce",
+  "Bei „Repository access“ den Punkt „Only select repositories“ wählen und dieses Projekt anklicken:": "“Repository access” bölümünde “Only select repositories” seçeneğini seç ve bu projeye tıkla:",
+  "Damit darf Home Control die Seiten für dich hochladen. Du brauchst ihn nur einmal im Jahr.": "Böylece Home Control sayfaları senin için yükleyebilir. Ona yılda yalnızca bir kez ihtiyacın olur.",
+  "Datenschutz": "Gizlilik",
+  "Deine Änderungen sind noch nicht veröffentlicht.": "Değişikliklerin henüz yayımlanmadı.",
+  "Der Schlüssel gilt bis:": "Anahtarın geçerlilik tarihi:",
+  "Der Schlüssel ist gespeichert.": "Anahtar kaydedildi.",
+  "Der Schlüssel läuft bald ab:": "Anahtarın süresi yakında doluyor:",
+  "Deutschland": "Almanya",
+  "Fast alles ist dort schon ausgefüllt.": "Orada neredeyse her şey zaten doldurulmuş.",
+  "GitHub braucht noch etwas. Schau in ein paar Minuten noch einmal nach.": "GitHub'ın biraz daha zamana ihtiyacı var. Birkaç dakika sonra tekrar bak.",
+  "GitHub prüft den Schlüssel …": "GitHub anahtarı kontrol ediyor …",
+  "GitHub öffnen ↗": "GitHub'ı aç ↗",
+  "GitHub-Schlüssel hier entfernen? Die Seiten bleiben im Internet.": "GitHub anahtarı buradan kaldırılsın mı? Sayfalar internette kalır.",
+  "Hilfe": "Yardım",
+  "Hochgeladen. GitHub stellt die Seiten jetzt um, das dauert meist ein bis zwei Minuten.": "Yüklendi. GitHub şimdi sayfaları güncelliyor, bu genellikle bir iki dakika sürer.",
+  "Im Internet, neuester Stand": "İnternette, en yeni sürüm",
+  "Im Internet, noch der vorige Stand": "İnternette, hâlâ önceki sürüm",
+  "Impressum": "Yasal bildirim",
+  "Jetzt veröffentlichen": "Şimdi yayımla",
+  "Noch kein Schlüssel eingetragen.": "Henüz anahtar girilmedi.",
+  "Noch nicht im Internet": "Henüz internette değil",
+  "PLZ und Ort": "Posta kodu ve şehir",
+  "Schlüssel entfernen": "Anahtarı kaldır",
+  "Seiten jetzt veröffentlichen? Danach kann sie jeder im Internet lesen, auch deine Angaben.": "Sayfalar şimdi yayımlansın mı? Sonrasında internetteki herkes onları, senin bilgilerini de okuyabilir.",
+  "Sie stehen später auf den Seiten Impressum und Datenschutz. Alles ist freiwillig, leere Felder erscheinen dort nicht.": "Bunlar daha sonra Yasal bildirim ve Gizlilik sayfalarında görünür. Hepsi isteğe bağlıdır, boş alanlar orada görünmez.",
+  "So sehen die Seiten aus. Noch ist nichts veröffentlicht.": "Sayfalar böyle görünüyor. Henüz hiçbir şey yayımlanmadı.",
+  "Straße und Hausnummer": "Sokak ve bina numarası",
+  "Unten auf „Generate token“ tippen, den Schlüssel kopieren und hier einfügen.": "En altta “Generate token” düğmesine dokun, anahtarı kopyala ve buraya yapıştır.",
+  "Vor- und Nachname": "Ad ve soyad",
+  "Vorschau": "Önizleme",
+  "Wird hochgeladen …": "Yükleniyor …",
+  "Zuletzt veröffentlicht:": "Son yayımlanma:",
+  "Zum Veröffentlichen fehlt noch der GitHub-Schlüssel.": "Yayımlamak için GitHub anahtarı hâlâ eksik.",
+  "Zusatz fürs Impressum": "Yasal bildirime ek",
+  "Öffentliche Seiten": "Herkese açık sayfalar",
+  "Öffnen ↗": "Aç ↗",
+  "👤 Deine Angaben": "👤 Bilgilerin",
+  "📖 Veröffentlichen": "📖 Yayımlama",
+  "🔑 GitHub-Schlüssel": "🔑 GitHub anahtarı",
+  "Das ist keine gültige E-Mail-Adresse.": "Bu geçerli bir e-posta adresi değil.",
+  "Das ist keine gültige Telefonnummer.": "Bu geçerli bir telefon numarası değil.",
+  "GitHub ist gerade nicht erreichbar. Versuche es in ein paar Minuten noch einmal.": "GitHub'a şu anda ulaşılamıyor. Birkaç dakika sonra tekrar dene.",
+  "GitHub nimmt den Schlüssel nicht an. Er ist falsch oder abgelaufen.": "GitHub anahtarı kabul etmiyor. Yanlış ya da süresi dolmuş.",
+  "GitHub findet das Projekt mit diesem Schlüssel nicht. Wähle beim Erstellen „Only select repositories“ und dort dein Projekt aus.": "GitHub bu anahtarla projeyi bulamıyor. Anahtarı oluştururken “Only select repositories” seçeneğini ve orada projeni seç.",
+  "Der Schlüssel darf nicht hochladen. Er braucht bei „Contents“ das Recht „Read and write“.": "Anahtarın yükleme izni yok. “Contents” altında “Read and write” iznine ihtiyacı var.",
+  "Es ist kein GitHub-Projekt eingestellt.": "Ayarlanmış bir GitHub projesi yok.",
+  "Das ist kein GitHub-Schlüssel. Er beginnt mit „github_pat_“.": "Bu bir GitHub anahtarı değil. “github_pat_” ile başlar.",
+  "Trage zuerst den GitHub-Schlüssel ein.": "Önce GitHub anahtarını gir.",
+  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "GitHub bir hata bildiriyor ({0}). Birkaç dakika sonra tekrar dene."
  },
  "help": {
   "overview": [
@@ -4374,6 +4425,14 @@
   "konto": [
    "Çıkış ve kişi resimleri",
    "• **Çıkış yap** – kırmızı düğme **Daha fazla** altındadır. Hangi cihazlarda görüneceğini burada belirlersin.\n• **Kişi resimleri** – her zaman renkli, her zaman siyah beyaz ya da yalnızca biri dışarıdayken siyah beyaz."
+  ],
+  "seiten": [
+   "Herkese açık sayfalar",
+   "App Store'daki bir uygulamanın internette üç sayfaya ihtiyacı vardır: **Gizlilik**, **Yardım** ve **Yasal bildirim**. Bilgilerini buraya bir kez girersin. Metnin geri kalanını Home Control Almanca ve İngilizce olarak yazar.\n\n• **Önizleme** – hiçbir şey yayımlamadan sayfaları gösterir.\n• **Şimdi yayımla** – onları GitHub'a yükler. Sonrasında herkes okuyabilir.\n\nBir şey mi değişti? Onu gir ve yeniden yayımla. Eski sürüm tamamen değiştirilir.\n\nAdres belirtmen gerekip gerekmediği, uygulamayı özel olarak mı yoksa ticari olarak mı sunduğuna bağlıdır. Emin değilsen hukuktan anlayan birine sor."
+  ],
+  "seiten_key": [
+   "GitHub anahtarı",
+   "Bu anahtarla Home Control yalnızca tek bir GitHub projesine yazabilir, başka hiçbir yere yazamaz. Anahtar sunucunda kalır ve burada bir daha asla gösterilmez.\n\n1. **GitHub'ı aç** düğmesine dokun ve giriş yap.\n2. “Repository access” bölümünde **Only select repositories** seçeneğini, orada da projeni seç.\n3. En altta **Generate token** düğmesine dokun, anahtarı kopyala ve buraya yapıştır.\n\nBir anahtar en fazla bir yıl geçerlidir. Süresi dolmadan iki hafta önce buradaki satır turuncu olur."
   ]
  }
 }

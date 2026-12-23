@@ -4168,7 +4168,58 @@
   "App & Anrufe": "App e chiamate",
   "Abmelden und Personenbilder": "Uscita e immagini delle persone",
   "Speicher": "Spazio di archiviazione",
-  "z. B. http://100.64.0.10:8000": "ad es. http://100.64.0.10:8000"
+  "z. B. http://100.64.0.10:8000": "ad es. http://100.64.0.10:8000",
+  "Auf Deutsch": "In tedesco",
+  "Auf Englisch": "In inglese",
+  "Bei „Repository access“ den Punkt „Only select repositories“ wählen und dieses Projekt anklicken:": "In «Repository access» scegli «Only select repositories» e clicca su questo progetto:",
+  "Damit darf Home Control die Seiten für dich hochladen. Du brauchst ihn nur einmal im Jahr.": "Così Home Control può caricare le pagine per te. Ti serve solo una volta all’anno.",
+  "Datenschutz": "Privacy",
+  "Deine Änderungen sind noch nicht veröffentlicht.": "Le tue modifiche non sono ancora pubblicate.",
+  "Der Schlüssel gilt bis:": "La chiave è valida fino al:",
+  "Der Schlüssel ist gespeichert.": "La chiave è salvata.",
+  "Der Schlüssel läuft bald ab:": "La chiave scade presto:",
+  "Deutschland": "Germania",
+  "Fast alles ist dort schon ausgefüllt.": "Lì è già compilato quasi tutto.",
+  "GitHub braucht noch etwas. Schau in ein paar Minuten noch einmal nach.": "A GitHub serve ancora un po’. Ricontrolla tra qualche minuto.",
+  "GitHub prüft den Schlüssel …": "GitHub sta verificando la chiave …",
+  "GitHub öffnen ↗": "Apri GitHub ↗",
+  "GitHub-Schlüssel hier entfernen? Die Seiten bleiben im Internet.": "Rimuovere la chiave GitHub da qui? Le pagine restano su Internet.",
+  "Hilfe": "Aiuto",
+  "Hochgeladen. GitHub stellt die Seiten jetzt um, das dauert meist ein bis zwei Minuten.": "Caricato. GitHub ora aggiorna le pagine, di solito ci vogliono uno o due minuti.",
+  "Im Internet, neuester Stand": "Online, versione più recente",
+  "Im Internet, noch der vorige Stand": "Online, ancora la versione precedente",
+  "Impressum": "Note legali",
+  "Jetzt veröffentlichen": "Pubblica ora",
+  "Noch kein Schlüssel eingetragen.": "Nessuna chiave ancora inserita.",
+  "Noch nicht im Internet": "Non ancora online",
+  "PLZ und Ort": "CAP e città",
+  "Schlüssel entfernen": "Rimuovi la chiave",
+  "Seiten jetzt veröffentlichen? Danach kann sie jeder im Internet lesen, auch deine Angaben.": "Pubblicare le pagine ora? Poi chiunque su Internet potrà leggerle, anche i tuoi dati.",
+  "Sie stehen später auf den Seiten Impressum und Datenschutz. Alles ist freiwillig, leere Felder erscheinen dort nicht.": "Compariranno più avanti nelle pagine Note legali e Privacy. Tutto è facoltativo, i campi vuoti lì non compaiono.",
+  "So sehen die Seiten aus. Noch ist nichts veröffentlicht.": "Ecco come appaiono le pagine. Non è ancora stato pubblicato nulla.",
+  "Straße und Hausnummer": "Via e numero civico",
+  "Unten auf „Generate token“ tippen, den Schlüssel kopieren und hier einfügen.": "Tocca «Generate token» in basso, copia la chiave e incollala qui.",
+  "Vor- und Nachname": "Nome e cognome",
+  "Vorschau": "Anteprima",
+  "Wird hochgeladen …": "Caricamento in corso …",
+  "Zuletzt veröffentlicht:": "Ultima pubblicazione:",
+  "Zum Veröffentlichen fehlt noch der GitHub-Schlüssel.": "Per pubblicare manca ancora la chiave GitHub.",
+  "Zusatz fürs Impressum": "Aggiunta alle note legali",
+  "Öffentliche Seiten": "Pagine pubbliche",
+  "Öffnen ↗": "Apri ↗",
+  "👤 Deine Angaben": "👤 I tuoi dati",
+  "📖 Veröffentlichen": "📖 Pubblica",
+  "🔑 GitHub-Schlüssel": "🔑 Chiave GitHub",
+  "Das ist keine gültige E-Mail-Adresse.": "Questo non è un indirizzo e-mail valido.",
+  "Das ist keine gültige Telefonnummer.": "Questo non è un numero di telefono valido.",
+  "GitHub ist gerade nicht erreichbar. Versuche es in ein paar Minuten noch einmal.": "GitHub al momento non è raggiungibile. Riprova tra qualche minuto.",
+  "GitHub nimmt den Schlüssel nicht an. Er ist falsch oder abgelaufen.": "GitHub non accetta la chiave. È sbagliata o scaduta.",
+  "GitHub findet das Projekt mit diesem Schlüssel nicht. Wähle beim Erstellen „Only select repositories“ und dort dein Projekt aus.": "GitHub non trova il progetto con questa chiave. Quando la crei, scegli «Only select repositories» e poi il tuo progetto.",
+  "Der Schlüssel darf nicht hochladen. Er braucht bei „Contents“ das Recht „Read and write“.": "La chiave non ha il permesso di caricare. In «Contents» le serve il permesso «Read and write».",
+  "Es ist kein GitHub-Projekt eingestellt.": "Non è impostato nessun progetto GitHub.",
+  "Das ist kein GitHub-Schlüssel. Er beginnt mit „github_pat_“.": "Questa non è una chiave GitHub. Inizia con «github_pat_».",
+  "Trage zuerst den GitHub-Schlüssel ein.": "Inserisci prima la chiave GitHub.",
+  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "GitHub segnala un errore ({0}). Riprova tra qualche minuto."
  },
  "help": {
   "overview": [
@@ -4374,6 +4425,14 @@
   "konto": [
    "Uscita e immagini delle persone",
    "• **Esci** – il pulsante rosso si trova in **Altro**. Qui decidi su quali dispositivi si vede.\n• **Immagini delle persone** – sempre a colori, sempre in bianco e nero, oppure in bianco e nero solo quando qualcuno è fuori."
+  ],
+  "seiten": [
+   "Pagine pubbliche",
+   "Un’app nell’App Store ha bisogno di tre pagine su Internet: **Privacy**, **Aiuto** e **Note legali**. Qui inserisci i tuoi dati una sola volta. Il resto del testo lo scrive Home Control in tedesco e in inglese.\n\n• **Anteprima** – mostra le pagine senza pubblicare nulla.\n• **Pubblica ora** – le carica su GitHub. Poi chiunque può leggerle.\n\nÈ cambiato qualcosa? Inseriscilo e pubblica di nuovo. La vecchia versione viene sostituita del tutto.\n\nSe devi indicare un indirizzo dipende dal fatto che tu offra l’app come privato o come attività. Nel dubbio, chiedi a qualcuno che conosce la legge."
+  ],
+  "seiten_key": [
+   "Chiave GitHub",
+   "Con questa chiave Home Control può scrivere in un solo progetto GitHub e nient’altro. Resta sul tuo server e qui non viene mai più mostrata.\n\n1. Tocca **Apri GitHub** e accedi.\n2. In «Repository access» scegli **Only select repositories** e poi il tuo progetto.\n3. Tocca **Generate token** in basso, copia la chiave e incollala qui.\n\nUna chiave vale al massimo un anno. Due settimane prima della scadenza, la riga qui diventa arancione."
   ]
  }
 }

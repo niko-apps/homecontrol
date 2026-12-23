@@ -4168,7 +4168,58 @@
   "App & Anrufe": "التطبيق والمكالمات",
   "Abmelden und Personenbilder": "تسجيل الخروج وصور الأشخاص",
   "Speicher": "مساحة التخزين",
-  "z. B. http://100.64.0.10:8000": "مثل http://100.64.0.10:8000"
+  "z. B. http://100.64.0.10:8000": "مثل http://100.64.0.10:8000",
+  "Auf Deutsch": "بالألمانية",
+  "Auf Englisch": "بالإنجليزية",
+  "Bei „Repository access“ den Punkt „Only select repositories“ wählen und dieses Projekt anklicken:": "في «Repository access» اختر «Only select repositories» وانقر على هذا المشروع:",
+  "Damit darf Home Control die Seiten für dich hochladen. Du brauchst ihn nur einmal im Jahr.": "بهذا يستطيع Home Control رفع الصفحات نيابة عنك. تحتاج إليه مرة واحدة فقط في السنة.",
+  "Datenschutz": "الخصوصية",
+  "Deine Änderungen sind noch nicht veröffentlicht.": "لم تُنشر تغييراتك بعد.",
+  "Der Schlüssel gilt bis:": "المفتاح صالح حتى:",
+  "Der Schlüssel ist gespeichert.": "تم حفظ المفتاح.",
+  "Der Schlüssel läuft bald ab:": "المفتاح سينتهي قريبًا:",
+  "Deutschland": "ألمانيا",
+  "Fast alles ist dort schon ausgefüllt.": "كل شيء تقريبًا معبأ هناك مسبقًا.",
+  "GitHub braucht noch etwas. Schau in ein paar Minuten noch einmal nach.": "يحتاج GitHub إلى وقت إضافي. تحقق مرة أخرى بعد بضع دقائق.",
+  "GitHub prüft den Schlüssel …": "يفحص GitHub المفتاح …",
+  "GitHub öffnen ↗": "فتح GitHub ↗",
+  "GitHub-Schlüssel hier entfernen? Die Seiten bleiben im Internet.": "هل تريد إزالة مفتاح GitHub من هنا؟ تبقى الصفحات على الإنترنت.",
+  "Hilfe": "المساعدة",
+  "Hochgeladen. GitHub stellt die Seiten jetzt um, das dauert meist ein bis zwei Minuten.": "تم الرفع. يحدّث GitHub الصفحات الآن، ويستغرق ذلك عادة دقيقة إلى دقيقتين.",
+  "Im Internet, neuester Stand": "على الإنترنت، أحدث إصدار",
+  "Im Internet, noch der vorige Stand": "على الإنترنت، ما زال الإصدار السابق",
+  "Impressum": "البيانات القانونية",
+  "Jetzt veröffentlichen": "انشر الآن",
+  "Noch kein Schlüssel eingetragen.": "لم يُدخل أي مفتاح بعد.",
+  "Noch nicht im Internet": "ليست على الإنترنت بعد",
+  "PLZ und Ort": "الرمز البريدي والمدينة",
+  "Schlüssel entfernen": "إزالة المفتاح",
+  "Seiten jetzt veröffentlichen? Danach kann sie jeder im Internet lesen, auch deine Angaben.": "هل تريد نشر الصفحات الآن؟ بعدها يستطيع أي شخص على الإنترنت قراءتها، بما فيها بياناتك.",
+  "Sie stehen später auf den Seiten Impressum und Datenschutz. Alles ist freiwillig, leere Felder erscheinen dort nicht.": "ستظهر لاحقًا في صفحتي البيانات القانونية والخصوصية. كل الحقول اختيارية، والحقول الفارغة لا تظهر هناك.",
+  "So sehen die Seiten aus. Noch ist nichts veröffentlicht.": "هكذا تبدو الصفحات. لم يُنشر شيء بعد.",
+  "Straße und Hausnummer": "الشارع ورقم المنزل",
+  "Unten auf „Generate token“ tippen, den Schlüssel kopieren und hier einfügen.": "في الأسفل المس «Generate token»، وانسخ المفتاح والصقه هنا.",
+  "Vor- und Nachname": "الاسم الأول واسم العائلة",
+  "Vorschau": "معاينة",
+  "Wird hochgeladen …": "جارٍ الرفع …",
+  "Zuletzt veröffentlicht:": "آخر نشر:",
+  "Zum Veröffentlichen fehlt noch der GitHub-Schlüssel.": "لا يزال مفتاح GitHub ناقصًا للنشر.",
+  "Zusatz fürs Impressum": "إضافة إلى البيانات القانونية",
+  "Öffentliche Seiten": "الصفحات العامة",
+  "Öffnen ↗": "فتح ↗",
+  "👤 Deine Angaben": "👤 بياناتك",
+  "📖 Veröffentlichen": "📖 النشر",
+  "🔑 GitHub-Schlüssel": "🔑 مفتاح GitHub",
+  "Das ist keine gültige E-Mail-Adresse.": "هذا ليس عنوان بريد إلكتروني صالحًا.",
+  "Das ist keine gültige Telefonnummer.": "هذا ليس رقم هاتف صالحًا.",
+  "GitHub ist gerade nicht erreichbar. Versuche es in ein paar Minuten noch einmal.": "لا يمكن الوصول إلى GitHub الآن. حاول مرة أخرى بعد بضع دقائق.",
+  "GitHub nimmt den Schlüssel nicht an. Er ist falsch oder abgelaufen.": "لا يقبل GitHub المفتاح. إنه خاطئ أو منتهي الصلاحية.",
+  "GitHub findet das Projekt mit diesem Schlüssel nicht. Wähle beim Erstellen „Only select repositories“ und dort dein Projekt aus.": "لا يجد GitHub المشروع بهذا المفتاح. عند إنشائه اختر «Only select repositories» ثم اختر مشروعك.",
+  "Der Schlüssel darf nicht hochladen. Er braucht bei „Contents“ das Recht „Read and write“.": "لا يُسمح للمفتاح بالرفع. يحتاج في «Contents» إلى صلاحية «Read and write».",
+  "Es ist kein GitHub-Projekt eingestellt.": "لم يتم تعيين أي مشروع GitHub.",
+  "Das ist kein GitHub-Schlüssel. Er beginnt mit „github_pat_“.": "هذا ليس مفتاح GitHub. فهو يبدأ بـ «github_pat_».",
+  "Trage zuerst den GitHub-Schlüssel ein.": "أدخل مفتاح GitHub أولًا.",
+  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "يبلغ GitHub عن خطأ ({0}). حاول مرة أخرى بعد بضع دقائق."
  },
  "help": {
   "overview": [
@@ -4374,6 +4425,14 @@
   "konto": [
    "تسجيل الخروج وصور الأشخاص",
    "• **تسجيل الخروج** – الزر الأحمر موجود ضمن **المزيد**. هنا تحدد الأجهزة التي يظهر عليها.\n• **صور الأشخاص** – ملوّنة دائمًا، أو بالأبيض والأسود دائمًا، أو بالأبيض والأسود فقط عندما يكون أحدهم خارج المنزل."
+  ],
+  "seiten": [
+   "الصفحات العامة",
+   "يحتاج التطبيق في App Store إلى ثلاث صفحات على الإنترنت: **الخصوصية** و**المساعدة** و**البيانات القانونية**. تُدخل بياناتك هنا مرة واحدة. ويكتب Home Control باقي النص بالألمانية والإنجليزية.\n\n• **معاينة** – تعرض الصفحات دون نشر أي شيء.\n• **انشر الآن** – يرفعها إلى GitHub. بعدها يستطيع أي شخص قراءتها.\n\nهل تغيّر شيء؟ أدخله وانشر مرة أخرى. يُستبدل الإصدار القديم بالكامل.\n\nوجوب ذكر عنوان يعتمد على ما إذا كنت تقدّم التطبيق بصفة خاصة أو تجارية. إذا لم تكن متأكدًا فاسأل شخصًا يفهم في القانون."
+  ],
+  "seiten_key": [
+   "مفتاح GitHub",
+   "بهذا المفتاح يستطيع Home Control الكتابة في مشروع GitHub واحد بالضبط ولا شيء غير ذلك. يبقى المفتاح على خادمك ولا يُعرض هنا مرة أخرى أبدًا.\n\n1. المس **فتح GitHub** وسجّل الدخول.\n2. في «Repository access» اختر **Only select repositories** ثم اختر مشروعك.\n3. في الأسفل المس **Generate token**، وانسخ المفتاح والصقه هنا.\n\nالمفتاح صالح لمدة سنة على الأكثر. قبل انتهائه بأسبوعين يصبح السطر هنا برتقاليًا."
   ]
  }
 }

@@ -4168,7 +4168,58 @@
   "App & Anrufe": "Приложение и обаждания",
   "Abmelden und Personenbilder": "Изход и снимки на хората",
   "Speicher": "Място за съхранение",
-  "z. B. http://100.64.0.10:8000": "напр. http://100.64.0.10:8000"
+  "z. B. http://100.64.0.10:8000": "напр. http://100.64.0.10:8000",
+  "Auf Deutsch": "На немски",
+  "Auf Englisch": "На английски",
+  "Bei „Repository access“ den Punkt „Only select repositories“ wählen und dieses Projekt anklicken:": "В „Repository access“ избери „Only select repositories“ и щракни върху този проект:",
+  "Damit darf Home Control die Seiten für dich hochladen. Du brauchst ihn nur einmal im Jahr.": "Така Home Control може да качва страниците вместо теб. Трябва ти само веднъж годишно.",
+  "Datenschutz": "Поверителност",
+  "Deine Änderungen sind noch nicht veröffentlicht.": "Промените ти още не са публикувани.",
+  "Der Schlüssel gilt bis:": "Ключът е валиден до:",
+  "Der Schlüssel ist gespeichert.": "Ключът е запазен.",
+  "Der Schlüssel läuft bald ab:": "Ключът изтича скоро:",
+  "Deutschland": "Германия",
+  "Fast alles ist dort schon ausgefüllt.": "Там почти всичко вече е попълнено.",
+  "GitHub braucht noch etwas. Schau in ein paar Minuten noch einmal nach.": "GitHub има нужда от още малко време. Провери пак след няколко минути.",
+  "GitHub prüft den Schlüssel …": "GitHub проверява ключа …",
+  "GitHub öffnen ↗": "Отвори GitHub ↗",
+  "GitHub-Schlüssel hier entfernen? Die Seiten bleiben im Internet.": "Да се премахне ли ключът за GitHub тук? Страниците остават в интернет.",
+  "Hilfe": "Помощ",
+  "Hochgeladen. GitHub stellt die Seiten jetzt um, das dauert meist ein bis zwei Minuten.": "Качено. GitHub сега обновява страниците, това обикновено отнема една-две минути.",
+  "Im Internet, neuester Stand": "В интернет, най-новата версия",
+  "Im Internet, noch der vorige Stand": "В интернет, все още предишната версия",
+  "Impressum": "Правна информация",
+  "Jetzt veröffentlichen": "Публикувай сега",
+  "Noch kein Schlüssel eingetragen.": "Още няма въведен ключ.",
+  "Noch nicht im Internet": "Още не е в интернет",
+  "PLZ und Ort": "Пощенски код и населено място",
+  "Schlüssel entfernen": "Премахни ключа",
+  "Seiten jetzt veröffentlichen? Danach kann sie jeder im Internet lesen, auch deine Angaben.": "Да се публикуват ли страниците сега? След това всеки в интернет може да ги чете, включително твоите данни.",
+  "Sie stehen später auf den Seiten Impressum und Datenschutz. Alles ist freiwillig, leere Felder erscheinen dort nicht.": "Те ще се покажат по-късно на страниците Правна информация и Поверителност. Всичко е по желание, празните полета не се показват там.",
+  "So sehen die Seiten aus. Noch ist nichts veröffentlicht.": "Така изглеждат страниците. Още нищо не е публикувано.",
+  "Straße und Hausnummer": "Улица и номер",
+  "Unten auf „Generate token“ tippen, den Schlüssel kopieren und hier einfügen.": "Най-долу докосни „Generate token“, копирай ключа и го постави тук.",
+  "Vor- und Nachname": "Име и фамилия",
+  "Vorschau": "Преглед",
+  "Wird hochgeladen …": "Качване …",
+  "Zuletzt veröffentlicht:": "Последно публикувано:",
+  "Zum Veröffentlichen fehlt noch der GitHub-Schlüssel.": "За публикуване още липсва ключът за GitHub.",
+  "Zusatz fürs Impressum": "Допълнение към правната информация",
+  "Öffentliche Seiten": "Публични страници",
+  "Öffnen ↗": "Отвори ↗",
+  "👤 Deine Angaben": "👤 Твоите данни",
+  "📖 Veröffentlichen": "📖 Публикуване",
+  "🔑 GitHub-Schlüssel": "🔑 Ключ за GitHub",
+  "Das ist keine gültige E-Mail-Adresse.": "Това не е валиден имейл адрес.",
+  "Das ist keine gültige Telefonnummer.": "Това не е валиден телефонен номер.",
+  "GitHub ist gerade nicht erreichbar. Versuche es in ein paar Minuten noch einmal.": "В момента няма връзка с GitHub. Опитай пак след няколко минути.",
+  "GitHub nimmt den Schlüssel nicht an. Er ist falsch oder abgelaufen.": "GitHub не приема ключа. Той е грешен или е изтекъл.",
+  "GitHub findet das Projekt mit diesem Schlüssel nicht. Wähle beim Erstellen „Only select repositories“ und dort dein Projekt aus.": "GitHub не намира проекта с този ключ. При създаването избери „Only select repositories“ и там своя проект.",
+  "Der Schlüssel darf nicht hochladen. Er braucht bei „Contents“ das Recht „Read and write“.": "Ключът няма право да качва. В „Contents“ му трябва правото „Read and write“.",
+  "Es ist kein GitHub-Projekt eingestellt.": "Не е зададен проект в GitHub.",
+  "Das ist kein GitHub-Schlüssel. Er beginnt mit „github_pat_“.": "Това не е ключ за GitHub. Той започва с „github_pat_“.",
+  "Trage zuerst den GitHub-Schlüssel ein.": "Първо въведи ключа за GitHub.",
+  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "GitHub съобщава за грешка ({0}). Опитай пак след няколко минути."
  },
  "help": {
   "overview": [
@@ -4374,6 +4425,14 @@
   "konto": [
    "Изход и снимки на хората",
    "• **Изход** – червеният бутон е в **Още**. Тук определяш на кои устройства да се вижда.\n• **Снимки на хората** – винаги цветни, винаги черно-бели или черно-бели само когато някой е навън."
+  ],
+  "seiten": [
+   "Публични страници",
+   "Приложение в App Store се нуждае от три страници в интернет: **Поверителност**, **Помощ** и **Правна информация**. Тук въвеждаш данните си веднъж. Останалия текст Home Control пише на немски и английски.\n\n• **Преглед** – показва страниците, без да публикува нищо.\n• **Публикувай сега** – качва ги в GitHub. След това всеки може да ги чете.\n\nНещо се е променило? Въведи го и публикувай пак. Старата версия се заменя изцяло.\n\nДали трябва да посочиш адрес, зависи от това дали предлагаш приложението като частно лице или като бизнес. Ако се съмняваш, попитай някого, който разбира от право."
+  ],
+  "seiten_key": [
+   "Ключ за GitHub",
+   "С този ключ Home Control може да записва само в един проект в GitHub и никъде другаде. Ключът остава на твоя сървър и тук вече никога не се показва.\n\n1. Докосни **Отвори GitHub** и влез в профила си.\n2. В „Repository access“ избери **Only select repositories** и там своя проект.\n3. Най-долу докосни **Generate token**, копирай ключа и го постави тук.\n\nЕдин ключ е валиден най-много една година. Две седмици преди да изтече, редът тук става оранжев."
   ]
  }
 }

@@ -4168,7 +4168,58 @@
   "App & Anrufe": "App og anrop",
   "Abmelden und Personenbilder": "Utlogging og personbilder",
   "Speicher": "Lagring",
-  "z. B. http://100.64.0.10:8000": "f.eks. http://100.64.0.10:8000"
+  "z. B. http://100.64.0.10:8000": "f.eks. http://100.64.0.10:8000",
+  "Auf Deutsch": "På tysk",
+  "Auf Englisch": "På engelsk",
+  "Bei „Repository access“ den Punkt „Only select repositories“ wählen und dieses Projekt anklicken:": "Under «Repository access» velger du «Only select repositories» og klikker på dette prosjektet:",
+  "Damit darf Home Control die Seiten für dich hochladen. Du brauchst ihn nur einmal im Jahr.": "Da kan Home Control laste opp sidene for deg. Du trenger den bare én gang i året.",
+  "Datenschutz": "Personvern",
+  "Deine Änderungen sind noch nicht veröffentlicht.": "Endringene dine er ikke publisert ennå.",
+  "Der Schlüssel gilt bis:": "Nøkkelen gjelder til:",
+  "Der Schlüssel ist gespeichert.": "Nøkkelen er lagret.",
+  "Der Schlüssel läuft bald ab:": "Nøkkelen utløper snart:",
+  "Deutschland": "Tyskland",
+  "Fast alles ist dort schon ausgefüllt.": "Nesten alt er allerede fylt ut der.",
+  "GitHub braucht noch etwas. Schau in ein paar Minuten noch einmal nach.": "GitHub trenger litt mer tid. Sjekk igjen om noen minutter.",
+  "GitHub prüft den Schlüssel …": "GitHub sjekker nøkkelen …",
+  "GitHub öffnen ↗": "Åpne GitHub ↗",
+  "GitHub-Schlüssel hier entfernen? Die Seiten bleiben im Internet.": "Vil du fjerne GitHub-nøkkelen her? Sidene blir liggende på internett.",
+  "Hilfe": "Hjelp",
+  "Hochgeladen. GitHub stellt die Seiten jetzt um, das dauert meist ein bis zwei Minuten.": "Lastet opp. GitHub bytter nå ut sidene, det tar vanligvis ett til to minutter.",
+  "Im Internet, neuester Stand": "På nett, nyeste versjon",
+  "Im Internet, noch der vorige Stand": "På nett, fortsatt forrige versjon",
+  "Impressum": "Juridisk informasjon",
+  "Jetzt veröffentlichen": "Publiser nå",
+  "Noch kein Schlüssel eingetragen.": "Ingen nøkkel er lagt inn ennå.",
+  "Noch nicht im Internet": "Ikke på nett ennå",
+  "PLZ und Ort": "Postnummer og sted",
+  "Schlüssel entfernen": "Fjern nøkkel",
+  "Seiten jetzt veröffentlichen? Danach kann sie jeder im Internet lesen, auch deine Angaben.": "Publisere sidene nå? Etterpå kan alle på internett lese dem, også opplysningene dine.",
+  "Sie stehen später auf den Seiten Impressum und Datenschutz. Alles ist freiwillig, leere Felder erscheinen dort nicht.": "De vises senere på sidene Juridisk informasjon og Personvern. Alt er frivillig, tomme felt vises ikke der.",
+  "So sehen die Seiten aus. Noch ist nichts veröffentlicht.": "Slik ser sidene ut. Ingenting er publisert ennå.",
+  "Straße und Hausnummer": "Gate og husnummer",
+  "Unten auf „Generate token“ tippen, den Schlüssel kopieren und hier einfügen.": "Trykk på «Generate token» nederst, kopier nøkkelen og lim den inn her.",
+  "Vor- und Nachname": "For- og etternavn",
+  "Vorschau": "Forhåndsvisning",
+  "Wird hochgeladen …": "Laster opp …",
+  "Zuletzt veröffentlicht:": "Sist publisert:",
+  "Zum Veröffentlichen fehlt noch der GitHub-Schlüssel.": "GitHub-nøkkelen mangler fortsatt før du kan publisere.",
+  "Zusatz fürs Impressum": "Tillegg til juridisk informasjon",
+  "Öffentliche Seiten": "Offentlige sider",
+  "Öffnen ↗": "Åpne ↗",
+  "👤 Deine Angaben": "👤 Opplysningene dine",
+  "📖 Veröffentlichen": "📖 Publiser",
+  "🔑 GitHub-Schlüssel": "🔑 GitHub-nøkkel",
+  "Das ist keine gültige E-Mail-Adresse.": "Dette er ikke en gyldig e-postadresse.",
+  "Das ist keine gültige Telefonnummer.": "Dette er ikke et gyldig telefonnummer.",
+  "GitHub ist gerade nicht erreichbar. Versuche es in ein paar Minuten noch einmal.": "GitHub er ikke tilgjengelig akkurat nå. Prøv igjen om noen minutter.",
+  "GitHub nimmt den Schlüssel nicht an. Er ist falsch oder abgelaufen.": "GitHub godtar ikke nøkkelen. Den er feil eller utløpt.",
+  "GitHub findet das Projekt mit diesem Schlüssel nicht. Wähle beim Erstellen „Only select repositories“ und dort dein Projekt aus.": "GitHub finner ikke prosjektet med denne nøkkelen. Velg «Only select repositories» og prosjektet ditt når du oppretter den.",
+  "Der Schlüssel darf nicht hochladen. Er braucht bei „Contents“ das Recht „Read and write“.": "Nøkkelen har ikke lov til å laste opp. Den trenger rettigheten «Read and write» under «Contents».",
+  "Es ist kein GitHub-Projekt eingestellt.": "Det er ikke valgt noe GitHub-prosjekt.",
+  "Das ist kein GitHub-Schlüssel. Er beginnt mit „github_pat_“.": "Dette er ikke en GitHub-nøkkel. Den begynner med «github_pat_».",
+  "Trage zuerst den GitHub-Schlüssel ein.": "Legg inn GitHub-nøkkelen først.",
+  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "GitHub melder en feil ({0}). Prøv igjen om noen minutter."
  },
  "help": {
   "overview": [
@@ -4374,6 +4425,14 @@
   "konto": [
    "Utlogging og personbilder",
    "• **Logg ut** – den røde knappen står under **Mer**. Her bestemmer du på hvilke enheter den vises.\n• **Bilder av personene** – alltid i farger, alltid svart-hvitt eller bare svart-hvitt når noen er på farten."
+  ],
+  "seiten": [
+   "Offentlige sider",
+   "En app i App Store trenger tre sider på internett: **Personvern**, **Hjelp** og **Juridisk informasjon**. Her skriver du inn opplysningene dine én gang. Resten av teksten skriver Home Control på tysk og engelsk.\n\n• **Forhåndsvisning** – viser sidene uten å publisere noe.\n• **Publiser nå** – laster dem opp til GitHub. Etterpå kan alle lese dem.\n\nHar noe endret seg? Skriv det inn og publiser på nytt. Den gamle versjonen erstattes helt.\n\nOm du må oppgi en adresse, avhenger av om du tilbyr appen privat eller i næring. Er du i tvil, spør noen som kan juss."
+  ],
+  "seiten_key": [
+   "GitHub-nøkkel",
+   "Med denne nøkkelen kan Home Control skrive til nøyaktig ett GitHub-prosjekt og ingenting annet. Den blir på serveren din og vises aldri her igjen.\n\n1. Trykk på **Åpne GitHub** og logg inn.\n2. Under «Repository access» velger du **Only select repositories** og deretter prosjektet ditt.\n3. Trykk på **Generate token** nederst, kopier nøkkelen og lim den inn her.\n\nEn nøkkel gjelder i høyst ett år. To uker før den utløper, blir linjen her oransje."
   ]
  }
 }

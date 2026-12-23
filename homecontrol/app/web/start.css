@@ -36,20 +36,21 @@ html{background:#0f0f0f}
 .hc2 [hidden]{display:none!important}.hc2 p,.hc2 h2,.hc2 h3,.hc2 h4{margin:0}
 svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
 @media(hover:hover){.hc2 .chip:not(.on):hover,.hc2 .auf:hover,.hc2 .rnd:hover{background:rgba(255,255,255,.2)}.hc2 .raum:not(.on):hover{color:#fff}}
-.hc2 header.kopf{display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:38px;padding:2px 6px 0;text-shadow:0 2px 18px rgba(0,0,0,.45)}
+.hc2 header.kopf{display:grid;grid-template-columns:auto minmax(0,auto) minmax(250px,1fr);align-items:center;gap:38px;padding:2px 6px 0;text-shadow:0 2px 18px rgba(0,0,0,.45)}
 .hc2 .uhr{font-size:88px;line-height:.92;font-weight:200;letter-spacing:-.035em}
 .hc2 .datum{color:var(--mut);margin-top:8px;font-size:15px}
-.hc2 .kwetter{display:grid;grid-template-columns:auto auto;gap:0 18px;align-items:center}
+.hc2 .kwetter{display:grid;grid-template-columns:auto auto;gap:0 18px;align-items:center;justify-content:start;max-width:330px}
 .hc2 .kwetter .grad{font-size:62px;font-weight:200;line-height:1;letter-spacing:-.03em}
 .hc2 .kwetter .grad sup{color:var(--cold);font-size:.55em;font-weight:300;vertical-align:.5em}
 .hc2 .kwetter b{display:flex;align-items:center;gap:8px;color:var(--amber);font-size:20px;font-weight:600}
 .hc2 .kwetter b svg{font-size:24px}
 .hc2 .kwetter small{color:var(--mut);font-size:13.5px}
 .hc2 .kwetter p{grid-column:1/3;font:italic 400 18px/1.35 Georgia,"Times New Roman",serif;margin-top:6px;color:#f5e8da}
-.hc2 .kstatus{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;text-shadow:none}
+/* Status links neben dem Wetter: erst die Knöpfe, daneben die Personen. Reicht der Platz nicht oder sind es mehr als vier, stehen sie darunter und lassen sich schieben */
+.hc2 .kstatus{display:flex;align-items:center;justify-content:flex-start;gap:12px 22px;flex-wrap:wrap;min-width:0;text-shadow:none}.hc2 .pillen{display:flex;flex-wrap:wrap;gap:10px}
 .hc2 .pille{display:inline-flex;align-items:center;gap:9px;height:44px;padding:0 16px;border-radius:22px;font-size:14px}
 .hc2 .pille svg{font-size:18px;color:var(--teal)}
-.hc2 .leute{display:flex;align-items:center;gap:10px;margin-left:16px}
+.hc2 .leute{display:flex;align-items:center;gap:10px;box-sizing:border-box;max-width:calc(100% + 8px);overflow-x:auto;scrollbar-width:none;padding:4px;margin:-4px}.hc2 .leute::-webkit-scrollbar{display:none}.hc2 .leute.viele{flex:0 1 calc(100% + 8px)}
 .hc2 .leute i{width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;font-style:normal;font-weight:600;font-size:15px;color:#fff;background:linear-gradient(150deg,var(--p1),var(--p2));box-shadow:0 0 0 2px rgba(255,255,255,.65),0 6px 14px -4px rgba(0,0,0,.6)}
 .hc2 .leute i.weg{box-shadow:0 0 0 2px rgba(255,255,255,.22)}
 .hc2 .raeume{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:30px 34px 56px;margin:-26px -34px -54px;cursor:grab;touch-action:pan-x pan-y}
@@ -215,7 +216,7 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.7;stroke
 .hc2 .kwetter{text-align:left;text-shadow:inherit;border-radius:24px;transition:background .25s;padding:8px 14px 8px 10px;margin:-8px 0}
 @media(hover:hover){.hc2 .kwetter:hover{background:rgba(255,255,255,.07)}}
 .hc2 .kwetter b svg.wx-i{width:46px;height:46px;margin:-14px -3px -8px -6px}
-.hc2 .leute{cursor:pointer}.hc2 .leute i{overflow:hidden}.hc2 .leute img{width:100%;height:100%;object-fit:cover}.hc2 .leute i:first-child{margin-left:0}
+.hc2 .leute{cursor:pointer}.hc2 .leute i{position:relative;overflow:hidden}.hc2 .leute img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hc2 .pille.rot svg{color:var(--red)}.hc2 .pille span+span{margin-left:-5px}
 .hc2 .kraum .punkte{margin-top:12px;position:relative}
 .hc2 .raum{position:relative;padding:0 8px}.hc2 .raum>span{max-width:100%;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;white-space:normal;line-height:1.12;font-size:12.5px;text-align:center}.hc2 .raum em{position:absolute;right:11px;top:11px;width:7px;height:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 9px var(--amber)}.hc2 .raum.on em{background:#06231d;box-shadow:none}
@@ -266,9 +267,11 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.7;stroke
 .hc2 .kameras .bild time{font-variant-numeric:tabular-nums}.hc2 .kam:not(.haupt):not(.leer){cursor:pointer}.hc2 .kam.leer{grid-column:auto}.hc2 .kam.leer .bild span{padding:20px;text-align:center;max-width:320px}.hc2 .kam.leer b{font-size:16px;color:var(--txt);font-weight:550}.hc2 .kamkopf{margin-bottom:16px}.hc2 .kamkopf canvas{flex:none}
 /* ---------- Menüleiste links ---------- */
 .top{display:none}body:not(.drin) .top{display:flex}#saved{display:block}
-body.drin{padding:0}main#app{max-width:1560px;margin:0 auto;padding:22px 24px 60px 132px;min-height:100vh}
+/* So breit darf der Inhalt werden: praktisch das ganze Fenster */
+:root{--breit:3400px}
+body.drin{padding:0}main#app{max-width:var(--breit);margin:0 auto;padding:22px 24px 60px 132px;min-height:100vh}
 #tabs[hidden],main#app[hidden]{display:none}
-#tabs{position:fixed;z-index:40;left:max(20px,calc((100vw - 1560px)/2 + 20px));top:22px;bottom:22px;width:92px;margin:0;display:flex;flex-direction:column;flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:4px;padding:14px 8px;border-radius:40px;border:0;overflow:hidden;
+#tabs{position:fixed;z-index:40;left:max(20px,calc((100vw - var(--breit))/2 + 20px));top:22px;bottom:22px;width:92px;margin:0;display:flex;flex-direction:column;flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:4px;padding:14px 8px;border-radius:40px;border:0;overflow:hidden;
   background:linear-gradient(152deg,rgba(var(--gw,255,255,255),calc(.125*var(--gh,1))),rgba(var(--gw,255,255,255),calc(.062*var(--gh,1))) 38%,rgba(var(--gw,255,255,255),calc(.042*var(--gh,1))) 66%,rgba(var(--gw,255,255,255),calc(.085*var(--gh,1))));-webkit-backdrop-filter:blur(24px) saturate(1.1) brightness(var(--gb,.82));backdrop-filter:blur(24px) saturate(1.1) brightness(var(--gb,.82));box-shadow:0 26px 50px -22px rgba(0,0,0,.72),inset 0 0 24px rgba(255,255,255,.04)}
 #tabs button{flex:0 1 66px;width:74px;min-width:0;min-height:46px;height:66px;padding:0;border:0;border-radius:24px;display:grid;place-items:center;align-content:center;gap:5px;font-size:11.5px;font-weight:450;color:var(--mut);background:none;box-shadow:none;transition:.25s}
 #tabs .tabl{display:contents}
@@ -283,13 +286,13 @@ body.drin{padding:0}main#app{max-width:1560px;margin:0 auto;padding:22px 24px 60
 #tabs .mic,#tabs .mic:hover{margin-top:auto;flex:none;width:62px;height:62px;border-radius:50%;color:#07211c;background:linear-gradient(150deg,#7dfbe5,var(--teal2));box-shadow:0 10px 26px -6px rgba(62,242,208,.75),inset 0 1px 0 rgba(255,255,255,.7)}#tabs .mic svg{color:#07211c;font-size:26px}
 #tabs .mic.rec{background:linear-gradient(150deg,#ff9a8c,#e5382a);animation:hvpulse 1s infinite}#tabs .mic.busy{animation:puls .7s infinite alternate}
 @media(max-height:640px) and (min-width:701px){#tabs button i{font-size:20px}#tabs .mic{width:50px;height:50px}}
-#talk{left:max(126px,calc((100vw - 1560px)/2 + 126px));right:auto;bottom:22px;align-items:flex-start;z-index:45}
+#talk{left:max(126px,calc((100vw - var(--breit))/2 + 126px));right:auto;bottom:22px;align-items:flex-start;z-index:45}
 .talkp{background:linear-gradient(152deg,rgba(74,54,41,.93),rgba(41,29,21,.95));border:0;border-radius:var(--r);box-shadow:0 26px 50px -18px rgba(0,0,0,.8),inset 0 0 0 1px rgba(255,255,255,.2),inset 0 1px 0 rgba(255,255,255,.4);padding:18px}
 #ptitel{font-size:44px;font-weight:200;letter-spacing:-.03em;line-height:1.05;margin:4px 6px 20px;color:var(--txt);text-shadow:0 2px 18px rgba(0,0,0,.45)}
 #offline{position:fixed;z-index:70;top:18px;left:50%;transform:translateX(-50%);padding:12px 20px;font-size:14.5px;color:var(--txt);background:rgba(120,40,20,.72)}
 /* Blatt „Räume“ und „Mehr“ */
 #mehr[hidden]{display:none}#mehr{position:fixed;inset:0;z-index:38;background:rgba(16,9,6,.42);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--txt)}
-.blatt{position:absolute;left:max(126px,calc((100vw - 1560px)/2 + 126px));top:22px;width:min(660px,calc(100vw - 150px));max-height:calc(100vh - 44px);display:flex;flex-direction:column;padding:var(--bp,22px);border-radius:36px;animation:rein .35s cubic-bezier(.2,.8,.2,1);--lc:#ff9a45;--lo:.55;-webkit-backdrop-filter:blur(34px) saturate(1.15) brightness(calc(var(--gb,.82)*.82));backdrop-filter:blur(34px) saturate(1.15) brightness(calc(var(--gb,.82)*.82))}
+.blatt{position:absolute;left:max(126px,calc((100vw - var(--breit))/2 + 126px));top:22px;width:min(660px,calc(100vw - 150px));max-height:calc(100vh - 44px);display:flex;flex-direction:column;padding:var(--bp,22px);border-radius:36px;animation:rein .35s cubic-bezier(.2,.8,.2,1);--lc:#ff9a45;--lo:.55;-webkit-backdrop-filter:blur(34px) saturate(1.15) brightness(calc(var(--gb,.82)*.82));backdrop-filter:blur(34px) saturate(1.15) brightness(calc(var(--gb,.82)*.82))}
 .bkopf{display:flex;align-items:center;gap:14px;margin-bottom:18px}.bkopf>div{flex:1}.bkopf b{font-size:24px;font-weight:550;display:block;letter-spacing:-.015em}.bkopf small{color:var(--mut);font-size:14px}.bkopf img{width:46px;height:46px;border-radius:14px}
 #mehr button{font:inherit;color:inherit;border:0;padding:0;box-shadow:none}#mehr .zu{position:static;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:19px;background:rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
 /* Rahmen und Kopf stehen fest, nur die Kacheln rollen – so umschließt der Rahmen immer alles */
@@ -307,7 +310,8 @@ html:not([data-theme=light]) .card,html:not([data-theme=light]) .lgcard{-webkit-
 .grid>.card:nth-child(4n+2),.guardgrid>.card:nth-child(4n+2),section>.card:nth-of-type(3n+2){--lc:#3ef2d0}.grid>.card:nth-child(4n+3),.guardgrid>.card:nth-child(4n+3){--lc:#58c8ff}.grid>.card:nth-child(4n),.guardgrid>.card:nth-child(4n){--lc:#ffcf6a}
 html[data-theme=light] #bg{filter:brightness(1.5) saturate(.6)}html[data-theme=light] #ptitel{color:#fff}
 /* Schwache Geräte: Glas ohne Weichzeichner */
-.sparsam .g,.sparsam #tabs,.sparsam .card,.sparsam .lgcard,.sparsam .blatt,.sparsam #mehr{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.sparsam .g,.sparsam #tabs,.sparsam .card,.sparsam .lgcard{background:linear-gradient(152deg,rgba(255,255,255,.14),rgba(255,255,255,.02) 40%,rgba(0,0,0,.10) 70%,rgba(255,255,255,.07)),rgba(var(--bg-dicht,42,42,43),.86)!important}
+.sparsam .g,.sparsam #tabs,.sparsam .card,.sparsam .lgcard,.sparsam .blatt,.sparsam #mehr{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}/* Gewählte Knöpfe behalten ihre eigene Farbe */
+.sparsam .g:not(.raum.on,.pille.on,.chip.on,.ka-pe[aria-selected=true]),.sparsam #tabs,.sparsam .card,.sparsam .lgcard{background:linear-gradient(152deg,rgba(255,255,255,.14),rgba(255,255,255,.02) 40%,rgba(0,0,0,.10) 70%,rgba(255,255,255,.07)),rgba(var(--bg-dicht,42,42,43),.86)!important}
 /* ---------- Wetter ---------- */
 #wxseite{display:flex;flex-direction:column;gap:16px}.wx-orte{display:flex;gap:6px;padding:6px;overflow-x:auto;scrollbar-width:none;border-radius:30px;position:sticky;top:14px;z-index:6;width:fit-content;max-width:100%}.wx-orte::-webkit-scrollbar{display:none}.hc2 .wx-orte .pille{flex:none;display:inline-flex}.hc2 .wx-orte .pille.on{color:#06231d;font-weight:600;background:linear-gradient(155deg,#8dffeb,#3ef2d0 38%,#1fc7ab)}
 .wx-res{display:grid;gap:2px;margin-top:8px}.hc2 .wx-res button{text-align:left;padding:11px 14px;border-radius:14px}.hc2 .wx-res button:hover{background:rgba(255,255,255,.1)}.wx-res small{color:var(--mut)}
@@ -369,7 +373,7 @@ section[data-page=people] .item .meta .id{white-space:normal}
 /* Szenen im Raum, eigene Bilder, leerer Raum */
 .hc2 .szn{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin-top:auto;padding:4px 0 2px}.hc2 .szn::-webkit-scrollbar{display:none}.hc2 .eigenbild{object-fit:contain;border-radius:18px;pointer-events:none}.hc2 .leerk .chips{margin-top:16px;flex-wrap:wrap}
 /* Seite „Räume und Bilder“ */
-#looksseite{max-width:1500px;margin:0 auto}#looksseite h4,.lkblatt h4{margin:20px 0 10px;font-size:14px;font-weight:600;color:var(--mut)}
+#looksseite{max-width:var(--breit);margin:0 auto}#looksseite h4,.lkblatt h4{margin:20px 0 10px;font-size:14px;font-weight:600;color:var(--mut)}
 .lktabs{display:inline-flex;gap:6px;padding:6px;border-radius:26px;margin-bottom:20px;max-width:100%}.hc2 .lktabs button{display:flex;align-items:center;gap:9px;padding:12px 20px;border-radius:20px;font-size:15px}.lktabs svg{font-size:19px}.hc2 .lktabs [aria-selected=true]{color:#06231d;font-weight:600;background:linear-gradient(155deg,#8dffeb,#3ef2d0 38%,#1fc7ab);box-shadow:0 0 22px rgba(62,242,208,.5),inset 0 1px 0 rgba(255,255,255,.9)}
 .hc2 .lkneu{min-height:0;padding:22px 24px;margin-bottom:18px}.lkneu form{display:flex;gap:10px;margin:14px 0 12px}.lkneu input,.lksuche{flex:1;min-width:0;width:100%;font:inherit;font-size:16px;color:#fff;padding:13px 18px;border-radius:20px;border:0;background:rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 0 0 1px rgba(255,255,255,.14)}.lkneu input::placeholder,.lksuche::placeholder{color:rgba(255,255,255,.62)}.hc2 .lkneu .chips{flex-wrap:wrap}.hc2 .lkneu .chip,.hc2 .lkprobe .chip,.hc2 .lksym .chip{flex:none;padding-left:20px;padding-right:20px;width:auto}
 .lkraeume{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}.lkraum{border-radius:28px;overflow:hidden}.lkraum.aus .lkbild{filter:grayscale(1) brightness(.6)}.hc2 .lkbild{display:grid;place-items:center;width:100%;height:124px;background:var(--zeichnung) 50%/cover}.lkbild i{width:62px;height:62px;border-radius:22px;display:grid;place-items:center;font-size:31px;color:#fff;background:linear-gradient(150deg,rgba(255,255,255,.36),rgba(255,255,255,.12));box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 10px 24px -8px rgba(0,0,0,.6);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
@@ -482,7 +486,7 @@ body.ordnet{-webkit-user-select:none;user-select:none}body.ordnet main#app{paddi
 .hc2 .rad.nurz .rnd{display:none}.hc2 .rad.nurz strong{font-size:58px}
 .hc2 .fenster>div{min-width:0}@media (max-width:1120px){.hc2 .fenster{grid-template-columns:minmax(0,1fr)}}
 /* ---------- Kalender ---------- */
-.kaseite{display:grid;gap:16px;max-width:1560px;margin:0 auto;grid-template-columns:minmax(0,1fr);--tealv:linear-gradient(155deg,#8dffeb,#3ef2d0 38%,#1fc7ab)}
+.kaseite{display:grid;gap:16px;max-width:var(--breit);margin:0 auto;grid-template-columns:minmax(0,1fr);--tealv:linear-gradient(155deg,#8dffeb,#3ef2d0 38%,#1fc7ab)}
 .hc2 .ka-kopf{display:flex;flex-wrap:wrap;align-items:center;gap:18px;padding:10px 20px 10px 12px;min-height:112px}.ka-kopf canvas{width:104px;height:104px;flex:none;margin:-6px 0}.ka-kopf .ka-t{flex:999 1 290px;min-width:0}.hc2 .ka-kopf h2{font-size:29px;font-weight:500;letter-spacing:-.02em;line-height:1.15}.ka-kopf small{color:var(--mut);font-size:14px}.ka-kopf>*{position:relative}.hc2 .ka-kopf .licht{position:absolute}
 .ka-werk{flex:1 1 auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end}.ka-werk .ka-pf{margin-right:auto}.hc2 .ka-kopf .rnd,.ka-kopf .rnd{width:46px;height:46px;font-size:19px}.ka-pf{display:flex;gap:7px;align-items:center}.ka-pf [data-z="-1"] svg,.ka-kopf .zur svg{rotate:90deg}.ka-pf [data-z="1"] svg{rotate:-90deg}
 .hc2 .ka-p{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;height:auto;padding:8px 20px;border-radius:23px;font-size:14.5px;text-align:center;background:rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.3);transition:background .2s,transform .2s}.hc2 .ka-p svg{font-size:18px;color:inherit}.hc2 .ka-p:active{transform:scale(.97)}.hc2 .ka-p.gut{color:#06231d;font-weight:600;background:var(--tealv,linear-gradient(155deg,#8dffeb,#3ef2d0 38%,#1fc7ab));box-shadow:0 8px 22px -10px rgba(62,242,208,.8),inset 0 1px 0 rgba(255,255,255,.8)}.hc2 .ka-p.an{color:var(--teal)}.hc2 .ka-p.rot{color:#ffb4a8;background:rgba(255,82,56,.17)}.hc2 .ka-p.breit{width:100%;margin-top:14px}
@@ -593,6 +597,10 @@ html[data-leute=sw] .hc2 :is(.leute,.gesicht) img,html[data-leute=weg] .hc2 :is(
 .spl{display:grid;margin:14px 0}.spz{display:grid!important;grid-template-columns:26px minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:11px 0;border-top:1px solid rgba(255,255,255,.09);cursor:pointer}.spz.fest{cursor:default}.spz b{font-weight:550}.spz small{display:block}.spg{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.spd{display:flex;gap:14px;flex-wrap:wrap}.spd label{display:grid;gap:5px;flex:1 1 170px;max-width:240px}#speicherBox .danger{justify-self:start}@media(max-width:700px){#speicherBox .stat{font-size:21px}}
 /* Hilfe-Knopf in Fenstern: derselbe runde Knopf wie auf den Seiten */
 .hc2 .bkopf .ib{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;min-width:22px;padding:0;margin:0 0 0 8px;border-radius:50%;border:1.5px solid var(--accent2);background:transparent;color:var(--accent2);font:italic 700 13px/1 Georgia,serif;letter-spacing:0;vertical-align:3px;box-shadow:none}
+/* Öffentliche Seiten (seiten.js) */
+.seitlang{display:grid;gap:6px;margin-top:12px}.seitlang textarea{width:100%;box-sizing:border-box;font:inherit;padding:10px 12px;resize:vertical}
+.seitlink{color:var(--accent2);text-decoration:none;white-space:nowrap;font-weight:550}.seitlink:hover{text-decoration:underline}.seitliste .row{display:flex;align-items:center;gap:14px;min-height:58px}.seitwege{margin:10px 0 14px;padding-left:20px;line-height:1.5}.seitwege li{margin:8px 0}
+.seitblatt .lkfenster{width:min(900px,100%);height:min(88vh,900px)}.seitblatt .lkinhalt{flex:1;min-height:0;display:flex;flex-direction:column;gap:14px;overflow:hidden}.seitblatt .chips{display:flex;flex-wrap:wrap;gap:8px;flex:none}.seitblatt .chip{padding:0 16px;min-height:40px;cursor:pointer}.seitbild{flex:1;width:100%;min-height:0;border:0;border-radius:20px;background:#101316}
 #mehr .vonwem{margin:16px 0 0;text-align:center;font-size:13px;color:var(--mut)}#mehr .vonwem a{color:inherit;text-decoration:none}
 @media(max-width:1120px){
 .hc2 .karten{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -626,7 +634,7 @@ html[data-leute=sw] .hc2 :is(.leute,.gesicht) img,html[data-leute=weg] .hc2 :is(
 .hc2 .kwetter b{font-size:17px}
 .hc2 .kwetter div small{display:none}
 .hc2 .kwetter p{font-size:16px}
-.hc2 .kstatus{gap:9px 7px;flex-wrap:wrap;justify-content:flex-start}.hc2 .kstatus .leute{margin-left:0}
+.hc2 .kstatus{gap:9px 7px;flex-wrap:wrap;justify-content:flex-start}.hc2 .pillen{display:contents}
 .hc2 .pille{padding:0 12px;gap:7px;font-size:13px;height:40px;white-space:nowrap;flex:none}
 .hc2 .leute{margin-left:auto}
 .hc2 .leute{gap:7px}.hc2 .leute i{width:34px;height:34px;font-size:13px}
@@ -711,3 +719,6 @@ section[data-page=house3d] .card{padding:10px}section[data-page=house3d] .card>.
 .ka-dm{grid-template-columns:repeat(4,minmax(0,1fr))}.ka-an,.ka-an.breit{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px}.hc2 .ka-an .g>button{grid-template-columns:minmax(0,1fr);padding:13px 14px;gap:2px}.ka-an button>i{grid-row:auto;justify-self:start;margin-bottom:3px}.ka-an small{font-size:12.5px}.ka-zahl{padding:0 12px 12px;gap:5px}.hc2 .ka-zahl button{width:32px;height:32px}
 .hc2 .ka-z.dat{grid-template-columns:86px 12px minmax(0,1fr) auto;gap:9px}.ka-z.dat .zt{font-size:13.5px}.ka-gneu{grid-template-columns:minmax(0,1fr) 46px}.ka-gneu input[name=gname]{grid-column:1/-1}.ka-nav{grid-template-columns:1fr 1fr}.hc2 .ka-nav button{padding:10px 13px;grid-template-columns:24px minmax(0,1fr);gap:0 9px}.ka-nav svg{font-size:20px}.ka-aw .ka-p{padding:8px 10px}.ka-ek .ka-zeilen{padding-left:4px}.spz{gap:4px 10px}}
 @media(max-width:380px){.ka-pf .ka-p{padding:0 11px}.ka-werk{padding-left:0}.ka-pf,.ka-wz{gap:6px}}
+/* Breite Bildschirme: mehr Karten nebeneinander statt breiterer Karten */
+@media(min-width:1121px) and (max-width:1330px){.hc2 header.kopf{gap:26px}}
+@media(min-width:1700px){.hc2 .karten{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(min-width:2200px){.hc2 .karten{grid-template-columns:repeat(5,minmax(0,1fr))}}@media(min-width:2700px){.hc2 .karten{grid-template-columns:repeat(6,minmax(0,1fr))}}@media(min-width:3200px){.hc2 .karten{grid-template-columns:repeat(7,minmax(0,1fr))}}

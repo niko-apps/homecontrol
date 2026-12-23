@@ -4168,7 +4168,58 @@
   "App & Anrufe": "Приложение и звонки",
   "Abmelden und Personenbilder": "Выход и фото людей",
   "Speicher": "Хранилище",
-  "z. B. http://100.64.0.10:8000": "например http://100.64.0.10:8000"
+  "z. B. http://100.64.0.10:8000": "например http://100.64.0.10:8000",
+  "Auf Deutsch": "На немецком",
+  "Auf Englisch": "На английском",
+  "Bei „Repository access“ den Punkt „Only select repositories“ wählen und dieses Projekt anklicken:": "В разделе «Repository access» выбери «Only select repositories» и нажми на этот проект:",
+  "Damit darf Home Control die Seiten für dich hochladen. Du brauchst ihn nur einmal im Jahr.": "Так Home Control сможет загружать страницы за тебя. Он нужен только раз в год.",
+  "Datenschutz": "Конфиденциальность",
+  "Deine Änderungen sind noch nicht veröffentlicht.": "Твои изменения ещё не опубликованы.",
+  "Der Schlüssel gilt bis:": "Ключ действует до:",
+  "Der Schlüssel ist gespeichert.": "Ключ сохранён.",
+  "Der Schlüssel läuft bald ab:": "Ключ скоро истекает:",
+  "Deutschland": "Германия",
+  "Fast alles ist dort schon ausgefüllt.": "Там почти всё уже заполнено.",
+  "GitHub braucht noch etwas. Schau in ein paar Minuten noch einmal nach.": "GitHub нужно ещё немного времени. Проверь снова через несколько минут.",
+  "GitHub prüft den Schlüssel …": "GitHub проверяет ключ …",
+  "GitHub öffnen ↗": "Открыть GitHub ↗",
+  "GitHub-Schlüssel hier entfernen? Die Seiten bleiben im Internet.": "Удалить ключ GitHub отсюда? Страницы останутся в интернете.",
+  "Hilfe": "Помощь",
+  "Hochgeladen. GitHub stellt die Seiten jetzt um, das dauert meist ein bis zwei Minuten.": "Загружено. GitHub сейчас обновляет страницы, обычно это занимает одну-две минуты.",
+  "Im Internet, neuester Stand": "В интернете, последняя версия",
+  "Im Internet, noch der vorige Stand": "В интернете, пока предыдущая версия",
+  "Impressum": "Правовая информация",
+  "Jetzt veröffentlichen": "Опубликовать сейчас",
+  "Noch kein Schlüssel eingetragen.": "Ключ ещё не введён.",
+  "Noch nicht im Internet": "Ещё не в интернете",
+  "PLZ und Ort": "Индекс и город",
+  "Schlüssel entfernen": "Удалить ключ",
+  "Seiten jetzt veröffentlichen? Danach kann sie jeder im Internet lesen, auch deine Angaben.": "Опубликовать страницы сейчас? После этого их сможет читать любой в интернете, включая твои данные.",
+  "Sie stehen später auf den Seiten Impressum und Datenschutz. Alles ist freiwillig, leere Felder erscheinen dort nicht.": "Они появятся на страницах «Правовая информация» и «Конфиденциальность». Всё по желанию, пустые поля там не показываются.",
+  "So sehen die Seiten aus. Noch ist nichts veröffentlicht.": "Так выглядят страницы. Пока ничего не опубликовано.",
+  "Straße und Hausnummer": "Улица и номер дома",
+  "Unten auf „Generate token“ tippen, den Schlüssel kopieren und hier einfügen.": "Внизу нажми «Generate token», скопируй ключ и вставь его сюда.",
+  "Vor- und Nachname": "Имя и фамилия",
+  "Vorschau": "Предпросмотр",
+  "Wird hochgeladen …": "Загружается …",
+  "Zuletzt veröffentlicht:": "Последняя публикация:",
+  "Zum Veröffentlichen fehlt noch der GitHub-Schlüssel.": "Для публикации ещё не хватает ключа GitHub.",
+  "Zusatz fürs Impressum": "Дополнение к правовой информации",
+  "Öffentliche Seiten": "Публичные страницы",
+  "Öffnen ↗": "Открыть ↗",
+  "👤 Deine Angaben": "👤 Твои данные",
+  "📖 Veröffentlichen": "📖 Публикация",
+  "🔑 GitHub-Schlüssel": "🔑 Ключ GitHub",
+  "Das ist keine gültige E-Mail-Adresse.": "Это неверный адрес электронной почты.",
+  "Das ist keine gültige Telefonnummer.": "Это неверный номер телефона.",
+  "GitHub ist gerade nicht erreichbar. Versuche es in ein paar Minuten noch einmal.": "GitHub сейчас недоступен. Попробуй снова через несколько минут.",
+  "GitHub nimmt den Schlüssel nicht an. Er ist falsch oder abgelaufen.": "GitHub не принимает ключ. Он неверный или истёк.",
+  "GitHub findet das Projekt mit diesem Schlüssel nicht. Wähle beim Erstellen „Only select repositories“ und dort dein Projekt aus.": "GitHub не находит проект с этим ключом. При создании выбери «Only select repositories» и там свой проект.",
+  "Der Schlüssel darf nicht hochladen. Er braucht bei „Contents“ das Recht „Read and write“.": "Этому ключу нельзя загружать. Ему нужно право «Read and write» в разделе «Contents».",
+  "Es ist kein GitHub-Projekt eingestellt.": "Проект GitHub не указан.",
+  "Das ist kein GitHub-Schlüssel. Er beginnt mit „github_pat_“.": "Это не ключ GitHub. Он начинается с «github_pat_».",
+  "Trage zuerst den GitHub-Schlüssel ein.": "Сначала введи ключ GitHub.",
+  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "GitHub сообщает об ошибке ({0}). Попробуй снова через несколько минут."
  },
  "help": {
   "overview": [
@@ -4374,6 +4425,14 @@
   "konto": [
    "Выход и фото людей",
    "• **Выйти** – красная кнопка находится в разделе **Ещё**. Здесь ты решаешь, на каких устройствах она видна.\n• **Фото людей** – всегда цветные, всегда чёрно-белые или чёрно-белые, только когда кого-то нет дома."
+  ],
+  "seiten": [
+   "Публичные страницы",
+   "Приложению в App Store нужны три страницы в интернете: **Конфиденциальность**, **Помощь** и **Правовая информация**. Здесь ты один раз вводишь свои данные. Остальной текст Home Control пишет на немецком и английском.\n\n• **Предпросмотр** – показывает страницы, ничего не публикуя.\n• **Опубликовать сейчас** – загружает их на GitHub. После этого их может читать кто угодно.\n\nЧто-то изменилось? Введи это и опубликуй ещё раз. Старая версия полностью заменяется.\n\nНужно ли указывать адрес, зависит от того, предлагаешь ты приложение как частное лицо или как бизнес. Если сомневаешься, спроси того, кто разбирается в праве."
+  ],
+  "seiten_key": [
+   "Ключ GitHub",
+   "С этим ключом Home Control может записывать только в один проект GitHub и больше никуда. Ключ остаётся на твоём сервере и здесь больше никогда не показывается.\n\n1. Нажми **Открыть GitHub** и войди.\n2. В разделе «Repository access» выбери **Only select repositories** и там свой проект.\n3. Внизу нажми **Generate token**, скопируй ключ и вставь его сюда.\n\nКлюч действует не дольше года. За две недели до окончания срока строка здесь станет оранжевой."
   ]
  }
 }

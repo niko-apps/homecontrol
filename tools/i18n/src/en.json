@@ -4168,7 +4168,58 @@
   "App & Anrufe": "App & calls",
   "Abmelden und Personenbilder": "Sign-out and people’s pictures",
   "Speicher": "Storage",
-  "z. B. http://100.64.0.10:8000": "e.g. http://100.64.0.10:8000"
+  "z. B. http://100.64.0.10:8000": "e.g. http://100.64.0.10:8000",
+  "Auf Deutsch": "In German",
+  "Auf Englisch": "In English",
+  "Bei „Repository access“ den Punkt „Only select repositories“ wählen und dieses Projekt anklicken:": "Under “Repository access” choose “Only select repositories” and click this project:",
+  "Damit darf Home Control die Seiten für dich hochladen. Du brauchst ihn nur einmal im Jahr.": "It lets Home Control upload the pages for you. You only need it once a year.",
+  "Datenschutz": "Privacy",
+  "Deine Änderungen sind noch nicht veröffentlicht.": "Your changes are not published yet.",
+  "Der Schlüssel gilt bis:": "The key is valid until:",
+  "Der Schlüssel ist gespeichert.": "The key is saved.",
+  "Der Schlüssel läuft bald ab:": "The key expires soon:",
+  "Deutschland": "Germany",
+  "Fast alles ist dort schon ausgefüllt.": "Almost everything is already filled in there.",
+  "GitHub braucht noch etwas. Schau in ein paar Minuten noch einmal nach.": "GitHub needs a little longer. Check again in a few minutes.",
+  "GitHub prüft den Schlüssel …": "GitHub is checking the key …",
+  "GitHub öffnen ↗": "Open GitHub ↗",
+  "GitHub-Schlüssel hier entfernen? Die Seiten bleiben im Internet.": "Remove the GitHub key here? The pages stay on the internet.",
+  "Hilfe": "Help",
+  "Hochgeladen. GitHub stellt die Seiten jetzt um, das dauert meist ein bis zwei Minuten.": "Uploaded. GitHub is now switching the pages over, which usually takes one to two minutes.",
+  "Im Internet, neuester Stand": "Online, latest version",
+  "Im Internet, noch der vorige Stand": "Online, still the previous version",
+  "Impressum": "Legal notice",
+  "Jetzt veröffentlichen": "Publish now",
+  "Noch kein Schlüssel eingetragen.": "No key entered yet.",
+  "Noch nicht im Internet": "Not online yet",
+  "PLZ und Ort": "Postcode and town",
+  "Schlüssel entfernen": "Remove key",
+  "Seiten jetzt veröffentlichen? Danach kann sie jeder im Internet lesen, auch deine Angaben.": "Publish the pages now? After that, anyone on the internet can read them, including your details.",
+  "Sie stehen später auf den Seiten Impressum und Datenschutz. Alles ist freiwillig, leere Felder erscheinen dort nicht.": "They will appear on the legal notice and privacy pages. Everything is optional; empty fields are not shown there.",
+  "So sehen die Seiten aus. Noch ist nichts veröffentlicht.": "This is what the pages look like. Nothing has been published yet.",
+  "Straße und Hausnummer": "Street and house number",
+  "Unten auf „Generate token“ tippen, den Schlüssel kopieren und hier einfügen.": "Tap “Generate token” at the bottom, copy the key and paste it here.",
+  "Vor- und Nachname": "First and last name",
+  "Vorschau": "Preview",
+  "Wird hochgeladen …": "Uploading …",
+  "Zuletzt veröffentlicht:": "Last published:",
+  "Zum Veröffentlichen fehlt noch der GitHub-Schlüssel.": "To publish, the GitHub key is still missing.",
+  "Zusatz fürs Impressum": "Addition to the legal notice",
+  "Öffentliche Seiten": "Public pages",
+  "Öffnen ↗": "Open ↗",
+  "👤 Deine Angaben": "👤 Your details",
+  "📖 Veröffentlichen": "📖 Publish",
+  "🔑 GitHub-Schlüssel": "🔑 GitHub key",
+  "Das ist keine gültige E-Mail-Adresse.": "That is not a valid email address.",
+  "Das ist keine gültige Telefonnummer.": "That is not a valid phone number.",
+  "GitHub ist gerade nicht erreichbar. Versuche es in ein paar Minuten noch einmal.": "GitHub cannot be reached right now. Try again in a few minutes.",
+  "GitHub nimmt den Schlüssel nicht an. Er ist falsch oder abgelaufen.": "GitHub does not accept the key. It is wrong or has expired.",
+  "GitHub findet das Projekt mit diesem Schlüssel nicht. Wähle beim Erstellen „Only select repositories“ und dort dein Projekt aus.": "GitHub cannot find the project with this key. When creating it, choose “Only select repositories” and then your project.",
+  "Der Schlüssel darf nicht hochladen. Er braucht bei „Contents“ das Recht „Read and write“.": "The key is not allowed to upload. It needs “Read and write” access under “Contents”.",
+  "Es ist kein GitHub-Projekt eingestellt.": "No GitHub project is set.",
+  "Das ist kein GitHub-Schlüssel. Er beginnt mit „github_pat_“.": "That is not a GitHub key. It starts with “github_pat_”.",
+  "Trage zuerst den GitHub-Schlüssel ein.": "Enter the GitHub key first.",
+  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "GitHub reports an error ({0}). Try again in a few minutes."
  },
  "help": {
   "overview": [
@@ -4374,6 +4425,14 @@
   "konto": [
    "Sign-out and people’s pictures",
    "• **Sign out** – the red button is under **More**. Here you decide on which devices it is shown.\n• **People’s pictures** – always in colour, always black and white, or black and white only when someone is out."
+  ],
+  "seiten": [
+   "Public pages",
+   "An app in the App Store needs three pages on the internet: **Privacy**, **Help** and **Legal notice**. You enter your details here once. Home Control writes the rest of the text in German and English.\n\n• **Preview** – shows the pages without publishing anything.\n• **Publish now** – uploads them to GitHub. After that, anyone can read them.\n\nHas something changed? Enter it and publish again. The old version is replaced completely.\n\nWhether you have to give an address depends on whether you offer the app privately or as a business. If in doubt, ask someone who knows the law."
+  ],
+  "seiten_key": [
+   "GitHub key",
+   "With this key Home Control may write to exactly one GitHub project and nothing else. It stays on your server and is never shown here again.\n\n1. Tap **Open GitHub** and sign in.\n2. Under “Repository access” choose **Only select repositories** and then your project.\n3. Tap **Generate token** at the bottom, copy the key and paste it here.\n\nA key is valid for one year at most. Two weeks before it expires, the line here turns orange."
   ]
  }
 }

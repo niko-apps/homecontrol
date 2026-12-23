@@ -4168,7 +4168,58 @@
   "App & Anrufe": "Aplicație și apeluri",
   "Abmelden und Personenbilder": "Deconectare și imaginile persoanelor",
   "Speicher": "Spațiu de stocare",
-  "z. B. http://100.64.0.10:8000": "de ex. http://100.64.0.10:8000"
+  "z. B. http://100.64.0.10:8000": "de ex. http://100.64.0.10:8000",
+  "Auf Deutsch": "În germană",
+  "Auf Englisch": "În engleză",
+  "Bei „Repository access“ den Punkt „Only select repositories“ wählen und dieses Projekt anklicken:": "La „Repository access” alege „Only select repositories” și dă clic pe acest proiect:",
+  "Damit darf Home Control die Seiten für dich hochladen. Du brauchst ihn nur einmal im Jahr.": "Astfel Home Control poate încărca paginile pentru tine. Ai nevoie de ea doar o dată pe an.",
+  "Datenschutz": "Confidențialitate",
+  "Deine Änderungen sind noch nicht veröffentlicht.": "Modificările tale nu sunt încă publicate.",
+  "Der Schlüssel gilt bis:": "Cheia este valabilă până la:",
+  "Der Schlüssel ist gespeichert.": "Cheia este salvată.",
+  "Der Schlüssel läuft bald ab:": "Cheia expiră în curând:",
+  "Deutschland": "Germania",
+  "Fast alles ist dort schon ausgefüllt.": "Acolo aproape totul este deja completat.",
+  "GitHub braucht noch etwas. Schau in ein paar Minuten noch einmal nach.": "GitHub mai are nevoie de puțin timp. Verifică din nou peste câteva minute.",
+  "GitHub prüft den Schlüssel …": "GitHub verifică cheia …",
+  "GitHub öffnen ↗": "Deschide GitHub ↗",
+  "GitHub-Schlüssel hier entfernen? Die Seiten bleiben im Internet.": "Elimini cheia GitHub de aici? Paginile rămân pe internet.",
+  "Hilfe": "Ajutor",
+  "Hochgeladen. GitHub stellt die Seiten jetzt um, das dauert meist ein bis zwei Minuten.": "Încărcat. GitHub actualizează acum paginile, de obicei durează unul sau două minute.",
+  "Im Internet, neuester Stand": "Pe internet, cea mai nouă versiune",
+  "Im Internet, noch der vorige Stand": "Pe internet, încă versiunea anterioară",
+  "Impressum": "Informații legale",
+  "Jetzt veröffentlichen": "Publică acum",
+  "Noch kein Schlüssel eingetragen.": "Încă nu este introdusă nicio cheie.",
+  "Noch nicht im Internet": "Încă nu este pe internet",
+  "PLZ und Ort": "Cod poștal și localitate",
+  "Schlüssel entfernen": "Elimină cheia",
+  "Seiten jetzt veröffentlichen? Danach kann sie jeder im Internet lesen, auch deine Angaben.": "Publici paginile acum? După aceea oricine le poate citi pe internet, inclusiv datele tale.",
+  "Sie stehen später auf den Seiten Impressum und Datenschutz. Alles ist freiwillig, leere Felder erscheinen dort nicht.": "Vor apărea pe paginile de informații legale și confidențialitate. Totul este opțional; câmpurile goale nu apar acolo.",
+  "So sehen die Seiten aus. Noch ist nichts veröffentlicht.": "Așa arată paginile. Încă nu s-a publicat nimic.",
+  "Straße und Hausnummer": "Strada și numărul",
+  "Unten auf „Generate token“ tippen, den Schlüssel kopieren und hier einfügen.": "Jos, apasă „Generate token”, copiază cheia și lipește-o aici.",
+  "Vor- und Nachname": "Prenume și nume",
+  "Vorschau": "Previzualizare",
+  "Wird hochgeladen …": "Se încarcă …",
+  "Zuletzt veröffentlicht:": "Ultima publicare:",
+  "Zum Veröffentlichen fehlt noch der GitHub-Schlüssel.": "Pentru publicare mai lipsește cheia GitHub.",
+  "Zusatz fürs Impressum": "Completare la informațiile legale",
+  "Öffentliche Seiten": "Pagini publice",
+  "Öffnen ↗": "Deschide ↗",
+  "👤 Deine Angaben": "👤 Datele tale",
+  "📖 Veröffentlichen": "📖 Publicare",
+  "🔑 GitHub-Schlüssel": "🔑 Cheie GitHub",
+  "Das ist keine gültige E-Mail-Adresse.": "Aceasta nu este o adresă de e-mail validă.",
+  "Das ist keine gültige Telefonnummer.": "Acesta nu este un număr de telefon valid.",
+  "GitHub ist gerade nicht erreichbar. Versuche es in ein paar Minuten noch einmal.": "GitHub nu poate fi accesat momentan. Încearcă din nou peste câteva minute.",
+  "GitHub nimmt den Schlüssel nicht an. Er ist falsch oder abgelaufen.": "GitHub nu acceptă cheia. Este greșită sau a expirat.",
+  "GitHub findet das Projekt mit diesem Schlüssel nicht. Wähle beim Erstellen „Only select repositories“ und dort dein Projekt aus.": "GitHub nu găsește proiectul cu această cheie. La creare, alege „Only select repositories” și apoi proiectul tău.",
+  "Der Schlüssel darf nicht hochladen. Er braucht bei „Contents“ das Recht „Read and write“.": "Cheia nu are voie să încarce. Are nevoie de dreptul „Read and write” la „Contents”.",
+  "Es ist kein GitHub-Projekt eingestellt.": "Nu este configurat niciun proiect GitHub.",
+  "Das ist kein GitHub-Schlüssel. Er beginnt mit „github_pat_“.": "Aceasta nu este o cheie GitHub. Ea începe cu „github_pat_”.",
+  "Trage zuerst den GitHub-Schlüssel ein.": "Introdu mai întâi cheia GitHub.",
+  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "GitHub raportează o eroare ({0}). Încearcă din nou peste câteva minute."
  },
  "help": {
   "overview": [
@@ -4374,6 +4425,14 @@
   "konto": [
    "Deconectare și imaginile persoanelor",
    "• **Deconectare** – butonul roșu este la **Mai mult**. Aici stabilești pe ce dispozitive se vede.\n• **Imaginile persoanelor** – mereu color, mereu alb-negru sau alb-negru doar când cineva este plecat."
+  ],
+  "seiten": [
+   "Pagini publice",
+   "O aplicație din App Store are nevoie de trei pagini pe internet: **Confidențialitate**, **Ajutor** și **Informații legale**. Aici îți introduci datele o singură dată. Restul textului îl scrie Home Control în germană și engleză.\n\n• **Previzualizare** – arată paginile fără să publice ceva.\n• **Publică acum** – le încarcă pe GitHub. După aceea le poate citi oricine.\n\nS-a schimbat ceva? Introdu modificarea și publică din nou. Versiunea veche este înlocuită complet.\n\nDacă trebuie să indici o adresă depinde de faptul că oferi aplicația ca persoană privată sau comercial. Dacă nu ești sigur, întreabă pe cineva care cunoaște legea."
+  ],
+  "seiten_key": [
+   "Cheie GitHub",
+   "Cu această cheie, Home Control poate scrie într-un singur proiect GitHub și nimic altceva. Ea rămâne pe serverul tău și nu mai este afișată aici niciodată.\n\n1. Apasă **Deschide GitHub** și autentifică-te.\n2. La „Repository access” alege **Only select repositories** și apoi proiectul tău.\n3. Jos, apasă **Generate token**, copiază cheia și lipește-o aici.\n\nO cheie este valabilă cel mult un an. Cu două săptămâni înainte de expirare, rândul de aici devine portocaliu."
   ]
  }
 }

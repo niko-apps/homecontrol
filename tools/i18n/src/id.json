@@ -4168,7 +4168,58 @@
   "App & Anrufe": "Aplikasi & panggilan",
   "Abmelden und Personenbilder": "Keluar dan gambar orang",
   "Speicher": "Penyimpanan",
-  "z. B. http://100.64.0.10:8000": "mis. http://100.64.0.10:8000"
+  "z. B. http://100.64.0.10:8000": "mis. http://100.64.0.10:8000",
+  "Auf Deutsch": "Dalam bahasa Jerman",
+  "Auf Englisch": "Dalam bahasa Inggris",
+  "Bei „Repository access“ den Punkt „Only select repositories“ wählen und dieses Projekt anklicken:": "Di “Repository access” pilih “Only select repositories” lalu klik proyek ini:",
+  "Damit darf Home Control die Seiten für dich hochladen. Du brauchst ihn nur einmal im Jahr.": "Dengan ini Home Control boleh mengunggah halaman untukmu. Kamu hanya memerlukannya sekali setahun.",
+  "Datenschutz": "Privasi",
+  "Deine Änderungen sind noch nicht veröffentlicht.": "Perubahanmu belum diterbitkan.",
+  "Der Schlüssel gilt bis:": "Kunci berlaku sampai:",
+  "Der Schlüssel ist gespeichert.": "Kunci sudah disimpan.",
+  "Der Schlüssel läuft bald ab:": "Kunci akan segera kedaluwarsa:",
+  "Deutschland": "Jerman",
+  "Fast alles ist dort schon ausgefüllt.": "Hampir semuanya sudah terisi di sana.",
+  "GitHub braucht noch etwas. Schau in ein paar Minuten noch einmal nach.": "GitHub masih perlu sedikit waktu. Periksa lagi dalam beberapa menit.",
+  "GitHub prüft den Schlüssel …": "GitHub sedang memeriksa kunci …",
+  "GitHub öffnen ↗": "Buka GitHub ↗",
+  "GitHub-Schlüssel hier entfernen? Die Seiten bleiben im Internet.": "Hapus kunci GitHub di sini? Halaman tetap ada di internet.",
+  "Hilfe": "Bantuan",
+  "Hochgeladen. GitHub stellt die Seiten jetzt um, das dauert meist ein bis zwei Minuten.": "Sudah diunggah. GitHub sedang mengganti halaman, biasanya perlu satu sampai dua menit.",
+  "Im Internet, neuester Stand": "Online, versi terbaru",
+  "Im Internet, noch der vorige Stand": "Online, masih versi sebelumnya",
+  "Impressum": "Informasi hukum",
+  "Jetzt veröffentlichen": "Terbitkan sekarang",
+  "Noch kein Schlüssel eingetragen.": "Belum ada kunci yang diisi.",
+  "Noch nicht im Internet": "Belum ada di internet",
+  "PLZ und Ort": "Kode pos dan kota",
+  "Schlüssel entfernen": "Hapus kunci",
+  "Seiten jetzt veröffentlichen? Danach kann sie jeder im Internet lesen, auch deine Angaben.": "Terbitkan halaman sekarang? Setelah itu siapa pun di internet bisa membacanya, termasuk datamu.",
+  "Sie stehen später auf den Seiten Impressum und Datenschutz. Alles ist freiwillig, leere Felder erscheinen dort nicht.": "Data ini nanti muncul di halaman informasi hukum dan privasi. Semuanya opsional, kolom kosong tidak ditampilkan di sana.",
+  "So sehen die Seiten aus. Noch ist nichts veröffentlicht.": "Beginilah tampilan halamannya. Belum ada yang diterbitkan.",
+  "Straße und Hausnummer": "Jalan dan nomor rumah",
+  "Unten auf „Generate token“ tippen, den Schlüssel kopieren und hier einfügen.": "Ketuk “Generate token” di bagian bawah, salin kuncinya dan tempel di sini.",
+  "Vor- und Nachname": "Nama depan dan belakang",
+  "Vorschau": "Pratinjau",
+  "Wird hochgeladen …": "Mengunggah …",
+  "Zuletzt veröffentlicht:": "Terakhir diterbitkan:",
+  "Zum Veröffentlichen fehlt noch der GitHub-Schlüssel.": "Untuk menerbitkan, kunci GitHub masih belum ada.",
+  "Zusatz fürs Impressum": "Tambahan untuk informasi hukum",
+  "Öffentliche Seiten": "Halaman publik",
+  "Öffnen ↗": "Buka ↗",
+  "👤 Deine Angaben": "👤 Data kamu",
+  "📖 Veröffentlichen": "📖 Terbitkan",
+  "🔑 GitHub-Schlüssel": "🔑 Kunci GitHub",
+  "Das ist keine gültige E-Mail-Adresse.": "Itu bukan alamat email yang valid.",
+  "Das ist keine gültige Telefonnummer.": "Itu bukan nomor telepon yang valid.",
+  "GitHub ist gerade nicht erreichbar. Versuche es in ein paar Minuten noch einmal.": "GitHub sedang tidak bisa dijangkau. Coba lagi dalam beberapa menit.",
+  "GitHub nimmt den Schlüssel nicht an. Er ist falsch oder abgelaufen.": "GitHub tidak menerima kunci ini. Kuncinya salah atau sudah kedaluwarsa.",
+  "GitHub findet das Projekt mit diesem Schlüssel nicht. Wähle beim Erstellen „Only select repositories“ und dort dein Projekt aus.": "GitHub tidak menemukan proyek dengan kunci ini. Saat membuatnya, pilih “Only select repositories” lalu pilih proyekmu.",
+  "Der Schlüssel darf nicht hochladen. Er braucht bei „Contents“ das Recht „Read and write“.": "Kunci ini tidak boleh mengunggah. Kunci perlu hak “Read and write” pada “Contents”.",
+  "Es ist kein GitHub-Projekt eingestellt.": "Belum ada proyek GitHub yang diatur.",
+  "Das ist kein GitHub-Schlüssel. Er beginnt mit „github_pat_“.": "Itu bukan kunci GitHub. Kunci GitHub diawali “github_pat_”.",
+  "Trage zuerst den GitHub-Schlüssel ein.": "Isi kunci GitHub dulu.",
+  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "GitHub melaporkan kesalahan ({0}). Coba lagi dalam beberapa menit."
  },
  "help": {
   "overview": [
@@ -4374,6 +4425,14 @@
   "konto": [
    "Keluar dan gambar orang",
    "• **Keluar** – tombol merah ada di **Lainnya**. Di sini kamu menentukan di perangkat mana tombol itu terlihat.\n• **Gambar orang** – selalu berwarna, selalu hitam putih, atau hitam putih hanya saat seseorang sedang di luar."
+  ],
+  "seiten": [
+   "Halaman publik",
+   "Aplikasi di App Store memerlukan tiga halaman di internet: **Privasi**, **Bantuan** dan **Informasi hukum**. Di sini kamu mengisi datamu satu kali. Teks lainnya ditulis Home Control dalam bahasa Jerman dan Inggris.\n\n• **Pratinjau** – menampilkan halaman tanpa menerbitkan apa pun.\n• **Terbitkan sekarang** – mengunggahnya ke GitHub. Setelah itu siapa pun bisa membacanya.\n\nAda yang berubah? Isi lalu terbitkan lagi. Versi lama diganti seluruhnya.\n\nApakah kamu harus mencantumkan alamat tergantung pada apakah kamu menawarkan aplikasi secara pribadi atau sebagai usaha. Jika ragu, tanyakan kepada orang yang paham hukum."
+  ],
+  "seiten_key": [
+   "Kunci GitHub",
+   "Dengan kunci ini Home Control boleh menulis ke tepat satu proyek GitHub, tidak lebih. Kunci tetap ada di servermu dan tidak pernah ditampilkan lagi di sini.\n\n1. Ketuk **Buka GitHub** lalu masuk.\n2. Di “Repository access” pilih **Only select repositories** lalu pilih proyekmu.\n3. Ketuk **Generate token** di bagian bawah, salin kuncinya dan tempel di sini.\n\nKunci berlaku paling lama satu tahun. Dua minggu sebelum kedaluwarsa, baris di sini menjadi oranye."
   ]
  }
 }

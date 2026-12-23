@@ -4168,7 +4168,58 @@
   "App & Anrufe": "App és hívások",
   "Abmelden und Personenbilder": "Kijelentkezés és a személyek képei",
   "Speicher": "Tárhely",
-  "z. B. http://100.64.0.10:8000": "pl. http://100.64.0.10:8000"
+  "z. B. http://100.64.0.10:8000": "pl. http://100.64.0.10:8000",
+  "Auf Deutsch": "Németül",
+  "Auf Englisch": "Angolul",
+  "Bei „Repository access“ den Punkt „Only select repositories“ wählen und dieses Projekt anklicken:": "A „Repository access” résznél válaszd az „Only select repositories” lehetőséget, és kattints erre a projektre:",
+  "Damit darf Home Control die Seiten für dich hochladen. Du brauchst ihn nur einmal im Jahr.": "Ezzel a Home Control feltöltheti helyetted az oldalakat. Csak évente egyszer van rá szükséged.",
+  "Datenschutz": "Adatvédelem",
+  "Deine Änderungen sind noch nicht veröffentlicht.": "A módosításaid még nincsenek közzétéve.",
+  "Der Schlüssel gilt bis:": "A kulcs eddig érvényes:",
+  "Der Schlüssel ist gespeichert.": "A kulcs el van mentve.",
+  "Der Schlüssel läuft bald ab:": "A kulcs hamarosan lejár:",
+  "Deutschland": "Németország",
+  "Fast alles ist dort schon ausgefüllt.": "Ott szinte minden ki van már töltve.",
+  "GitHub braucht noch etwas. Schau in ein paar Minuten noch einmal nach.": "A GitHubnak még kell egy kis idő. Nézd meg újra pár perc múlva.",
+  "GitHub prüft den Schlüssel …": "A GitHub ellenőrzi a kulcsot …",
+  "GitHub öffnen ↗": "GitHub megnyitása ↗",
+  "GitHub-Schlüssel hier entfernen? Die Seiten bleiben im Internet.": "Eltávolítod innen a GitHub-kulcsot? Az oldalak fent maradnak az interneten.",
+  "Hilfe": "Súgó",
+  "Hochgeladen. GitHub stellt die Seiten jetzt um, das dauert meist ein bis zwei Minuten.": "Feltöltve. A GitHub most frissíti az oldalakat, ez általában egy-két percig tart.",
+  "Im Internet, neuester Stand": "Fent az interneten, legújabb változat",
+  "Im Internet, noch der vorige Stand": "Fent az interneten, még az előző változat",
+  "Impressum": "Impresszum",
+  "Jetzt veröffentlichen": "Közzététel most",
+  "Noch kein Schlüssel eingetragen.": "Még nincs kulcs megadva.",
+  "Noch nicht im Internet": "Még nincs fent az interneten",
+  "PLZ und Ort": "Irányítószám és település",
+  "Schlüssel entfernen": "Kulcs eltávolítása",
+  "Seiten jetzt veröffentlichen? Danach kann sie jeder im Internet lesen, auch deine Angaben.": "Közzéteszed most az oldalakat? Utána bárki elolvashatja őket az interneten, a te adataidat is.",
+  "Sie stehen später auf den Seiten Impressum und Datenschutz. Alles ist freiwillig, leere Felder erscheinen dort nicht.": "Az Impresszum és az Adatvédelem oldalon fognak megjelenni. Minden önkéntes; az üres mezők nem jelennek meg ott.",
+  "So sehen die Seiten aus. Noch ist nichts veröffentlicht.": "Így néznek ki az oldalak. Még semmi sincs közzétéve.",
+  "Straße und Hausnummer": "Utca és házszám",
+  "Unten auf „Generate token“ tippen, den Schlüssel kopieren und hier einfügen.": "Alul koppints a „Generate token” gombra, másold ki a kulcsot, és illeszd be ide.",
+  "Vor- und Nachname": "Vezeték- és keresztnév",
+  "Vorschau": "Előnézet",
+  "Wird hochgeladen …": "Feltöltés …",
+  "Zuletzt veröffentlicht:": "Utoljára közzétéve:",
+  "Zum Veröffentlichen fehlt noch der GitHub-Schlüssel.": "A közzétételhez még hiányzik a GitHub-kulcs.",
+  "Zusatz fürs Impressum": "Kiegészítés az impresszumhoz",
+  "Öffentliche Seiten": "Nyilvános oldalak",
+  "Öffnen ↗": "Megnyitás ↗",
+  "👤 Deine Angaben": "👤 Az adataid",
+  "📖 Veröffentlichen": "📖 Közzététel",
+  "🔑 GitHub-Schlüssel": "🔑 GitHub-kulcs",
+  "Das ist keine gültige E-Mail-Adresse.": "Ez nem érvényes e-mail-cím.",
+  "Das ist keine gültige Telefonnummer.": "Ez nem érvényes telefonszám.",
+  "GitHub ist gerade nicht erreichbar. Versuche es in ein paar Minuten noch einmal.": "A GitHub most nem érhető el. Próbáld újra pár perc múlva.",
+  "GitHub nimmt den Schlüssel nicht an. Er ist falsch oder abgelaufen.": "A GitHub nem fogadja el a kulcsot. Hibás vagy lejárt.",
+  "GitHub findet das Projekt mit diesem Schlüssel nicht. Wähle beim Erstellen „Only select repositories“ und dort dein Projekt aus.": "A GitHub nem találja a projektet ezzel a kulccsal. Létrehozáskor válaszd az „Only select repositories” lehetőséget, majd a projektedet.",
+  "Der Schlüssel darf nicht hochladen. Er braucht bei „Contents“ das Recht „Read and write“.": "Ezzel a kulccsal nem lehet feltölteni. A „Contents” résznél „Read and write” jogosultság kell hozzá.",
+  "Es ist kein GitHub-Projekt eingestellt.": "Nincs GitHub-projekt beállítva.",
+  "Das ist kein GitHub-Schlüssel. Er beginnt mit „github_pat_“.": "Ez nem GitHub-kulcs. A kulcs eleje „github_pat_”.",
+  "Trage zuerst den GitHub-Schlüssel ein.": "Először add meg a GitHub-kulcsot.",
+  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "A GitHub hibát jelez ({0}). Próbáld újra pár perc múlva."
  },
  "help": {
   "overview": [
@@ -4374,6 +4425,14 @@
   "konto": [
    "Kijelentkezés és a személyek képei",
    "• **Kijelentkezés** – a piros gomb a **Több** alatt van. Itt állítod be, mely eszközökön látszik.\n• **A személyek képei** – mindig színes, mindig fekete-fehér, vagy csak akkor fekete-fehér, ha valaki nincs otthon."
+  ],
+  "seiten": [
+   "Nyilvános oldalak",
+   "Az App Store-ban lévő appnak három oldal kell az interneten: **Adatvédelem**, **Súgó** és **Impresszum**. Itt egyszer adod meg az adataidat. A többi szöveget a Home Control írja meg németül és angolul.\n\n• **Előnézet** – megmutatja az oldalakat, de semmit sem tesz közzé.\n• **Közzététel most** – feltölti őket a GitHubra. Utána bárki elolvashatja.\n\nVáltozott valami? Írd be, és tedd közzé újra. A régi változat teljesen lecserélődik.\n\nHogy meg kell-e adnod a címedet, attól függ, hogy magánszemélyként vagy üzletszerűen kínálod az appot. Ha bizonytalan vagy, kérdezz meg valakit, aki ért a joghoz."
+  ],
+  "seiten_key": [
+   "GitHub-kulcs",
+   "Ezzel a kulccsal a Home Control pontosan egy GitHub-projektbe írhat, máshova nem. A kulcs a te szervereden marad, és itt többé nem jelenik meg.\n\n1. Koppints a **GitHub megnyitása** gombra, és jelentkezz be.\n2. A „Repository access” résznél válaszd az **Only select repositories** lehetőséget, majd a projektedet.\n3. Alul koppints a **Generate token** gombra, másold ki a kulcsot, és illeszd be ide.\n\nEgy kulcs legfeljebb egy évig érvényes. Két héttel a lejárat előtt ez a sor narancssárga lesz."
   ]
  }
 }

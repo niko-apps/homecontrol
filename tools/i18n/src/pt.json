@@ -4168,7 +4168,58 @@
   "App & Anrufe": "App e chamadas",
   "Abmelden und Personenbilder": "Sair e fotos das pessoas",
   "Speicher": "Armazenamento",
-  "z. B. http://100.64.0.10:8000": "p. ex. http://100.64.0.10:8000"
+  "z. B. http://100.64.0.10:8000": "p. ex. http://100.64.0.10:8000",
+  "Auf Deutsch": "Em alemão",
+  "Auf Englisch": "Em inglês",
+  "Bei „Repository access“ den Punkt „Only select repositories“ wählen und dieses Projekt anklicken:": "Em “Repository access”, escolha “Only select repositories” e clique neste projeto:",
+  "Damit darf Home Control die Seiten für dich hochladen. Du brauchst ihn nur einmal im Jahr.": "Assim o Home Control pode enviar as páginas por você. Você só precisa disso uma vez por ano.",
+  "Datenschutz": "Privacidade",
+  "Deine Änderungen sind noch nicht veröffentlicht.": "Suas alterações ainda não foram publicadas.",
+  "Der Schlüssel gilt bis:": "A chave é válida até:",
+  "Der Schlüssel ist gespeichert.": "A chave está salva.",
+  "Der Schlüssel läuft bald ab:": "A chave vence em breve:",
+  "Deutschland": "Alemanha",
+  "Fast alles ist dort schon ausgefüllt.": "Lá quase tudo já vem preenchido.",
+  "GitHub braucht noch etwas. Schau in ein paar Minuten noch einmal nach.": "O GitHub precisa de mais um pouco. Veja de novo em alguns minutos.",
+  "GitHub prüft den Schlüssel …": "O GitHub está verificando a chave …",
+  "GitHub öffnen ↗": "Abrir o GitHub ↗",
+  "GitHub-Schlüssel hier entfernen? Die Seiten bleiben im Internet.": "Remover a chave do GitHub daqui? As páginas continuam na internet.",
+  "Hilfe": "Ajuda",
+  "Hochgeladen. GitHub stellt die Seiten jetzt um, das dauert meist ein bis zwei Minuten.": "Enviado. O GitHub está atualizando as páginas, isso costuma levar um ou dois minutos.",
+  "Im Internet, neuester Stand": "Na internet, versão mais recente",
+  "Im Internet, noch der vorige Stand": "Na internet, ainda a versão anterior",
+  "Impressum": "Aviso legal",
+  "Jetzt veröffentlichen": "Publicar agora",
+  "Noch kein Schlüssel eingetragen.": "Nenhuma chave cadastrada ainda.",
+  "Noch nicht im Internet": "Ainda não está na internet",
+  "PLZ und Ort": "CEP e cidade",
+  "Schlüssel entfernen": "Remover chave",
+  "Seiten jetzt veröffentlichen? Danach kann sie jeder im Internet lesen, auch deine Angaben.": "Publicar as páginas agora? Depois qualquer pessoa na internet poderá lê-las, inclusive os seus dados.",
+  "Sie stehen später auf den Seiten Impressum und Datenschutz. Alles ist freiwillig, leere Felder erscheinen dort nicht.": "Eles aparecerão nas páginas de aviso legal e privacidade. Tudo é opcional; campos vazios não aparecem lá.",
+  "So sehen die Seiten aus. Noch ist nichts veröffentlicht.": "É assim que as páginas ficam. Nada foi publicado ainda.",
+  "Straße und Hausnummer": "Rua e número",
+  "Unten auf „Generate token“ tippen, den Schlüssel kopieren und hier einfügen.": "Embaixo, toque em “Generate token”, copie a chave e cole aqui.",
+  "Vor- und Nachname": "Nome e sobrenome",
+  "Vorschau": "Pré-visualização",
+  "Wird hochgeladen …": "Enviando …",
+  "Zuletzt veröffentlicht:": "Última publicação:",
+  "Zum Veröffentlichen fehlt noch der GitHub-Schlüssel.": "Para publicar ainda falta a chave do GitHub.",
+  "Zusatz fürs Impressum": "Complemento do aviso legal",
+  "Öffentliche Seiten": "Páginas públicas",
+  "Öffnen ↗": "Abrir ↗",
+  "👤 Deine Angaben": "👤 Seus dados",
+  "📖 Veröffentlichen": "📖 Publicar",
+  "🔑 GitHub-Schlüssel": "🔑 Chave do GitHub",
+  "Das ist keine gültige E-Mail-Adresse.": "Esse não é um endereço de e-mail válido.",
+  "Das ist keine gültige Telefonnummer.": "Esse não é um número de telefone válido.",
+  "GitHub ist gerade nicht erreichbar. Versuche es in ein paar Minuten noch einmal.": "O GitHub está inacessível no momento. Tente novamente em alguns minutos.",
+  "GitHub nimmt den Schlüssel nicht an. Er ist falsch oder abgelaufen.": "O GitHub não aceita a chave. Ela está errada ou venceu.",
+  "GitHub findet das Projekt mit diesem Schlüssel nicht. Wähle beim Erstellen „Only select repositories“ und dort dein Projekt aus.": "O GitHub não encontra o projeto com esta chave. Ao criá-la, escolha “Only select repositories” e depois o seu projeto.",
+  "Der Schlüssel darf nicht hochladen. Er braucht bei „Contents“ das Recht „Read and write“.": "A chave não tem permissão para enviar. Ela precisa de “Read and write” em “Contents”.",
+  "Es ist kein GitHub-Projekt eingestellt.": "Nenhum projeto do GitHub está configurado.",
+  "Das ist kein GitHub-Schlüssel. Er beginnt mit „github_pat_“.": "Isso não é uma chave do GitHub. Ela começa com “github_pat_”.",
+  "Trage zuerst den GitHub-Schlüssel ein.": "Primeiro informe a chave do GitHub.",
+  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "O GitHub informa um erro ({0}). Tente novamente em alguns minutos."
  },
  "help": {
   "overview": [
@@ -4374,6 +4425,14 @@
   "konto": [
    "Sair e fotos das pessoas",
    "• **Sair** – o botão vermelho fica em **Mais**. Aqui você decide em quais aparelhos ele aparece.\n• **Fotos das pessoas** – sempre em cores, sempre em preto e branco, ou em preto e branco só quando alguém está fora."
+  ],
+  "seiten": [
+   "Páginas públicas",
+   "Um app na App Store precisa de três páginas na internet: **Privacidade**, **Ajuda** e **Aviso legal**. Aqui você informa os seus dados uma única vez. O restante do texto o Home Control escreve em alemão e inglês.\n\n• **Pré-visualização** – mostra as páginas sem publicar nada.\n• **Publicar agora** – envia as páginas para o GitHub. Depois qualquer pessoa pode lê-las.\n\nAlgo mudou? Informe e publique de novo. A versão antiga é substituída por completo.\n\nSe você precisa informar um endereço depende de oferecer o app como pessoa física ou como empresa. Na dúvida, pergunte a alguém que entenda de leis."
+  ],
+  "seiten_key": [
+   "Chave do GitHub",
+   "Com esta chave o Home Control pode escrever em um único projeto do GitHub e em mais nada. Ela fica no seu servidor e nunca mais é mostrada aqui.\n\n1. Toque em **Abrir o GitHub** e entre na sua conta.\n2. Em “Repository access”, escolha **Only select repositories** e depois o seu projeto.\n3. Embaixo, toque em **Generate token**, copie a chave e cole aqui.\n\nUma chave vale no máximo um ano. Duas semanas antes de vencer, esta linha fica laranja."
   ]
  }
 }

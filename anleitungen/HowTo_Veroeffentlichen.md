@@ -1,7 +1,7 @@
 ---
 title: How-to – Home Control veröffentlichen (GitHub, Home Assistant, App Store)
 tags: [home-control, anleitung, github, home-assistant, app-store]
-stand: 2026-12-23
+stand: 2026-12-24
 ---
 
 # Home Control veröffentlichen
@@ -57,7 +57,7 @@ Trotzdem hinein geht es nur mit einem **zweiten, kleinen Projekt**, zum Beispiel
 ## Teil 4: App Store
 Vor dem Einreichen müssen fertig sein:
 - Name, Beschreibung, Bilder und Angaben zum Datenschutz,
-- eine **Datenschutz-Seite im Internet** und eine Seite für Hilfe,
+- eine **Datenschutz-Seite im Internet** und eine Seite für Hilfe. Beide gibt es seit 24.12.2026, siehe [Datenschutz, Hilfe und Impressum](HowTo_Oeffentliche_Seiten.md),
 - ein **Zugang oder Vorführmodus für die Prüfer**, denn sie haben dein Zuhause nicht,
 - in der EU die Angabe, ob du als Händler giltst.
 

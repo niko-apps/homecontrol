@@ -6,7 +6,7 @@ window.HCMenue = (() => {
   const SEITEN = {
     overview: ["Start", "house"], raeume: ["Räume", "sofa"], cameras: ["Kameras", "camera"], music: ["Musik", "music"], automations: ["Automation", "zap"], guard: ["Guard", "schild"],
     calendar: ["Kalender", "kalender"], weather: ["Wetter", "sun"], climate: ["Klima", "snow"], lights: ["Geräte", "bulb"], people: ["Personen", "users"], calls: ["Anrufe", "call"],
-    house3d: ["3D-Haus", "cube"], editor: ["Räume bauen", "ruler"], looks: ["Räume und Bilder", "image"], tasks: ["Aufgaben und Gedächtnis", "check"], settings: ["Einstellungen", "gear"], log: ["Protokoll", "file"],
+    house3d: ["3D-Haus", "cube"], editor: ["Räume bauen", "ruler"], looks: ["Räume und Bilder", "image"], tasks: ["Aufgaben und Gedächtnis", "check"], settings: ["Einstellungen", "gear"], seiten: ["Öffentliche Seiten", "book"], log: ["Protokoll", "file"],
   };
   const KARTEN = {
     adressen: ["Adressen", "pin", "#adrKarte"], tablets: ["Wand-Tablets", "phone", "#wallTabs"], aussehen: ["Aussehen", "image", "#ausKarte"], farbe: ["Farbe und Helligkeit", "moon", "#tonKarte"], abmelden: ["Abmelden und Personenbilder", "lock", "#kontoKarte"],
@@ -17,7 +17,7 @@ window.HCMenue = (() => {
   let liste = null, aktiv = "overview";
 
   const was = (k) => { const c = /^karte:/.test(k) ? KARTEN[k.slice(6)] : null, s = c || SEITEN[k]; return s ? [s[0], c ? "Einzelne Karte" : "Ganze Seite", s[1]] : null; };
-  const geht = (k) => !!was(k) && !(typeof HCHaus !== "undefined" && HCHaus.aus() && (k === "house3d" || k === "editor"));
+  const geht = (k) => !!was(k) && !(typeof HCHaus !== "undefined" && HCHaus.aus() && (k === "house3d" || k === "editor")) && !(k === "seiten" && !HCSeiten.an());
   const jetzt = () => (liste || (schmal() ? HANDY : FEST)).filter(geht);
   const alle = () => [...Object.keys(SEITEN), ...Object.keys(KARTEN).map((k) => "karte:" + k)].filter(geht);
 
