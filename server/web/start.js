@@ -55,7 +55,7 @@ const HCHome = (() => {
   const KANN = ["lamp", "plug", "ac", "shutter", "vac", "cam", "lock", "phone", "tv", "speaker", "vinyl", "bed", "siren", "heizk", "standk"], kann = (a) => KANN.includes(a) || !!window.HCFilm?.hat(a);
   const wartet = [], takt = new Set();
   const bereit = import("./geraete3d.js").then((m) => { m.start(1024); G = m; for (const [c, k, f] of wartet.splice(0)) if (c.isConnected || c.dataset.neu) G.attach(c, k, f); }).catch((e) => { tot = true; console.warn("3D nicht möglich: " + e.message); for (const w of wartet.splice(0)) ersatz(...w); });
-  const ERS = { ac: "climate", lamp: "light", cam: "camera", vac: "vacuum", shutter: "cover", vinyl: "vinyl", lock: "lock", speaker: "speaker", plug: "switch", tv: "tv", bed: "switch", siren: "lock", phone: "speaker" };
+  const ERS = { ac: "climate", lamp: "light", cam: "camera", vac: "vacuum", shutter: "cover", vinyl: "vinyl", lock: "lock", speaker: "speaker", plug: "switch", tv: "tv", bed: "switch", siren: "lock", phone: "speaker", kal: "generic" };
   function ersatz(c, k, f) { try { const s = f(), a = devArt(ERS[k] || "switch", { on: !!(s.on ?? s.locked), level: s.b ?? (s.p != null ? s.p / 100 : 1), mode: "cool" }); a.classList.add("ersatz"); c.replaceWith(a); } catch {} }
   const drei = (c, k, f) => { if (window.HCFilm?.hat(k)) return HCFilm.an(c, k, f); if (tot) return ersatz(c, k, f); if (G) G.attach(c, k, f); else { c.dataset.neu = "1"; wartet.push([c, k, f]); } };
   const los = (r) => { G?.detachAll(r); window.HCFilm?.los(r); };
@@ -135,12 +135,12 @@ const HCHome = (() => {
   function schliess() { if (!offen) return; los(offen.w); offen.w.remove(); const z = offen.zu; offen = null; z?.(); }
   addEventListener("keydown", (e) => { if (e.key === "Escape" && offen) schliess(); });
   // Namen der Karten, die kein einzelnes Gerät sind, und Symbole je Geräteart (Auswahl für die Startseite)
-  const FESTE = { musik: ["Musik", "music"], stimmung: ["Lichtstimmung", "bulb"], szenen: ["Szenen", "zap"], "u:guard": ["Home Guard", "shield"], "u:leute": ["Personen", "users"], "u:auto": ["Automationen", "zap"], "u:haus": ["Haus", "house"], "u:heute": ["Heute", "sun"], "u:sagen": ["Durchsage", "megaphone"], "u:app": ["App verbinden", "phone"] };
+  const FESTE = { musik: ["Musik", "music"], stimmung: ["Lichtstimmung", "bulb"], szenen: ["Szenen", "zap"], kalender: ["Kalender", "kalender"], "u:guard": ["Home Guard", "shield"], "u:leute": ["Personen", "users"], "u:auto": ["Automationen", "zap"], "u:haus": ["Haus", "house"], "u:heute": ["Heute", "sun"], "u:sagen": ["Durchsage", "megaphone"], "u:app": ["App verbinden", "phone"] };
   const GERAET = { light: "bulb", climate: "thermo", cover: "window", camera: "camera", lock: "lock", vacuum: "fan", tv: "film", motor: "bed", switch: "plug", fan: "fan" };
 
   // ==================== Startbildschirm ====================
   function mount(o) {
-    const P = { home: "home", control: "control", climate: "climate", music: "music", wx: "wx", lights: "lights", mode: "lights/mode", view: "view", ...o.paths };
+    const P = { calendar: "calendar", home: "home", control: "control", climate: "climate", music: "music", wx: "wx", lights: "lights", mode: "lights/mode", view: "view", ...o.paths };
     const S = { d: null, mu: null, wx: null, li: null, raum: o.room || "", karten: new Map(), halt: new Map(), libs: null, libAt: 0, muHalt: 0, sig: "", offen: null };
     const root = o.root; root.classList.add("hc2");
     root.innerHTML = `<header class="kopf"><div class="kuhr"><div class="uhr"></div><div class="datum"></div></div><button class="kwetter" hidden aria-label="Wetter öffnen"></button><div class="kstatus"></div></header>
@@ -170,7 +170,7 @@ const HCHome = (() => {
         <span class="leute" role="button" tabindex="0" aria-label="Personen">${d.people.slice(0, 6).map((p, i) => `<i class="${p.home ? "" : "weg"}" style="--p1:${["#ffb066", "#5fe9d0", "#f08fa8", "#8fb4ff", "#d6b2ff", "#b5e08a"][i]};--p2:${["#c2551f", "#13806e", "#99364f", "#37539c", "#6b429c", "#4b7a2a"][i]}" title="${esc(p.name)}">${p.avatar ? `<img src="${esc(o.art(p.avatar))}" alt="">` : esc((p.name || "?").slice(0, 1))}</i>`).join("")}</span>`;
       for (const b of $$("[data-w]", st)) b.onclick = () => ({ guard: o.onGuard, licht: o.onLight, lock: () => { const l = locks[0]; if (l?.room) geh(l.room); } })[b.dataset.w]?.(); $(".leute", st).onclick = () => o.onPeople?.();
     }
-    $(".kwetter", root).onclick = () => o.onWeather?.();
+    $(".kwetter", root).onclick = () => o.onWeather?.(); if (o.onCalendar) for (const q of [".uhr", ".datum"]) { $(q, root).style.cursor = "pointer"; $(q, root).onclick = () => o.onCalendar(); }
 
     // ---------- Räume ----------
     function leiste() {
@@ -196,7 +196,7 @@ const HCHome = (() => {
     function auswahl() {
       const all = (S.d?.devices || []).filter((d) => BAU[d.kind] && d.ok), L = [];
       const wahl = S.probe || S.d?.start; if (!S.raum && wahl) {   // selbst ausgesucht (Einstellungen → Startseite)
-        const U = o.unten?.() || [], box = musikBox(), sz = (S.d.scenes || []).filter((x) => x.art === "ha" || !o.unten), F = { musik: box && { key: "musik", bau: BAU.musik, d: box }, stimmung: S.li?.modes?.length && { key: "stimmung", bau: BAU.stimmung, d: {} }, szenen: sz.length && { key: "szenen", bau: BAU.szenen, d: sz } };
+        const U = o.unten?.() || [], box = musikBox(), sz = (S.d.scenes || []).filter((x) => x.art === "ha" || !o.unten), F = { musik: box && { key: "musik", bau: BAU.musik, d: box }, stimmung: S.li?.modes?.length && { key: "stimmung", bau: BAU.stimmung, d: {} }, szenen: sz.length && { key: "szenen", bau: BAU.szenen, d: sz }, kalender: (S.kal?.calendars.length || o.unten) && window.HCKal && { key: "kalender", bau: BAU.kalender, d: {} } };
         return wahl.map((k) => { if (k in F) return F[k]; if (k.startsWith("u:")) { const u = U.find((x) => kurzKey(x.key) === k); return u && { key: u.key, bau: u.bau, d: {} }; } const d = all.find((x) => x.id === k); return d && { key: k, bau: BAU[d.kind], d }; }).filter(Boolean);
       }
       if (S.raum) { L.push(...all.filter((d) => d.room === S.raum).sort((a, b) => GR[a.kind] - GR[b.kind] || a.name.localeCompare(b.name, "de"))); }
@@ -207,6 +207,7 @@ const HCHome = (() => {
       const box = musikBox(), out = L.map((d) => ({ key: d.id, bau: BAU[d.kind], d })), sz = S.raum ? (S.d.scenes || []).filter((x) => x.room === S.raum) : (S.d.scenes || []).filter((x) => x.art === "ha" || !o.unten); if (box) { const at = S.raum ? Math.min(out.length, 3) : Math.min(out.length, 4); out.splice(at, 0, { key: "musik", bau: BAU.musik, d: box }); }
       if (all.some((d) => d.kind === "light" && d.can && (!S.raum || d.room === S.raum)) && S.li?.modes?.length) out.push({ key: "stimmung", bau: BAU.stimmung, d: {} });
       if (S.raum ? sz.length || (o.onScene && out.length) : sz.length) out.splice(S.raum ? Math.min(out.length, 1) : out.length, 0, { key: "szenen", bau: BAU.szenen, d: sz });
+      if (!S.raum && S.kal?.calendars.length && window.HCKal) out.splice(Math.min(out.length, 3), 0, { key: "kalender", bau: BAU.kalender, d: {} });
       if (!S.raum && o.unten) out.push(...o.unten().map((u) => ({ key: u.key, bau: u.bau, d: {} })));
       return out;
     }
@@ -236,7 +237,7 @@ const HCHome = (() => {
         },
         weg: (k) => { const l = jetzt().filter((x) => x !== keyVon(k)); if (!l.length) return; bau(l); HCOrdnen.neu(); },
         dazu: () => {
-          const da = new Set(jetzt()), kann = { musik: !!musikBox(), stimmung: !!S.li?.modes?.length, szenen: !!(S.d.scenes || []).filter((x) => x.art === "ha" || !o.unten).length }; let q = "";
+          const da = new Set(jetzt()), kann = { kalender: !!window.HCKal && (!!S.kal?.calendars.length || !!o.unten), musik: !!musikBox(), stimmung: !!S.li?.modes?.length, szenen: !!(S.d.scenes || []).filter((x) => x.art === "ha" || !o.unten).length }; let q = "";
           const alle = [...Object.keys(FESTE).filter((k) => (k.startsWith("u:") ? !!o.unten : kann[k])).map((k) => [k, FESTE[k][0], "", FESTE[k][1]]), ...S.d.devices.filter((d) => BAU[d.kind] && d.ok).map((d) => [d.id, d.name, d.room || "Ohne Raum", GERAET[d.kind] || "cube"])].filter(([k]) => !da.has(k));
           const w = blatt("Karte dazunehmen", "Tippe an, was auf die Startseite soll", `<input class="lksuche" type="search" placeholder="Karte oder Gerät suchen" aria-label="Karte oder Gerät suchen"><div class="lkliste"></div>`), Z = $(".lkliste", w);
           const zeig = () => { const l = alle.filter((x) => (x[1] + " " + x[2]).toLowerCase().includes(q)); Z.innerHTML = l.map(([k, n, u, s]) => `<button class="lkz g" data-k="${esc(k)}"><i>${ic(s)}</i><div><b>${esc(n)}</b><small>${esc(u)}</small></div><em>${ic("plus")}</em></button>`).join("") || `<p class="lkleer">Nichts gefunden.</p>`; $$(".lkz", Z).forEach((b) => (b.onclick = () => { bau([...jetzt(), b.dataset.k]); HCOrdnen.neu(); schliess(); els().at(-1)?.scrollIntoView({ block: "center", behavior: "smooth" }); })); };
@@ -349,6 +350,7 @@ const HCHome = (() => {
         }
         return { el: c, zeig };
       },
+      kalender() { return HCKal.karte(() => S.kal, (x) => o.onCalendar?.(x), !!o.unten); },
       stimmung() {
         const c = karte("stimm b2", `<div class="titel"><div><b>Stimmung</b><small></small></div></div><div class="moden"></div>`, null);
         const LI = { off: "power" };
@@ -443,7 +445,7 @@ const HCHome = (() => {
         ${hatV || hatH ? `<div class="gr"><h3>Luftrichtung schwenken</h3><div class="chips">${hatV ? chip("sw", "v", "Hoch und runter", ic("hoch")) : ""}${hatH ? chip("sw", "h", "Links und rechts", ic("quer")) : ""}</div></div>` : ""}
         ${d.low != null && d.high != null ? `<div class="gr"><h3>Temperaturbereich in der Automatik</h3><div class="zweit">${[["low", "Nicht kälter als"], ["high", "Nicht wärmer als"]].map(([w, t]) => `<div><small>${t}</small><span><button class="rnd" data-t="${w}" data-d="-1" aria-label="kälter">${ic("minus")}</button><b data-t="${w}"></b><button class="rnd" data-t="${w}" data-d="1" aria-label="wärmer">${ic("plus")}</button></span></div>`).join("")}</div></div>` : ""}
         ${ex.length || d.air || schalt.length ? `<div class="gr"><h3>Extras</h3><div class="chips extras">${ex.map(([p, t, i]) => chip("preset", p, t, ic(i))).join("")}${d.air ? chip("air", "1", "Luftreiniger", ic("stream")) : ""}${schalt.map((e) => chip("extra", e.id, e.name, ic(e.icon))).join("")}</div></div>` : ""}
-        ${wahl.map((e) => `<div class="gr"><h3>${esc(e.name)}</h3><div class="chips luft">${e.options.map((v) => `<button class="chip" data-w="wahl" data-e="${e.id}" data-v="${esc(v)}"><span>${esc(e.name === "Lamellen" ? SN(v) : FN(v))}</span></button>`).join("")}</div></div>`).join("")}
+        ${wahl.map((e) => `<div class="gr"><h3>${esc(e.name)}</h3><div class="chips luft">${e.options.map((v, i) => `<button class="chip" data-w="wahl" data-e="${e.id}" data-v="${esc(v)}"><span>${esc(e.labels?.[i] || (e.name === "Lamellen" ? SN(v) : FN(v)))}</span></button>`).join("")}</div></div>`).join("")}
         ${zahl.length || d.hum != null ? `<div class="gr"><h3>Feineinstellung</h3><div class="feinr">${d.hum != null ? `<label><small>Ziel-Luftfeuchte</small><input type="range" data-n="hum" min="${d.humMin}" max="${d.humMax}" step="1"><b></b></label>` : ""}${zahl.map((e) => `<label><small>${esc(e.name)}</small><input type="range" data-n="${e.id}" min="${e.min}" max="${e.max}" step="${e.step}"><b></b></label>`).join("")}</div></div>` : ""}
         <div class="gr"><h3>Ausschalten nach</h3><div class="chips">${[[0, "Nie"], [30, "30 Min."], [60, "1 Std."], [120, "2 Std."], [240, "4 Std."]].map(([m, t]) => chip("timer", m, t)).join("")}</div></div>
         <div class="werte"><div><b class="wr">–</b><small>Raum</small></div><div><b class="wd">–</b><small>Draußen</small></div><div class="wfb"><b class="wf">–</b><small>Luftfeuchte</small></div></div></div></div>`;
@@ -493,11 +495,13 @@ const HCHome = (() => {
     }
     async function musikLaden() { if (Date.now() < S.muHalt || tot) return; try { const m = await o.get(P.music); if (Date.now() < S.muHalt) return; S.mu = m; if (S.d) karten(); } catch {} }
     async function wetterLaden() { if (Date.now() - wxAt < (S.wx?.every || 5) * 60000 - 2000) return; wxAt = Date.now(); try { S.wx = await o.get(P.wx); wxDefs(); kopf(); } catch { wxAt = Date.now() - Math.max(0, (S.wx?.every || 5) - 1) * 60000; } }
+    // Kalender: die nächsten 31 Tage für die Start-Karte, alle 2 Minuten und nach jeder Änderung
+    let kalAt = 0; async function kalLaden(jetzt) { if (!window.HCKal || !o.onCalendar || (!jetzt && Date.now() - kalAt < 118000)) return; kalAt = Date.now(); try { const [a, b] = HCKal.spanne(31), vorher = !!S.kal?.calendars.length; S.kal = await o.get(`${P.calendar}?from=${a}&to=${b}`); o.kalDa?.(!!S.kal.calendars.length); if (vorher !== !!S.kal.calendars.length) S.sig = ""; karten(); } catch { /* beim nächsten Mal */ } }
     const sichtbar = () => !document.hidden && root.offsetParent !== null;
-    kopf(); schleife(); wetterLaden(); musikLaden().then(laden);
-    const T1 = setInterval(() => { kopf(); if (sichtbar()) { laden(); wetterLaden(); } }, o.takt || 5000), T2 = setInterval(() => { if (sichtbar()) musikLaden(); }, 4000);
+    kopf(); schleife(); wetterLaden(); musikLaden().then(laden).then(() => kalLaden());
+    const T1 = setInterval(() => { kopf(); if (sichtbar()) { laden(); wetterLaden(); kalLaden(); } }, o.takt || 5000), T2 = setInterval(() => { if (sichtbar()) musikLaden(); }, 4000);
     document.addEventListener("visibilitychange", () => { if (sichtbar()) { laden(); musikLaden(); } });
-    return { laden, musikLaden, geh, hinten, wetterNeu: () => { wxAt = 0; wetterLaden(); }, raum: () => S.raum, S, bewegt, startKarten: () => { if (!S.d) return []; const r = S.raum, s = S.d.start; S.raum = ""; S.d.start = null; try { return auswahl().map((x) => kurzKey(x.key)); } finally { S.raum = r; S.d.start = s; } }, klimaFenster, neu: () => { S.sig = ""; S.libs = null; karten(); }, ende: () => { tot = true; clearInterval(T1); clearInterval(T2); } };
+    return { laden, musikLaden, geh, hinten, wetterNeu: () => { wxAt = 0; wetterLaden(); }, kalNeu: () => kalLaden(true), raum: () => S.raum, S, bewegt, startKarten: () => { if (!S.d) return []; const r = S.raum, s = S.d.start; S.raum = ""; S.d.start = null; try { return auswahl().map((x) => kurzKey(x.key)); } finally { S.raum = r; S.d.start = s; } }, klimaFenster, neu: () => { S.sig = ""; S.libs = null; karten(); }, ende: () => { tot = true; clearInterval(T1); clearInterval(T2); } };
   }
 
   // ==================== Kamera-Seite ====================

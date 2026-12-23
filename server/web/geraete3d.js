@@ -234,6 +234,26 @@ const MAKE = {
     const metall = phys({ color: 0x55585b, metalness: .9, roughness: .35 }); for (const x of [-1.05, 1.05]) { const f = box(.09, .3, .5, .03, metall); f.position.set(x, -1.2, 0); g.add(f); } const gl = glow("#5fd8d0", 6.4, 0); gl.position.z = -.5; s.add(gl); let a = 0;
     return { s, c, up(t, dt, st) { a = lerp(a, st.on ? 1 : 0, clamp(dt * 3)); mat.uniforms.t.value += dt * MT; mat.uniforms.a.value = a; gl.material.opacity = a * .5; g.rotation.y = Math.sin(t * .35) * .05 * MA; } };
   },
+  // Tischkalender: Blatt mit dem heutigen Datum. Das Blatt hebt sich leicht, am Tageswechsel blättert es um.
+  kal() {
+    const { s, c } = stage([1.7, .75, 6.6], [0, -.05, 0], 26), g = new THREE.Group(); s.add(g); const sh = shadow(3.4, 2.2, .6); sh.position.y = -1.32; s.add(sh);
+    const dunkel = phys({ color: 0x232527, roughness: .34, clearcoat: .8, envMapIntensity: .95 }), papier = phys({ color: 0xf3efe8, roughness: .82, envMapIntensity: .7 }), silber = phys({ color: 0xd9dcde, metalness: 1, roughness: .22 });
+    const fuss = box(2.34, .16, 1.3, .06, dunkel); fuss.position.set(0, -1.24, -.2); g.add(fuss); const wand = box(2.3, 2.5, .12, .06, dunkel); wand.position.set(0, -.02, -.2); g.add(wand);
+    const block = box(2.06, 2.02, .22, .03, papier); block.position.set(0, -.2, -.05); g.add(block); for (let i = 0; i < 3; i++) { const k = box(2.05 - i * .012, 2 - i * .01, .012, .004, papier, 2); k.position.set((i - 1) * .012, -.215 - i * .012, .064 + i * .012); g.add(k); }
+    const kopf = box(2.12, .5, .3, .07, phys({ color: 0x1fb9a1, roughness: .3, clearcoat: 1, envMapIntensity: 1 })); kopf.position.set(0, .98, -.03); g.add(kopf);
+    for (const x of [-.62, .62]) { const r = new THREE.Mesh(new THREE.TorusGeometry(.17, .034, 14, 48), silber); r.rotation.y = PI / 2; r.position.set(x, 1.24, -.03); g.add(r); const l = new THREE.Mesh(new THREE.CylinderGeometry(.062, .062, .03, 24), dunkel); l.rotation.x = PI / 2; l.position.set(x, 1.08, .115); g.add(l); }
+    const bild = cv(620, 620, () => {}), X = bild.getContext("2d"), t = new THREE.CanvasTexture(bild); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+    const mal = (z) => { X.fillStyle = "#f7f3ec"; X.fillRect(0, 0, 620, 620); const v = X.createLinearGradient(0, 0, 0, 620); v.addColorStop(0, "rgba(120,100,80,.16)"); v.addColorStop(.16, "rgba(255,255,255,0)"); X.fillStyle = v; X.fillRect(0, 0, 620, 620); X.textAlign = "center"; const F = '-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif', passt = (txt, gr, st, y, f) => { let n = gr; do { X.font = `${st} ${n}px ${F}`; n -= 4; } while (X.measureText(txt).width > 560 && n > 24); X.fillStyle = f; X.fillText(txt, 310, y); };
+      passt(z.wt || "", 66, 600, 112, z.fest ? "#d06a1c" : "#128a78"); passt(z.tag || "", 356, 300, 432, "#24272a"); passt(z.mon || "", 58, 500, 548, "#6b6660"); t.needsUpdate = true; };
+    const N = 18, geo = new THREE.PlaneGeometry(2.03, 1.94, 1, N), pos = geo.attributes.position, blatt = new THREE.Mesh(geo, phys({ map: t, roughness: .8, side: THREE.DoubleSide, envMapIntensity: .6 })); blatt.position.set(0, .755, .112); g.add(blatt);
+    // Das Blatt hängt oben fest und biegt sich nach unten hin nach vorn (w = Winkel am unteren Rand)
+    const biege = (w) => { let y = 0, z = 0; for (let i = 0; i <= N; i++) { const a = w * (i / N) ** 1.4; if (i) { y -= Math.cos(a) * 1.94 / N; z += Math.sin(a) * 1.94 / N; } for (const j of [0, 1]) pos.setXYZ(i * 2 + j, j ? 1.015 : -1.015, y, z); } pos.needsUpdate = true; geo.computeVertexNormals(); };
+    const gl = glow("#ffab45", 3.2, 0); gl.position.set(0, .05, -.6); gl.material.depthTest = true; s.add(gl); let sig = "", um = 0, an = 0;
+    return { s, c, up(tt, dt, st) {
+      const k = [st.wt, st.tag, st.mon, st.fest].join("|"); if (k !== sig) { if (sig && MV) um = 1; else mal(st); sig = k; }
+      let w = .05 + (.035 + .03 * Math.sin(tt * .8)) * Math.max(0, Math.sin(tt * .23)) * MA * 2; if (um > 0) { const v = um; um = Math.max(0, um - dt * 1.3); if (v > .5 && um <= .5) mal(st); w = um > .5 ? .05 + (1 - um) * 2 * 2.7 : .05 + um * 2 * .5; } biege(w);
+      an = lerp(an, st.fest ? 1 : st.on ? .45 : 0, clamp(dt * 3)); gl.material.opacity = an * .8; g.rotation.y = -.1 + Math.sin(tt * .32) * .05 * MA; } };
+  },
   // Steckdose mit Leuchtring
   plug() {
     const { s, c } = stage([1.5, .6, 6.2], [0, 0, 0], 25), g = new THREE.Group(); s.add(g); const w = phys({ color: 0xf2f0ec, roughness: .32, clearcoat: .6, envMapIntensity: .85 }); g.add(box(2.1, 2.1, .2, .1, w, 7));

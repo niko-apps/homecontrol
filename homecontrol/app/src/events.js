@@ -38,13 +38,15 @@ function watches(r, id) {
 
 // ---------- Ereignis-Arten (call_events.json) ----------
 const EVENT_DEFAULTS = { away_check: { label: "", enabled: true }, door_person: { label: "", enabled: true } };
-const BUILTIN_LABELS = { away_check: "Abwesenheit: Geräte noch an", door_person: "Jemand an der Tür", guard: "Alarm", task: "Aufgabe", test_call: "Testanruf", on_request: "Anruf auf Wunsch (Siri)" };
+const BUILTIN_LABELS = { away_check: "Abwesenheit: Geräte noch an", door_person: "Jemand an der Tür", guard: "Alarm", task: "Aufgabe", calendar: "Termin", test_call: "Testanruf", on_request: "Anruf auf Wunsch (Siri)" };
 function events() { return { ...EVENT_DEFAULTS, ...readJSON("call_events.json", {}) }; }
 function label(kind) { return events()[kind]?.label || BUILTIN_LABELS[kind] || kind; }
 
 // ---------- Wer hat abgenommen? ----------
-const answers = []; const active = new Map();
-function answered(phoneId) {
+const answers = []; const active = new Map(); const answerHooks = [];
+function onAnswered(fn) { answerHooks.push(fn); }           // z. B. Termin-Erinnerungen: abgenommen = erledigt
+function answered(phoneId, kind = "", details = "") {
+  for (const fn of answerHooks) { try { fn(phoneId, kind, details); } catch (e) { log("[ANRUF] " + e.message); } }
   answers.push({ phone: phoneId || "?", at: Date.now() });
   while (answers.length && Date.now() - answers[0].at > 3600_000) answers.shift();
   active.set(phoneId || "?", (active.get(phoneId || "?") || 0) + 1);
@@ -218,6 +220,8 @@ async function onNotificationAction(action) {
     log("[MITTEILUNG] Alles ausgeschaltet");
   } else if (action === "HC_DOOR_ANNOUNCE") {
     require("./tts").announce("Einen Moment bitte, ich komme gleich.", rules().doorSpeaker || null).catch(() => {});
+  } else if (action.startsWith("HC_CAL_")) {
+    require("./calremind").onAction(action);
   } else if (action.startsWith("HC_GUARD_")) {
     require("./guard").onAction(action);
   }
@@ -232,4 +236,4 @@ function start() {
   });
 }
 
-module.exports = { rules, saveRules, events, label, handle, start, presence, answered, ended, runningDevices, watches, RULE_DEFAULTS, BUILTIN_LABELS };
+module.exports = { rules, saveRules, events, label, handle, start, presence, answered, onAnswered, ended, runningDevices, watches, RULE_DEFAULTS, BUILTIN_LABELS };

@@ -15,6 +15,8 @@ require("./tasks").start();
 require("./automations").start();
 require("./guard").start();
 require("./extras").start();
+require("./calendar").start();
+require("./calremind").start();
 
 // Zuordnung Gerät → Raum für die Rechte je Raum frisch halten
 const refreshAreas = () => ha.areas().catch(() => {});

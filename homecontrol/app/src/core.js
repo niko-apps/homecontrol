@@ -6,7 +6,7 @@ const path = require("path");
 const crypto = require("crypto");
 
 const APP_NAME = "Home Control";
-const VERSION = "0.10.0";
+const VERSION = "0.11.1";
 
 // Als Home-Assistant-Add-on liegt alles in /data (wird mitgesichert).
 // Als Docker-Container: Ordner per HOMECONTROL_DATA_DIR (Standard /data), lokal zum Testen ./data.
@@ -26,6 +26,22 @@ function writeJSON(name, value) {
   const file = dataPath(name);
   const tmp = file + ".tmp-" + process.pid;
   fs.writeFileSync(tmp, JSON.stringify(value, null, 2));
+  fs.renameSync(tmp, file);
+}
+
+// Für Dateien, deren Inhalt es nirgends sonst gibt (eigene Kalender): mit Sicherheitskopie (.bak), und eine beschädigte Datei wird nie
+// stillschweigend durch eine leere ersetzt. → { value, state: "neu" | "gut" | "kopie" | "kaputt" }
+function readKept(name) {
+  const file = dataPath(name), bak = file + ".bak", there = fs.existsSync(file);
+  const get = (f) => { const v = JSON.parse(fs.readFileSync(f, "utf8")); if (!v || typeof v !== "object") throw new Error("leer"); return v; };
+  if (!there && !fs.existsSync(bak)) return { value: null, state: "neu" };
+  if (there) { try { return { value: get(file), state: "gut" }; } catch { try { fs.copyFileSync(file, `${file}.kaputt-${Math.round(fs.statSync(file).mtimeMs)}`); } catch { /* nur zum Nachsehen */ } } }
+  try { const value = get(bak); fs.copyFileSync(bak, file); return { value, state: "kopie" }; } catch { return { value: null, state: "kaputt" }; }
+}
+function writeKept(name, value) {
+  const file = dataPath(name), tmp = file + ".tmp-" + process.pid, fd = fs.openSync(tmp, "w");
+  try { fs.writeFileSync(fd, JSON.stringify(value, null, 2)); fs.fsyncSync(fd); } finally { fs.closeSync(fd); }      // erst sicher auf der Platte, dann austauschen
+  if (fs.existsSync(file)) fs.copyFileSync(file, file + ".bak");
   fs.renameSync(tmp, file);
 }
 
@@ -151,7 +167,7 @@ function dailyAdd(key, n = 1) {
 if (freshSecret && !IS_ADDON) setImmediate(() => log("[START] Neues App-Passwort: " + settings().apiSecret + " (später unter Einstellungen änderbar)"));
 
 module.exports = {
-  APP_NAME, VERSION, DATA_DIR, IS_ADDON, dataPath, reloadSettings, readJSON, writeJSON,
+  APP_NAME, VERSION, DATA_DIR, IS_ADDON, dataPath, reloadSettings, readJSON, writeJSON, readKept, writeKept,
   settings, saveSettings, publicSettings, SECRET_KEYS, DEFAULTS,
   log, logLines, logListeners, today, randomId, minutesOf, inTimeRange, isQuietTime, safeEqual,
   dailyCount, dailyAdd,

@@ -29,6 +29,8 @@ function check(personId, password) {
   const p = load().persons[personId];
   return !!p && crypto.timingSafeEqual(Buffer.from(p.hash, "hex"), slow(password, p.salt));
 }
+// Ändert sich bei jedem neuen Passwort (null = keins). Damit gilt eine gemerkte Anmeldung sofort nicht mehr.
+function stamp(personId) { const p = load().persons[personId]; return p ? p.salt : null; }
 // Neuer Zugangsschlüssel für ein Handy. Ein Handy hat immer nur einen.
 function issue(personId, phoneId) {
   const d = load(), token = PREFIX + crypto.randomBytes(32).toString("base64url");
@@ -45,4 +47,4 @@ function session(token) {
 function dropPhone(phoneId) { const d = load(), n = d.devices.length; d.devices = d.devices.filter((x) => x.phoneId !== phoneId); if (d.devices.length !== n) save(d); }
 function dropPerson(personId) { const d = load(); delete d.persons[personId]; d.devices = d.devices.filter((x) => x.personId !== personId); save(d); }
 
-module.exports = { hasPassword, setPassword, check, issue, session, dropPhone, dropPerson, MIN };
+module.exports = { hasPassword, setPassword, check, stamp, issue, session, dropPhone, dropPerson, MIN };

@@ -68,7 +68,7 @@ function devSubbar(name) {
 }
 // Seiten: jede hat einen Titel; TAB merkt sich die offene Seite (nicht jede hat einen Knopf in der Leiste)
 let TAB = "overview", VORHER = "overview";   // VORHER = Seite davor (für den Zurück-Knopf im 3D-Haus)
-const TITEL = { looks: "Räume und Bilder", house3d: "3D-Haus", editor: "Räume bauen", lights: "Geräte", climate: "Geräte", map: "Geräte", automations: "Automationen", music: "Musik", people: "Personen", guard: "Home Guard", calls: "Anrufe", tasks: "Aufgaben und Gedächtnis", settings: "Einstellungen", log: "Protokoll", plan: "Hausplan", weather: "Wetter" };
+const TITEL = { looks: "Räume und Bilder", house3d: "3D-Haus", editor: "Räume bauen", lights: "Geräte", climate: "Geräte", map: "Geräte", automations: "Automationen", music: "Musik", people: "Personen", guard: "Home Guard", calls: "Anrufe", tasks: "Aufgaben und Gedächtnis", settings: "Einstellungen", log: "Protokoll", plan: "Hausplan", weather: "Wetter", calendar: "Kalender" };
 function showTab(name) {
   if (name === "dev") name = localStorage.getItem("hc_devtab") || "lights";
   if (!$(`section[data-page="${name}"]`) || (HCHaus.aus() && (name === "house3d" || name === "editor"))) name = "overview";
@@ -119,7 +119,7 @@ function options(sel, list, value, empty = "– keine –") {
 function renderAll() { HCHaus.zeige(); renderTab(TAB); }
 function renderTab(name) {
   if (!D) return;
-  ({ overview: () => renderOverview(), cameras: () => renderCameras(), looks: () => renderLooks(), weather: () => renderWxPage(), map: renderMap, plan: renderPlan, editor: renderEditor, house3d: render3d, lights: renderLights, climate: renderClimate, people: renderPeople, automations: () => renderAutomations(), music: () => renderMusicPage(), calls: renderCalls, guard: () => { renderGuard(); renderAccess(); }, tasks: renderTasks, settings: () => { renderTheme(); renderSettings(); renderWallTabs(); }, log: () => {} })[name]?.();
+  ({ overview: () => renderOverview(), cameras: () => renderCameras(), looks: () => renderLooks(), weather: () => renderWxPage(), calendar: () => renderCalendar(), map: renderMap, plan: renderPlan, editor: renderEditor, house3d: render3d, lights: renderLights, climate: renderClimate, people: renderPeople, automations: () => renderAutomations(), music: () => renderMusicPage(), calls: renderCalls, guard: () => { renderGuard(); renderAccess(); }, tasks: renderTasks, settings: () => { renderTheme(); renderSettings(); renderWallTabs(); }, log: () => {} })[name]?.();
 }
 
 // ---------- Übersicht ----------

@@ -12,15 +12,16 @@
   }
   const mit = (u) => u + (u.includes("?") ? "&" : "?") + "token=" + encodeURIComponent(TOKEN) + "&phone=" + encodeURIComponent(DEV);
   const cam = (id) => mit("camera/" + encodeURIComponent(id) + "?t=" + Math.floor(Date.now() / 1000));
-  let H = null, CFG = null, WX = null, letzte = Date.now();
+  let H = null, CFG = null, WX = null, KAL = null, letzte = Date.now();
   const touch = () => { letzte = Date.now(); bridge?.activity?.(); };
 
   // ---------- Seiten ----------
   function seite(n) {
     window.HCOrdnen?.stopp();
-    for (const s of ["start", "kameras", "wetter"]) $("#" + s).hidden = s !== n; $$("#tabs [data-seite]").forEach((b) => b.classList.toggle("on", b.dataset.seite === n)); scrollTo(0, 0);
+    for (const s of ["start", "kameras", "wetter", "kalender"]) $("#" + s).hidden = s !== n; $$("#tabs [data-seite]").forEach((b) => b.classList.toggle("on", b.dataset.seite === n)); scrollTo(0, 0);
     if (n === "kameras") HCHome.kameras($("#kamseite"), { list: (H?.S.d?.devices || []).filter((d) => d.kind === "camera"), cam, admin: false, cams: H?.S.d?.cams, anzeige: H?.S.d?.anzeige, sichern: async (b) => { await api("view", b); H.S.d = await api("home"); return H.S.d.cams; } });
     if (n === "wetter") (WX ||= wxPage($("#wxseite"), { load: () => api("wx"), post: null })).show();
+    if (n === "kalender") (KAL ||= HCKal.seite($("#kalseite"), { get: api, post: api, admin: false, neu: () => H?.kalNeu() })).zeig();
   }
   $$("#tabs [data-ic]").forEach((i) => (i.innerHTML = HCHome.ic(i.dataset.ic)));
   $$("#tabs [data-seite]").forEach((b) => (b.onclick = () => { if (b.dataset.seite === "start" && !$("#start").hidden) H?.geh(CFG?.room || ""); seite(b.dataset.seite); }));
@@ -30,7 +31,7 @@
   function start() {
     H = HCHome.mount({
       root: $("#start"), admin: false, room: CFG?.room || "", get: api, post: api, art: mit, cam, fehler: flash,
-      onWeather: () => seite("wetter"), onCameras: () => seite("kameras"),
+      onWeather: () => seite("wetter"), onCalendar: (x) => { seite("kalender"); KAL?.geh(x); }, kalDa: (da) => { $('[data-seite="kalender"]').hidden = !da; }, onCameras: () => seite("kameras"),
       offline: () => { if (++aus > 1) flash("Keine Verbindung – ich versuche es weiter …", 0); }, ok: () => { if (aus > 1) $("#err").hidden = true; aus = 0; const d = H?.S.d; if (!d) return; $('[data-seite="kameras"]').hidden = !d.devices.some((x) => x.kind === "camera");},
     });
   }

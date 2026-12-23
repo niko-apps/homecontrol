@@ -69,7 +69,7 @@ function setMotion(id, v) {
 // Anordnung: Karten der Startseite (start), ihre Größe (mass) und Kameras (cams: Reihenfolge und Größe); null = automatisch.
 // Vorgabe für alle: l.start / l.mass / l.cams. Eigene Anzeige je Gerät: l.views[Person oder "-"][Gerät] = { start, mass, cams, at }.
 // Ein neues Gerät derselben Person fängt mit ihrer zuletzt gespeicherten Anzeige an, sonst gilt die Vorgabe für alle.
-const KARTE = /^(?:[a-z_]+\.[a-z0-9_]+|musik|stimmung|szenen|u:[a-z]{2,12})$/, WIE_ALLE = "alle";
+const KARTE = /^(?:[a-z_]+\.[a-z0-9_]+|musik|stimmung|szenen|kalender|u:[a-z]{2,12})$/, WIE_ALLE = "alle";
 const PRUEF = {
   start(keys) {
     if (!Array.isArray(keys) || !keys.length || keys.length > 80 || !keys.every((k) => KARTE.test(String(k)))) throw new Error("Unbekannte Karte");

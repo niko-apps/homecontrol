@@ -1,6 +1,6 @@
 # Home Control
 
-Sprach- und Chat-Assistent für Home Assistant: Haus auf einen Blick, Geräte schalten, Musik, Kameras, Wetter, Rechte pro Person und Raum, Wand-Tablets und Anrufe aufs Handy.
+Sprach- und Chat-Assistent für Home Assistant: Haus auf einen Blick, Geräte schalten, Musik, Kameras, Wetter, Familienkalender mit Erinnerungen, Rechte pro Person und Raum, Wand-Tablets und Anrufe aufs Handy.
 
 > **Dieses Paket ist leer.** Es enthält keine Schlüssel, keine Passwörter, keine Geräte und keine Personen. Alles trägst du selbst ein, und es bleibt auf deinem eigenen Rechner.
 >
@@ -32,7 +32,7 @@ Damit ein Handy klingelt, muss die Nachricht über Apple oder Google laufen. Das
 - Alles andere läuft nicht über das Relay, sondern direkt zwischen deinen Geräten und deinem Server.
 
 ## Anleitungen
-[Daikin](anleitungen/HowTo_Daikin.md) · [Roomba](anleitungen/HowTo_Roomba.md) · [Cloudflare](anleitungen/HowTo_Cloudflare.md) · [UniFi-Kameras](anleitungen/HowTo_UniFi_Kameras.md) · [iPad als Wand-Tablet](anleitungen/HowTo_iPad_Kiosk.md) · [Xcode-Zertifikat](anleitungen/HowTo_Xcode_Zertifikat.md) · [GitHub-Anmeldung](anleitungen/HowTo_GitHub.md)
+[Kalender](anleitungen/HowTo_Kalender.md) · [Personen und Passwörter](anleitungen/HowTo_Personen_und_Passwoerter.md) · [Eigenes Haus in 3D](anleitungen/HowTo_Eigenes_Haus_in_3D.md) · [Startseite und Aussehen](anleitungen/HowTo_Startseite_und_Aussehen.md) · [Daikin](anleitungen/HowTo_Daikin.md) · [Roomba](anleitungen/HowTo_Roomba.md) · [Cloudflare](anleitungen/HowTo_Cloudflare.md) · [UniFi-Kameras](anleitungen/HowTo_UniFi_Kameras.md) · [iPad als Wand-Tablet](anleitungen/HowTo_iPad_Kiosk.md) · [Xcode-Zertifikat](anleitungen/HowTo_Xcode_Zertifikat.md) · [GitHub-Anmeldung](anleitungen/HowTo_GitHub.md)
 
 ## Für Entwickler
 `server/` Programm · `homecontrol/` fertiges Add-on · `ios/`, `android/` Apps · `relay/` Push-Relay · `tools/` Hilfsprogramme.

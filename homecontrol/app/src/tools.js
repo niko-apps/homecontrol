@@ -12,6 +12,7 @@ const EXTRA_KEYS = new Set(["brightness_pct", "color_temp_kelvin", "rgb_color", 
 const T = (name, description, properties = {}, required = []) => ({ name, description, properties, required });
 const S = (description) => ({ type: "string", description });
 const N = (description) => ({ type: "number", description });
+const B = (description) => ({ type: "boolean", description });
 
 const ALL = [
   T("get_state", "Liest den aktuellen Zustand eines freigegebenen Geräts.", { entity_id: S("z. B. light.kueche") }, ["entity_id"]),
@@ -46,6 +47,13 @@ ALL.push(
   T("weather", "Aktuelles Wetter und Vorhersage der nächsten Tage (Temperatur, Regen, Wind, Sonnenauf-/-untergang)."),
   T("light_mode", "Setzt eine Lichtstimmung für einen Raum oder das ganze Haus: hell, gemuetlich, lesen, nacht oder aus.",
     { mode: S("hell, gemuetlich, lesen, nacht oder aus"), room: S("Raumname (leer = ganzes Haus)") }, ["mode"]),
+  T("calendar_read", "Liest Termine aus den Kalendern, die die Person sehen darf. Liefert auch die Kalender-Namen und die IDs zum Löschen.",
+    { from: S("Datum JJJJ-MM-TT (leer = heute)"), to: S("Datum JJJJ-MM-TT (leer = 7 Tage weiter)"), search: S("nur Termine mit diesem Wort") }),
+  T("calendar_add", "Trägt einen Termin ein.",
+    { title: S("Titel"), start: S("JJJJ-MM-TTTHH:MM, ganztägig nur JJJJ-MM-TT"), end: S("wie start (leer = 1 Stunde), ganztägig: letzter Tag"), calendar: S("Name des Kalenders (leer = passender)"),
+      place: S("Ort"), note: S("Notiz"), repeat: S("daily, weekly, monthly oder yearly"), remind_minutes: N("so viele Minuten vorher erinnern (nur wenn gewünscht)") }, ["title", "start"]),
+  T("calendar_delete", "Löscht einen Termin. Vorher mit calendar_read suchen und die Person fragen, ob es der richtige ist.",
+    { id: S("Termin-ID"), all: B("bei einer Serie alle Termine löschen") }, ["id"]),
 );
 const HANGUP = T("auflegen", "Beendet das Telefonat. Aufrufen, sobald sich die Person verabschiedet hat oder nichts mehr braucht – nachdem du dich kurz verabschiedet hast.");
 
@@ -121,6 +129,27 @@ async function explain(personId, id) {
   return { geraet: house.find(id)?.name || id, zustand: s.state, seit: s.last_changed, letzte_aenderungen: entries };
 }
 
+// Termine lesen, eintragen, löschen – mit den Rechten der fragenden Person
+async function calendarTool(name, args, personId) {
+  const K = require("./calendar"), I = require("./ical"), date = (s) => String(s || "").trim().slice(0, 10), plus = (d, n) => { const t = I.dayOf(d); if (t == null) throw new Error("Datum bitte als JJJJ-MM-TT"); return I.dateStr(t + n * I.DAY); };
+  if (name === "calendar_read") {
+    const today = I.dateStr(I.toLocal(I.houseZone(), Date.now())), from = date(args.from) || today, v = K.view({ from, to: date(args.to) || plus(from, 7), who: personId });
+    if (!v.calendars.length) return { error: "Es ist kein Kalender eingerichtet oder für diese Person freigegeben." };
+    const names = new Map(v.calendars.map((c) => [c.id, c.name])), q = String(args.search || "").toLowerCase().trim(), hit = v.events.filter((e) => !q || `${e.title} ${e.place} ${e.note}`.toLowerCase().includes(q));
+    return { kalender: v.calendars.map((c) => c.name + (c.canEdit ? "" : " (nur lesen)")), termine: hit.slice(0, 60).map((e) => ({ id: e.id, titel: e.title, ...(e.allDay ? { tag: e.start, ...(plus(e.start, 1) !== e.end ? { bis: plus(e.end, -1) } : {}) } : { von: e.start.slice(0, 16), bis: e.end.slice(0, 16) }),
+      ...(e.place ? { ort: e.place } : {}), ...(e.repeatText ? { wiederholung: e.repeatText } : {}), ...(e.age ? { wird: e.age } : {}), kalender: names.get(e.cal) })), ...(hit.length > 60 ? { hinweis: `${hit.length} Treffer, nur die ersten 60 – Zeitraum verkleinern.` } : {}) };
+  }
+  if (name === "calendar_delete") return K.deleteEvent({ id: String(args.id || ""), scope: args.all === true ? "all" : "one" }, personId);
+  const open = K.load().calendars.filter((c) => K.edits(c, personId)), want = String(args.calendar || "").toLowerCase().trim();
+  if (!open.length) throw new Error("Diese Person darf in keinem Kalender etwas eintragen.");
+  const cal = want ? open.find((c) => c.name.toLowerCase() === want) || open.find((c) => c.name.toLowerCase().includes(want)) : open.find((c) => c.owner && c.owner === personId) || open.find((c) => K.typeOf(c) === "local" && !c.birthdays) || open.find((c) => !c.birthdays) || open[0];
+  if (!cal) throw new Error(`Keinen Kalender „${args.calendar}“ gefunden. Möglich: ${open.map((c) => c.name).join(", ")}`);
+  const start = String(args.start || "").trim(), allDay = /^\d{4}-\d{2}-\d{2}$/.test(start), min = Number(args.remind_minutes);
+  const r = await K.saveEvent({ cal: cal.id, title: args.title, start, end: args.end ? (allDay ? plus(date(args.end), 1) : String(args.end)) : undefined, allDay, place: args.place, note: args.note, repeat: args.repeat ? { freq: String(args.repeat) } : null,
+    ...(args.remind_minutes != null && Number.isFinite(min) && !allDay ? { remind: [{ how: "notify", min }] } : {}) }, personId);
+  return { ok: true, id: r.event?.id, kalender: cal.name, start: r.event?.start, ende: r.event?.end };
+}
+
 // Führt ein Werkzeug aus. ctx = {personId, channel: "chat"|"voice", images: []}
 async function run(name, args = {}, ctx = {}) {
   const r = await runInner(name, args, ctx);
@@ -191,6 +220,7 @@ async function runInner(name, args = {}, ctx = {}) {
         if (mode === "arm_away" || mode === "arm_night" || mode === "arm_vacation") return guard().arm(mode.slice(4), ctx.personName || "KI");
         throw new Error("Unscharf schalten geht nur in der App mit Face ID.");
       }
+      case "calendar_read": case "calendar_add": case "calendar_delete": return await calendarTool(name, args, personId);
       case "weather": return await require("./extras").weather();
       case "light_mode": return await require("./extras").setMode(personId, String(args.mode || ""), String(args.room || ""));
       default: return { error: "Unbekanntes Werkzeug: " + name };
@@ -204,11 +234,12 @@ function systemPrompt(ctx = {}) {
   const s = settings();
   const who = (ctx.personName ? `Du sprichst mit ${ctx.personName}. ` : "")
     + (ctx.room ? `Die Person steht im Raum „${ctx.room}“: sagt sie keinen Raum („mach den Fernseher an“, „Videoabend starten“), ist dieser Raum gemeint. ` : "");
-  const now = new Date().toLocaleString("de-DE", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
+  const now = new Date().toLocaleString("de-DE", { weekday: "long", day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" });
   return `Du bist ${s.assistantName}, ein knapper, freundlicher Smart-Home-Assistent. Antworte in der Sprache der Person (Standard Deutsch). ${who}Jetzt ist ${now}.\n`
     + "Nutze nur Geräte aus dieser Liste (entity_id | Name | Raum):\n" + house.forPrompt(ctx.personId) + "\n"
     + "Regeln: Schalte nur, was die Person will. Türschlösser und Alarmanlage nie per Sprache/Chat öffnen oder unscharf schalten – dafür ist die App mit Face ID da. "
-    + "Für Fragen wie „Warum ist X an?“ benutze explain. Für „Ruf mich an, wenn …“ / „Sag Bescheid, wenn …“ / „Mach um … aus“ benutze schedule_task.";
+    + "Für Fragen wie „Warum ist X an?“ benutze explain. Für „Ruf mich an, wenn …“ / „Sag Bescheid, wenn …“ / „Mach um … aus“ benutze schedule_task. "
+    + "Für Termine, Geburtstage und „Was steht an?“ benutze die calendar-Werkzeuge.";
 }
 
 module.exports = { ALL, HANGUP, schema, run, systemPrompt, houseStatus, whoIsHome };

@@ -56,7 +56,8 @@ async function geminiSpeech(text, voice) {
 let hostUrl = "";
 async function baseUrl() {
   const s = settings();
-  if (s.publicUrl) return s.publicUrl.replace(/\/+$/, "");
+  const own = String(s.publicUrl || "").trim().replace(/\/+$/, "");
+  if (own) return /^https?:\/\//i.test(own) ? own : "http://" + own;   // ohne http:// davor kann kein Lautsprecher die Datei laden
   if (hostUrl) return hostUrl;
   if (IS_ADDON) {
     try {

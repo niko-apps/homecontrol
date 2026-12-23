@@ -182,5 +182,9 @@
  "start_page": [
   "Startseite einrichten",
   "• **Karten auswählen:** Welche Karten auf der Startseite stehen.\n• **Verschieben:** ganz unten auf der Startseite auf **Karten bewegen** tippen. Dann ziehst du jede Karte an ihren Platz.\n• **Größe ändern:** am Rand der Karte ziehen. Knöpfe und Schrift passen sich an.\n• **Festsetzen:** Danach verrutscht nichts mehr.\n\nJedes Gerät kann seine eigene Startseite haben, zum Beispiel anders auf dem Handy als auf dem Wand-Tablet. **Für alle** ist die Vorgabe für Geräte, auf denen noch nichts Eigenes eingestellt ist."
+ ],
+ "calendar": [
+  "Kalender und Erinnerungen",
+  "Alle Termine der Familie auf einer Seite.\n\n• **Ansehen und ändern:** iCloud, GMX, WEB.DE, Kalender eurer eigenen Domain und eigene Kalender, die nur in Home Control liegen.\n• **Nur ansehen:** Google, Outlook und andere Kalender über einen Abo-Link.\n• **Aus Home Assistant:** Was dort schon eingerichtet ist, zum Beispiel der Müllkalender.\n\n**Einrichten:** Tippe auf **Kalender hinzufügen** und folge den Schritten. Schalte danach nur die Kalender ein, die ihr hier sehen wollt.\n\n**Wer sieht was:** Tippe auf einen Kalender. Dort legst du fest, wer ihn sieht und wer Termine ändern darf. Kinder und Gäste sehen nur, was du ihnen einzeln freigibst.\n\n**Erinnerungen:** Bis zu sechs Stufen für jeden Termin, jede als **Mitteilung**, **Anruf** oder **Durchsage**. Zum Beispiel drei Mitteilungen, und beim vierten Mal ruft Home Control an. Wer auf **Erledigt** tippt oder den Anruf annimmt, wird an diesen Termin nicht mehr erinnert. In der Ruhezeit gibt es weder Anrufe noch Durchsagen, dann kommt eine Mitteilung.\n\n**Auf allen iPhones:** Nehmt für gemeinsame Termine einen geteilten iCloud-Kalender. Dann erscheint jeder Termin auf jedem iPhone und in Home Control."
  ]
 }

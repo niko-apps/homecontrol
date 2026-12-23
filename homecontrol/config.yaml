@@ -1,5 +1,5 @@
 name: Home Control
-version: "0.10.0"
+version: "0.11.1"
 slug: homecontrol
 description: Sprach- und Chat-Assistent mit Anrufen aufs Handy, Aufgaben, Rechten pro Person und Home Guard
 url: https://github.com/niko-apps/homecontrol

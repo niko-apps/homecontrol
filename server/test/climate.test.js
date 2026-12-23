@@ -46,3 +46,13 @@ test("Sonderfunktionen anderer Hersteller: nur vom selben Gerät, ohne Hauptscha
   assert.deepEqual(calls.map((c) => c[1]), [{ entity_id: "switch.midea_econo" }, { entity_id: "select.midea_vane", option: "3" }, { entity_id: "number.midea_zone", value: 100 }, { entity_id: "climate.midea", target_temp_low: 25, target_temp_high: 25.5 }, { entity_id: "climate.midea", humidity: 35 }]);
   await assert.rejects(climate.control("climate.midea", "extra", { id: "switch.fremd", value: true })); await assert.rejects(climate.control("climate.midea", "extra", { id: "select.midea_vane", value: "9" })); ha.states = alt; ha.state = altS;
 });
+test("Daikin: der Raumname steckt in allen Kennungen und darf keine Funktion vortäuschen", async () => {
+  const st = [
+    { entity_id: "climate.schlafzimmer_daikin_schlafzi_raumtemperatur", state: "off", attributes: { friendly_name: "Daikin Schlafzi  Raumtemperatur", hvac_modes: ["off", "cool"] } },
+    { entity_id: "select.schlafzimmer_daikin_schlafzi_zeitplan", state: "off", attributes: { friendly_name: "Daikin Schlafzi  Zeitplan", options: ["0", "1", "2", "off"] } },
+  ];
+  const alt = ha.states, ws = ha.wsCall; ha.states = async () => st; ha.wsCall = async () => ({ entities: st.map((s) => ({ ei: s.entity_id, di: "d1" })) });
+  const uhr = Date.now; Date.now = () => uhr() + 700_000;   // das gemerkte Verzeichnis ist abgelaufen
+  try { const [k] = await climate.list(); assert.deepEqual(k.extras.map((e) => [e.art, e.name, e.icon, e.labels]), [["select", "Zeitplan", "clock", ["Plan 1", "Plan 2", "Plan 3", "Aus"]]]); }
+  finally { Date.now = uhr; ha.states = alt; ha.wsCall = ws; }
+});

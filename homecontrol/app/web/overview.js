@@ -93,7 +93,7 @@ function renderOverview() {
     HOME = HCHome.mount({ aktiv: () => TAB === "overview",
       root: $("#start"), admin: true, get: api, post, art: mitToken, cam: kamBild, unten: () => OVK(), onDevices: () => showTab("map"), onLooks: () => looksZeigen(), onCards: () => looksZeigen("start"), onScene: (raum, name) => { showTab("automations"); setTimeout(() => window.auNeu?.(raum, name), 350); },
       paths: { home: "api/admin/home", control: "api/admin/control", climate: "api/admin/climate", music: "api/admin/music", wx: "api/admin/wx", view: "api/admin/view" },
-      onWeather: () => showTab("weather"), onGuard: () => showTab("guard"), onPeople: () => showTab("people"), onLight: () => showTab("lights"), onCameras: (id) => { KAM = id; showTab("cameras"); }, onMusicAll: (box) => { if (box) { muSel = box.id; localStorage.setItem("hc_music_speaker", muSel); } showTab("music"); },
+      onWeather: () => showTab("weather"), onCalendar: (x) => { showTab("calendar"); KALS?.geh(x); }, onGuard: () => showTab("guard"), onPeople: () => showTab("people"), onLight: () => showTab("lights"), onCameras: (id) => { KAM = id; showTab("cameras"); }, onMusicAll: (box) => { if (box) { muSel = box.id; localStorage.setItem("hc_music_speaker", muSel); } showTab("music"); },
       profile: () => (HOME?.S.mu?.profiles || []).find((p) => p.id === muLib.profile) || null,
       offline: (t) => verbindung(t), ok: () => verbindung(""),
     });
@@ -127,9 +127,13 @@ function renderWxPage() {
   const root = $("#wxseite"); if (!WXP) { root.classList.add("hc2"); WXP = wxPage(root, { load: () => api("api/admin/wx"), post: (b) => post("api/admin/wx", b) }); setInterval(() => { if (!document.hidden && !$('[data-page="weather"]').hidden) WXP.show(); }, 60000); }
   WXP.show();
 }
+let KALS = null;
+function renderCalendar() {
+  KALS ||= HCKal.seite($("#kalseite"), { get: api, post, admin: true, personen: () => D?.persons || [], neu: () => HOME?.kalNeu() }); KALS.zeig();
+}
 
 // ---------- Menü-Blatt: „Räume“ und „Mehr“ ----------
-const MEHR = [["looks", "Räume und Bilder", "image"], ["weather", "Wetter", "sun"], ["climate", "Klima", "snow"], ["lights", "Geräte", "bulb"], ["people", "Personen", "users"], ["calls", "Anrufe", "call"], ["cameras", "Kameras", "camera", 1], ["music", "Musik", "music", 1], ["automations", "Automationen", "zap", 1], ["house3d", "3D-Haus", "cube"], ["editor", "Räume bauen", "ruler"], ["tasks", "Aufgaben und Gedächtnis", "check"], ["settings", "Einstellungen", "gear"], ["log", "Protokoll", "file"]];
+const MEHR = [["looks", "Räume und Bilder", "image"], ["weather", "Wetter", "sun"], ["calendar", "Kalender", "kalender"], ["climate", "Klima", "snow"], ["lights", "Geräte", "bulb"], ["people", "Personen", "users"], ["calls", "Anrufe", "call"], ["cameras", "Kameras", "camera", 1], ["music", "Musik", "music", 1], ["automations", "Automationen", "zap", 1], ["house3d", "3D-Haus", "cube"], ["editor", "Räume bauen", "ruler"], ["tasks", "Aufgaben und Gedächtnis", "check"], ["settings", "Einstellungen", "gear"], ["log", "Protokoll", "file"]];
 function menueBlatt(art) {
   const b = $("#mehr"), auf = !b.hidden && b.dataset.art === art; $$("#tabs [data-blatt]").forEach((x) => x.classList.toggle("offen", !auf && x.dataset.blatt === art)); if (auf || !art) { b.hidden = true; return; }
   b.dataset.art = art; b.hidden = false; const I = HCHome.ic, e = HCHome.esc;

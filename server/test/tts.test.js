@@ -28,3 +28,10 @@ test("Ende wird weich ausgeblendet, davor bleibt alles gleich", () => {
   assert.equal(p.readInt16LE(0), 8000); assert.equal(p.readInt16LE((n - 400) * 2), 8000);
   assert.ok(Math.abs(p.readInt16LE((n - 1) * 2)) < 100);
 });
+test("Server-Adresse ohne http:// davor wird ergänzt, sonst findet der Lautsprecher die Durchsage nicht", async () => {
+  const { saveSettings } = require("../src/core"), { baseUrl } = require("../src/tts");
+  for (const [ein, aus] of [["192.0.2.5:8000", "http://192.0.2.5:8000"], [" 192.0.2.5:8000/ ", "http://192.0.2.5:8000"], ["http://192.0.2.5:8000/", "http://192.0.2.5:8000"], ["https://haus.example", "https://haus.example"], ["HTTPS://haus.example/", "HTTPS://haus.example"]]) {
+    saveSettings({ publicUrl: ein }); assert.equal(await baseUrl(), aus);
+  }
+  saveSettings({ publicUrl: "  " }); assert.equal(await baseUrl(), "");
+});

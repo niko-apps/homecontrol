@@ -17,6 +17,7 @@ const REASON = {
   door_person: "Jemand ist an der Haustür. {details}. Sag das kurz und frag, ob du eine Durchsage machen sollst.",
   guard: "ALARM: {details}. Sag das ruhig, aber deutlich, und frag, ob alles in Ordnung ist.",
   task: "Du rufst wegen einer Aufgabe an: {details}. Sag das kurz.",
+  calendar: "Du rufst an, um an einen Termin zu erinnern: {details}. Sag das freundlich in ein bis zwei kurzen Sätzen und frag, ob du noch etwas tun kannst.",
   on_request: "Die Person hat dich gerade selbst angerufen (z. B. über Siri). Begrüße kurz mit Namen und frag, was du tun kannst.",
   test_call: "Das ist ein Testanruf. Begrüße kurz und frag, ob du helfen kannst.",
 };
@@ -26,7 +27,7 @@ const FALLBACK_ACTIONS = {
   away_check: [{ action: "HC_AWAY_ALL_OFF", title: "Alles ausschalten" }],
   door_person: [{ action: "HC_DOOR_ANNOUNCE", title: "Durchsage: Komme gleich" }],
   guard: [{ action: "HC_GUARD_SIREN_OFF", title: "Sirene aus" }, { action: "HC_GUARD_OK", title: "Alles gut" }],
-  task: [],
+  task: [], calendar: [],
 };
 
 function loudness(buf) {

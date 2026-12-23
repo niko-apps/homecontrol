@@ -41,16 +41,19 @@ const airOf = (states, of, id) => states.find((s) => s.entity_id.startsWith("swi
 
 // Sonderfunktionen anderer Hersteller: Was Home Assistant zum selben Gerät als Schalter, Auswahl oder Zahl anbietet, kommt automatisch dazu.
 const FUNKTION = [[/child|kinder|lock/i, "Kindersicherung", "lock"], [/outdoor.*(quiet|silen)|(quiet|silen).*outdoor|aussen.*leise/i, "Außengerät leise", "moon"], [/econo|\beco\b|energy.?sav|spar/i, "Sparen", "blatt"], [/powerful|turbo|boost|jet/i, "Turbo", "turbo"], [/quiet|silen|leise|mute/i, "Leise", "moon"], [/sleep|schlaf|good.?night/i, "Schlafen", "moon"],
-  [/beep|buzz|sound|ton\b|piep/i, "Piepton", "bell"], [/display|\bled\b|panel.?light|anzeige|\blight\b/i, "Anzeige am Gerät", "sun"], [/self.?clean|clean|x.?fan|blow|dry.?coil|reinig/i, "Selbstreinigung", "drop"], [/uv|steril|health/i, "Keimschutz", "shield"], [/fresh.?air|frischluft|ventilat/i, "Frischluft", "prop"], [/frost|anti.?freez|8.?(deg|heat|°)/i, "Frostschutz", "snow"], [/presence|human|motion|sensing|follow|comfort|komfort/i, "Folgt Personen", "people"], [/window|fenster/i, "Fenster-Erkennung", "door"], [/humidif|befeucht/i, "Befeuchter", "drop"], [/vane|flap|swing|lamell|air.?direction/i, "Lamellen", "hoch"], [/fan/i, "Lüfterstufe", "prop"], [/timer/i, "Timer", "clock"]];
+  [/beep|buzz|sound|ton\b|piep/i, "Piepton", "bell"], [/display|\bled\b|panel.?light|anzeige|\blight\b/i, "Anzeige am Gerät", "sun"], [/self.?clean|clean|x.?fan|blow|dry.?coil|reinig/i, "Selbstreinigung", "drop"], [/uv|steril|health/i, "Keimschutz", "shield"], [/fresh.?air|frischluft|ventilat/i, "Frischluft", "prop"], [/frost|anti.?freez|8.?(deg|heat|°)/i, "Frostschutz", "snow"], [/presence|human|motion|sensing|follow|comfort|komfort/i, "Folgt Personen", "people"], [/window|fenster/i, "Fenster-Erkennung", "door"], [/humidif|befeucht/i, "Befeuchter", "drop"], [/vane|flap|swing|lamell|air.?direction/i, "Lamellen", "hoch"], [/fan/i, "Lüfterstufe", "prop"], [/timer/i, "Timer", "clock"], [/zeitplan|schedule/i, "Zeitplan", "clock"]];
+// Was Anlage und Funktion gemeinsam vorne stehen haben, gehört nicht zum Namen („Daikin Büro Raumtemperatur“, „Daikin Büro Zeitplan“ → „Zeitplan“)
+function rest(name, anlage, trenn) { const a = String(name).trim().split(trenn), b = String(anlage).trim().split(trenn); let i = 0; while (i < a.length && i < b.length && a[i].toLowerCase() === b[i].toLowerCase()) i++; return a.slice(i).join(" "); }
 function funktionen(states, of, id, luft) {
   const s0 = states.find((s) => s.entity_id === id), n0 = String(s0?.attributes?.friendly_name || "").trim(), da = new Set(), out = [];
   for (const s of states) {
     const dom = s.entity_id.split(".")[0], a = s.attributes || {}; if (!["switch", "select", "number"].includes(dom) || s.entity_id === luft || dev.aus.has(s.entity_id) || ["unavailable", "unknown"].includes(s.state) || !belongs(of, id, s.entity_id)) continue;
-    const voll = String(a.friendly_name || s.entity_id), roh = n0 && voll.toLowerCase().startsWith(n0.toLowerCase()) ? voll.slice(n0.length).replace(/^[\s:·-]+/, "") : voll; if (!roh) continue;   // heißt genau wie die Anlage: das ist ihr Hauptschalter
-    const f = FUNKTION.find(([r]) => r.test(roh + " " + s.entity_id.split(".")[1])), name = f && !da.has(f[1]) ? f[1] : roh; da.add(name);
+    const voll = String(a.friendly_name || s.entity_id), roh = rest(voll, n0, /[\s:·]+/).replace(/^[\s-]+/, ""); if (!roh) continue;   // heißt genau wie die Anlage: das ist ihr Hauptschalter
+    const f = FUNKTION.find(([r]) => r.test(roh + " " + rest(s.entity_id.split(".")[1], id.split(".")[1], "_"))), name = f && !da.has(f[1]) ? f[1] : roh; da.add(name);
     const e = { id: s.entity_id, art: dom, name, eigen: name === roh, icon: f?.[2] || "spark" };
     if (dom === "switch") e.on = s.state === "on";
-    else if (dom === "select") { e.value = s.state; e.options = (a.options || []).map(String).slice(0, 20); if (e.options.length < 2) continue; }
+    else if (dom === "select") { e.value = s.state; e.options = (a.options || []).map(String).slice(0, 20); if (e.options.length < 2) continue;
+      if (name === "Zeitplan" && e.options.every((o) => /^(off|\d)$/i.test(o))) e.labels = e.options.map((o) => /^off$/i.test(o) ? "Aus" : "Plan " + (+o + 1)); }   // Daikin zählt seine Pläne ab 0
     else { e.value = num(s.state); e.min = num(a.min) ?? 0; e.max = num(a.max) ?? 100; e.step = num(a.step) || 1; e.unit = String(a.unit_of_measurement || ""); if (e.value == null || e.max <= e.min) continue; }
     out.push(e); if (out.length >= 16) break;
   }
@@ -73,7 +76,7 @@ async function list() {
     const air = airOf(states, of, s.entity_id), out = states.find((x) => x.entity_id.startsWith("sensor.") && x.attributes?.device_class === "temperature" && OUT.test(x.entity_id + " " + (x.attributes.friendly_name || "")) && belongs(of, s.entity_id, x.entity_id) && num(x.state) != null);
     const t = tm()[s.entity_id];
     return {
-      id: s.entity_id, name: a.friendly_name || s.entity_id, area: area?.name || "", image: require("./house").find(s.entity_id)?.image || null,
+      id: s.entity_id, name: require("./house").find(s.entity_id)?.name || a.friendly_name || s.entity_id, area: area?.name || "", image: require("./house").find(s.entity_id)?.image || null,
       state: s.state, on: !["off", "unavailable", "unknown"].includes(s.state), available: !["unavailable", "unknown"].includes(s.state),
       mode: s.state, modeText: MODE_DE[s.state] || s.state, action: a.hvac_action || null,
       modes: (a.hvac_modes || []).map((m) => ({ id: m, name: MODE_DE[m] || m })),

@@ -23,6 +23,8 @@ const model = require("./model");
 const extras = require("./extras");
 const climate = require("./climate");
 const wx = require("./wx");
+const kalender = require("./calendar");
+const kalenderDav = require("./caldavserver");
 const { VoiceCall } = require("./voice");
 
 const WEB_DIR = path.join(__dirname, "..", "web");
@@ -75,6 +77,8 @@ const failed = new Map();
 function ipOf(req) { return (req.socket.remoteAddress || "").replace(/^::ffff:/, ""); }
 function isLan(ip) { return /^(127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|::1$|fd|fe80:)/i.test(ip); }
 const ownNet = (ip) => isLan(ip) || /^100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\./.test(ip);   // Heimnetz oder Tailscale
+// Steht ein Weiterleiter davor (Proxy, Tunnel), zählt die Adresse des Geräts dahinter – sonst sähe jede Anfrage aus dem Internet wie „zu Hause“ aus.
+const fromHome = (req) => ownNet(ipOf(req)) && !req.headers.forwarded && ["x-forwarded-for", "x-real-ip", "cf-connecting-ip"].flatMap((h) => String(req.headers[h] || "").split(",")).map((x) => x.trim().replace(/^::ffff:/, "")).filter(Boolean).every(ownNet);
 function lockActive(ip) { const s = settings(); return s.lockEnabled !== false && !(s.lockTrustLan && isLan(ip)); }
 function lockedOut(req) { const ip = ipOf(req), f = failed.get(ip); return !!(f && f.until > Date.now() && lockActive(ip)); }
 function noteFailed(req, where, given) {
@@ -100,10 +104,16 @@ function lockList() {
 let personCache = { at: 0, list: [] };
 async function personsCached() {
   if (Date.now() - personCache.at > 30_000) {
-    try { personCache = { at: Date.now(), list: [...(await ha.persons()), ...house.localPersons()] }; } catch {}
+    try {
+      const l = await ha.persons(), own = house.localPersons();
+      // Home Assistant startet gerade und kennt noch niemanden: nicht mit einer leeren Liste weiterarbeiten
+      if (!l.length && Object.keys(house.permissions().persons || {}).some((id) => !own.some((p) => p.id === id))) throw new Error("Personen noch nicht geladen");
+      personCache = { at: Date.now(), list: [...l, ...own] };
+    } catch { /* die Liste von vorhin gilt weiter */ }
   }
-  return personCache.list;
+  return personCache.at ? personCache.list : house.localPersons();
 }
+const personsUnsure = () => !personCache.at;                         // seit dem Start noch keine Antwort von Home Assistant
 async function whoIs(req, body = {}) {
   // Angemeldetes Handy: Es zählt die Person aus der Anmeldung. Was das Handy sonst über sich behauptet, ist egal.
   const s = sessionOf(req);
@@ -128,8 +138,9 @@ async function needAdmin(req, what = "die Wand-Tablet-Sperre ändern") {
   const viaApp = !!(req.headers["x-homecontrol-phone"] || req.headers["x-homevoice-phone"] || sessionOf(req));
   if (!viaApp && !isIngress(req)) return;
   if (who.personId && house.rightsOf(who.personId).admin) return;
-  const anyAdmin = (await personsCached()).some((p) => house.rightsOf(p.id).admin);
-  if (!anyAdmin) return;
+  // Weiß Home Control gerade nicht, wer im Haus wohnt, zählen die gespeicherten Rechte. Sonst dürfte in dieser Zeit jeder alles.
+  const ids = (await personsCached()).map((p) => p.id); if (personsUnsure()) ids.push(...Object.keys(house.permissions().persons || {}));
+  if (!ids.some((id) => house.rightsOf(id).admin)) return;
   throw new HttpError(403, `Nur wer in Home Control volle Rechte hat (Admin), darf ${what}.`);
 }
 // Eigene Anzeige je Gerät (Startkarten, Kameras): welche Person sitzt vor welchem Gerät?
@@ -159,6 +170,10 @@ async function setzAnzeige(req, body) {
 // Wer schaltet hier aus der Verwaltung? Mit vollen Rechten: house.ADMIN, sonst die Person mit ihren eigenen Rechten (oder null = unbekannt).
 async function actor(req) {
   try { await needAdmin(req); return house.ADMIN; } catch { return (await whoIs(req, {})).personId; }
+}
+// Kalender sind privater als Lampen: Auch solange noch niemand volle Rechte hat (Ersteinrichtung), sieht eine angemeldete Person nur, was für sie freigegeben ist.
+async function reader(req) {
+  const { personId } = await whoIs(req, {}); return personId ? (house.rightsOf(personId).admin ? house.ADMIN : personId) : actor(req);
 }
 
 // ---------- Geräte für die App (Kacheln mit eigenen Bildern) ----------
@@ -284,6 +299,11 @@ async function appRoute(req, res, url, key) {
     case "GET /lights": return json(res, await extras.lights(who.personId));
     case "POST /lights/mode": try { return json(res, await extras.setMode(who.personId, String(body.mode || ""), String(body.room || ""))); } catch (e) { throw new HttpError(403, e.message); }
     case "POST /lights/brightness": try { return json(res, await extras.setBrightness(who.personId, String(body.entity_id || ""), body.brightness)); } catch (e) { throw new HttpError(403, e.message); }
+    // Kalender: Mit vollen Rechten sieht man alle eingeschalteten Kalender, sonst nur die freigegebenen
+    case "GET /calendar": return json(res, kalender.view({ from: url.searchParams.get("from"), to: url.searchParams.get("to"), who: await reader(req) }));
+    case "POST /calendar/event": return json(res, await kalender.saveEvent(body, await reader(req)));
+    case "POST /calendar/event/delete": return json(res, await kalender.deleteEvent(body, await reader(req)));
+    case "POST /calendar/ack": return json(res, require("./calremind").ack(body.id, await reader(req), who.personId || null));
     case "GET /tasks": return json(res, { tasks: tasks.listFor(who.personId) });
     case "POST /tasks/cancel": return json(res, tasks.cancel(String(body.id || ""), who.personId));
     case "GET /guard": { const c = guard.load(); return json(res, { mode: c.mode, status: guard.statusText(), history: c.history.slice(0, 10) }); }
@@ -306,7 +326,15 @@ const PATCHABLE = new Set(Object.keys(core.DEFAULTS).concat(["apnsKeyId", "apnsT
 
 async function adminRoute(req, res, url, key) {
   const body = req.method === "POST" ? await readJSONBody(req, key === "POST /api/admin/house-ai" ? 8_000_000 : 1_000_000) : {};
+  if (/^(GET|POST) \/api\/admin\/calendar(\/|$)/.test(key)) await needAdmin(req, "Kalender verwalten");
   switch (key) {
+    // Kalender: Konten, Rechte, Erinnerungen (nur mit vollen Rechten)
+    case "GET /api/admin/calendar": return json(res, await kalender.adminView(await personsCached()));
+    case "POST /api/admin/calendar/account": return json(res, await kalender.saveAccount(body));
+    case "POST /api/admin/calendar/calendar": return json(res, await kalender.saveCalendar(body));
+    case "POST /api/admin/calendar/sync": await kalender.syncNow(body.id ? String(body.id) : null); return json(res, { ok: true, ...(await kalender.adminView(await personsCached())) });
+    case "POST /api/admin/calendar/defaults": return json(res, kalender.saveDefaults(body));
+    case "POST /api/admin/calendar/test-reminder": return json(res, await require("./calremind").test(body));
     case "GET /api/admin/overview": {
       const persons = [...(await ha.persons().catch(() => [])), ...house.localPersons()].map((p) => ({ ...p, avatar: require("./photos").avatar(p), hasPassword: logins.hasPassword(p.id) }));
       return json(res, {
@@ -760,13 +788,16 @@ function serveStatic(res, file, req, cache = "no-cache") {
 const APP_KEYS = new Set(["GET /backdrop", "GET /housephoto", "GET /tablet/config", "POST /tablet/assist", "POST /tablet/unlock", "POST /tablet/status", "GET /locks", "POST /chat", "POST /lock/action", "POST /voip/register", "POST /event", "GET /ui-settings",
   "POST /ui-settings", "GET /persons", "POST /voip/test", "GET /status", "GET /devices", "POST /control", "GET /tasks", "POST /tasks/cancel",
   "GET /home", "POST /view", "GET /wx", "POST /climate", "GET /music", "POST /music", "GET /guard", "POST /guard", "POST /announce", "GET /floorplan", "POST /floorplan/place", "GET /house-model", "GET /weather", "GET /lights", "POST /lights/mode",
-  "POST /lights/brightness"]);
+  "POST /lights/brightness", "GET /calendar", "POST /calendar/event", "POST /calendar/event/delete", "POST /calendar/ack"]);
 
 async function handle(req, res) {
   const url = new URL(req.url, "http://x");
   const p = url.pathname.replace(/\/+$/, "") || "/";
   const key = `${req.method} ${p}`;
   if (req.headers.host && !isIngress(req)) tts.rememberHost(req.headers.host);
+
+  // Kalender für iPhone, Mac und Android (CalDAV): eigene Anmeldung mit Name und Passwort der Person
+  if (kalenderDav.wants(req.method, url.pathname)) return kalenderDav.handle(req, res, url.pathname, { persons: personsCached, unsure: personsUnsure, lockedOut, noteFailed, readBody, ingress: isIngress(req) || !!req.headers["x-ingress-path"], ownNet: fromHome(req) });
 
   if (key === "GET /health") return json(res, { ok: true, app: APP_NAME, version: VERSION, engine: "node", tasks: tasks.load().length, ha: ha.liveConnected() });
   if (req.method === "GET" && p.startsWith("/tts/")) {
@@ -786,13 +817,13 @@ async function handle(req, res) {
   // Raumansicht: Pflanzen-Modelle und Oberflächen (Poly Haven, CC0)
   if (req.method === "GET" && /^\/assets3d\/([a-z0-9_]+\/)?(textures\/)?[a-z0-9_]+\.(jpg|bin|gltf)$/.test(p)) return serveStatic(res, p.slice(1), req, "max-age=86400");
   if (req.method === "GET" && /^\/lang\/[a-z]{2}\.js$/.test(p)) return serveStatic(res, p.slice(1), req);
-  if (req.method === "GET" && /^\/(app\.js|start\.js|start\.css|weather\.js|geraete3d\.js|hintergrund\.js|grundriss\.js|raumbau\.js|meinhaus\.js|looks\.js|ordnen\.js|filme\.js|filme\/[a-z0-9_]+\.(?:mp4|png|webp)|wetter\/[a-z_]+\.webp|rights\.js|rooms\.js|editor\.js|automations\.js|music\.js|plan3d\.js|furniture3d\.js|site3d\.js|bau3d\.js|garten3d\.js|housegen\.js|roomview\.js|roomview\.css|roomfurn\.js|klima\.js|klima\.css|style\.css|glass\.css|glass\.js|overview\.js|devart\.js|music2\.js|music3\.js|accounts\.js|walltabs\.js|tablet\.js|tablet\.css|devart\.css|autoai\.js|logo\.svg|i18n\.js|help\.js|glyphs\.js)$/.test(p)) return serveStatic(res, p.slice(1), req);
+  if (req.method === "GET" && /^\/(app\.js|start\.js|start\.css|weather\.js|kalender\.js|kalender2\.js|geraete3d\.js|hintergrund\.js|grundriss\.js|raumbau\.js|meinhaus\.js|looks\.js|ordnen\.js|filme\.js|filme\/[a-z0-9_]+\.(?:mp4|png|webp)|wetter\/[a-z_]+\.webp|rights\.js|rooms\.js|editor\.js|automations\.js|music\.js|plan3d\.js|furniture3d\.js|site3d\.js|bau3d\.js|garten3d\.js|housegen\.js|roomview\.js|roomview\.css|roomfurn\.js|klima\.js|klima\.css|style\.css|glass\.css|glass\.js|overview\.js|devart\.js|music2\.js|music3\.js|accounts\.js|walltabs\.js|tablet\.js|tablet\.css|devart\.css|autoai\.js|logo\.svg|i18n\.js|help\.js|glyphs\.js)$/.test(p)) return serveStatic(res, p.slice(1), req);
 
   // Anmeldung in der App: „Wer bist du?“ und Passwort. Namen gibt es nur im eigenen Netz (Heimnetz, Tailscale).
   if (key === "GET /login/persons" || key === "POST /login") {
     if (lockedOut(req)) throw new HttpError(429, "Zu viele falsche Passwörter – bitte später noch einmal versuchen.");
     const persons = (await personsCached()).map((x) => ({ id: x.id, name: x.name }));
-    if (req.method === "GET") { if (!ownNet(ipOf(req)) && !authorized(req, url)) throw new HttpError(401, "Ungültiges Passwort"); return json(res, { persons }); }
+    if (req.method === "GET") { if (!fromHome(req) && !authorized(req, url)) throw new HttpError(401, "Ungültiges Passwort"); return json(res, { persons }); }
     const b = await readJSONBody(req), person = persons.find((x) => x.id === b.person_id), pw = String(b.password || "").trim(), phoneId = String(b.phone_id || "");
     if (!/^[0-9a-zA-Z-]{8,64}$/.test(phoneId)) throw new HttpError(422, "phone_id fehlt oder ist ungültig");
     if (!pw || !person || !(safeEqual(pw, settings().apiSecret) || logins.check(person.id, pw))) { noteFailed(req, "Anmeldung in der App", pw && (person?.id || "") + pw); throw new HttpError(401, "Das Passwort stimmt nicht."); }
@@ -871,7 +902,7 @@ function start(port) {
       log(`[TELEFON START] Handy verbunden (${url.searchParams.get("kind") || "-"})${who.personName ? " – " + who.personName : ""}`);
       const call = new VoiceCall(ws, { kind: url.searchParams.get("kind") || "", details: url.searchParams.get("details") || "",
         phoneId, personId: who.personId, personName: who.personName });
-      events.answered(phoneId);
+      events.answered(phoneId, url.searchParams.get("kind") || "", url.searchParams.get("details") || "");
       calls.add(call);
       call.onEnd = () => { events.ended(phoneId); calls.delete(call); };
       call.start();
