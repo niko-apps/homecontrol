@@ -1,0 +1,3 @@
+#!/bin/sh
+# Bricht ab, wenn ein Schlüssel oder etwas Privates gespeichert würde.
+exec python3 "$(git rev-parse --show-toplevel)/tools/geheim_pruefen.py" --vorgemerkt

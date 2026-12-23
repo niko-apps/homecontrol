@@ -1,0 +1,9 @@
+privat/
+node_modules/
+.wrangler/
+wrangler.toml
+.DS_Store
+server/data/
+ios/**/xcuserdata/
+CLAUDE.local.md
+homecontrol/app/seed/

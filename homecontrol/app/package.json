@@ -1,0 +1,12 @@
+{
+  "name": "homecontrol-server",
+  "version": "0.10.0",
+  "description": "Home Control – Sprach- und Chat-Assistent für Home Assistant",
+  "main": "src/main.js",
+  "type": "commonjs",
+  "license": "MIT",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "scripts": { "start": "node src/main.js", "test": "node --test test/" },
+  "dependencies": { "ws": "^8.18.0" }
+}

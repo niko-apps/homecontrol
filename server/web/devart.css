@@ -1,0 +1,50 @@
+/* Home Control – © 2026 Niko.T (github.com/niko-apps) · MIT-Lizenz
+   Gerätebilder und leuchtende Bedienelemente (devart.js) – für Weboberfläche und Wand-Tablet */
+/* ---------- Gerätebilder (devart.js) ---------- */
+.devart{position:relative;width:64px;height:64px;flex:none;display:grid;place-items:center}
+.devart svg{width:100%;height:100%;overflow:visible}
+.devart.big{width:104px;height:104px}
+.devart.photo img{position:relative;width:100%;height:100%;object-fit:contain;border-radius:14px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.55)) saturate(1.08) contrast(1.05)}
+.devart.photo .daglow{position:absolute;inset:-25%;border-radius:50%;background:radial-gradient(circle,var(--gc,#ff9f2e) 0%,transparent 62%);filter:blur(6px);transition:opacity .4s}
+.da-light:not(.on) svg{filter:saturate(.6) brightness(.85)}
+@keyframes daspin{to{transform:rotate(360deg)}}
+@keyframes dablink{0%,75%,100%{opacity:.25}82%{opacity:1}}
+@keyframes daflick{0%,100%{opacity:var(--o,1)}50%{opacity:calc(var(--o,1)*.9)}}
+@keyframes dawave{0%{transform:translateY(0) scaleX(.8);opacity:0}25%{opacity:.9}100%{transform:translateY(46px) scaleX(1.2);opacity:0}}
+@keyframes dasound{0%,100%{opacity:.25}50%{opacity:1}}
+.daspin{animation:daspin 3s linear infinite}.daspin.slow{animation-duration:4.5s}
+.dablink{animation:dablink 2.2s infinite}
+.dawaves path{animation:dasound 1.2s ease-in-out infinite}.dawaves path+path{animation-delay:.3s}
+.daair{position:absolute;left:-10%;right:-10%;top:72%;height:60px;pointer-events:none}
+.daair i{position:absolute;left:0;right:0;top:0;height:12px;border-radius:50%;border-bottom:2.5px solid rgba(140,220,255,.85);filter:drop-shadow(0 0 6px rgba(120,210,255,.9));animation:dawave 2.4s ease-out infinite}
+.daair.heat i{border-color:rgba(255,160,90,.85);filter:drop-shadow(0 0 6px rgba(255,140,60,.9))}
+/* Leuchtender Schalter */
+.gsw{width:52px;height:30px;border-radius:20px;background:#1d1a18;box-shadow:inset 0 2px 5px rgba(0,0,0,.7);position:relative;flex:none;padding:0;border:0;transition:.3s;cursor:pointer}
+.gsw::after{content:"";position:absolute;top:4px;left:4px;width:22px;height:22px;border-radius:50%;background:#3a3330;transition:.3s;box-shadow:0 2px 4px rgba(0,0,0,.6)}
+.gsw.on{background:linear-gradient(90deg,#21c9ad,#3ef2d0);box-shadow:0 0 16px rgba(62,242,208,.6),0 0 36px rgba(62,242,208,.22)}
+.gsw.on::after{left:26px;background:#0f1715}
+/* Punkte-Regler */
+.dotbar{display:flex;gap:4px;align-items:center;padding:6px 0;cursor:pointer;touch-action:none;user-select:none}
+.dotbar span{flex:1;max-width:10px;aspect-ratio:1;border-radius:50%;background:#3a322d;transition:background .15s,box-shadow .15s}
+.dotbar span.on{background:var(--dc,#ff9f2e);box-shadow:0 0 7px var(--dc,#ff9f2e)}
+.dotbar:focus-visible{outline:2px solid rgba(62,242,208,.5);outline-offset:3px;border-radius:8px}
+/* Akku */
+.dabat{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted)}
+.dabat i{width:23px;height:11px;border:1.5px solid #3ef2d0;border-radius:3px;position:relative;padding:1.3px;display:flex;gap:1.3px}
+.dabat i::after{content:"";position:absolute;right:-4px;top:2.5px;width:2px;height:4px;background:#3ef2d0;border-radius:1px}
+.dabat i em{flex:1;background:#3ef2d0;border-radius:1px;box-shadow:0 0 5px #3ef2d0}.dabat i em.off{background:transparent;box-shadow:none}
+.dabat.low i,.dabat.low i::after{border-color:#ff7a59}.dabat.low i em{background:#ff7a59;box-shadow:0 0 5px #ff7a59}
+/* Wetter-Animation */
+@keyframes wrain{0%{transform:translateY(-10px);opacity:0}15%{opacity:1}100%{transform:translateY(260px);opacity:0}}
+@keyframes wsnow{0%{transform:translate(0,-10px);opacity:0}15%{opacity:1}50%{transform:translate(10px,120px)}100%{transform:translate(-8px,260px);opacity:0}}
+@keyframes wflash{0%,92%,100%{opacity:0}93%{opacity:.5}95%{opacity:0}96%{opacity:.35}}
+.wfx{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:inherit;z-index:0}
+.wfx .drop{position:absolute;top:0;width:1.6px;height:18px;border-radius:2px;background:linear-gradient(transparent,rgba(170,210,255,.85));animation:wrain linear infinite}
+.wfx .flake{position:absolute;top:0;border-radius:50%;background:#fff;box-shadow:0 0 6px #fff;animation:wsnow linear infinite}
+.wfx.storm::after{content:"";position:absolute;inset:0;background:#dfe8ff;animation:wflash 6s infinite}
+.wfx~*{position:relative;z-index:1}
+@media (prefers-reduced-motion:reduce){.daspin,.dablink,.daair i,.wfx i,.wfx::after,.dawaves path{animation:none!important}}
+
+.devart.pickable{cursor:pointer}
+.devart.pickable::after{content:"📷";position:absolute;right:-4px;bottom:-4px;font-size:11px;width:20px;height:20px;display:grid;place-items:center;border-radius:50%;background:rgba(20,18,16,.85);box-shadow:0 0 0 1px rgba(255,255,255,.15);opacity:0;transition:opacity .2s}
+.devart.pickable:hover::after{opacity:1}

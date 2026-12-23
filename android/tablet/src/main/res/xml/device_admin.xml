@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Nur für den vollen Kiosk-Modus (Gerät gehört der App): keine Rechte über das Tablet hinaus nötig. -->
+<device-admin>
+    <uses-policies />
+</device-admin>

@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<script>try{const t=localStorage.getItem("hc_theme");if(t&&t!=="auto")document.documentElement.dataset.theme=t}catch{}</script>
+<title>__APP_NAME__</title>
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="glass.css">
+<link rel="stylesheet" href="devart.css">
+<link rel="stylesheet" href="start.css">
+</head><body>
+<div id="bg" aria-hidden="true"><div class="foto"></div><div class="schein s1"></div><div class="schein s2"></div><div class="ton"></div><canvas id="regen"></canvas></div>
+<header class="top">
+  <img src="logo.svg" alt="" class="logo">
+  <div class="brand"><b>__APP_NAME__</b><span class="muted" id="sub">Version __VERSION__</span></div>
+  <span id="saved" class="saved">✓ Gespeichert</span>
+</header>
+
+<div id="login" class="card narrow" hidden>
+  <h2>Anmelden</h2>
+  <p class="muted">Das App-Passwort steht beim ersten Start im Protokoll des Add-ons bzw. Containers.</p>
+  <input id="pw" type="password" autocomplete="current-password" placeholder="App-Passwort">
+  <p><button id="signin">Anmelden</button></p>
+  <p id="loginerr" class="err"></p>
+</div>
+
+<nav id="tabs" class="g" hidden aria-label="Menü">
+  <button data-tab="overview" class="on"><i data-ic="house"></i><span>Start</span></button>
+  <button data-blatt="raeume"><i data-ic="sofa"></i><span>Räume</span></button>
+  <button data-tab="cameras"><i data-ic="camera"></i><span>Kameras</span></button>
+  <button data-tab="music" class="weg"><i data-ic="music"></i><span>Musik</span></button>
+  <button data-tab="automations" class="weg"><i data-ic="zap"></i><span>Automation</span></button>
+  <button data-tab="guard"><i data-ic="schild"></i><span>Guard</span></button>
+  <button data-blatt="mehr"><i data-ic="gear"></i><span>Mehr</span></button>
+  <button id="talkMic" class="mic" aria-label="Sprechen" title="Sprechen"><i data-ic="mic"></i></button>
+</nav>
+<div id="mehr" hidden></div>
+
+<main id="app" hidden>
+  <!-- Startseite: Uhr, Wetter, Räume, Geräte-Karten (start.js, overview.js) -->
+  <h1 id="ptitel" hidden></h1>
+  <section data-page="overview"><div id="start"></div></section>
+  <section data-page="cameras" hidden><div id="kamseite"></div></section>
+  <section data-page="looks" hidden><div id="looksseite" class="hc2"></div></section>
+  <section data-page="weather" hidden><div id="wxseite"></div></section>
+
+  <!-- Klima: alle Klimaanlagen aus Home Assistant -->
+  <section data-page="climate" hidden>
+    <div class="card"><div class="rhead"><h2 class="grow">❄️ Klima <button data-help="climate"></button></h2><button class="sec" id="climAdd">＋ Klimagerät hinzufügen</button><a class="navbtn" href="klima" target="_blank">Große Ansicht ↗</a></div>
+      <div id="climAddBox" class="help" hidden></div>
+      <p class="muted" id="climHint"></p>
+      <div id="climList"></div></div>
+  </section>
+
+  <!-- Licht -->
+  <section data-page="lights" hidden>
+    <div class="lightpage">
+      <div class="lighttop"> <button data-help="lights"></button><div id="lightStats"></div><div id="lightModes" class="lmodes"></div></div>
+      <div id="lightRooms" class="lightgrid"></div>
+    </div>
+  </section>
+
+  <!-- Geräte: Auswahl, Namen, Räume -->
+  <section data-page="map" hidden>
+    <p class="help">📋 <b>Was mache ich hier?</b><button data-help="devices_allowed"></button>  Hier legst du fest, <b>welche Geräte aus Home Assistant __APP_NAME__ kennen darf</b> (Häkchen), wie sie heißen und in welchem Raum sie stehen.
+      Nur Geräte mit Häkchen kann man per Sprache, in Automationen, Rechten und im 3D-Haus benutzen. <b>Schalten</b> tust du sie unter 💡 Licht, ❄️ Klima oder im 3D-Haus – nicht hier.</p>
+    <div class="card">
+      <div class="filters">
+        <input id="mapSearch" type="search" placeholder="Suchen: Name, Raum oder ID …">
+        <select id="mapArea"><option value="">Alle Räume</option></select>
+        <label class="chk"><input type="checkbox" id="mapOnly"> nur mit Häkchen</label>
+        <label class="chk"><input type="checkbox" id="mapTech"> auch Technik-Einträge</label>
+        <label class="chk" title="Neue Lampen, Schalter, Rollläden, Heizungen, Ventilatoren und Lautsprecher aus Home Assistant bekommen automatisch ein Häkchen. Schlösser und Alarm nie."><input type="checkbox" id="autoAllowNew"> neue Geräte automatisch freigeben <button data-help="new_devices"></button></label>
+      </div>
+      <div id="mapKinds" class="kinds"></div>
+      <p class="muted" id="mapCount"></p>
+      <div id="mapList"></div>
+    </div>
+  </section>
+
+  <!-- Hausplan -->
+  <section data-page="plan" hidden>
+    <div class="card">
+      <div class="rhead"><h2 class="grow">Hausplan <button data-help="plan"></button></h2>
+        <button class="sec small" id="planAddRoom">＋ Raum</button><button class="sec small" id="planBg">🖼 Grundriss-Bild</button>
+        <button class="sec small" id="planBgClear">Bild entfernen</button><button class="sec small" id="planReset">Neu anordnen</button><button id="planEditBtn">✏️ Bearbeiten</button></div>
+      <p class="muted" id="planHint"></p>
+      <div id="planBox"></div>
+    </div>
+  </section>
+
+  <!-- 3D-Hausplan -->
+  <section data-page="house3d" hidden>
+    <div class="card">
+      <div class="rhead"><h2 class="grow">3D-Haus <button data-help="house3d"></button></h2></div>
+      <p class="muted">Haus antippen = Erdgeschoss, Keller oder Außen öffnen · Ziehen = drehen · Zwei Finger / Mausrad = zoomen · ＋ links = Geräte per Ziehen &amp; Ablegen platzieren.</p>
+      <div class="h3dwrap"><button id="h3dBack">‹ Zurück</button><div id="h3dView"></div><aside id="h3dSide" class="edside" hidden></aside></div>
+    </div>
+  </section>
+
+  <!-- Raum-Editor (Hausmodell in Metern) -->
+  <section data-page="editor" hidden>
+    <div class="card">
+      <div class="rhead"><h2 class="grow">Räume <button data-help="rooms_editor"></button></h2>
+        <span id="edFloors" class="seg"></span>
+        <button class="sec small" id="edImport">📥 Vorlage laden</button><button class="sec small" id="edExport">💾 Sichern</button></div>
+      <div id="edTools" class="bauleiste" hidden></div>
+      <p class="muted" id="edHint"></p>
+      <div class="edwrap"><div id="edPlan" class="edplan"></div><aside id="edSide" class="edside"></aside></div>
+      <div id="edTray"></div>
+    </div>
+  </section>
+
+  <!-- Personen -->
+  <section data-page="people" hidden>
+    <p class="help">👥 <b>So funktioniert's:</b> <button data-help="people"></button> Jede Person gehört zu einer Gruppe (z. B. Familie, Kinder, Gäste – Namen frei wählbar). Die Gruppe legt fest, was erlaubt ist und wann gesperrt ist. Für einzelne Personen kannst du darunter abweichen oder sie mit einem Tipp sperren. Türen gehen immer nur mit Face ID.</p>
+    <details class="card guide"><summary>🧭 Wie kommt eine Person in die Liste? (5 Schritte)</summary>
+      <ol>
+        <li><b>Person anlegen:</b> In Home Assistant links <i>Einstellungen → Personen → Person hinzufügen</i>. Name eintragen, „Darf sich anmelden“ einschalten.</li>
+        <li><b>Home-Assistant-App aufs Handy:</b> Die Person installiert die App „Home Assistant“ und meldet sich mit ihrem Benutzer an.</li>
+        <li><b>Standort erlauben:</b> In der App den Standortzugriff auf <i>„Immer“</i> stellen – sonst weiß Home Assistant nicht, wer zu Hause ist.</li>
+        <li><b>Handy der Person zuordnen:</b> In Home Assistant bei der Person unter <i>„Zu verfolgende Geräte“</i> das Handy auswählen.</li>
+        <li><b>Fertig in __APP_NAME__:</b> Die Person erscheint hier oben. In der __APP_NAME__-App auf dem Handy unter ⚙️ bei <i>„Wem gehört dieses iPhone?“</i> die Person wählen – dann klingelt es beim richtigen Handy.</li>
+      </ol>
+      <p class="muted">Personen ohne Handy (z. B. Kinder) kannst du auch direkt hier unten anlegen.</p>
+    </details>
+    <div id="personList"></div>
+    <div class="card"><h2>Handys <button data-help="phones"></button></h2><div id="phoneList"></div></div>
+  </section>
+
+  <!-- Anrufe & Regeln -->
+  <section data-page="calls" hidden>
+    <p class="help">📞 <b>So funktioniert's:</b> Passiert etwas Wichtiges (Waschmaschine fertig, Fenster offen, Klingel …), ruft __APP_NAME__ dich an oder schickt eine Mitteilung.
+      Oben stellst du ein, wann und wen – darunter die Feinheiten. Alles speichert sofort.</p>
+    <div class="grid">
+<div class="card"><h2>🔔 Wobei anrufen? <button data-help="events"></button></h2>
+        <p class="muted">Neue Ereignisse erscheinen automatisch, sobald Home Assistant sie schickt (Automation → Ereignis <code>homecontrol_event</code> mit <code>kind</code> und <code>details</code>).</p>
+        <div id="eventList"></div>
+        <details class="addevent"><summary>➕ Eigenes Ereignis anlegen</summary>
+          <p class="muted">Gib dem Ereignis einen kurzen Namen ohne Leerzeichen (z. B. <code>waschmaschine_fertig</code>) und eine Beschreibung.
+            In einer Home-Assistant-Automation lässt du dann das Ereignis <code>homecontrol_event</code> senden, mit <code>kind: waschmaschine_fertig</code> und optional <code>details: …</code>.</p>
+          <div class="row"><input id="newEventKind" placeholder="kurzer_name"><input id="newEventLabel" placeholder="Beschreibung, z. B. Waschmaschine ist fertig"><button class="sec" id="btnAddEvent">Anlegen</button></div>
+        </details></div>
+<div class="card"><h2>🌙 Ruhezeit <button data-help="quiet"></button></h2><p class="muted">In dieser Zeit ruft __APP_NAME__ nie an.</p>
+        <label class="row"><span class="grow">Ruhezeit aktiv</span><input type="checkbox" data-set="quietEnabled"></label>
+        <label class="row"><span class="grow">Von</span><input type="time" data-set="quietStart"></label>
+        <label class="row"><span class="grow">Bis</span><input type="time" data-set="quietEnd"></label>
+        <label class="row"><span class="grow">In der Ruhezeit Mitteilung für wichtige Ereignisse <button data-help="quiet_notify"></button></span><input type="checkbox" data-rule="quietNotify"></label>
+        <label class="row"><span class="grow">Mitteilungen pro Tag höchstens</span><input type="number" min="0" max="50" data-rule="maxNotificationsPerDay"></label>
+        <p class="muted">Welche Ereignisse sind wichtig genug für eine Mitteilung in der Ruhezeit?</p>
+        <div id="notifyKinds" class="chips"></div>
+      </div>
+<div class="card"><h2>🚶 Wann gilt „nicht zu Hause“? <button data-help="presence"></button></h2>
+        <div class="seg" id="presenceMode"></div>
+        <div id="awayPersons" class="checks"></div>
+        <label class="row"><span class="grow">Warten, bevor angerufen wird (Minuten)</span><input type="number" min="1" max="60" data-rule="awayDelayMinutes"></label>
+      </div>
+<div class="card"><h2>👥 Wen zuerst anrufen? <button data-help="away_order"></button></h2>
+        <div class="seg" id="awayCallMode"></div>
+        <label class="row"><span class="grow">„Nicht abgenommen“ nach … Sekunden Klingeln</span><input type="number" min="20" max="120" step="5" data-rule="answerSeconds"></label>
+        <p class="muted">Nimmt niemand ab, danach anrufen:</p><div id="awayFallback" class="checks"></div>
+        <p class="muted">Immer zusätzlich anrufen (nach dem ersten Anruf):</p><div id="awayAlso" class="checks"></div>
+      </div>
+<div class="card"><h2>🚪 Haustür & Klingel <button data-help="door"></button></h2>
+        <p class="muted">Klingelt es (Ereignis „door_person“), holt __APP_NAME__ ein Bild dieser Kamera, beschreibt, wer da ist, und schickt es mit.</p>
+        <label class="row"><span class="grow">Kamera</span><select data-rule="doorCamera" id="doorCamera"></select></label>
+        <label class="row"><span class="grow">Person auf dem Bild beschreiben (KI)</span><input type="checkbox" data-rule="doorDescribe"></label>
+        <label class="row"><span class="grow">Lautsprecher für „Komme gleich“</span><select data-rule="doorSpeaker" id="doorSpeaker"></select></label>
+      </div>
+<div class="card"><h2>⏱️ Grenzen <button data-help="limits"></button></h2><details><summary>Anzahl Anrufe, Dauer, Pausen (meist nicht nötig zu ändern)</summary>
+        <label class="row"><span class="grow">Ein Telefonat dauert höchstens (Min.)</span><input type="number" min="1" max="120" data-rule="maxCallMinutes"></label>
+        <label class="row"><span class="grow">Telefon-Minuten pro Tag</span><input type="number" min="1" max="600" data-rule="maxDayMinutes"></label>
+        <label class="row"><span class="grow">Anrufe pro Tag</span><input type="number" min="0" max="100" data-rule="maxCallsPerDay"></label>
+        <label class="row"><span class="grow">Gleiches Ereignis frühestens wieder nach (Sek.)</span><input type="number" min="0" max="86400" step="60" data-set="eventCooldownSec"></label>
+        <label class="row"><span class="grow">Bei Stille nachfragen nach (Sek.)</span><input type="number" min="5" max="120" step="5" data-rule="idleSeconds"></label>
+        <label class="row"><span class="grow">Danach auflegen nach (Sek.)</span><input type="number" min="5" max="120" step="5" data-rule="hangupSeconds"></label>
+      </details></div>
+<div class="card wide"><h2>🔌 Läuft noch was, wenn alle weg sind? <button data-help="bell"></button></h2>
+        <p class="muted">Bei diesen Geräten ruft __APP_NAME__ an, wenn alle weg sind und sie noch laufen. Lichter, Heizung und Ventilatoren sind ohne eigene Wahl dabei.</p>
+        <div id="watchList" class="list"></div></div>
+    </div>
+  </section>
+
+  <!-- Home Guard: Alarm + Zugangs-Überwachung -->
+  <section data-page="guard" hidden>
+    <p class="help">🛡️ <b>Home Guard</b> passt auf zwei Dinge auf: den <b>Alarm</b> (Sensoren, wenn scharf) und den <b>Zugang</b> – wer sich anmeldet, wer gerade gesperrt ist und welche Versuche abgelehnt wurden. Wie oft man sich beim Passwort vertippen darf, bevor ein Gerät gesperrt wird, stellst du unter „Zugang“ ein.</p>
+    <nav class="gteile" id="guardTeile"><button data-gt="alarm">🔔 Alarm</button><button data-gt="sensoren">📡 Sensoren</button><button data-gt="zugang">🔐 Zugang</button><button data-gt="verlauf">📜 Verlauf</button><button data-gt="urlaub">🧳 Urlaub</button><button data-gt="kamera">📷 Kamera</button></nav>
+    <div class="grid guardgrid">
+      <div class="card" data-teil="alarm"><h2>🔔 Alarm <button data-help="guard_alarm"></button></h2>
+        <div class="ghero"><div class="gshield"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.7-7 9-4-1.3-7-4.5-7-9V6z"/></svg></div><div id="guardState" class="big"></div></div>
+        <div class="btns garm"><button data-arm="away">🚶 Abwesend</button><button data-arm="night">🌙 Nacht</button><button data-arm="vacation">🧳 Urlaub</button><button class="sec" data-arm="off">🔓 Unscharf</button></div>
+        <label class="row"><span class="grow">Automatisch scharf, wenn alle weg sind</span><input type="checkbox" data-sent="autoArmAway"></label>
+        <label class="row"><span class="grow">Automatisch unscharf, wenn jemand heimkommt</span><input type="checkbox" data-sent="autoDisarmHome"></label>
+        <label class="row"><span class="grow">Bei Alarm anrufen</span><input type="checkbox" data-sent="call"></label>
+        <label class="row"><span class="grow">Bei Alarm Mitteilung (mit Kamerabild)</span><input type="checkbox" data-sent="notify"></label>
+        <label class="row"><span class="grow">Sirene</span><select data-sent="siren" id="sentSiren"></select></label>
+      </div>
+      <div class="card" data-teil="zugang"><h2>🔐 Zugang <button data-help="guard_access"></button></h2>
+        <div id="guardLockBox" class="lockbox">
+          <label class="row"><span class="grow">Bei falschen Passwörtern aussperren</span><input type="checkbox" data-set="lockEnabled"></label>
+          <label class="row"><span class="grow">Sperren nach so vielen falschen Passwörtern</span><input type="number" min="3" max="50" class="num" data-set="lockAttempts"></label>
+          <label class="row"><span class="grow">Sperre dauert (Minuten)</span><input type="number" min="1" max="1440" class="num" data-set="lockMinutes"></label>
+          <label class="row"><span class="grow">Geräte im Heimnetz nie aussperren<br><small class="muted">Nur Zugriffe von unterwegs können dann gesperrt werden.</small></span><input type="checkbox" data-set="lockTrustLan"></label>
+          <div id="guardLocks"></div>
+        </div>
+        <div id="guardBlocked"></div><div id="guardAccess" class="alog"></div></div>
+      <div class="card" data-teil="verlauf"><h2>📜 Alarm-Verlauf <button data-help="guard_history"></button></h2><div id="guardHistory" class="muted"></div></div>
+      <div class="card wide" data-teil="sensoren"><h2>📡 Sensoren <button data-help="guard_sensors"></button></h2>
+        <p class="muted">Abwesend / Nacht / Urlaub: löst nur aus, wenn scharf. Immer: Rauch, Wasser, Gas – auch unscharf. Kamera: Bild in der Alarm-Mitteilung.</p>
+        <div id="guardSensors"></div></div>
+      <div class="card wide" data-teil="urlaub"><h2>🏖️ Urlaub: Anwesenheit vortäuschen <button data-help="guard_vacation"></button></h2>
+        <p class="muted">Steht der Alarm auf „Urlaub“, schaltet __APP_NAME__ in diesem Zeitraum die gewählten Lichter zufällig an und aus (alle 15–45 Minuten). Danach geht alles wieder aus.</p>
+        <div class="row2"><label>von <input type="time" data-sent="simulateFrom"></label><label>bis <input type="time" data-sent="simulateTo"></label></div>
+        <div id="guardSimulate"></div></div>
+      <div class="card" data-teil="kamera"><h2>📷 Kamera zum Sensor <button data-help="guard_camera"></button></h2><p class="muted">Löst dieser Sensor aus, kommt das Bild dieser Kamera mit in die Alarm-Mitteilung.</p><div id="guardCameras"></div></div>
+    </div>
+  </section>
+
+  <!-- Home Automation: eigene Automationen -->
+  <section data-page="music" hidden>
+    <div class="card m2card"><button data-help="music_page"></button><div id="music2"></div></div>
+    <div class="card sndcard" id="muSound" hidden></div>
+    <div class="card" id="muProfiles"></div>
+    <div class="card acccard" id="muAccounts"></div>
+    <div class="card" id="muLibrary"></div>
+    <div class="card" id="muScenes"></div>
+    <div class="card" id="muServices"></div>
+  </section>
+  <section data-page="automations" hidden>
+    <p class="help">⚡ <b>Home Automation</b><button data-help="automations"></button>  – jede Automation ist eine Spalte: <b>Wann</b> (Uhrzeit, Sonne, Gerät) · <b>Nur wenn</b> · <b>Was passiert</b>.
+      Mit <b>📋 Kopieren</b> und <b>Einfügen</b> in einem anderen Raum entsteht z. B. aus „Videoabend Wohnzimmer“ ein „Videoabend Schlafzimmer“ – die Geräte werden passend getauscht.
+      <b>⧉ Für andere Zeit</b> macht eine Kopie für morgens/abends. Starten auch per Sprache: „Starte Videoabend“.</p>
+    <div class="card">
+      <div class="filters">
+        <button id="auNew">＋ Neue Automation</button>
+        <input id="auSearch" type="search" placeholder="Suchen (Name, Gerät) …">
+        <select id="auRoom"><option value="">Alle Räume</option></select>
+        <span id="auCount" class="muted"></span>
+      </div>
+      <div id="auList"></div>
+    </div>
+    <dialog id="auDlg" class="audialog"></dialog>
+  </section>
+
+  <!-- Aufgaben + Gedächtnis -->
+  <section data-page="tasks" hidden>
+    <p class="help">🧠 <b>Was ist das?</b> Hier steht, was sich __APP_NAME__ gemerkt hat. <b>Aufgaben</b> sind Aufträge für später („Ruf mich an, wenn die Waschmaschine fertig ist“, „Mach um 18 Uhr das Licht an“) –
+      die legst du einfach im Chat oder Telefonat an. Das <b>Gedächtnis</b> lernt Befehle, die du öfter gleich sagst, und schaltet sie danach direkt – schneller und ohne KI-Kosten.</p>
+    <div class="grid">
+      <div class="card"><h2>⏱️ Aufgaben für später <button data-help="tasks"></button></h2>
+        <p class="muted">Einmalige Bedingungen verfallen am nächsten Morgen um 7 Uhr. Türschlösser sind in Aufgaben gesperrt.</p>
+        <div id="taskList"></div></div>
+      <div class="card wide"><h2>🧠 Gedächtnis <button data-help="memory"></button></h2><div id="brainBox"></div></div>
+    </div>
+  </section>
+
+  <!-- Einstellungen -->
+  <section data-page="settings" hidden>
+    <div class="grid">
+      <div class="card wide" id="wallTabs"></div>
+      <div class="card"><h2>🎨 Aussehen <button data-help="theme"></button></h2>
+        <p class="muted">Gilt für dieses Gerät (Browser, Tablet).</p>
+        <div class="seg" id="themeSeg"></div>
+          <label class="row" data-noi18n><span class="grow">🌍 Sprache / Language</span><select id="langSel"></select></label>
+          <div class="row2" style="align-items:center;margin-top:8px"><span class="grow">Foto hinter dem Glas <small class="muted">z. B. dein Wohnzimmer</small></span><span id="backdropBox"></span></div>
+      </div>
+      <div class="card" id="hausKarte"><h2>🏡 3D-Haus <button data-help="own_house"></button></h2>
+        <p class="muted">Dein Zuhause in 3D mit Räumen, Möbeln, Garten und Geräten. Ausgeschaltet verschwinden die Seiten „3D-Haus“ und „Räume bauen“, dein Haus bleibt gespeichert.</p>
+        <label class="row"><span class="grow">3D-Haus benutzen</span><input type="checkbox" id="haus3dAn"></label>
+        <div class="row2 mit3d" style="gap:8px;flex-wrap:wrap"><button class="sec" onclick="HCHaus.start()">🏗 Mein Haus anlegen</button><button class="sec" onclick="showTab('editor')">Räume bauen</button></div>
+      </div>
+      <div class="card tonk" id="tonKarte"></div>
+      <div class="card"><h2>🏠 Startseite <button data-help="start_page"></button></h2>
+        <p class="muted">Welche Karten auf der Startseite stehen und in welcher Reihenfolge.</p>
+        <div class="row2" style="gap:8px;flex-wrap:wrap"><button class="sec" onclick="looksZeigen('start')">Karten auswählen</button><button class="sec" onclick="looksZeigen('raeume')">Räume und Bilder</button><button class="sec" onclick="looksZeigen('geraete')">Bewegung einstellen</button></div>
+      </div>
+      <div class="card"><h2>🤖 KI <button data-help="ai_brain"></button></h2>
+        <div class="seg" id="aiProvider"></div>
+        <label class="row"><span class="grow">Gemini-Schlüssel <button data-help="gemini_key"></button> <small id="geminiKeyState"></small> <a class="keylink" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Schlüssel holen ↗</a></span><input type="password" data-secret="geminiKey" placeholder="neuen Schlüssel einfügen"></label>
+        <label class="row"><span class="grow">Claude-Schlüssel <button data-help="claude_key"></button> <small id="anthropicKeyState"></small> <a class="keylink" href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">Schlüssel holen ↗</a></span><input type="password" data-secret="anthropicKey" placeholder="neuen Schlüssel einfügen"></label>
+        <label class="row"><span class="grow">Claude von Home Assistant mitbenutzen <small id="haAiState"></small><br><small class="muted">Für „Automation mit Claude“: nutzt die KI, die in Home Assistant schon eingerichtet ist. Kein eigener Schlüssel nötig.</small></span><input type="checkbox" data-set="useHaAi"></label>
+        <label class="row"><span class="grow">OpenAI-Schlüssel <button data-help="openai_key"></button> <small id="openaiKeyState"></small> <a class="keylink" href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">Schlüssel holen ↗</a></span><input type="password" data-secret="openaiKey" placeholder="neuen Schlüssel einfügen"></label>
+        <p class="muted">Schlüssel einfügen und danach irgendwo daneben klicken – er wird sofort gespeichert und bei Google bzw. Anthropic geprüft. <button class="sec" id="btnCheckKeys">Schlüssel jetzt prüfen</button></p>
+        <details id="localBox" class="capsule"><summary>Lokale KI (Ollama, LM Studio …) <button data-help="local_ai"></button></summary>
+          <p class="muted">Läuft die KI bei dir im Haus, verlassen Chat-Nachrichten dein Netz nicht. Das Modell muss Werkzeuge („tools“) können, z. B. qwen3, llama3.1 oder mistral-small. Telefonate und Durchsagen brauchen weiterhin Gemini.</p>
+          <label class="row"><span class="grow">Adresse</span><input data-set="localUrl" placeholder="http://192.168.1.20:11434/v1"></label>
+          <div class="row"><button class="sec" id="btnLocalModels">🔄 Modelle abrufen</button> <small id="localModelsState" class="muted">fragt unter der Adresse nach, welche Modelle installiert sind</small></div><label class="row"><span class="grow">Modell</span><select data-set="localModel" id="localModelSel"></select></label>
+          <label class="row"><span class="grow">Schlüssel (meist leer) <small id="localKeyState"></small></span><input type="password" data-secret="localKey" placeholder="unverändert"></label>
+        </details>
+        <p class="muted">Für Telefonate und Durchsagen braucht es den Gemini-Schlüssel (aistudio.google.com).</p>
+        <details class="capsule"><summary>Modelle &amp; Stimme <button data-help="models"></button></summary>
+          <label class="row"><span class="grow">Name des Assistenten</span><input data-set="assistantName"></label>
+          <p class="muted small">Modelle wählst du aus der Liste – das neueste steht oben, ★ ist die Empfehlung für den jeweiligen Zweck. Unter jeder Auswahl steht, was das Modell kann. „Neueste Modelle laden“ fragt mit deinen Schlüsseln beim Anbieter nach, was es gerade gibt (kostet nichts). <button class="sec" id="btnModels">🔄 Neueste Modelle laden</button> <small id="modelsState"></small></p>
+          <label class="row"><span class="grow">Gemini (Chat)</span><select data-set="geminiModel" data-models="gemini"></select></label>
+          <label class="row"><span class="grow">Sprache</span><select data-set="language"><option value="de">Deutsch</option><option value="en">English</option></select></label>
+          <label class="row"><span class="grow">Stimme (Telefon &amp; Chat)</span><select data-set="geminiVoice" class="voices"></select></label>
+          <div class="vtest" data-voice="geminiVoice"><select class="vpreset"></select><textarea rows="2" class="vtext"></textarea><div class="vrow"><button class="sec vplay">▶ Anhören</button><small class="vstate muted"></small></div></div>
+          <label class="row"><span class="grow">Gemini Live (Telefon)</span><select data-set="geminiLiveModel" data-models="geminiLive"></select></label>
+                    <label class="row"><span class="grow">Claude (Chat)</span><select data-set="claudeModel" data-models="claude"></select></label>
+          <label class="row"><span class="grow">Claude (Automation mit Claude)</span><select data-set="claudeAutoModel" data-models="claude"></select></label>
+          <label class="row"><span class="grow">OpenAI</span><select data-set="openaiModel" data-models="openai"></select></label>
+                  </details>
+      </div>
+      <div class="card"><h2>📢 Durchsagen <button data-help="tts"></button></h2>
+        <label class="row"><span class="grow">Lautsprecher</span><select data-set="ttsPlayer" id="ttsPlayer"></select></label>
+        <label class="row"><span class="grow">Stimme</span><select data-set="ttsVoice" class="voices"></select></label>
+        <div class="vtest" data-voice="ttsVoice"><select class="vpreset"></select><textarea rows="2" class="vtext"></textarea><div class="vrow"><button class="sec vplay">▶ Anhören</button><small class="vstate muted"></small></div></div>
+        <label class="row"><span class="grow">Gemini-Sprachmodell</span><select data-set="ttsModel" data-models="geminiTts"></select></label>
+        <label class="row"><span class="grow">Adresse dieses Servers im Heimnetz</span><input data-set="publicUrl" placeholder="automatisch, z. B. http://192.168.1.5:8000"></label>
+      </div>
+      <div class="card" id="haCard"><h2>🏡 Home Assistant <button data-help="ha_conn"></button></h2>
+        <p class="muted" id="haInfo"></p>
+        <div id="haFields">
+          <label class="row"><span class="grow">Adresse</span><input data-set="haUrl" placeholder="http://homeassistant.local:8123"></label>
+          <label class="row"><span class="grow">Zweite Adresse (unterwegs)</span><input data-set="haUrl2" placeholder="optional"></label>
+          <label class="row"><span class="grow">Langlebiger Token <small id="haTokenState"></small></span><input type="password" data-secret="haToken" placeholder="unverändert"></label>
+        </div>
+      </div>
+      <div class="card"><h2>📱 App &amp; Anrufe <button data-help="api_pass"></button></h2>
+        <label class="row"><span class="grow">App-Passwort</span><button class="sec" id="btnShowSecret">Anzeigen</button></label>
+        <label class="row"><span class="grow">Neues App-Passwort</span><input type="password" data-secret="apiSecret" placeholder="unverändert (mind. 8 Zeichen)"></label>
+        <label class="row"><span class="grow">Anruf-Relay</span><input data-set="relayUrl"></label>
+        <p class="muted">Das Relay weckt die App für Anrufe. Es speichert nur zufällige Geräte-Kennungen, keine Gespräche.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Protokoll -->
+  <section data-page="log" hidden>
+    <div class="card"><div class="rhead"><h2 class="grow">📜 Protokoll <button data-help="log"></button></h2><button class="sec small" id="btnLog">↻ Neu laden</button></div>
+      <p class="muted">Was __APP_NAME__ zuletzt gemacht hat – neueste oben. Rot = Fehler, Orange = Home Guard.</p>
+      <div class="filters"><input id="logSearch" type="search" placeholder="Suchen …"><div class="seg" id="logKind"></div></div>
+      <div id="log" class="loglist"></div></div>
+  </section>
+</main>
+
+<footer class="foot muted">__APP_NAME__ · by Niko.T · <a href="https://github.com/niko-apps" target="_blank" rel="noopener">@niko-apps</a></footer>
+<!-- Sprechen / Schreiben (Wandtablet) -->
+<div id="talk" hidden>
+  <div id="talkPanel" class="talkp" hidden>
+    <div class="talkh"><b>🎙️ Sag etwas</b><button class="x" id="talkClose" title="Schließen">×</button></div>
+    <div id="talkLog" class="talklog"><p class="muted">Tippe auf das Mikrofon und sprich – z. B. „Mach im Wohnzimmer das Licht an“. Oder schreib unten.</p></div>
+    <div class="talkin"><input id="talkText" placeholder="Oder hier schreiben …"><button id="talkSend">➤</button></div>
+    <label class="chk talkspk"><input type="checkbox" id="talkSpeak" checked> Antwort vorlesen</label>
+    <label class="talkspk muted small" title="Damit „Videoabend starten“ weiß, welcher Raum gemeint ist">📍 Dieses Gerät steht im <select id="talkRoom"><option value="">– kein Raum –</option></select></label>
+  </div>
+</div>
+<script src="i18n.js"></script>
+<script src="help.js"></script>
+<script src="glyphs.js"></script>
+<script src="devart.js"></script>
+<script src="weather.js"></script>
+<script src="hintergrund.js"></script>
+<script src="filme.js"></script>
+<script src="start.js"></script>
+<script src="app.js"></script>
+<script src="rooms.js"></script>
+<script src="editor.js"></script>
+<script src="raumbau.js"></script>
+<script src="meinhaus.js"></script>
+<script src="automations.js"></script>
+<script src="music.js"></script>
+<script src="rights.js"></script>
+<script src="overview.js"></script>
+<script src="looks.js"></script>
+<script src="ordnen.js"></script>
+<script src="music2.js"></script>
+<script src="music3.js"></script>
+<script src="accounts.js"></script>
+<script src="walltabs.js"></script>
+<script src="autoai.js"></script>
+</body></html>

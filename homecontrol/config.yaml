@@ -1,0 +1,24 @@
+name: Home Control
+version: "0.10.0"
+slug: homecontrol
+description: Sprach- und Chat-Assistent mit Anrufen aufs Handy, Aufgaben, Rechten pro Person und Home Guard
+url: https://github.com/niko-apps/homecontrol
+arch:
+  - amd64
+  - aarch64
+init: false
+startup: application
+boot: auto
+ingress: true
+ingress_port: 8000
+panel_icon: mdi:home-sound-in
+panel_title: Home Control
+homeassistant_api: true
+hassio_api: true
+ports:
+  8000/tcp: 8000
+ports_description:
+  8000/tcp: Zugang für die Home-Control-App (iPhone/Android)
+map:
+  - type: addons
+    read_only: true

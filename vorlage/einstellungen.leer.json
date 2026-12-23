@@ -1,0 +1,15 @@
+{
+  "apiSecret": "",
+  "haUrl": "",
+  "haToken": "",
+  "geminiKey": "",
+  "anthropicKey": "",
+  "openaiKey": "",
+  "localUrl": "",
+  "localKey": "",
+  "maUrl": "",
+  "maToken": "",
+  "weatherEntity": "",
+  "publicUrl": "",
+  "relayUrl": "https://homecontrol-relay.nikoapps.workers.dev"
+}

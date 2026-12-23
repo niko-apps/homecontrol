@@ -1,0 +1,4 @@
+#!/bin/sh
+# Dieses Verzeichnis enthält die ganze alte Geschichte. Hochgeladen wird nur das leere Paket (tools/github_paket.py).
+echo "Gesperrt: Bitte nur das Paket aus privat/github_vorschau hochladen (python3 tools/github_paket.py)."
+exit 1

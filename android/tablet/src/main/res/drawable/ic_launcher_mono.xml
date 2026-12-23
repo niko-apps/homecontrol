@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home-Control-Zeichen (wie iPhone-Icon): Haus mit Punkt und drei Wellen. Koordinaten wie im 1024er-Icon. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp" android:viewportWidth="1676" android:viewportHeight="1676">
+    <group android:translateX="326" android:translateY="288">
+        <path android:pathData="M262,520 L512,300 L762,520 L762,760 Q762,800 722,800 L302,800 Q262,800 262,760 Z" android:strokeWidth="56" android:strokeLineJoin="round" android:strokeColor="#FFFFFFFF" />
+        <path android:pathData="M574.3,511.7 A95,95 0 0 1 449.7,511.7" android:strokeWidth="34" android:strokeLineCap="round" android:strokeColor="#FFFFFFFF" />
+        <path android:pathData="M623.5,568.4 A170,170 0 0 1 400.5,568.4" android:strokeWidth="34" android:strokeLineCap="round" android:strokeColor="#CCFFFFFF" />
+        <path android:pathData="M672.7,625.0 A245,245 0 0 1 351.3,625.0" android:strokeWidth="34" android:strokeLineCap="round" android:strokeColor="#8CFFFFFF" />
+        <path android:pathData="M482,440 A30,30 0 1 0 542,440 A30,30 0 1 0 482,440 Z" android:fillColor="#FFFFFFFF" />
+    </group>
+</vector>

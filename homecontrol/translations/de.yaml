@@ -1,0 +1,2 @@
+network:
+  8000/tcp: Zugang für die Home-Control-App (iPhone/Android)

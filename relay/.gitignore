@@ -1,0 +1,9 @@
+*.p8
+.dev.vars
+.wrangler/
+node_modules/
+.DS_Store
+node_modules/
+.wrangler/
+.dev.vars
+wrangler.toml

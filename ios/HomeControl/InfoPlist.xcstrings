@@ -1,0 +1,573 @@
+{
+  "sourceLanguage": "de",
+  "strings": {
+    "CFBundleName": {
+      "comment": "Bundle name",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Home Control"
+          }
+        }
+      }
+    },
+    "NSFaceIDUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تستخدم Home Control ميزة Face ID قبل قفل باب المنزل أو فتحه."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control използва Face ID, преди да заключи или отключи входната врата."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control používá Face ID před zamknutím nebo odemknutím vchodových dveří."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control bruger Face ID, før hoveddøren låses eller låses op."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control nutzt Face ID, bevor die Haustür auf- oder abgeschlossen wird."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Η Home Control χρησιμοποιεί Face ID πριν κλειδωθεί ή ξεκλειδωθεί η εξώπορτα."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control uses Face ID before the front door is locked or unlocked."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control usa Face ID antes de abrir o cerrar la puerta de casa."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control käyttää Face ID:tä ennen ulko-oven lukitsemista tai avaamista."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control utilise Face ID avant de verrouiller ou déverrouiller la porte d'entrée."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control मुख्य दरवाज़ा खोलने या बंद करने से पहले Face ID का उपयोग करती है।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control koristi Face ID prije zaključavanja ili otključavanja ulaznih vrata."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control Face ID-t használ, mielőtt a bejárati ajtót nyitná vagy zárná."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control memakai Face ID sebelum pintu depan dikunci atau dibuka."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control usa Face ID prima di aprire o chiudere la porta di casa."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Controlは、玄関の施錠・解錠の前にFace IDを使います。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control는 현관문을 잠그거나 열기 전에 Face ID를 사용해요."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control bruker Face ID før inngangsdøren låses eller låses opp."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control gebruikt Face ID voordat de voordeur wordt vergrendeld of ontgrendeld."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control używa Face ID przed zamknięciem lub otwarciem drzwi wejściowych."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Home Control usa o Face ID antes de trancar ou destrancar a porta de casa."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control folosește Face ID înainte de a încuia sau descuia ușa de la intrare."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control использует Face ID перед тем, как запереть или отпереть входную дверь."
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control користи Face ID пре закључавања или откључавања улазних врата."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control använder Face ID innan ytterdörren låses eller låses upp."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control ใช้ Face ID ก่อนล็อกหรือปลดล็อกประตูหน้า"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control, ön kapıyı kilitlemeden veya kilidini açmadan önce Face ID kullanır."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control використовує Face ID, перш ніж замкнути чи відімкнути вхідні двері."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control dùng Face ID trước khi khóa hoặc mở khóa cửa chính."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control 会在锁门或开门前使用 Face ID。"
+          }
+        }
+      }
+    },
+    "NSLocalNetworkUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يتصل Home Control بـ Home Assistant في شبكتك المنزلية."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control се свързва с Home Assistant в домашната ти мрежа."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control se připojuje k Home Assistant v tvé domácí síti."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control forbinder til Home Assistant på dit hjemmenetværk."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control verbindet sich mit Home Assistant in deinem Heimnetz."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το Home Control συνδέεται με το Home Assistant στο οικιακό σου δίκτυο."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control connects to Home Assistant on your home network."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control se conecta a Home Assistant en tu red doméstica."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control yhdistää Home Assistantiin kotiverkossasi."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control se connecte à Home Assistant sur ton réseau local."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control तुम्हारे होम नेटवर्क पर Home Assistant से कनेक्ट होता है।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control se povezuje s Home Assistantom u tvojoj kućnoj mreži."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Home Control az otthoni hálózatodon csatlakozik a Home Assistanthez."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control terhubung ke Home Assistant di jaringan rumahmu."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control si connette a Home Assistant nella tua rete domestica."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control はホームネットワーク上のHome Assistantに接続します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control가 홈 네트워크의 Home Assistant에 연결합니다."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control kobler seg til Home Assistant på hjemmenettverket ditt."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control maakt verbinding met Home Assistant in je thuisnetwerk."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control łączy się z Home Assistant w twojej sieci domowej."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Home Control liga-se ao Home Assistant na tua rede doméstica."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control se conectează la Home Assistant în rețeaua ta de acasă."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control подключается к Home Assistant в твоей домашней сети."
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control се повезује са Home Assistant-ом у твојој кућној мрежи."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control ansluter till Home Assistant i ditt hemmanätverk."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control เชื่อมต่อกับ Home Assistant ในเครือข่ายบ้านของคุณ"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control, ev ağındaki Home Assistant'a bağlanır."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control підключається до Home Assistant у твоїй домашній мережі."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control kết nối với Home Assistant trong mạng gia đình của bạn."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control 会连接到你家庭网络中的 Home Assistant。"
+          }
+        }
+      }
+    },
+    "NSMicrophoneUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تحتاج Home Control إلى الميكروفون لتتمكن من التحدث معها عبر الهاتف."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control се нуждае от микрофона, за да можеш да говориш с нея по телефона."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control potřebuje mikrofon, aby s ní šlo mluvit po telefonu."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control har brug for mikrofonen, så du kan tale med hende i telefon."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control braucht das Mikrofon, damit du am Telefon mit ihr sprechen kannst."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Η Home Control χρειάζεται το μικρόφωνο για να μπορείς να της μιλάς στο τηλέφωνο."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control needs the microphone so you can talk to her on the phone."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control necesita el micrófono para que puedas hablar con ella por teléfono."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control tarvitsee mikrofonin, jotta voit puhua hänelle puhelimessa."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control a besoin du micro pour que tu puisses lui parler au téléphone."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control को माइक्रोफ़ोन चाहिए ताकि आप फ़ोन पर उससे बात कर सकें।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control treba mikrofon kako bi mogao/mogla razgovarati s njom telefonom."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lunának szüksége van a mikrofonra, hogy telefonon beszélhess vele."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control membutuhkan mikrofon agar kamu bisa berbicara dengannya lewat telepon."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control ha bisogno del microfono per poter parlare con te al telefono."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "電話でHome Controlと話すために、マイクが必要です。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "전화로 Home Control와 대화하려면 마이크가 필요해요."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control trenger mikrofonen slik at du kan snakke med henne i samtaler."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control heeft de microfoon nodig zodat je aan de telefoon met haar kunt praten."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control potrzebuje mikrofonu, aby można było z nią rozmawiać przez telefon."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Home Control precisa do microfone para você poder falar com ela por telefone."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control are nevoie de microfon ca să poți vorbi cu ea la telefon."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control нужен микрофон, чтобы ты мог говорить с ней по телефону."
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control треба микрофон да би могао/ла да разговараш са њом телефоном."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control behöver mikrofonen så att du kan prata med henne i telefon."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control ต้องใช้ไมโครโฟนเพื่อให้คุณพูดคุยกับเธอทางโทรศัพท์ได้"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control'nın mikrofona ihtiyacı var, böylece onunla telefonda konuşabilirsin."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control потрібен мікрофон, щоб ти міг розмовляти з нею телефоном."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control cần micrô để bạn nói chuyện với cô ấy qua điện thoại."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control 需要使用麦克风，这样你才能通过电话和她交谈。"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

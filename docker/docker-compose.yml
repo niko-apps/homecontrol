@@ -1,0 +1,14 @@
+# Home Control für Home Assistant Container / Core / Portainer (ohne Add-on-Store).
+# Start: docker compose up -d   ·   Danach http://<rechner>:8000 öffnen.
+# Das App-Passwort steht beim ersten Start im Protokoll:  docker compose logs homecontrol
+services:
+  homecontrol:
+    build: ../homecontrol
+    container_name: homecontrol
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/data
+    environment:
+      - TZ=Europe/Berlin

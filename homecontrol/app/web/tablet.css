@@ -1,0 +1,20 @@
+/* Home Control – © 2026 Niko.T (github.com/niko-apps) · MIT-Lizenz
+   Wand-Tablet: Aussehen kommt aus start.css, hier nur Sprache, Ruhe-Bildschirm und Meldungen. */
+[hidden]{display:none!important}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;color:var(--txt);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;-webkit-user-select:none;user-select:none;overscroll-behavior:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+#tabs .mic,#tabs .mic:hover{width:72px;height:72px}#tabs .mic svg{font-size:30px}
+#hinweis{position:fixed;z-index:42;right:18px;top:14px;color:var(--txt)}#hinweis.rot{color:#ff9a8c}
+.tvoice{position:fixed;inset:0;z-index:65;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:40px;color:var(--txt);background:radial-gradient(circle at 50% 60%,rgba(62,242,208,.24),transparent 55%),rgba(16,16,17,.8);-webkit-backdrop-filter:blur(26px);backdrop-filter:blur(26px)}
+.twave{display:flex;gap:9px;align-items:center;height:110px}.twave i{width:12px;height:30px;border-radius:8px;background:var(--teal);box-shadow:0 0 16px var(--teal);animation:wave 1s ease-in-out infinite}.twave i:nth-child(2),.twave i:nth-child(6){animation-delay:.1s}.twave i:nth-child(3),.twave i:nth-child(5){animation-delay:.2s}.twave i:nth-child(4){animation-delay:.3s}@keyframes wave{50%{height:100px}}
+.tvoice[data-state="thinking"] .twave i{animation-duration:2.2s;opacity:.6}.tvoice[data-state="speaking"] .twave i{background:#ffc35a;box-shadow:0 0 16px #ffb03a}
+.theard{font-size:28px;margin:0;text-align:center;max-width:900px}.treply{font-size:23px;margin:0;color:#ffd9a6;text-align:center;max-width:900px;white-space:pre-wrap}
+.tclose{margin-top:10px;padding:14px 28px;border-radius:24px;background:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.tsleep{position:fixed;inset:0;background:#000;z-index:80}
+.terror{position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:75;padding:13px 22px;border-radius:22px;max-width:80vw;color:#fff;background:rgba(150,40,30,.92);box-shadow:0 14px 30px -10px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.3)}
+/* Linien-Symbole (glyphs.js), sonst schwarz gefüllt */
+svg.gl{width:1.08em;height:1.08em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.17em;margin-inline-end:.4em;flex:none}svg.gl.solo{width:1.3em;height:1.3em;margin:0;vertical-align:middle}
+
+/* Raumleiste reicht bis zum Rand, die Seite selbst rutscht nicht seitlich */
+html,body{overflow-x:clip}
+@media(max-width:700px){#tabs .mic,#tabs .mic:hover{width:56px;height:56px;margin:0}}

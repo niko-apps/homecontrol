@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<!-- Home Control – © 2026 Niko.T (github.com/niko-apps) · MIT-Lizenz -->
+<!-- Wand-Tablet: läuft in der App „Home Control Tablet“ (Android/iPad). Die App gibt Adresse, Passwort und Geräte-Kennung
+     im #-Teil der Adresse mit (wird nie zum Server geschickt). Gezeigt wird nur, was die Person des Tablets darf. -->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Home Control Tablet</title>
+<link rel="stylesheet" href="devart.css">
+<link rel="stylesheet" href="start.css">
+<link rel="stylesheet" href="tablet.css">
+</head>
+<body class="drin tablet">
+<div id="bg" aria-hidden="true"><div class="foto"></div><div class="schein s1"></div><div class="schein s2"></div><div class="ton"></div><canvas id="regen"></canvas></div>
+<nav id="tabs" class="g" aria-label="Menü">
+  <button data-seite="start" class="on"><i data-ic="house"></i><span>Start</span></button>
+  <button data-seite="kameras" hidden><i data-ic="camera"></i><span>Kameras</span></button>
+  <button data-seite="wetter"><i data-ic="sun"></i><span>Wetter</span></button>
+  <button id="mic" class="mic" aria-label="Sprechen"><i data-ic="mic"></i></button>
+</nav>
+<main id="app">
+  <button id="hinweis" class="pille g" hidden></button>
+  <section id="start"></section>
+  <section id="kameras" hidden><div id="kamseite"></div></section>
+  <section id="wetter" hidden><div id="wxseite" class="hc2"></div></section>
+</main>
+<div class="tvoice" id="voice" hidden>
+  <div class="twave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <p class="theard" id="heard"></p>
+  <p class="treply" id="reply"></p>
+  <button class="tclose" id="voiceClose">Schließen</button>
+</div>
+<div class="tsleep" id="sleep" hidden></div>
+<div class="terror" id="err" hidden></div>
+<script src="i18n.js"></script>
+<script src="glyphs.js"></script>
+<script src="devart.js"></script>
+<script src="weather.js"></script>
+<script src="hintergrund.js"></script>
+<script src="filme.js"></script>
+<script src="start.js"></script>
+<script src="ordnen.js"></script>
+<script src="tablet.js"></script>
+</body>
+</html>
