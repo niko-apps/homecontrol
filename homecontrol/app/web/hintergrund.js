@@ -62,7 +62,8 @@ window.HCBg = (() => {
   }
   function zeig(id, foto = "", p = 30) {
     const k = id + "|" + foto; const b = B[id]?.mal ? B[id] : null; ton = b; staerke(p); if (k === jetzt) return; jetzt = k; const f = document.querySelector("#bg .foto"); if (!f) return;
-    const setz = (u) => { if (jetzt !== k) return; f.style.backgroundImage = u ? `url("${u}")` : ""; f.classList.toggle("eigen", !!foto && !b); };
+    const setz = (u) => { if (jetzt !== k) return; // Immer das ganze Fenster füllen: ohne diese Angaben bleibt das Bild in seiner eigenen Breite stehen und wird daneben wiederholt
+      Object.assign(f.style, u ? { backgroundImage: `url("${u}")`, backgroundSize: "cover", backgroundRepeat: "no-repeat", backgroundPosition: foto && !b ? "40% 50%" : "50% 50%" } : { backgroundImage: "", backgroundSize: "", backgroundRepeat: "", backgroundPosition: "" }); f.classList.toggle("eigen", !!foto && !b); };
     document.documentElement.classList.toggle("bgeigen", !!b);
     if (!b) return setz(foto); const g = fertig.get(id); if (g) return setz(g);
     const w = Math.min(2000, Math.max(innerWidth, 1200)); malen(id, w, Math.round(w * .64)).toBlob((bl) => { if (!bl) return; const u = URL.createObjectURL(bl); fertig.set(id, u); setz(u); }, "image/jpeg", .9);

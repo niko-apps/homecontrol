@@ -2,6 +2,10 @@
 
 Home Control by Niko.T · [github.com/niko-apps/homecontrol](https://github.com/niko-apps/homecontrol)
 
+## 0.13.5 – 2026-12-24
+
+- Your own background photo now fills the whole window at any width. / Dein eigenes Hintergrundfoto füllt jetzt bei jeder Breite das ganze Fenster.
+
 ## 0.13.4 – 2026-12-24
 
 - Wide screens: every page uses the full width, with more cards side by side. / Breite Bildschirme: Jede Seite nutzt die ganze Breite, mit mehr Karten nebeneinander.
