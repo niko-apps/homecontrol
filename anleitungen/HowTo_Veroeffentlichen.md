@@ -10,8 +10,8 @@ Reihenfolge: **1. GitHub → 2. Home Assistant → 3. TestFlight → 4. App Stor
 
 ## Teil 1: Auf GitHub laden
 1. Das leere Paket wird mit `python3 tools/github_paket.py` gebaut und geprüft. Es enthält keine Schlüssel und keine privaten Daten.
-2. Anmelden, falls nötig: [GitHub im Terminal anmelden](HowTo_GitHub.md).
-3. Den Ordner mit dem fertigen Paket hochladen.
+2. Anmelden, falls nötig: [GitHub: hochladen und anmelden](HowTo_GitHub.md).
+3. Den Ordner mit dem fertigen Paket hochladen. Der Befehl steht ganz oben in [GitHub: hochladen und anmelden](HowTo_GitHub.md).
 
 **Danach einmal auf der Projektseite einstellen:**
 

@@ -1,10 +1,32 @@
 ---
-title: How-to – GitHub im Terminal anmelden
+title: How-to – GitHub: hochladen und anmelden
 tags: [home-control, anleitung, github]
 stand: 2026-12-23
 ---
 
-# GitHub im Terminal anmelden
+# GitHub: hochladen und anmelden
+
+## Hochladen: dieser Befehl nach jeder neuen Version
+Das Terminal öffnen (⌘ + Leertaste, „Terminal“ tippen, Enter), den Befehl hineinkopieren und **Enter** drücken:
+
+```bash
+git -C /Users/niko/Projekte/HomeControl/privat/github_vorschau/hochladen push -u origin main
+```
+
+Vorher muss die neue Version in diesem Ordner liegen. Das passiert mit `bereitlegen.sh`, dabei wird auch auf Schlüssel und private Daten geprüft.
+
+| Am Ende steht | Bedeutung |
+|---|---|
+| `main -> main` | Geschafft, die neue Version ist auf GitHub. |
+| `Everything up-to-date` | Es gibt nichts Neues. GitHub hat schon alles. |
+| `Authentication failed` oder Frage nach einem Namen | Neu anmelden, siehe unten. |
+| `rejected` | Auf GitHub liegt etwas anderes als hier. Nichts erzwingen, erst nachsehen lassen. |
+
+**Die Seite zeigt noch alte Bilder?** Der Browser merkt sich Bilder. In Safari **⌥ + ⌘ + R**, in Chrome **⇧ + ⌘ + R** drücken. Manchmal dauert es ein paar Minuten.
+
+---
+
+# Im Terminal anmelden
 
 **Wozu?** Damit der Mac Home Control später auf GitHub laden darf. **Kosten:** keine.
 Du musst das nur einmal machen, und noch einmal, wenn die Anmeldung verloren geht.
