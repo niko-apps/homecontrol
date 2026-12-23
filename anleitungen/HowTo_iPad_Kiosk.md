@@ -49,3 +49,6 @@ Beim iPad macht das eine eingebaute Funktion von Apple, der **Geführte Zugriff*
 | 8 | 3 Minuten nichts tun | Springt auf den eigenen Raum zurück |
 
 *Stand 23.12.2026: Nr. 1 bis 3 im iPad-Simulator mit Testgeräten geprüft. Der Rest geht nur am echten iPad.*
+
+---
+© 2026 Niko.T ([@niko-apps](https://github.com/niko-apps)) · Home Control

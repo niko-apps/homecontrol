@@ -17,6 +17,7 @@ require("./guard").start();
 require("./extras").start();
 require("./calendar").start();
 require("./calremind").start();
+require("./kalmehr").start();
 require("./musikabgleich").start();
 
 // Zuordnung Gerät → Raum für die Rechte je Raum frisch halten

@@ -1,3 +1,4 @@
+// Home Control – © 2026 Niko.T (github.com/niko-apps) · MIT-Lizenz
 // Sammelt sichtbare deutsche Texte der Weboberfläche (für Übersetzungen). Aufruf: node tools/i18n_extract.js server/web <ausgabe.json>
 // Sammelt sichtbare deutsche Texte aus index.html und den JS-Dateien
 const fs=require("fs"),path=require("path");const W=process.argv[2];

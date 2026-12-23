@@ -23,6 +23,19 @@
 			</dict>
 		</dict>
 	</dict>
+	<key>LSApplicationQueriesSchemes</key>
+	<array>
+		<string>comgooglemaps</string>
+		<string>waze</string>
+		<string>tomtomgo</string>
+		<string>osmandmaps</string>
+		<string>mapsme</string>
+		<string>om</string>
+		<string>here-location</string>
+		<string>com.sygic.aura</string>
+	</array>
+	<key>NSCameraUsageDescription</key>
+	<string>Home Control nutzt die Kamera nur, wenn du selbst ein Foto aufnimmst, zum Beispiel für einen Termin.</string>
 	<key>NSFaceIDUsageDescription</key>
 	<string>Home Control nutzt Face ID, bevor die Haustür auf- oder abgeschlossen wird.</string>
 	<key>NSLocalNetworkUsageDescription</key>

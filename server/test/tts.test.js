@@ -1,3 +1,4 @@
+// Home Control – © 2026 Niko.T (github.com/niko-apps) · MIT-Lizenz
 // Stimme: In den Ton darf nichts gelangen, was kein Ton ist (sonst knirscht es am Ende)
 "use strict";
 process.env.HOMECONTROL_DATA_DIR = require("fs").mkdtempSync(require("os").tmpdir() + "/hc-tts-");
@@ -30,7 +31,7 @@ test("Ende wird weich ausgeblendet, davor bleibt alles gleich", () => {
 });
 test("Server-Adresse ohne http:// davor wird ergänzt, sonst findet der Lautsprecher die Durchsage nicht", async () => {
   const { saveSettings } = require("../src/core"), { baseUrl } = require("../src/tts");
-  for (const [ein, aus] of [["192.0.2.5:8000", "http://192.0.2.5:8000"], [" 192.0.2.5:8000/ ", "http://192.0.2.5:8000"], ["http://192.0.2.5:8000/", "http://192.0.2.5:8000"], ["https://haus.example", "https://haus.example"], ["HTTPS://haus.example/", "HTTPS://haus.example"]]) {
+  for (const [ein, aus] of [["192.0.2.5:8000", "http://192.0.2.5:8000"], [" 192.0.2.5:8000/ ", "http://192.0.2.5:8000"], ["http://192.0.2.5:8000/", "http://192.0.2.5:8000"], ["https://haus.example", "https://haus.example"], ["HTTPS://haus.example/", "https://haus.example"], ["192.0.2.5", "http://192.0.2.5:8000"]]) {
     saveSettings({ publicUrl: ein }); assert.equal(await baseUrl(), aus);
   }
   saveSettings({ publicUrl: "  " }); assert.equal(await baseUrl(), "");

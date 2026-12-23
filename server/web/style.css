@@ -1,3 +1,4 @@
+/* Home Control – © 2026 Niko.T (github.com/niko-apps) · MIT-Lizenz */
 /* Farben: dunkel (Standard) und hell. Umschalten unter Einstellungen → Aussehen (data-theme an <html>). */
 :root{--bg:#111111;--bg2:#181818;--card:rgba(36,36,37,.62);--card2:rgba(255,255,255,.06);--glass:rgba(28,28,29,.55);--text:#f2f1f0;--muted:#a3a2a0;
   --accent:#ff9f45;--accent2:#7cc4ff;--ok:#5fd6a0;--warn:#ffb84d;--bad:#ff6b6b;--line:rgba(255,255,255,.09);--hi:rgba(255,255,255,.08);--shadow:0 10px 30px rgba(0,0,0,.35);

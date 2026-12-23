@@ -1,3 +1,4 @@
+// Home Control – © 2026 Niko.T (github.com/niko-apps) · MIT-Lizenz
 // Home Control – Grundstück und Gebäudehülle für den 3D-Hausplan (Stil wie ein Architektur-Modell auf einer Platte).
 // Alles aus Grundkörpern und selbst gezeichneten Oberflächen (Klinker, Dachziegel, Holz, Rasen) – keine Dateien aus dem Netz.
 // Koordinaten wie im Hausmodell: x = Hauslänge, y (Plan) = Tiefe → z in 3D, Höhe = y in 3D. Boden (Gelände) = 0.

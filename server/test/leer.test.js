@@ -1,3 +1,4 @@
+// Home Control – © 2026 Niko.T (github.com/niko-apps) · MIT-Lizenz
 // Auslieferung ist leer: keine Schlüssel in den Grundeinstellungen, Vorlage ohne Werte, frischer Start ohne Daten
 "use strict";
 const test = require("node:test");
@@ -13,7 +14,7 @@ const core = require("../src/core");
 
 test("Grundeinstellungen enthalten keine Schlüssel und keine Adressen", () => {
   for (const k of core.SECRET_KEYS) assert.ok(!core.DEFAULTS[k], k + " muss leer sein");
-  for (const k of ["haUrl", "haUrl2", "maUrl", "publicUrl", "localUrl", "weatherEntity"]) assert.strictEqual(core.DEFAULTS[k], "", k);
+  for (const k of ["haUrl", "haUrl2", "maUrl", "publicUrl", "remoteUrl", "localUrl", "weatherEntity"]) assert.strictEqual(core.DEFAULTS[k], "", k);
 });
 
 test("Leere Vorlage: nur das Relay ist ausgefüllt, alle Felder sind bekannt", () => {

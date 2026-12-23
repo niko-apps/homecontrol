@@ -77,9 +77,9 @@ const OVK = (() => {
     return fertig(c, zeig);
   };
   const app = () => {
-    const c = H.karte("appk", `<div class="titel"><div><b>App verbinden</b><small>In der App unter Einstellungen → Server eintragen</small></div></div><div class="zugang"><label><small>Adresse</small><code data-noi18n></code></label><label><small>Passwort</small><button class="chip pw">Anzeigen</button></label></div>`, "phone", () => ({}), .74);
+    const c = H.karte("appk", `<div class="titel"><div><b>App verbinden</b><small>In der App unter Einstellungen → Server eintragen</small></div></div><div class="zugang"><label><small>Adresse</small><code data-noi18n></code></label><label class="fern" hidden><small>Unterwegs</small><code data-noi18n></code></label><label><small>Passwort</small><button class="chip pw">Anzeigen</button></label></div>`, "phone", () => ({}), .74);
     q(c, ".pw").onclick = async (e) => { const b = e.currentTarget; try { const r = await api("api/admin/secret"), k = document.createElement("code"); k.dataset.noi18n = ""; k.textContent = r.apiSecret; b.replaceWith(k); setTimeout(() => k.isConnected && k.replaceWith(b), 60000); } catch (x) { alert(x.message); } };
-    function zeig() { q(c, "code").textContent = (D.settings.publicUrl || location.origin.replace(/:\d+$/, "") + ":" + D.settings.port).replace(/\/api\/hassio_ingress.*$/, ""); H.schein(c, "#3ef2d0", .45); }
+    function zeig() { q(c, "code").textContent = (D.settings.publicUrl || location.origin.replace(/:\d+$/, "") + ":" + D.settings.port).replace(/\/api\/hassio_ingress.*$/, ""); const f = q(c, ".fern"), r = D.settings.remoteUrl; f.hidden = !r; q(f, "code").textContent = r || ""; H.schein(c, "#3ef2d0", .45); }
     return fertig(c, zeig);
   };
   return () => {
@@ -134,16 +134,21 @@ function renderCalendar() {
 
 // ---------- Menü-Blatt: „Räume“ und „Mehr“ ----------
 const MEHR = [["looks", "Räume und Bilder", "image"], ["weather", "Wetter", "sun"], ["calendar", "Kalender", "kalender"], ["climate", "Klima", "snow"], ["lights", "Geräte", "bulb"], ["people", "Personen", "users"], ["calls", "Anrufe", "call"], ["cameras", "Kameras", "camera", 1], ["music", "Musik", "music", 1], ["automations", "Automationen", "zap", 1], ["house3d", "3D-Haus", "cube"], ["editor", "Räume bauen", "ruler"], ["tasks", "Aufgaben und Gedächtnis", "check"], ["settings", "Einstellungen", "gear"], ["log", "Protokoll", "file"]];
+// Unter „Mehr“ steht alles, was es sonst nirgends gibt: abgewählte Einträge kommen vorne dazu. Kameras, Musik und Automationen stehen am PC nur hier, wenn sie in der Leiste fehlen
+function mehrListe() {
+  const L = MEHR.filter(([t, , , doppelt]) => (!HCHaus.aus() || (t !== "house3d" && t !== "editor")) && !(doppelt && !HCMenue.schmal() && HCMenue.jetzt().includes(t)));
+  return [...HCMenue.fehlt().filter(([t]) => !L.some((x) => x[0] === t)), ...L];
+}
 function menueBlatt(art) {
   const b = $("#mehr"), auf = !b.hidden && b.dataset.art === art; $$("#tabs [data-blatt]").forEach((x) => x.classList.toggle("offen", !auf && x.dataset.blatt === art)); if (auf || !art) { b.hidden = true; return; }
   b.dataset.art = art; b.hidden = false; const I = HCHome.ic, e = HCHome.esc;
   if (art === "mehr") {
-    b.innerHTML = `<div class="blatt g" role="dialog" aria-label="Mehr"><div class="licht"></div><div class="bkopf"><img src="logo.svg" alt=""><div><b data-noi18n>${e(D?.appName || "Home Control")}</b><small data-noi18n>${e($("#sub").textContent)}</small></div><button class="auf zu" aria-label="Schließen">${I("x")}</button></div><div class="kacheln">${MEHR.filter(([t]) => !HCHaus.aus() || (t !== "house3d" && t !== "editor")).map(([t, n, i, nurHandy]) => `<button class="${nurHandy ? "handy " : ""}${t === TAB ? "on" : ""}" data-tab="${t}">${I(i)}<span>${n}</span></button>`).join("")}${window.HCApp ? `<button data-app>${I("phone")}<span>Diese App</span></button>` : ""}</div></div>`; if (window.HCApp) $("[data-app]", b).onclick = () => { menueBlatt(); HCApp.settings(); };
+    b.innerHTML = `<div class="blatt g" role="dialog" aria-label="Mehr"><div class="licht"></div><div class="bkopf"><img src="logo.svg" alt=""><div><b data-noi18n>${e(D?.appName || "Home Control")}</b><small data-noi18n>${e($("#sub").textContent)}</small></div><button class="auf zu" aria-label="Schließen">${I("x")}</button></div><div class="kacheln">${mehrListe().map(([t, n, i]) => `<button class="${t === TAB ? "on" : ""}" data-tab="${t}">${I(i)}<span>${n}</span></button>`).join("")}<button data-menue>${I("list")}<span>Menü anpassen</span></button>${window.HCApp ? `<button data-app>${I("phone")}<span>Diese App</span></button>` : ""}${HCKonto.kachel()}</div><p class="vonwem" data-noi18n>by Niko.T · <a href="https://github.com/niko-apps" target="_blank" rel="noopener">@niko-apps</a></p></div>`; $("[data-menue]", b).onclick = () => { menueBlatt(); looksZeigen("menue"); }; const raus = $("[data-raus]", b); if (raus) raus.onclick = () => { menueBlatt(); HCKonto.fenster(); }; if (window.HCApp) $("[data-app]", b).onclick = () => { menueBlatt(); HCApp.settings(); };
   } else {
     const d = HOME?.S.d, z = (n) => (n == null ? "" : `<small>${String(n).replace(".", ",")}°</small>`);
     b.innerHTML = `<div class="blatt g" role="dialog" aria-label="Räume"><div class="licht"></div><div class="bkopf"><div><b>Räume</b><small>In welchen Raum möchtest du?</small></div><button class="auf zu" aria-label="Schließen">${I("x")}</button></div><div class="kacheln">${[{ name: "" }, ...(d?.rooms || [])].map((r) => `<button class="${TAB === "overview" && HOME?.raum() === r.name ? "on" : ""}" data-raum="${e(r.name)}">${I(r.name ? HCHome.raumIcon(r.name, r.icon) : "house")}<span>${r.name ? e(r.name) : "Zuhause"}</span>${z(r.temp)}${r.on ? "<em></em>" : ""}</button>`).join("")}<button class="plus" data-looks>${I("plus")}<span>Räume einrichten</span></button></div></div>`; $("[data-looks]", b).onclick = () => { menueBlatt(); looksZeigen(); };
   }
-  $$("[data-tab]", b).forEach((x) => (x.onclick = () => { menueBlatt(); showTab(x.dataset.tab); })); $$("[data-raum]", b).forEach((x) => (x.onclick = () => { menueBlatt(); showTab("overview"); HOME.geh(x.dataset.raum); }));
+  $$("[data-tab]", b).forEach((x) => (x.onclick = () => { menueBlatt(); if (x.dataset.tab === "raeume") menueBlatt("raeume"); else showTab(x.dataset.tab); })); $$("[data-raum]", b).forEach((x) => (x.onclick = () => { menueBlatt(); showTab("overview"); HOME.geh(x.dataset.raum); }));
   $(".zu", b).onclick = () => menueBlatt(); b.onclick = (ev) => ev.target === b && menueBlatt();
 }
 addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#mehr").hidden) menueBlatt(); });

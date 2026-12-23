@@ -1,3 +1,4 @@
+// Home Control – © 2026 Niko.T (github.com/niko-apps) · MIT-Lizenz
 // Kalender über die Schnittstelle: Rechte je Person, Verwaltung nur für Admins, Serien, Geburtstage, Home-Assistant-Kalender, KI-Werkzeuge
 "use strict";
 process.env.TZ = "Europe/Berlin";
@@ -50,7 +51,7 @@ test("Eintragen und Löschen nur, wo es erlaubt ist – fremde Kalender verraten
   const ev = { title: "Test", start: "2027-03-02T10:00", end: "2027-03-02T11:00" };
   assert.equal((await call("kind", "POST", "/calendar/event", { ...ev, cal: cal.kind })).code, 403); assert.equal((await call("kind", "POST", "/calendar/event", { ...ev, cal: cal.familie })).code, 404); assert.equal((await call("ben", "POST", "/calendar/event", { ...ev, cal: cal.anna })).code, 404);
   const a = (await call("anna", "POST", "/calendar/event", { ...ev, cal: cal.anna, place: "Praxis", note: "Zeile 1\nZeile 2" })).body.event;
-  assert.deepEqual({ ...a, id: 0, uid: 0 }, { id: 0, cal: cal.anna, uid: 0, start: "2027-03-02T10:00:00+01:00", end: "2027-03-02T11:00:00+01:00", allDay: false, title: "Test", place: "Praxis", note: "Zeile 1\nZeile 2", repeat: null, repeatText: "", instance: null, birthday: false, age: null, canEdit: true, canDelete: true, remind: null, wer: null, guests: 0 });
+  assert.deepEqual({ ...a, id: 0, uid: 0 }, { id: 0, cal: cal.anna, uid: 0, start: "2027-03-02T10:00:00+01:00", end: "2027-03-02T11:00:00+01:00", allDay: false, title: "Test", place: "Praxis", note: "Zeile 1\nZeile 2", repeat: null, repeatText: "", instance: null, birthday: false, age: null, canEdit: true, canDelete: true, remind: null, wer: null, guests: 0, url: "", busy: true, travel: 0, gaeste: [], orga: null, kat: "sonstiges", fotos: [], familie: [], cals: [cal.anna] });
   for (const w of ["ben", "kind"]) { assert.equal((await call(w, "POST", "/calendar/event/delete", { id: a.id })).code, 404); assert.equal((await call(w, "POST", "/calendar/event", { id: a.id, title: "x" })).code, 404); assert.equal((await call(w, "POST", "/calendar/ack", { id: a.id })).code, 404); }
   const s = (await call("anna", "POST", "/calendar/event", { ...ev, cal: cal.kind })).body.event; const seen = (await list("kind")).events; assert.deepEqual(seen.map((e) => [e.title, e.canEdit]), [["Test", false]]);
   assert.equal((await call("kind", "POST", "/calendar/event/delete", { id: s.id })).code, 403); assert.equal((await call("ben", "POST", "/calendar/event", { id: s.id, remind: [{ how: "notify", min: 5 }] })).code, 403);

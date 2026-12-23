@@ -59,3 +59,6 @@ Dein normales UniFi-Konto (Cloud) funktioniert hier **nicht**. Es muss ein Konto
 | Bild springt nur alle paar Sekunden | In Home Assistant unter „Reparaturen“ den Videostream einschalten. Home Control selbst zeigt auf der Kamera-Seite alle 2 Sekunden ein neues Bild. |
 
 *Quelle: [Home Assistant, UniFi Protect](https://www.home-assistant.io/integrations/unifiprotect/), gelesen am 23.12.2026. Die Felder in Teil 3 sind aus dem echten Formular abgeschrieben. Mit einer echten Kamera noch nicht geprüft.*
+
+---
+© 2026 Niko.T ([@niko-apps](https://github.com/niko-apps)) · Home Control

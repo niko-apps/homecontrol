@@ -1,3 +1,4 @@
+// Home Control – © 2026 Niko.T (github.com/niko-apps) · MIT-Lizenz
 // Home Control – „Home Automation“: eigene, einfache Automationen.
 // Jede Automation ist eine eigene Spalte (Karte): WANN · NUR WENN · WAS PASSIERT. Sortiert nach Räumen.
 // Kopieren → anderer Uhrzeit oder anderem Raum einfügen (Geräte werden passend zum neuen Raum getauscht).

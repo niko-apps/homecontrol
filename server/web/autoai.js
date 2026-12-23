@@ -1,3 +1,4 @@
+// Home Control – © 2026 Niko.T (github.com/niko-apps) · MIT-Lizenz
 // Home Control – „Mit Claude erstellen“: Automation per Sprache oder Text.
 // Sprechen (Mikrofon) oder tippen → Claude baut einen Entwurf → lesbare Vorschau → Speichern / Anpassen / Nachbessern.
 "use strict";

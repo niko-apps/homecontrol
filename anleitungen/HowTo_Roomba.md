@@ -33,3 +33,6 @@ Die Nummer steht auf der **Unterseite** des Roboters oder in der iRobot-App bei 
 - Die iRobot-App geht danach weiter, sie läuft dann über das Internet.
 
 *Quelle: [Home Assistant, Roomba](https://www.home-assistant.io/integrations/roomba/)*
+
+---
+© 2026 Niko.T ([@niko-apps](https://github.com/niko-apps)) · Home Control

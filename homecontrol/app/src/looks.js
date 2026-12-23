@@ -12,7 +12,7 @@ const FILE = "looks.json", WORT = /^[a-z0-9_]{1,24}$/;
 const FADE = 30;                                   // Hintergrund liegt verblasst hinter dem Glas (Prozent)
 const TON = { hell: 50, ton: 20, licht: 50 };        // Regler: dunkel–hell, grau–braun, wenig–viel farbiges Licht (0–100)
 const HOME = "";                                   // Raumname "" = Seite „Zuhause“
-function load() { const l = readJSON(FILE, {}); return { rooms: l.rooms || {}, order: Array.isArray(l.order) ? l.order : [], devices: l.devices || {}, icons: l.icons || {}, guard: l.guard || "", tone: { ...TON, ...(l.tone || {}) }, start: Array.isArray(l.start) ? l.start : null, mass: l.mass && typeof l.mass === "object" ? l.mass : null, cams: Array.isArray(l.cams) ? l.cams : null, views: l.views && typeof l.views === "object" ? l.views : {}, motion: l.motion || {} }; }
+function load() { const l = readJSON(FILE, {}); return { rooms: l.rooms || {}, order: Array.isArray(l.order) ? l.order : [], devices: l.devices || {}, icons: l.icons || {}, guard: l.guard || "", tone: { ...TON, ...(l.tone || {}) }, start: Array.isArray(l.start) ? l.start : null, mass: l.mass && typeof l.mass === "object" ? l.mass : null, cams: Array.isArray(l.cams) ? l.cams : null, menue: Array.isArray(l.menue) ? l.menue : null, views: l.views && typeof l.views === "object" ? l.views : {}, motion: l.motion || {} }; }
 function save(l) { writeJSON(FILE, l); return l; }
 
 // ---------- eigenes Foto je Raum ----------
@@ -80,6 +80,11 @@ const PRUEF = {
     if (!Array.isArray(keys) || !keys.length || keys.length > 80 || !keys.every((k) => KARTE.test(String(k)))) throw new Error("Unbekannte Karte");
     return [...new Set(keys.map(String))];
   },
+  // Menüleiste: Seiten („music“) und einzelne Karten („karte:ki“), siehe web/menue.js
+  menue(keys) {
+    if (!Array.isArray(keys) || !keys.length || keys.length > 40 || !keys.every((k) => /^(karte:)?[a-z0-9]{2,20}$/.test(String(k)))) throw new Error("Unbekannter Menüeintrag");
+    return [...new Set(keys.map(String))];
+  },
   // Größe je Karte: w = Breite in Zwölfteln, h = Höhe in Pixeln, f = auf welchem Bildschirm eingestellt (s Handy, m Tablet, l groß)
   mass(o) {
     if (!o || typeof o !== "object" || Array.isArray(o) || Object.keys(o).length > 80) throw new Error("Unbekannte Größe");
@@ -99,10 +104,10 @@ const PRUEF = {
   },
 };
 function setFuerAlle(feld, wert) { const l = load(); if (wert == null) delete l[feld]; else l[feld] = PRUEF[feld](wert); return save(l); }
-const setStart = (keys) => setFuerAlle("start", keys), setMass = (o) => setFuerAlle("mass", o), setCams = (list) => setFuerAlle("cams", list);
+const setStart = (keys) => setFuerAlle("start", keys), setMass = (o) => setFuerAlle("mass", o), setCams = (list) => setFuerAlle("cams", list), setMenue = (keys) => setFuerAlle("menue", keys);
 
 const SCHLUESSEL = /^(?!_)[A-Za-z0-9_.:-]{1,80}$/, eigene = (l, wer) => (Object.hasOwn(l.views, wer) ? l.views[wer] : {});
-const FELDER = ["start", "mass", "cams"], gesetzt = (v) => !!v && typeof v === "object";
+const FELDER = ["start", "mass", "cams", "menue"], gesetzt = (v) => !!v && typeof v === "object";
 // Was gilt auf diesem Gerät? → { start, mass, cams, eigen: { start, mass, cams } }
 function viewOf(wer, geraet) {
   const l = load(), g = eigene(l, wer || "-"), hier = geraet && Object.hasOwn(g, geraet) ? g[geraet] : null, out = { eigen: {} };
@@ -141,4 +146,4 @@ function arrange(rooms, { all = false } = {}) {
 }
 function lookOf(name, l = load()) { const r = Object.hasOwn(l.rooms, name) ? l.rooms[name] : {}; return { icon: r.icon || "", bg: r.bg || "", fade: r.fade ?? FADE, photo: r.bg === "foto" ? fotoStamp(name) : 0, hide: !!r.hide }; }
 
-module.exports = { setHausfarbe, setMotion, setTone, setStart, setMass, setCams, viewOf, setView, dropViews, load, setRoom, setOrder, setDevice, setIcon, setGuard, createRoom, arrange, lookOf, foto };
+module.exports = { setMenue, setHausfarbe, setMotion, setTone, setStart, setMass, setCams, viewOf, setView, dropViews, load, setRoom, setOrder, setDevice, setIcon, setGuard, createRoom, arrange, lookOf, foto };

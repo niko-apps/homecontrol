@@ -170,7 +170,7 @@ function deleteObject(req, res, t, who) {
   if (!old) return reply(res, 404);
   if (!cal.edits(c, who)) return fault(res, 403, "d:need-privileges", "In diesem Kalender darfst du nichts ändern.");
   const m = req.headers["if-match"]; if (m && m.trim() !== "*" && !m.split(",").map((x) => x.trim().replace(/^W\//, "")).includes(old.etag)) return reply(res, 412);
-  cal.localDelete(c.id, t.name); log(`[KALENDER] ${c.name}: Termin vom Handy gelöscht (${who})`);
+  cal.dateiInsPapier(c, t.name, old, who); cal.localDelete(c.id, t.name); log(`[KALENDER] ${c.name}: Termin vom Handy gelöscht (${who})`);
   return reply(res, 204);
 }
 

@@ -1,3 +1,4 @@
+/* Home Control – © 2026 Niko.T (github.com/niko-apps) · MIT-Lizenz */
 /* Home Control – Raumansicht im Glas-Stil. Alles gilt nur innerhalb von #rv. */
 #rv{height:100vh;height:100dvh;bottom:auto;position:fixed;inset:0;z-index:1000;overflow:hidden;background:#15181c;color:#fbfcfd;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;
   --teal:#4ef0d2;--txt:#fbfcfd;--mut:rgba(251,252,253,.7);user-select:none;-webkit-user-select:none}

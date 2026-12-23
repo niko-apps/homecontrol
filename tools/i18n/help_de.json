@@ -13,7 +13,7 @@
  ],
  "app_connect": [
   "App verbinden",
-  "So kommt die Home-Control-App aufs Handy und verbindet sich:\n\n• In der App unter ⚙️ die **Adresse** von Home Assistant im Heimnetz eintragen (steht hier), Port **8000**.\n• Das **App-Passwort** eintragen (Einstellungen → 📱 App & Anrufe → Anzeigen).\n• **Verbindung testen** antippen und unter „Wem gehört dieses iPhone?“ dich auswählen.\n\nFür unterwegs zusätzlich eine zweite Adresse eintragen, z. B. über Tailscale."
+  "So kommt die Home-Control-App aufs Handy und verbindet sich:\n\n• In der App unter ⚙️ die **Adresse** von Home Assistant im Heimnetz eintragen (steht hier), Port **8000**.\n• Das **App-Passwort** eintragen (Einstellungen → 📱 App & Anrufe → Anzeigen).\n• **Verbindung testen** antippen und unter „Wem gehört dieses iPhone?“ dich auswählen.\n\nFür unterwegs zusätzlich eine zweite Adresse eintragen, z. B. über Tailscale.\n\nSteht die Adresse für unterwegs unter **Einstellungen → Adressen**, übernimmt die iPhone-App sie beim nächsten Öffnen von selbst."
  ],
  "music": [
   "Musik",
@@ -29,7 +29,7 @@
  ],
  "climate": [
   "Klima",
-  "Zeigt alle Klimaanlagen und Heizungen aus Home Assistant. Temperatur mit **－ / ＋**, Betriebsart (Kühlen, Heizen, Auto …) und Lüfter direkt einstellen.\n\n**＋ Klimagerät hinzufügen** erklärt, wie neue Geräte (z. B. Daikin) in Home Assistant eingebunden werden. **Große Ansicht ↗** öffnet eine eigene Seite, gut für ein Wand-Tablet.\n\n**Hersteller:** Suche deinen Hersteller in der Liste. Fehlt er, kannst du ihn selbst eintragen.\n\n**Startseite:** Mehrere Klimageräte liegen dort in einer Karte. Oben in der Karte wählst du, welches du bedienst. Wer nur ein Klimagerät sehen darf, bekommt eine Karte ohne Auswahl."
+  "Zeigt alle Klimaanlagen und Heizungen aus Home Assistant. Temperatur mit **－ / ＋**, Betriebsart (Kühlen, Heizen, Auto …) und Lüfter direkt einstellen.\n\n**＋ Klimagerät hinzufügen** erklärt, wie neue Geräte (z. B. Daikin) in Home Assistant eingebunden werden. **Große Ansicht ↗** öffnet eine eigene Seite, gut für ein Wand-Tablet.\n\n**Hersteller:** Suche deinen Hersteller in der Liste. Fehlt er, kannst du ihn selbst eintragen.\n\n**Startseite:** Mehrere Klimageräte liegen dort in einer Karte. Oben in der Karte wählst du, welches du bedienst. Wer nur ein Klimagerät sehen darf, bekommt eine Karte ohne Auswahl.\n\n**Flüster:** Die leiseste Lüfterstufe, auf der Fernbedienung der Mond mit Tannenbaum. Bei Daikin geht sie direkt über das Heimnetz, auch ohne Internet. Fehlt der Knopf, kann die Anlage das nicht oder sie ist im Heimnetz nicht erreichbar."
  ],
  "lights": [
   "Licht & Geräte",
@@ -65,11 +65,11 @@
  ],
  "start_page": [
   "Startseite einrichten",
-  "• **Karten auswählen:** Welche Karten auf der Startseite stehen.\n• **Verschieben:** ganz unten auf der Startseite auf **Karten bewegen** tippen. Dann ziehst du jede Karte an ihren Platz.\n• **Größe ändern:** am Rand der Karte ziehen. Knöpfe und Schrift passen sich an.\n• **Festsetzen:** Danach verrutscht nichts mehr.\n\nJedes Gerät kann seine eigene Startseite haben, zum Beispiel anders auf dem Handy als auf dem Wand-Tablet. **Für alle** ist die Vorgabe für Geräte, auf denen noch nichts Eigenes eingestellt ist."
+  "• **Karten auswählen:** Welche Karten auf der Startseite stehen.\n• **Verschieben:** ganz unten auf der Startseite auf **Karten bewegen** tippen. Dann ziehst du jede Karte an ihren Platz.\n• **Größe ändern:** am Rand der Karte ziehen. Knöpfe und Schrift passen sich an.\n• **Festsetzen:** Danach verrutscht nichts mehr.\n\nJedes Gerät kann seine eigene Startseite haben, zum Beispiel anders auf dem Handy als auf dem Wand-Tablet. **Für alle** ist die Vorgabe für Geräte, auf denen noch nichts Eigenes eingestellt ist.\n\n**Menüleiste:** Unter **Mehr → Menü anpassen** wählst du, welche Seiten und Karten in der Leiste stehen. **Mehr** bleibt immer da."
  ],
  "people": [
   "Personen und Gruppen",
-  "Jede Person gehört zu einer **Gruppe** (z. B. Familie, Kinder, Gäste – Namen frei wählbar). Die Gruppe legt fest, **was** erlaubt ist und **wann** gesperrt ist (z. B. Kinder abends keine Musik).\n\nFür einzelne Personen kannst du davon abweichen: eigene Sperrzeiten, einzelne Geräte erlauben oder sperren, Benachrichtigungen, wenn jemand die Tür öffnet.\n\n**Türen** gehen immer nur mit Face ID in der App. Unter **📱 Geräte von …** legst du fest, welches Handy für Anrufe und welches für Mitteilungen gilt.\n\n**Ohne Gruppe:** Eine Person kann auch zu keiner Gruppe gehören. Dann gilt nur, was du bei ihr einstellst.\n\n**Eigenes Passwort:** Unter **Passwort für die App** legst du fest, ob die Person ihr Passwort selbst ändern darf. Das geht über den roten Knopf zum Abmelden."
+  "Jede Person gehört zu einer **Gruppe** (z. B. Familie, Kinder, Gäste – Namen frei wählbar). Die Gruppe legt fest, **was** erlaubt ist und **wann** gesperrt ist (z. B. Kinder abends keine Musik).\n\nFür einzelne Personen kannst du davon abweichen: eigene Sperrzeiten, einzelne Geräte erlauben oder sperren, Benachrichtigungen, wenn jemand die Tür öffnet.\n\n**Türen** gehen immer nur mit Face ID in der App. Unter **📱 Geräte von …** legst du fest, welches Handy für Anrufe und welches für Mitteilungen gilt.\n\n**Ohne Gruppe:** Eine Person kann auch zu keiner Gruppe gehören. Dann gilt nur, was du bei ihr einstellst.\n\n**Eigenes Passwort:** Unter **Passwort für die App** legst du fest, ob die Person ihr Passwort selbst ändern darf. Das geht unter **Mehr → Abmelden**."
  ],
  "phones": [
   "Handys",
@@ -139,6 +139,14 @@
   "Aufgaben für später",
   "Aufträge, die du im Chat oder am Telefon gibst, z. B. „Mach in 20 Minuten das Licht aus“ oder „Ruf mich an, wenn die Waschmaschine fertig ist“.\n\nEinmalige Bedingungen verfallen am nächsten Morgen um 7 Uhr. **Türschlösser** sind in Aufgaben aus Sicherheitsgründen gesperrt. Mit ✕ löschst du eine Aufgabe."
  ],
+ "kalender_mehr": [
+  "Kalender: alle Funktionen",
+  "**Zu einem Tag springen:** Tippe oben auf Monat und Jahr. Wähle Jahr und Monat, dann den Tag. Die Nummer der Woche steht links am Monat und oben als **KW**.\n\n**Ansichten:** Unter **Mehr** gibt es zehn Ansichten, von der Liste bis zum ganzen Jahr. Jedes Gerät merkt sich seine eigene.\n\n**Suchen:** Tippe auf die Lupe. Mit dem Zahnrad grenzt du ein: Zeitraum, Person, Kategorie und Kalender.\n\n**Was in einen Termin passt:** mehrere Kalender, Wegezeit, Gäste, ein Link, Fotos und ob du in der Zeit beschäftigt bist. Mit Wegezeit zählen die Erinnerungen ab dem Losfahren.\n\n**Hinfahren:** Tippe beim Termin auf den Ort und wähle deine Karten-App. TomTom und OOONO nehmen kein Ziel an. Kopiere dafür die Adresse und füge sie dort ein.\n\n**Hinter den drei Punkten:** Erinnerungen zum Abhaken, Einladungen, Kalendereinblick, Papierkorb und Drucken. Gelöschtes kannst du 13 Monate lang zurückholen.\n\n**Kalendereinblick:** Zeigt, wie viele Termine und Stunden auf Arbeit, Schule, Reise und andere Kategorien entfallen. Tippe auf das Etikett, um einen Termin anders einzuordnen.\n\n**Mehrere auswählen:** Termine zusammen löschen, teilen, drucken oder einordnen.\n\n**Feiertage:** Du findest sie unter **Einrichten**, für fast jedes Land der Welt."
+ ],
+ "speicher": [
+  "Speicher",
+  "Zeigt, wie viel Platz Home Control belegt, wie viel noch frei ist und wie weit die ältesten Einträge zurückreichen.\n\n**Löschen:** Hake an, was weg soll. Wähle dann den Zeitraum, zum Beispiel alles, was älter als 2 Jahre ist, oder ein eigenes Von und Bis. Vor dem Löschen siehst du, wie viele Einträge es trifft.\n\n**Endgültig:** Was du hier löschst, ist weg und liegt nicht im Papierkorb. Termine aus iCloud, Google und anderen verbundenen Konten bleiben, denn sie liegen beim Anbieter. Laufende Serien und Geburtstage bleiben auch."
+ ],
  "memory": [
   "Gedächtnis",
   "Home Control merkt sich Befehle, die du öfter gleich sagst („Licht im Flur an“), und schaltet sie beim nächsten Mal direkt – schneller und ohne KI-Kosten.\n\nHier siehst du, was gelernt wurde, und kannst Einträge löschen, wenn etwas falsch gelernt wurde."
@@ -173,7 +181,7 @@
  ],
  "tts": [
   "Durchsagen",
-  "• **Lautsprecher** – wo Durchsagen zu hören sind (z. B. Küche).\n• **Stimme** – wie die Durchsage klingt.\n• **Adresse dieses Servers im Heimnetz** – meist automatisch. Nur eintragen, wenn Lautsprecher die Durchsage nicht abspielen können (z. B. http://192.168.1.5:8000)."
+  "• **Lautsprecher** – wo Durchsagen zu hören sind (z. B. Küche).\n• **Stimme** – wie die Durchsage klingt."
  ],
  "ha_conn": [
   "Home Assistant",
@@ -186,5 +194,13 @@
  "log": [
   "Protokoll",
   "Was Home Control zuletzt getan hat – neueste oben. Hilfreich, wenn etwas nicht klappt.\n\n• **Rot** = Fehler, **Orange** = Home Guard.\n• [TELEFON …] – Telefonate; „Mikrofon vom Handy: 0 s“ heißt, das Handy hat keinen Ton geschickt.\n• [EREIGNIS …] – warum angerufen wurde oder nicht (Ruhezeit, Grenze erreicht …).\n• [KI] – z. B. ob ein Schlüssel abgelehnt wird.\n\n**Suchen** filtert, **↻ Neu laden** holt die neuesten Einträge."
+ ],
+ "adressen": [
+  "Adressen",
+  "• **Lokale IP-Adresse** – die Adresse zu Hause. Leer lassen, dann findet Home Control sie selbst.\n• **Remote-IP-Adresse** – die Adresse für unterwegs, zum Beispiel von Tailscale.\n\nLäuft Home Control in Home Assistant, haben beide dieselbe IP-Adresse. Nur der Port ist anders: Home Control hat **8000**.\n\n**Adressen prüfen** zeigt, ob dort wirklich Home Control antwortet."
+ ],
+ "konto": [
+  "Abmelden und Personenbilder",
+  "• **Abmelden** – der rote Knopf steht unter **Mehr**. Hier legst du fest, auf welchen Geräten er zu sehen ist.\n• **Bilder der Personen** – immer farbig, immer schwarz-weiß oder nur dann schwarz-weiß, wenn jemand unterwegs ist."
  ]
 }

@@ -1,3 +1,4 @@
+// Home Control – © 2026 Niko.T (github.com/niko-apps) · MIT-Lizenz
 // Home Control – Musik-Seite (Sonos, Spotify, Playlists, Radio).
 // Nutzt die Helfer aus app.js ($, h, api, post, showTab, token).
 "use strict";

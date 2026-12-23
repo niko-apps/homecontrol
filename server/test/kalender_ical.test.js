@@ -1,3 +1,4 @@
+// Home Control – © 2026 Niko.T (github.com/niko-apps) · MIT-Lizenz
 // Kalender-Dateien: lesen, schreiben, Wiederholungen, Zeitumstellung, Ändern ohne Verlust
 "use strict";
 process.env.TZ = "Europe/Berlin";

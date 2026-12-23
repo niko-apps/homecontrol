@@ -1,3 +1,4 @@
+// Home Control – © 2026 Niko.T (github.com/niko-apps) · MIT-Lizenz
 // Home Control – Einstellungsseite (läuft in der Home-Assistant-Seitenleiste oder direkt im Browser).
 "use strict";
 const $ = (s, el = document) => el.querySelector(s);
@@ -74,8 +75,7 @@ function showTab(name) {
   if (!$(`section[data-page="${name}"]`) || (HCHaus.aus() && (name === "house3d" || name === "editor"))) name = "overview";
   if (name !== TAB) { window.HCOrdnen?.stopp(); scrollTo(0, 0); VORHER = TAB; }
   TAB = name; menueBlatt();
-  const inBar = $$("#tabs [data-tab]").some((b) => b.dataset.tab === name);
-  $$("#tabs button").forEach((b) => b.classList.toggle("on", b.dataset.tab === name || (!inBar && b.dataset.blatt === "mehr")));
+  HCMenue.an(name);
   $$("main section[data-page]").forEach((s) => (s.hidden = s.dataset.page !== name));
   const t = $("#ptitel"); t.hidden = !TITEL[name]; t.textContent = TITEL[name] || "";
   devSubbar(name); hintergrund();
@@ -84,14 +84,14 @@ function showTab(name) {
   else renderTab(name);
   if (name === "log") loadLog();
 }
-$$("#tabs [data-tab]").forEach((b) => (b.onclick = () => showTab(b.dataset.tab)));
+HCMenue.bau();
 $("#h3dBack").onclick = () => showTab(VORHER === "house3d" ? "overview" : VORHER);
-$$("#tabs [data-blatt]").forEach((b) => (b.onclick = () => menueBlatt(b.dataset.blatt)));
+$("#tabs [data-blatt=mehr]").onclick = () => menueBlatt("mehr");
 $$("#tabs [data-ic]").forEach((i) => (i.innerHTML = HCHome.ic(i.dataset.ic)));
 
 async function load() {
   try {
-    D = await api("api/admin/overview");
+    D = await api("api/admin/overview"); HCMenue.setze(D.menue);
     $("#login").hidden = true; $("#tabs").hidden = false; $("#app").hidden = false; document.body.classList.add("drin"); hintergrund();
     HCKonto.start({ get: api, post, weg: () => { token = ""; sessionStorage.removeItem("hc_token"); location.reload(); } });
     renderAll();
@@ -177,7 +177,7 @@ async function renderClimate() {
     const fmtT = (v) => (v == null ? "–" : String(v).replace(".", ","));
     grid.append(h("div", { class: "tile clim" + (d.on ? " on" : "") + (d.available ? "" : " off") },
       h("div", { class: "chead" }, (() => { const a = devArt("climate", { on: d.on, mode: d.mode, image: d.image }); devPhotoPicker(a, d.id, !!d.image, () => renderClimate()); return a; })(),
-        h("div", { class: "grow" }, h("b", {}, d.area || d.name), d.area && byRoom.get(d.area).length > 1 ? h("small", { class: "muted" }, " " + d.name) : null, h("span", {}, d.available ? d.modeText + (d.room != null ? ` · Raum ${fmtT(d.room)}°` : "") : "nicht erreichbar")),
+        h("div", { class: "grow" }, h("b", {}, d.area || d.name), d.area && byRoom.get(d.area).length > 1 ? h("small", { class: "muted" }, " " + d.name) : null, h("span", {}, d.available ? [h("span", {}, d.modeText), d.room != null ? h("span", {}, ` · Raum ${fmtT(d.room)}°`) : null] : "nicht erreichbar")),
         (() => { const s = glowSwitch(d.on, (v) => send(d, "power", v)); s.disabled = !d.available; s.title = d.on ? "Ausschalten" : "Einschalten"; return s; })()),
       h("div", { class: "ctemp" }, h("button", { class: "sec", disabled: !d.available, onclick: () => send(d, "temp", (d.target ?? 22) - d.step) }, "–"),
         h("span", { class: "stat" }, fmtT(d.target), h("small", {}, "°")),
@@ -737,6 +737,27 @@ function drawGuardHistory() {
 // ---------- Aufgaben ----------
 // ---------- Gedächtnis (nur Admin): Liste, einzeln auswählen und löschen, Aufbewahrungsdauer ----------
 let brainOnlyErr = false;
+// Speicher: wie viel Platz braucht was, wie weit reicht es zurück – und einen frei wählbaren Zeitraum löschen
+const SPEICHER = { gespraeche: ["Gespräche im Chat", "Was gefragt und geantwortet wurde"], befehle: ["Gelernte Befehle", "Zeitpunkt: zuletzt benutzt"], termine: ["Vergangene Termine", "Nur aus Kalendern, die in Home Control liegen. Laufende Serien und Geburtstage bleiben."], erinnerungen: ["Erledigte Erinnerungen", "Offene bleiben"], papierkorb: ["Papierkorb des Kalenders", "Danach nicht mehr zurückzuholen"], fotos: ["Fotos an Terminen", "Nur die Fotos, nicht die Termine"], alarm: ["Verlauf von Home Guard", "Alarme und Meldungen"], zugriffe: ["Anmelde-Protokoll", "Wer sich wann angemeldet hat"], protokoll: ["Server-Protokoll", "Technische Meldungen"], kopien: ["Kopien verbundener Kalender", "Kommen von selbst wieder"], bilder: ["Bilder von Räumen und Geräten", "Änderst du bei den Räumen und Geräten"], rest: ["Einstellungen und Rest", "Braucht Home Control zum Arbeiten"] };
+const groesse = (b) => { const [n, e] = b < 1000 ? [b, "Byte"] : b < 1e6 ? [b / 1000, "KB"] : b < 1e9 ? [b / 1e6, "MB"] : [b / 1e9, "GB"]; return n.toLocaleString(document.documentElement.lang || "de", { maximumFractionDigits: n < 10 && b >= 1000 ? 1 : 0 }) + " " + e; };
+async function renderSpeicher() {
+  const box = $("#speicherBox"); if (!box) return; let s; try { s = await api("api/admin/speicher"); } catch (e) { box.textContent = e.message; return; }
+  const tag = (x) => (x ? new Date(x).toLocaleDateString(document.documentElement.lang || "de", { day: "numeric", month: "short", year: "numeric" }) : "–"), an = new Set(), kasten = [], tagvor = (jahre) => { const d = new Date(); d.setFullYear(d.getFullYear() - jahre); return localDay(d); };
+  const localDay = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`, alt = s.bereiche.map((b) => b.von).filter(Boolean).sort()[0];
+  const von = h("input", { type: "date" }), bis = h("input", { type: "date" }), meld = h("p", { class: "muted", role: "status" }), los = h("button", { class: "sec danger", disabled: true }, "Löschen");
+  const zeile = (id, bytes, n, vonT, wahl) => { const [t, u] = SPEICHER[id], c = wahl ? h("input", { type: "checkbox", disabled: !n, "aria-label": t }) : null; if (c) { kasten.push(c); c.onchange = () => { c.checked ? an.add(id) : an.delete(id); neu(); } ; }
+    return h("label", { class: "spz" + (wahl ? "" : " fest") }, c || h("span", {}), h("span", { class: "grow" }, h("b", {}, t), h("small", { class: "muted" }, u)), h("span", { class: "spg" }, h("b", {}, groesse(bytes)), n == null ? null : h("small", { class: "muted" }, n === 1 ? "1 Eintrag" : `${n} Einträge`), vonT ? h("small", { class: "muted" }, `seit ${tag(vonT)}`) : null)); };
+  let nr = 0, letzte = null; const neu = async () => { const m = ++nr; los.disabled = true; los.textContent = "Löschen"; letzte = null; if (!an.size) return (meld.textContent = "Hake oben an, was du löschen möchtest."); if (!bis.value) return (meld.textContent = "Wähle dazu einen Zeitraum."); if (von.value && von.value > bis.value) return (meld.textContent = "Das Ende liegt vor dem Anfang.");
+    try { const r = await post("api/admin/speicher", { bereiche: [...an], von: von.value, bis: bis.value, probe: true }); if (m !== nr) return; letzte = r; meld.textContent = r.n ? `${r.n === 1 ? "1 Eintrag" : `${r.n} Einträge`} in diesem Zeitraum, zusammen ${groesse(r.bytes)}.` : "In diesem Zeitraum gibt es nichts zu löschen."; los.disabled = !r.n; los.textContent = r.n ? "Endgültig löschen" : "Löschen"; } catch (e) { if (m === nr) meld.textContent = e.message; } };
+  von.onchange = bis.onchange = () => { knopf.forEach((b) => b.classList.remove("on")); neu(); };
+  const knopf = [["Älter als 1 Jahr", 1], ["Älter als 2 Jahre", 2], ["Älter als 3 Jahre", 3], ["Älter als 5 Jahre", 5], ["Alles bis heute", 0]].map(([t, j]) => { const b = h("button", { onclick: () => { von.value = ""; bis.value = tagvor(j); knopf.forEach((x) => x.classList.toggle("on", x === b)); neu(); } }, t); return b; });
+  los.onclick = async () => { if (!letzte || !confirm(`${letzte.n === 1 ? "1 Eintrag" : `${letzte.n} Einträge`} endgültig löschen? Das lässt sich nicht rückgängig machen.`)) return; los.disabled = true; try { const r = await post("api/admin/speicher", { bereiche: [...an], von: von.value, bis: bis.value, probe: false }); await renderSpeicher(); $("#speicherBox [role=status]").textContent = `Gelöscht: ${r.n === 1 ? "1 Eintrag" : `${r.n} Einträge`}, ${groesse(r.bytes)} frei geworden.`; renderBrain(); } catch (e) { meld.textContent = e.message; } };
+  const groesste = Math.max(1, s.gesamt); box.replaceChildren(
+    h("div", { class: "tiles brainstats" }, h("div", { class: "tile" }, h("span", {}, "Belegt"), h("b", { class: "stat" }, groesse(s.gesamt))), h("div", { class: "tile" }, h("span", {}, "Noch frei"), h("b", { class: "stat" }, s.frei == null ? "–" : groesse(s.frei))), h("div", { class: "tile" }, h("span", {}, "Reicht zurück bis"), h("b", { class: "stat" }, tag(alt)))),
+    h("div", { class: "spl" }, ...s.bereiche.map((b) => zeile(b.id, b.bytes, b.n, b.von, true)), ...s.sonst.map((b) => zeile(b.id, b.bytes, null, null, false))),
+    h("div", { class: "keeprow" }, h("span", {}, h("b", {}, "Zeitraum löschen"), h("small", { class: "muted", style: "display:block" }, "Oben anhaken, was weg soll, dann den Zeitraum wählen. „Von“ darf leer bleiben, dann zählt alles ab dem Anfang.")), h("div", { class: "seg keepseg" }, ...knopf), h("div", { class: "spd" }, h("label", {}, h("small", {}, "Von"), von), h("label", {}, h("small", {}, "Bis"), bis)), meld, los));
+  neu();
+}
 async function renderBrain() {
   const box = $("#brainBox"); if (!box) return;
   let b; try { b = await api("api/admin/brain"); } catch (e) { box.textContent = e.message; return; }
@@ -801,7 +822,7 @@ async function renderBrain() {
     (keys) => upd({ removeHistory: keys }), errBtn));
 }
 function renderTasks() {
-  renderBrain();
+  renderBrain(); renderSpeicher();
   const box = $("#taskList"); box.innerHTML = "";
   if (!D.tasks.length) box.append(h("p", { class: "muted" }, "Keine offenen Aufgaben. Sag im Chat z. B. „Erinnere mich um 18 Uhr an die Wäsche“."));
   for (const t of D.tasks) {
@@ -890,8 +911,40 @@ function fillLocalModels() {
   sel.append(h("option", { value: "__own" }, "✏️ Anderen Namen eingeben …"));
   sel.value = cur;
 }
+// Karte „Adressen“: lokal und remote an einer Stelle, mit Prüfung
+const ADR_TEXT = { ok: ["okc", "Home Control antwortet"], abgelaufen: ["warnc", "Das Zertifikat ist abgelaufen. Meist gehört die Adresse dann zu einem anderen Gerät."], zertifikat: ["warnc", "Das Zertifikat passt nicht zu dieser Adresse."],
+  anders: ["warnc", "Hier antwortet ein anderes Gerät, nicht Home Control."], aus: ["warnc", "Keine Antwort"], ungueltig: ["warnc", "Das ist keine gültige Adresse."] };
+function renderAdressen() {
+  const k = $("#adrKarte"), F = (n) => $(`[data-adr="${n}"]`, k), st = (n, c, t) => { const e = $(`[data-st="${n}"]`, k); e.className = c || "muted"; e.textContent = t; }; let A = {};
+  const zeig = (r) => {
+    A = r; if (r.settings) D.settings = r.settings;
+    for (const n of ["lokal", "remote"]) { if (document.activeElement !== F(n)) F(n).value = r[n]; st(n, "", ""); }
+    if (!r.app) st("remote", "warnc", "Die iPhone-App kann diese Adresse nicht benutzen. Sie braucht http:// und denselben Port wie zu Hause.");
+    const g = $("#adrGesehen"), neu = r.gesehen && r.gesehen !== r.remote; g.hidden = !neu; g.innerHTML = "";
+    if (neu) g.append(h("span", {}, "Zuletzt von unterwegs benutzt:"), " ", h("b", { "data-noi18n": "" }, r.gesehen), " ", h("button", { class: "sec small", onclick: () => sichern("remote", r.gesehen) }, "Übernehmen"));
+  };
+  const sichern = async (n, v) => { try { zeig(await post("api/admin/adressen", { [n]: v })); F(n).value = A[n]; } catch (e) { st(n, "warnc", e.message); } };
+  for (const n of ["lokal", "remote"]) F(n).onchange = () => sichern(n, F(n).value);
+  // Antwortet der Server sich selbst nicht (Tailscale im Container), fragt zusätzlich dieser Browser
+  const frage = async (adresse) => {
+    const r = await post("api/admin/adressen/pruefen", { adresse });
+    if (r.stand !== "aus") return r;
+    try { const x = await (await fetch(adresse + "/health", { signal: AbortSignal.timeout(5000) })).json(); if (x.ok && x.engine === "node") return { stand: "ok" }; } catch {}
+    return r;
+  };
+  $("#adrPruefen").onclick = async (e) => {
+    const b = e.currentTarget; b.disabled = true;
+    await Promise.all(["lokal", "remote"].map(async (n) => {
+      const a = A[n] || (n === "lokal" ? A.automatisch : ""); if (!a) return;
+      st(n, "", "Prüfe …"); try { const [c, t] = ADR_TEXT[(await frage(a)).stand] || ADR_TEXT.aus; st(n, c, t); } catch (x) { st(n, "warnc", x.message); }
+    }));
+    b.disabled = false;
+  };
+  api("api/admin/adressen").then(zeig).catch((e) => st("lokal", "warnc", e.message));
+}
 function renderSettings() {
   const sec = $('[data-page="settings"]');
+  renderAdressen();
   $$("select.voices", sec).forEach((s) => { if (!s.options.length) for (const v of VOICES) s.append(h("option", { value: v }, v)); });
   if (ENT) options($("#ttsPlayer"), entOf("media_player.").map((e) => [e.id, e.name]), D.settings.ttsPlayer);
   else loadEntities().then(() => options($("#ttsPlayer"), entOf("media_player.").map((e) => [e.id, e.name]), D.settings.ttsPlayer));

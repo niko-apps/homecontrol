@@ -1,3 +1,4 @@
+// Home Control – © 2026 Niko.T (github.com/niko-apps) · MIT-Lizenz
 // Baut die Glas-Symbole: node tools/glas/bauen.js <Ordner mit @mdi/svg> [ziel] [nur,diese,namen]
 // Die Liste steht in server/web/glas.js. Quelle: Material Design Icons (pictogrammers.com, Apache-2.0). Braucht Google Chrome, läuft ohne Internet.
 "use strict";

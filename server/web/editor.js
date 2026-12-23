@@ -1,3 +1,4 @@
+// Home Control – © 2026 Niko.T (github.com/niko-apps) · MIT-Lizenz
 // Home Control – Raum-Editor: Hausmodell in Metern. Räume umbenennen, zusammenlegen, ein-/ausblenden,
 // mit Home-Assistant-Bereichen verknüpfen und Geräte hineinziehen (oder antippen, wenn ein Raum gewählt ist).
 // Nutzt die Helfer aus app.js ($, h, api, post, flash) und iconOf aus rooms.js.

@@ -49,3 +49,6 @@ security find-identity -v -p codesigning
 
 ## Danach
 Bescheid geben. Das Bauen und Aufspielen auf iPhone und iPad übernimmt dann Claude.
+
+---
+© 2026 Niko.T ([@niko-apps](https://github.com/niko-apps)) · Home Control

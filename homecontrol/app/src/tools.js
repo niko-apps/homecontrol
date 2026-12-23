@@ -16,11 +16,11 @@ const B = (description) => ({ type: "boolean", description });
 
 const ALL = [
   T("get_state", "Liest den aktuellen Zustand eines freigegebenen Geräts.", { entity_id: S("z. B. light.kueche") }, ["entity_id"]),
-  T("control", "Schaltet ein Gerät sofort (turn_on, turn_off, toggle, set_temperature, open_cover, close_cover, set_cover_position, volume_set, …). "
+  T("control", "Schaltet ein Gerät sofort (turn_on, turn_off, toggle, set_temperature, open_cover, close_cover, set_cover_position, volume_set, set_fan_mode, …). "
     + "Zusatzwerte nur wenn nötig.",
     { entity_id: S("Gerät"), service: S("Befehl"), brightness_pct: N("Helligkeit 0–100"), color_temp_kelvin: N("Farbtemperatur"),
       temperature: N("Soll-Temperatur"), hvac_mode: S("heat, cool, auto, off"), position: N("Rollladen-Position 0–100"),
-      volume_level: N("Lautstärke 0–1"), percentage: N("Ventilator 0–100"), option: S("Auswahl") }, ["entity_id", "service"]),
+      volume_level: N("Lautstärke 0–1"), percentage: N("Ventilator 0–100"), fan_mode: S("Lüfterstufe der Klimaanlage (Befehl set_fan_mode): auto, 1 bis 5 oder quiet = flüsterleise, auch „Nachtmodus“ oder „ganz leise“ genannt"), option: S("Auswahl") }, ["entity_id", "service"]),
   T("house_status", "Überblick über das Haus: was ist an, offen, unverschlossen, wer ist zu Hause, Alarmanlage."),
   T("who_is_home", "Wer ist zu Hause, wer unterwegs, und in welchen Räumen gerade Bewegung/Anwesenheit erkannt wird."),
   T("explain", "Erklärt, warum ein Gerät so ist, wie es ist: wer oder was es zuletzt geschaltet hat (Person, Automation, App).",
@@ -175,7 +175,10 @@ async function runInner(name, args = {}, ctx = {}) {
         const data = { entity_id: id };
         for (const [k, v] of Object.entries(args)) if (EXTRA_KEYS.has(k) && v !== null && v !== "") data[k] = v;
         const l = await require("./homeview").limited(personId, id, service, data);
-        await ha.callService(domain, l.service, l.data);
+        // „Flüster“ bei der Klimaanlage: läuft bei Daikin direkt im Heimnetz, bei anderen unter dem Namen des Herstellers
+        const { IST_LEISE, LEISE } = require("./daikin");
+        if (domain === "climate" && l.service === "set_fan_mode") { const w = String(l.data.fan_mode || ""), leise = IST_LEISE.test(w); await require("./climate").control(id, "fan", ((await ha.state(id)).attributes?.fan_modes || []).find((f) => leise ? IST_LEISE.test(f) : f.toLowerCase() === w.toLowerCase()) || (leise ? LEISE : w)); }
+        else await ha.callService(domain, l.service, l.data);
         log(`[STEUERN] ${id} → ${service}${ctx.personName ? " (" + ctx.personName + ")" : ""}`);
         return { ok: true };
       }

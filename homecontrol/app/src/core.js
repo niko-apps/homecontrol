@@ -6,7 +6,7 @@ const path = require("path");
 const crypto = require("crypto");
 
 const APP_NAME = "Home Control";
-const VERSION = "0.12.0";
+const VERSION = "0.13.3";
 
 // Als Home-Assistant-Add-on liegt alles in /data (wird mitgesichert).
 // Als Docker-Container: Ordner per HOMECONTROL_DATA_DIR (Standard /data), lokal zum Testen ./data.
@@ -71,12 +71,12 @@ const DEFAULTS = {
   language: "de",
   haus3d: true,            // 3D-Haus benutzen (aus = Seite und Knöpfe verschwinden, nichts davon wird geladen)
   assistantName: "Home Control",
-  climateMakers: [], musicSync: 60, musicHide: [], logoutPhone: true, logoutTablet: false,   // roter Abmelden-Knopf über dem Mikrofon: auf Handys und im Browser / auf Wand-Tablets
+  climateMakers: [], musicSync: 60, musicHide: [], logoutPhone: true, logoutTablet: false,   // Abmelden unter „Mehr“: auf Handys und im Browser / auf Wand-Tablets
   personPics: "farbe",     // Personenbilder: "farbe", "sw" (schwarz-weiß), "weg" (schwarz-weiß, wenn unterwegs)
   quietEnabled: true, quietStart: "22:30", quietEnd: "07:00",
   eventCooldownSec: 300,
   relayUrl: "https://homecontrol-relay.nikoapps.workers.dev",
-  publicUrl: "",
+  publicUrl: "", remoteUrl: "",   // Adresse dieses Servers zu Hause (leer = automatisch) und unterwegs, z. B. Tailscale (siehe adressen.js)
   volMin: 5, volCal: {},   // Lautstärke: leiseste hörbare Stufe (in % an der Box) und Ausgleich je Box (Faktor in %, 100 = unverändert)
   maUrl: "", maToken: "", maPeople: {},   // Music Assistant: Adresse (leer = automatisch) und Schlüssel für die Wiedergabe-Qualität
   port: 8000,

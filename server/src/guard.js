@@ -50,6 +50,10 @@ function clearHistory(at = null, by = "") {
   addHistory(c, (at ? "Ein Eintrag gelöscht" : "Verlauf gelöscht") + (by ? " durch " + by : "")); save(c); return c;
 }
 
+// Zeitraum gelöscht (speicher.js): auch das hinterlässt einen Eintrag
+function vergiss(keys) { const c = load(); c.history = c.history.filter((x) => !keys.has(x.at + x.text)); save(c); }
+function spur(by) { const c = load(); addHistory(c, "Zeitraum aus dem Verlauf gelöscht" + (by ? " durch " + by : "")); save(c); }
+
 async function openSensors(mode) {
   const c = load();
   const ids = c.sensors[mode] || [];
@@ -183,4 +187,4 @@ function start() {
   setInterval(() => simulateTick().catch(() => {}), 60_000);
 }
 
-module.exports = { load, save, setHistoryDays, clearHistory, alarmNow, statusText, arm, disarm, start, onAction, openSensors };
+module.exports = { load, save, setHistoryDays, clearHistory, vergiss, spur, alarmNow, statusText, arm, disarm, start, onAction, openSensors };

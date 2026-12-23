@@ -1,3 +1,4 @@
+// Home Control – © 2026 Niko.T (github.com/niko-apps) · MIT-Lizenz
 // Übersetzungen (JSON pro Sprache) prüfen und als server/web/lang/<code>.js ablegen.
 // Aufruf: node tools/build_lang.js <ordner-mit-json> [--strings strings.json --help help_de.json]
 "use strict";

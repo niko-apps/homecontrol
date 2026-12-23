@@ -1,3 +1,4 @@
+// Home Control – © 2026 Niko.T (github.com/niko-apps) · MIT-Lizenz
 // Zimmer dazu/weg: immer über den Chef der Gruppe – Home Assistant wird nur nachgespielt, nichts wird geschaltet
 "use strict";
 process.env.HOMECONTROL_DATA_DIR = require("fs").mkdtempSync(require("os").tmpdir() + "/hc-grp-");

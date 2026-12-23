@@ -1,3 +1,4 @@
+// Home Control – © 2026 Niko.T (github.com/niko-apps) · MIT-Lizenz
 // Home Control – Tests für „Mein Haus“ und „Räume bauen“: Grundriss ändern, früheres Haus, Bilder erkennen (nachgebaute KI).
 "use strict";
 const test = require("node:test");

@@ -13,6 +13,191 @@
         }
       }
     },
+    "NSCameraUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يستخدم Home Control الكاميرا فقط عندما تلتقط صورة بنفسك، مثلًا لموعد."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control използва камерата само когато ти правиш снимка, например за събитие."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control používá fotoaparát jen tehdy, když fotíš, například k události."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control bruger kun kameraet, når du selv tager et foto, for eksempel til en aftale."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control nutzt die Kamera nur, wenn du selbst ein Foto aufnimmst, zum Beispiel für einen Termin."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το Home Control χρησιμοποιεί την κάμερα μόνο όταν βγάζεις εσύ μια φωτογραφία, για παράδειγμα για ένα συμβάν."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control only uses the camera when you take a photo yourself, for example for an event."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control solo usa la cámara cuando tú haces una foto, por ejemplo para un evento."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control käyttää kameraa vain, kun otat itse kuvan, esimerkiksi tapahtumaa varten."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control utilise l'appareil photo uniquement quand tu prends toi-même une photo, par exemple pour un événement."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control कैमरे का इस्तेमाल केवल तब करता है जब आप खुद फ़ोटो लेते हैं, जैसे किसी इवेंट के लिए।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control koristi kameru samo kad fotografiraš, na primjer za termin."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Home Control csak akkor használja a kamerát, ha te magad készítesz fotót, például egy eseményhez."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control hanya menggunakan kamera saat kamu sendiri mengambil foto, misalnya untuk sebuah acara."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control usa la fotocamera solo quando scatti tu una foto, per esempio per un evento."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control がカメラを使うのは、予定に付ける写真など、自分で写真を撮るときだけです。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control은 일정에 넣을 사진처럼 직접 사진을 찍을 때만 카메라를 사용해요."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control bruker kameraet bare når du selv tar et bilde, for eksempel til en avtale."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control gebruikt de camera alleen als je zelf een foto maakt, bijvoorbeeld voor een afspraak."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control używa aparatu tylko wtedy, gdy robisz zdjęcie, na przykład do terminu."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Home Control só usa a câmera quando você tira uma foto, por exemplo para um evento."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control folosește camera doar când faci tu o fotografie, de exemplu pentru un eveniment."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control использует камеру только тогда, когда ты делаешь фото, например для события."
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control користи камеру само кад фотографишеш, на пример за термин."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control använder bara kameran när du själv tar ett foto, till exempel till en händelse."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control ใช้กล้องเฉพาะเมื่อคุณถ่ายรูปเอง เช่น สำหรับนัดหมาย"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control kamerayı yalnızca sen kendin fotoğraf çektiğinde kullanır, örneğin bir etkinlik için."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control використовує камеру лише тоді, коли ти робиш фото, наприклад для події."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Control chỉ dùng camera khi bạn tự chụp ảnh, ví dụ cho một lịch hẹn."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅当您自己拍照时，Home Control 才会使用相机，例如为日程拍照。"
+          }
+        }
+      }
+    },
     "NSFaceIDUsageDescription": {
       "extractionState": "manual",
       "localizations": {

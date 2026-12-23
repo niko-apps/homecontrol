@@ -1,6 +1,6 @@
 # Kalender: verbinden, freigeben, erinnern lassen
 
-Gilt ab Home Control 0.12.0. Du findest alles unter **Mehr → Kalender**.
+Gilt ab Home Control 0.13.0. Du findest alles unter **Mehr → Kalender**.
 
 ## Was geht mit welchem Kalender?
 
@@ -88,9 +88,59 @@ Kalender, die nur in Home Control liegen, kannst du auch in der Kalender-App ein
 - Es klappt zu Hause und über Tailscale, nicht aus dem offenen Internet.
 - **iPhones verlangen eine sichere Adresse (https).** Ohne sie nimmt das iPhone den Zugang sehr wahrscheinlich nicht an. Nimm dafür einen geteilten iCloud-Kalender (Teil 1).
 
+## Teil 8: Ansichten und Springen
+Oben im Kalender stehen Liste, Woche und Monat. Der Knopf **Mehr** daneben zeigt alle zehn Ansichten: **Liste**, **Ein Tag**, **Mehrere Tage** (2 bis 6), **Arbeitswoche**, **Woche**, **Mehrere Wochen**, **Minimonat**, **Monat**, **Großer Monat** und **Jahr**. Jedes Gerät merkt sich seine eigene Ansicht.
+
+**Zu einem Tag springen:** Tippe oben auf Monat und Jahr, zum Beispiel „Dezember 2026“. Wähle das Jahr, den Monat und dann den Tag. Du siehst sofort, was an dem Tag los war. **Heute** bringt dich zurück.
+
+**Kalenderwoche:** Die Nummer steht links neben jeder Woche und oben als **KW**.
+
+## Teil 9: Was in einen Termin passt
+- **Mehrere Kalender:** Tippe beim Anlegen einfach mehrere an. Der Termin steht dann in allen und wird überall gemeinsam geändert.
+- **Wegezeit:** ohne, 5 Minuten bis 2 Stunden oder eine eigene Zeit. Mit Wegezeit zählen die Erinnerungen ab dem Losfahren.
+- **Wer ist dabei?** Personen aus der Familie bekommen eine Mitteilung und können zusagen oder absagen. Gäste von außerhalb lädt der Anbieter des Kalenders per E-Mail ein, zum Beispiel iCloud. Home Control selbst verschickt keine E-Mails.
+- **In der Zeit beschäftigt:** ja oder nein. Das sehen auch andere, die deinen Kalender abfragen.
+- **Link und Fotos:** Die Fotos liegen nur in Home Control, nicht bei iCloud oder Google.
+- **Kategorie:** von selbst erkannt oder von dir gewählt.
+
+## Teil 10: Zum Termin fahren
+Öffne den Termin und tippe auf den **Ort**. Dann wählst du die App. Mit **Immer diese App nehmen** fragt das Handy nicht mehr nach.
+
+| App | Übernimmt das Ziel |
+|---|---|
+| Apple Karten, Google Maps, Waze, TomTom GO, OsmAnd, MAPS.ME, Organic Maps, HERE WeGo, Sygic | ja |
+| TomTom (früher AmiGO), OOONO | nein, diese Apps nehmen von außen kein Ziel an. Tippe auf **Adresse kopieren** und füge sie dort in die Suche ein. |
+
+Welche Apps auf dem iPhone fehlen, steht unten im Fenster.
+
+## Teil 11: Suchen
+Tippe auf die **Lupe** und gib mindestens zwei Buchstaben ein. Gesucht wird in Titel, Ort, Notiz und Gästen.
+Mit dem **Zahnrad** grenzt du ein: heute, letzte 7 Tage, letzte 30 Tage, dieses Jahr, letzte 5 Jahre, kommende Termine oder ein eigener Zeitraum. Dazu Person, Kategorie und Kalender.
+
+## Teil 12: Das Menü mit den drei Punkten
+- **Erinnerungen:** Dinge zum Abhaken, mit oder ohne Datum. Erledigte bleiben in einer eigenen Liste.
+- **Einladungen:** erhalten, gesendet und selbst erstellt.
+- **Kalendereinblick:** wie viele Termine und Stunden für Arbeit, Schule, Reise und so weiter. Für heute, diese oder letzte Woche, diesen oder letzten Monat, dieses oder letztes Jahr oder einen eigenen Zeitraum.
+- **Papierkorb:** gelöschte Termine und gelöschte Erinnerungen. Du kannst sie rund 13 Monate lang zurückholen.
+- **Mehrere auswählen:** zusammen löschen, teilen, drucken oder einordnen.
+- **Drucken:** als Liste oder als Monatsblatt im Querformat.
+
+**Kategorien ändern:** Steht „Friseur“ unter **Sonstiges**? Öffne den Termin und tippe auf **Kategorie ändern**. Mit **Für alle Termine mit diesem Namen** gilt es auch für künftige. Im Kalendereinblick kannst du Kategorien umbenennen, einfärben, neu anlegen und löschen.
+
+**Teilen:** Öffne einen Termin und tippe auf **Teilen**. In der iPhone-App erscheint das gewohnte Teilen-Fenster mit Nachrichten, Mail und anderen Apps.
+
+## Teil 13: Feiertage aus jedem Land
+**Mehr → Kalender → Zahnrad → Feiertage → Land hinzufügen**. Wähle das Land und, wenn es sie gibt, die Region. Mehrere Länder nebeneinander sind möglich. Home Assistant rechnet die Feiertage selbst aus, auch ohne Internet.
+
+## Teil 14: Platz und alte Einträge
+**Mehr → Aufgaben und Gedächtnis → Speicher** zeigt, wie viel Platz alles belegt. Dort hakst du an, was weg soll, und wählst den Zeitraum, zum Beispiel alles, was älter als 2 Jahre ist. Das Löschen ist endgültig. Termine aus verbundenen Konten bleiben, denn sie liegen beim Anbieter. Laufende Serien und Geburtstage bleiben auch.
+
 ## Gut zu wissen
 - Home Control holt neue Termine von selbst, den Takt stellst du ein.
 - Ist ein Anbieter nicht erreichbar, siehst du die zuletzt geholten Termine und einen Hinweis.
 - Bei einem Termin mit Gästen schickt der Anbieter ihnen bei Änderungen oft eine E-Mail.
 - Passwörter und geheime Links liegen auf deinem Home Assistant und stecken auch in dessen Backups. Die Oberfläche zeigt sie nicht mehr an.
 - Bei einem Erinnerungs-Anruf gehen Titel, Uhrzeit und Ort des Termins über den Anruf-Vermittler (Relay) und Apple oder Google auf das Handy.
+
+---
+© 2026 Niko.T ([@niko-apps](https://github.com/niko-apps)) · Home Control

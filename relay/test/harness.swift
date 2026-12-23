@@ -1,3 +1,4 @@
+// Home Control – © 2026 Niko.T (github.com/niko-apps) · MIT-Lizenz
 import Foundation
 import JavaScriptCore
 import CryptoKit

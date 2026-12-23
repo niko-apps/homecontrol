@@ -1,3 +1,4 @@
+// Home Control – © 2026 Niko.T (github.com/niko-apps) · MIT-Lizenz
 // Home Control – neue Musikseite im Glas-Stil.
 // Oben: „Jetzt läuft“ mit großem Cover, Fortschritt, Steuerung, Lautstärke.
 // Rechts: alle Lautsprecher (Sonos …) mit eigener Lautstärke und „spielt mit“-Schalter.

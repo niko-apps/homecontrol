@@ -1,3 +1,4 @@
+// Home Control – © 2026 Niko.T (github.com/niko-apps) · MIT-Lizenz
 globalThis.TextEncoder = class { encode(s){ const u=unescape(encodeURIComponent(s)); return Uint8Array.from(u, c=>c.charCodeAt(0)); } };
 globalThis.crypto = { getRandomValues(a){ const r=__random(a.length); for(let i=0;i<a.length;i++)a[i]=r[i]; return a; },
   subtle: { async digest(alg, data){ return Uint8Array.from(__sha256(Array.from(new Uint8Array(data.buffer||data)))).buffer; } } };

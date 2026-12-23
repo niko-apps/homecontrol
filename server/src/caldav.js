@@ -229,6 +229,15 @@ async function discover(acc) {
   return { calendars: list, home, principal: me };
 }
 
+// Unter welchen E-Mail-Adressen kennt der Anbieter dieses Konto, und verschickt er Einladungen selbst? (RFC 6638)
+async function addresses(acc, url) {
+  let mails = [], sendet = false; const at = url || acc.url;
+  const r = await propfind(acc, at, 0, ["c:calendar-user-address-set"]), n = get(r.list[0], CAL, "calendar-user-address-set");
+  if (n) mails = kids(n, DAV, "href").map((h) => ({ m: /^mailto:(.+)$/i.exec(textIn(h).trim())?.[1], p: /^(1|true)$/i.test(h.attrs?.preferred || "") })).filter((x) => x.m).sort((a, b) => b.p - a.p).map((x) => decodeURIComponent(x.m).toLowerCase());
+  try { sendet = /calendar-auto-schedule|calendar-schedule/i.test((await request(acc, "OPTIONS", at)).headers.get("dav") || ""); } catch { /* unbekannt */ }
+  return { mails: [...new Set(mails)], sendet };
+}
+
 // ---------- Abgleich ----------
 const etagOf = (r) => textIn(get(r, DAV, "getetag")) || null;
 async function report(acc, url, body, depth = 1) {
@@ -322,4 +331,4 @@ async function del(acc, url, etag = null) {
   if (![200, 202, 204, 404, 410].includes(r.status)) throw new DavError(explain(r.status, acc), r.status);
 }
 
-module.exports = { DAV, CAL, CS, APPLE, parseXml, kid, kids, textIn, xml, PRESETS, presetUrl, explain, netError, DavError, site, normUrl, canon, color, setTransport, transport: (...a) => transport(...a), readLimited, request, multistatus, discover, sync, put, del, fetchOne };
+module.exports = { DAV, CAL, CS, APPLE, parseXml, kid, kids, textIn, xml, PRESETS, presetUrl, explain, netError, DavError, site, normUrl, canon, color, setTransport, transport: (...a) => transport(...a), readLimited, request, multistatus, discover, addresses, sync, put, del, fetchOne };

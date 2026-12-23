@@ -146,6 +146,7 @@ struct SignInView: View {
             message = String(localized: "Keine Verbindung – bitte noch einmal versuchen.")
             return
         }
+        HCConfig.takeRemote(from: r.json)
         HCConfig.phoneName = name
         HCConfig.personID = p.id
         HCConfig.personName = p.name

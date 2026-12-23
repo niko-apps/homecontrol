@@ -1,6 +1,7 @@
+// Home Control – © 2026 Niko.T (github.com/niko-apps) · MIT-Lizenz
 // Klimaanlagen (climate.*) für die Klima-Karte: Zustand lesen und steuern.
 "use strict";
-const ha = require("./ha");
+const ha = require("./ha"), daikin = require("./daikin");
 const { readJSON, writeJSON, log } = require("./core");
 
 const MODE_DE = { off: "Aus", cool: "Kühlen", heat: "Heizen", auto: "Automatik", heat_cool: "Heizen/Kühlen", dry: "Entfeuchten", fan_only: "Lüften" };
@@ -66,8 +67,8 @@ async function list() {
   const byId = new Map(states.map((s) => [s.entity_id, s]));
   const areaOf = new Map();
   for (const a of areas) for (const id of a.entities) areaOf.set(id, a);
-  return states.filter((s) => ID_RE.test(s.entity_id)).map((s) => {
-    const a = s.attributes || {}, area = areaOf.get(s.entity_id);
+  return Promise.all(states.filter((s) => ID_RE.test(s.entity_id)).map(async (s) => {
+    const a = s.attributes || {}, area = areaOf.get(s.entity_id), direkt = await daikin.fuer(of.get(s.entity_id), a.fan_modes).catch(() => null);
     let room = num(a.current_temperature);
     if (room == null && area) {
       const t = area.entities.map((id) => byId.get(id)).find((x) => x && x.entity_id.startsWith("sensor.") && x.attributes?.device_class === "temperature" && num(x.state) != null);
@@ -80,14 +81,14 @@ async function list() {
       state: s.state, on: !["off", "unavailable", "unknown"].includes(s.state), available: !["unavailable", "unknown"].includes(s.state),
       mode: s.state, modeText: MODE_DE[s.state] || s.state, action: a.hvac_action || null,
       modes: (a.hvac_modes || []).map((m) => ({ id: m, name: MODE_DE[m] || m })),
-      fan: a.fan_mode || null, fanModes: a.fan_modes || [],
+      fan: direkt?.fan || a.fan_mode || null, fanModes: direkt?.fanModes || a.fan_modes || [],
       swing: a.swing_mode || null, swingModes: a.swing_modes || [], swingH: a.swing_horizontal_mode || null, swingHModes: a.swing_horizontal_modes || [], preset: a.preset_mode || null, presetModes: a.preset_modes || [],
       target: num(a.temperature), low: num(a.target_temp_low), high: num(a.target_temp_high), room, humidity: num(a.current_humidity),
       hum: num(a.humidity), humMin: num(a.min_humidity) ?? 30, humMax: num(a.max_humidity) ?? 99, extras: funktionen(states, of, s.entity_id, air?.entity_id), outside: out ? num(out.state) : null,
       air: air ? air.entity_id : null, airOn: air?.state === "on", timer: t && t.at > Date.now() ? t.at : null, timerMin: t && t.at > Date.now() ? t.min : 0,
       min: num(a.min_temp) ?? 16, max: num(a.max_temp) ?? 30, step: num(a.target_temp_step) ?? (a.unit_of_measurement === "°F" ? 1 : 0.5),
     };
-  });
+  }));
 }
 
 // Steuern: power (an/aus), temp (Zieltemperatur), mode (Betriebsart), fan (Lüfterstufe), swing (Lamellen hoch/runter), swingH (links/rechts),
@@ -130,7 +131,11 @@ async function control(id, action, value) {
     return ha.callService("climate", "set_hvac_mode", { entity_id: id, hvac_mode: value });
   }
   if (action === "fan") {
-    if (!(a.fan_modes || []).includes(value)) throw new Error("Lüfterstufe nicht möglich: " + value);
+    const kennt = (a.fan_modes || []).includes(value), direkt = await daikin.fuer((await deviceOf()).get(id), a.fan_modes).catch(() => null);
+    if (direkt?.fanModes.includes(value)) {   // Daikin im Heimnetz: sofort und ohne Cloud; „Flüster“ geht nur so
+      try { return await daikin.stelle(direkt.mac, value); } catch (e) { log(`[KLIMA] ${id} direkt: ${e.message}`); if (!kennt) throw new Error("Die Klimaanlage ist im Heimnetz gerade nicht erreichbar"); }
+    }
+    if (!kennt) throw new Error("Lüfterstufe nicht möglich: " + value);
     return ha.callService("climate", "set_fan_mode", { entity_id: id, fan_mode: value });
   }
   if (action === "swing") {

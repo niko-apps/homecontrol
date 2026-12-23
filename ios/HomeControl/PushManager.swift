@@ -82,8 +82,9 @@ final class PushManager: NSObject, PKPushRegistryDelegate {
             DispatchQueue.main.async { completion?(false) }
             return
         }
-        URLSession.shared.dataTask(with: req) { _, resp, _ in
+        URLSession.shared.dataTask(with: req) { data, resp, _ in
             let ok = (resp as? HTTPURLResponse)?.statusCode == 200
+            if ok, let data { HCConfig.takeRemote(from: (try? JSONSerialization.jsonObject(with: data)) as? [String: Any]) }
             DispatchQueue.main.async { completion?(ok) }
         }.resume()
     }

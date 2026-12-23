@@ -1,3 +1,4 @@
+// Home Control – © 2026 Niko.T (github.com/niko-apps) · MIT-Lizenz
 //  Home Control – © 2026 Niko (github.com/niko-apps) · MIT-Lizenz
 package de.niko.homecontrol
 

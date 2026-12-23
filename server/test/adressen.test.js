@@ -1,0 +1,32 @@
+// Home Control – © 2026 Niko.T (github.com/niko-apps) · MIT-Lizenz
+// Adressen: ergänzen, ablehnen, prüfen, für die App
+"use strict";
+const fs = require("fs"), os = require("os"), path = require("path"), http = require("http"), test = require("node:test"), assert = require("node:assert");
+process.env.HOMECONTROL_DATA_DIR ||= fs.mkdtempSync(path.join(os.tmpdir(), "hc-adressen-"));
+const A = require("../src/adressen"), { saveSettings, settings } = require("../src/core");
+
+test("Adresse: http:// und Port werden ergänzt, Unsinn wird abgelehnt", () => {
+  for (const [ein, aus] of [["192.0.2.5", "http://192.0.2.5:8000"], [" http://192.0.2.5 ", "http://192.0.2.5:8000"], ["192.0.2.5:8123/lovelace?x=1", "http://192.0.2.5:8123"], ["http://192.0.2.5:80", "http://192.0.2.5"],
+    ["https://haus.example/", "https://haus.example"], ["https://haus.example:8443", "https://haus.example:8443"], ["", ""], [null, ""]]) assert.strictEqual(A.normal(ein, 8000), aus, String(ein));
+  for (const x of ["kein name", "ftp://192.0.2.5", "http://jemand:geheim@192.0.2.5", "javascript:alert(1)", "http://", "<b>"]) assert.strictEqual(A.normal(x, 8000), null, x);
+});
+test("Adresse: die App bekommt nur, was eingetragen ist", async () => {
+  saveSettings({ remoteUrl: "" }); assert.strictEqual(A.fuerApp(), null);
+  const p = Number(settings().port); saveSettings({ remoteUrl: `http://100.64.0.10:${p}` });
+  assert.deepStrictEqual(A.fuerApp(), { host: "100.64.0.10", port: p, https: false }); assert.strictEqual((await A.info()).app, true);
+  saveSettings({ remoteUrl: "https://haus.example" }); assert.deepStrictEqual(A.fuerApp(), { host: "haus.example", port: 443, https: true }); assert.strictEqual((await A.info()).app, false);
+  saveSettings({ remoteUrl: "" });
+});
+test("Adresse: nur Tailscale-Adressen werden gemerkt", async () => {
+  A.merke("192.0.2.5:8000"); assert.strictEqual((await A.info()).gesehen, ""); A.merke("100.128.0.1:8000"); assert.strictEqual((await A.info()).gesehen, "");
+  A.merke("100.64.0.10:8000"); assert.strictEqual((await A.info()).gesehen, "http://100.64.0.10:8000"); A.merke("192.0.2.5:8000"); assert.strictEqual((await A.info()).gesehen, "http://100.64.0.10:8000");
+});
+test("Adresse prüfen: Home Control, anderes Gerät, keine Antwort", async () => {
+  const auf = (fn) => new Promise((r) => { const s = http.createServer(fn).listen(0, "127.0.0.1", () => r(s)); }), url = (s) => "http://127.0.0.1:" + s.address().port;
+  const hc = await auf((q, a) => a.end(JSON.stringify({ ok: true, app: "Home Control", engine: "node", version: "9.9.9" }))), fremd = await auf((q, a) => { a.statusCode = 404; a.end("<html>"); }), stumm = await auf(() => {});
+  try {
+    assert.deepStrictEqual(await A.pruefe(url(hc)), { stand: "ok", version: "9.9.9" }); assert.strictEqual((await A.pruefe(url(fremd))).stand, "anders");
+    assert.strictEqual((await A.pruefe(url(stumm), 300)).stand, "aus"); assert.strictEqual((await A.pruefe("kein name")).stand, "ungueltig");
+  } finally { for (const s of [hc, fremd, stumm]) { s.closeAllConnections(); s.close(); } }
+  assert.strictEqual((await A.pruefe(url({ address: () => ({ port: 9 }) }), 800)).stand, "aus");
+});

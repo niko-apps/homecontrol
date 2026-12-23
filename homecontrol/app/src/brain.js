@@ -6,6 +6,7 @@
 "use strict";
 const { readJSON, writeJSON, log, settings } = require("./core");
 
+const MAX_GESPRAECHE = 5000;                  // danach fällt das älteste Gespräch weg
 const LEARN_AFTER = 2;                        // so oft muss ein Satz gleich ausgehen
 const TOKENS_PER_CALL = 1800;                 // grob geschätzt: was eine KI-Anfrage mit Werkzeugen kostet
 const SAFE_DOMAINS = new Set(["light", "switch", "cover", "climate", "fan", "media_player", "scene", "script", "input_boolean", "humidifier", "vacuum"]);
@@ -86,7 +87,7 @@ function remember(entry) {
   b.history.unshift({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), at: new Date().toISOString(),
     by: entry.by || null, text: String(entry.text || "").slice(0, 300), reply: String(entry.reply || "").slice(0, 300),
     memory: !!entry.memory, tools: entry.tools || 0, failed: !!entry.failed });
-  b.history = b.history.slice(0, 500);
+  b.history = b.history.slice(0, MAX_GESPRAECHE);
   save(b);
 }
 

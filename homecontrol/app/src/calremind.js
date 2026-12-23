@@ -10,6 +10,7 @@ const phones = require("./phones");
 const events = require("./events");
 const cal = require("./calendar");
 const I = require("./ical");
+const aufgaben = require("./kalaufgaben");
 
 const FILE = "calendar_fired.json", DAY = I.DAY, MIN = I.MIN;
 const LATE = 15 * MIN;                     // verpasste Stufen nur nachholen, wenn sie höchstens so alt sind
@@ -50,8 +51,9 @@ cal.onMove((from, to) => {                 // Termin in einen anderen Kalender v
   for (const o of [...Object.values(st.tokens), ...st.snoozed]) { const b = swap(o.key); if (b !== o.key) { o.key = b; n++; } }
   if (n) save();
 });
-function dueAt(o, s) {
-  if (!o.allDay) return o.start - (s.min || 0) * MIN;
+// Mit Wegezeit zählt „30 Minuten vorher“ ab dem Losfahren
+function dueAt(o, s, weg = 0) {
+  if (!o.allDay) return o.start - weg * MIN - (s.min || 0) * MIN;
   const m = /^(\d{2}):(\d{2})$/.exec(s.at || "08:00"); return I.toUtc(I.houseZone(), o.start - (s.days || 0) * DAY + m[1] * I.HOUR + m[2] * MIN);
 }
 const sign = (s) => (s.min != null ? `${s.how}-${s.min}` : `${s.how}-${s.days}-${s.at}`);
@@ -64,12 +66,13 @@ function planned(now) {
     const base = cal.remindOf(c), own = Object.entries(cal.load().eventRemind).filter(([k]) => k.startsWith(c.id + "~")).flatMap(([, l]) => l);
     const stages = [...base.timed, ...base.allday, ...own]; if (!stages.length) continue;
     const far = Math.max(...stages.map((s) => (s.min != null ? s.min * MIN : (s.days + 1) * DAY)));
-    for (const o of cal.hits(c, from - DAY, until + far + DAY)) {
-      const list = cal.ownStages(c, o) ?? (o.allDay ? base.allday : base.timed);
+    for (const o of cal.hits(c, from - DAY, until + far + 2 * DAY)) {
+      const list = cal.ownStages(c, o) ?? (o.allDay ? base.allday : base.timed); if (!list.length) continue; const weg = cal.travelOf(c, o), ein = cal.einlOf(c, o)?.an;
       const begun = cal.begunAt(c, o);          // Stufen, die beim Eintragen oder Ändern schon vorbei waren, kommen nicht mehr
-      for (const s of list) { const at = dueAt(o, s); if (at >= from && at < until && at >= begun) items.push({ at, stage: s, calId: c.id, key: evKey(c, o), id: cal.idOf(c, o), event: cal.toEvent(c, o, house.ADMIN), start: startOf(o), wer: cal.ownWer(c, o), ohne: (cal.ownWer(c, o) || base).ohne }); }
+      for (const s of list) { const at = dueAt(o, s, weg); if (at >= from && at < until && at >= begun) items.push({ at, ...(ein ? { ein } : {}), stage: s, calId: c.id, key: evKey(c, o), id: cal.idOf(c, o), event: cal.toEvent(c, o, house.ADMIN), start: startOf(o), wer: cal.ownWer(c, o), ohne: (cal.ownWer(c, o) || base).ohne }); }
     }
   }
+  for (const a of aufgaben.offene()) for (const s of a.stages) { const at = dueAt({ allDay: a.allDay, start: a.allDay ? a.tag : a.start }, s); if (at >= from && at < until && at >= a.seit - MIN) items.push({ at, stage: s, aufgabe: a.id, key: a.key, id: a.id, event: { title: a.title, place: "", allDay: a.allDay, birthday: false, age: null, aufgabe: true }, start: a.start, wer: null, persons: a.persons, ohne: [] }); }
   plan = { rev: cal.revision(), from: now - MIN, until, items: items.sort((a, b) => a.at - b.at) };
   return plan.items;
 }
@@ -88,8 +91,9 @@ function inWords(ms) {
 function textFor(e, start, now) {
   const day = dayWord(start, now), where = e.place ? ` · ${e.place.split("\n")[0].slice(0, 80)}` : "";
   if (e.birthday) return `${day[0].toUpperCase() + day.slice(1)}${e.age ? ` · wird ${e.age}` : ""}`;
+  if (e.aufgabe) return `${day[0].toUpperCase() + day.slice(1)}${e.allDay ? "" : ` um ${clock(start)} Uhr`} fällig`;
   if (e.allDay) return `${day[0].toUpperCase() + day.slice(1)}, ganztägig${where}`;
-  const w = inWords(start - now); return `${day[0].toUpperCase() + day.slice(1)} um ${clock(start)} Uhr${w && w !== "jetzt" ? ` (${w})` : w ? " – jetzt" : ""}${where}`;
+  const w = inWords(start - now); return `${day[0].toUpperCase() + day.slice(1)} um ${clock(start)} Uhr${w && w !== "jetzt" ? ` (${w})` : w ? " – jetzt" : ""}${e.travel ? ` · Losfahren um ${clock(start - e.travel * MIN)} Uhr` : ""}${where}`;
 }
 const spoken = (e, start, now) => `${e.title}: ${textFor(e, start, now).replace(/ · /g, ", ")}`;
 
@@ -97,12 +101,12 @@ const spoken = (e, start, now) => `${e.title}: ${textFor(e, start, now).replace(
 const ringing = [];                        // gerade klingelnde Erinnerungs-Anrufe: { phones, at, person, key, until, text }
 function tokenFor(item, person) {
   const st = load(), old = Object.entries(st.tokens).find(([, t]) => t.key === item.key && t.person === person); if (old) return old[0];
-  const t = randomId(12); st.tokens[t] = { key: item.key, person, ohne: item.ohne || [], start: item.start, until: item.start + 2 * DAY, event: { title: item.event.title, place: item.event.place, allDay: item.event.allDay, birthday: item.event.birthday, age: item.event.age } };
+  const t = randomId(12); st.tokens[t] = { key: item.key, person, ohne: item.ohne || [], start: item.start, until: item.start + 2 * DAY, event: { title: item.event.title, place: item.event.place, allDay: item.event.allDay, birthday: item.event.birthday, age: item.event.age, ...(item.event.travel ? { travel: item.event.travel } : {}), ...(item.event.aufgabe ? { aufgabe: true } : {}) } };
   return t;
 }
 async function sendNote(item, person, now) {
   const tok = tokenFor(item, person); load().tokens[tok].ohne = item.ohne || []; save();
-  const r = await env.notify([person], `${item.event.birthday ? "🎂" : "📅"} ${item.event.title}`, textFor(item.event, item.start, now),
+  const r = await env.notify([person], `${item.event.aufgabe ? "☑️" : item.event.birthday ? "🎂" : "📅"} ${item.event.title}`, textFor(item.event, item.start, now),
     { ...(item.ohne?.length ? { ohne: item.ohne } : {}), tag: "homecontrol-cal-" + tok, actions: [{ action: "HC_CAL_OK_" + tok, title: "Erledigt" }, { action: "HC_CAL_LATER_" + tok, title: "In 10 Minuten" }] });
   log(`[TERMIN] Mitteilung an ${person}: ${item.event.title} → ${r.sent ? "raus" : r.reason || "nicht zugestellt"}`);
   return { how: "notify", ...r };
@@ -137,8 +141,9 @@ async function tick() {
     if (due.length) {
       const everyone = await env.persons();
       for (const i of due) {
-        const c = cal.calendar(i.calId); if (!c) continue;
-        const r = i.wer || cal.remindOf(c), who = Array.isArray(r.persons) ? r.persons : everyone.filter((p) => cal.sees(c, p));
+        const c = i.aufgabe ? null : cal.calendar(i.calId); if (!c && !i.aufgabe) continue;
+        const r = i.aufgabe ? { persons: i.persons || everyone.filter((p) => cal.freieWahl(p)) } : i.wer || cal.remindOf(c); let who = Array.isArray(r.persons) ? r.persons : everyone.filter((p) => cal.sees(c, p));
+        if (i.ein) who = [...new Set([...who, ...Object.keys(i.ein)])].filter((p) => i.ein[p]?.st !== "nein");      // Eingeladene gehören dazu, wer abgesagt hat nicht
         const open = who.filter((p) => !acked(i.key, p));
         for (const p of i.stage.how === "announce" ? (open.length ? ["*"] : []) : open) {
           const f = `${i.key}|${sign(i.stage)}|${p}`; if (st.fired[f] || again.get(f) > now) continue;
@@ -177,8 +182,10 @@ const latestOf = (jobs, x) => Math.max(...jobs.filter((j) => j.g === x.g).map((j
 // ---------- Antworten ----------
 // Knöpfe in der Mitteilung (events.js reicht „HC_CAL_…“ hierher weiter)
 function onAction(action) {
+  if (require("./kalmehr").onAction(action)) return true;
   const m = /^HC_CAL_(OK|LATER)_([a-f0-9]{6,32})$/.exec(String(action)), t = m && load().tokens[m[2]]; if (!t) return false;
-  if (m[1] === "OK") { acknowledge(t.key, t.person, t.start + 2 * DAY); log(`[TERMIN] Erledigt: ${t.event.title} (${t.person})`); }
+  if (m[1] === "OK" && t.key.startsWith("aufgabe~")) { const [, id, at] = /^aufgabe~(\w+)@(\d+)$/.exec(t.key) || []; if (id) aufgaben.fertig(id, t.person, Number(at)); acknowledge(t.key, null, t.start + 2 * DAY); log(`[TERMIN] Erinnerung erledigt: ${t.event.title} (${t.person})`); }
+  else if (m[1] === "OK") { acknowledge(t.key, t.person, t.start + 2 * DAY); log(`[TERMIN] Erledigt: ${t.event.title} (${t.person})`); }
   else { const st = load(); st.snoozed = st.snoozed.filter((s) => s.token !== m[2]); st.snoozed.push({ at: env.now() + 10 * MIN, token: m[2], key: t.key, person: t.person }); save(); log(`[TERMIN] In 10 Minuten noch einmal: ${t.event.title} (${t.person})`); }
   return true;
 }

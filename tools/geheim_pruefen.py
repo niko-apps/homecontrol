@@ -44,8 +44,8 @@ def pruefe(quellen, paket=False):
     muster = {k: re.compile(v) for k, v in MUSTER.items()}
     if not paket:
         del muster["Apple-Team-Nummer"]   # Xcode braucht sie auf diesem Rechner; github_paket.py leert sie
-    for w in lade_woerter():
-        muster[f"eigenes Wort ({w[:2]}…)"] = re.compile(r"(?<![A-Za-zÄÖÜäöüß])" + re.escape(w) + r"(?![A-Za-zÄÖÜäöüß])")
+    for n, w in enumerate(lade_woerter(), 1):   # Nummer dazu: sonst verdrängt „Annas“ das Wort „Anna“
+        muster[f"eigenes Wort {n} ({w[:2]}…)"] = re.compile(r"(?<![A-Za-zÄÖÜäöüß])" + re.escape(w) + r"(?![A-Za-zÄÖÜäöüß])")
     funde = []
     for name, lies in quellen:
         if DATEIEN.search(name):

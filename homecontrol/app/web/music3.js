@@ -1,3 +1,4 @@
+// Home Control – © 2026 Niko.T (github.com/niko-apps) · MIT-Lizenz
 // Home Control – Musik pro Person: Wer hört? (Familie), Playlists zuordnen, Farbe, Verknüpfung mit der Person aus Home Assistant.
 // Ersetzt drawProfiles() und profileEditor() aus music.js.
 "use strict";

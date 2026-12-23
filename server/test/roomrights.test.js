@@ -1,3 +1,4 @@
+// Home Control – © 2026 Niko.T (github.com/niko-apps) · MIT-Lizenz
 // Rechte je Raum, Geräteart und Gerät – und Grenzen für Lautstärke und Temperatur
 "use strict";
 process.env.HOMECONTROL_DATA_DIR = require("fs").mkdtempSync(require("os").tmpdir() + "/hc-room-");

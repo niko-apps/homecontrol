@@ -1,3 +1,4 @@
+// Home Control – © 2026 Niko.T (github.com/niko-apps) · MIT-Lizenz
 // KI-Schlüssel prüfen und Ersatz-Mitteilung, wenn bei einem Anruf die Stimme nicht startet
 "use strict";
 const test = require("node:test");

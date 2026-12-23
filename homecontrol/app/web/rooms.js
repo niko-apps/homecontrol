@@ -1,3 +1,4 @@
+// Home Control – © 2026 Niko.T (github.com/niko-apps) · MIT-Lizenz
 // Home Control – Geräte nach Räumen (Kärtchen statt langer Listen) und der Hausplan zum Anordnen.
 // Nutzt die Helfer aus app.js ($, $$, h, api, post, save, flash, D, ENT).
 "use strict";

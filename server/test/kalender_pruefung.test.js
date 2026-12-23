@@ -1,3 +1,4 @@
+// Home Control – © 2026 Niko.T (github.com/niko-apps) · MIT-Lizenz
 // Kalender: Fehler, die bei der Durchsicht vor 0.11.0 gefunden wurden. Jeder Test stellt einen davon nach. Nichts geht an echte Geräte oder Anbieter.
 "use strict";
 process.env.TZ = "Europe/Berlin";

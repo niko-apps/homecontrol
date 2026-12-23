@@ -203,7 +203,7 @@ struct SettingsView: View {
                         HCAvatar(size: 60)
                         VStack(alignment: .leading, spacing: 3) {
                             Text("Home Control").font(.title2.bold())
-                            Link("Niko · @niko-apps", destination: URL(string: "https://github.com/niko-apps")!)
+                            Link("by Niko.T · @niko-apps", destination: URL(string: "https://github.com/niko-apps")!)
                                 .font(.callout.weight(.semibold))
                         }
                     }
@@ -225,7 +225,7 @@ struct SettingsView: View {
                 } header: {
                     Text("Über Home Control")
                 } footer: {
-                    Text("Home Control ist kostenlos und quelloffen. Von Niko · © 2026 · MIT-Lizenz")
+                    Text("Home Control ist kostenlos und quelloffen. Von Niko.T · © 2026 · MIT-Lizenz")
                 }
 
                 Section {

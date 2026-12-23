@@ -1,3 +1,4 @@
+// Home Control – © 2026 Niko.T (github.com/niko-apps) · MIT-Lizenz
 // Home Control – Klima-Karte (eigene Seite, gut fürs Tablet). Erkennt jede Klimaanlage (climate.*) aus Home Assistant.
 // Ist noch keine eingebunden, läuft eine Vorschau mit simulierten Anlagen (schaltet nichts).
 "use strict";

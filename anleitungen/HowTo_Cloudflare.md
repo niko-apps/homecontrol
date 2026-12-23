@@ -94,3 +94,6 @@ Das Relay hat schon eingebaute Bremsen:
 
 ## Quellen (Stand 23.12.2026)
 [Preise](https://developers.cloudflare.com/workers/platform/pricing/) · [Grenzen](https://developers.cloudflare.com/workers/platform/limits/) · [Speicher-Preise](https://developers.cloudflare.com/kv/platform/pricing/) · [Verbrauch ansehen](https://developers.cloudflare.com/workers/observability/metrics-and-analytics/) · [Speicher-Verbrauch](https://developers.cloudflare.com/kv/observability/metrics-analytics/)
+
+---
+© 2026 Niko.T ([@niko-apps](https://github.com/niko-apps)) · Home Control

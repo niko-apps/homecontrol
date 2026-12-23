@@ -1,3 +1,4 @@
+// Home Control – © 2026 Niko.T (github.com/niko-apps) · MIT-Lizenz
 // Termin-Erinnerungen mit gestellter Uhr: Stufen, Neustart, Erledigt, In 10 Minuten, Ruhezeit, Tageslimit, Durchsage. Es geht nichts an echte Geräte.
 "use strict";
 process.env.TZ = "Europe/Berlin";

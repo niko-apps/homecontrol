@@ -26174,180 +26174,180 @@
         }
       }
     },
-    "Home Control ist kostenlos und quelloffen. Von Niko · © 2026 · MIT-Lizenz" : {
+    "Home Control ist kostenlos und quelloffen. Von Niko.T · © 2026 · MIT-Lizenz" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Home Control مجانية ومفتوحة المصدر. من Niko · © 2026 · ترخيص MIT"
+            "value" : "Home Control مجانية ومفتوحة المصدر. من Niko.T · © 2026 · ترخيص MIT"
           }
         },
         "bg" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Home Control е безплатна и с отворен код. От Niko · © 2026 · MIT лиценз"
+            "value" : "Home Control е безплатна и с отворен код. От Niko.T · © 2026 · MIT лиценз"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Home Control je zdarma a open source. Autor: Niko · © 2026 · licence MIT"
+            "value" : "Home Control je zdarma a open source. Autor: Niko.T · © 2026 · licence MIT"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Home Control er gratis og open source. Af Niko · © 2026 · MIT-licens"
+            "value" : "Home Control er gratis og open source. Af Niko.T · © 2026 · MIT-licens"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Η Home Control είναι δωρεάν και ανοιχτού κώδικα. Από τον Niko · © 2026 · Άδεια MIT"
+            "value" : "Η Home Control είναι δωρεάν και ανοιχτού κώδικα. Από τον Niko.T · © 2026 · Άδεια MIT"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Home Control is free and open source. By Niko · © 2026 · MIT License"
+            "value" : "Home Control is free and open source. By Niko.T · © 2026 · MIT License"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Home Control es gratuita y de código abierto. De Niko · © 2026 · Licencia MIT"
+            "value" : "Home Control es gratuita y de código abierto. De Niko.T · © 2026 · Licencia MIT"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Home Control on ilmainen ja avoimen lähdekoodin. Tekijä Niko · © 2026 · MIT-lisenssi"
+            "value" : "Home Control on ilmainen ja avoimen lähdekoodin. Tekijä Niko.T · © 2026 · MIT-lisenssi"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Home Control est gratuite et open source. Par Niko · © 2026 · Licence MIT"
+            "value" : "Home Control est gratuite et open source. Par Niko.T · © 2026 · Licence MIT"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Home Control मुफ़्त और ओपन सोर्स है। Niko द्वारा · © 2026 · MIT लाइसेंस"
+            "value" : "Home Control मुफ़्त और ओपन सोर्स है। Niko.T द्वारा · © 2026 · MIT लाइसेंस"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Home Control je besplatna i otvorenog koda. Autor: Niko · © 2026 · MIT licenca"
+            "value" : "Home Control je besplatna i otvorenog koda. Autor: Niko.T · © 2026 · MIT licenca"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A Home Control ingyenes és nyílt forráskódú. Készítette: Niko · © 2026 · MIT licenc"
+            "value" : "A Home Control ingyenes és nyílt forráskódú. Készítette: Niko.T · © 2026 · MIT licenc"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Home Control gratis dan open source. Oleh Niko · © 2026 · Lisensi MIT"
+            "value" : "Home Control gratis dan open source. Oleh Niko.T · © 2026 · Lisensi MIT"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Home Control è gratuita e open source. Di Niko · © 2026 · Licenza MIT"
+            "value" : "Home Control è gratuita e open source. Di Niko.T · © 2026 · Licenza MIT"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Home Controlは無料のオープンソースです。作者 Niko · © 2026 · MITライセンス"
+            "value" : "Home Controlは無料のオープンソースです。作者 Niko.T · © 2026 · MITライセンス"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Home Control는 무료 오픈소스예요. 제작 Niko · © 2026 · MIT 라이선스"
+            "value" : "Home Control는 무료 오픈소스예요. 제작 Niko.T · © 2026 · MIT 라이선스"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Home Control er gratis og åpen kildekode. Av Niko · © 2026 · MIT-lisens"
+            "value" : "Home Control er gratis og åpen kildekode. Av Niko.T · © 2026 · MIT-lisens"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Home Control is gratis en open source. Van Niko · © 2026 · MIT-licentie"
+            "value" : "Home Control is gratis en open source. Van Niko.T · © 2026 · MIT-licentie"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Home Control jest darmowa i open source. Autor: Niko · © 2026 · Licencja MIT"
+            "value" : "Home Control jest darmowa i open source. Autor: Niko.T · © 2026 · Licencja MIT"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A Home Control é gratuita e de código aberto. De Niko · © 2026 · Licença MIT"
+            "value" : "A Home Control é gratuita e de código aberto. De Niko.T · © 2026 · Licença MIT"
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Home Control este gratuită și open source. De Niko · © 2026 · Licență MIT"
+            "value" : "Home Control este gratuită și open source. De Niko.T · © 2026 · Licență MIT"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Home Control бесплатна и с открытым кодом. От Niko · © 2026 · Лицензия MIT"
+            "value" : "Home Control бесплатна и с открытым кодом. От Niko.T · © 2026 · Лицензия MIT"
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Home Control је бесплатна и отвореног кода. Аутор: Niko · © 2026 · MIT лиценца"
+            "value" : "Home Control је бесплатна и отвореног кода. Аутор: Niko.T · © 2026 · MIT лиценца"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Home Control är gratis och öppen källkod. Av Niko · © 2026 · MIT-licens"
+            "value" : "Home Control är gratis och öppen källkod. Av Niko.T · © 2026 · MIT-licens"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Home Control ฟรีและเป็นโอเพนซอร์ส โดย Niko · © 2026 · ใบอนุญาต MIT"
+            "value" : "Home Control ฟรีและเป็นโอเพนซอร์ส โดย Niko.T · © 2026 · ใบอนุญาต MIT"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Home Control ücretsiz ve açık kaynaklı. Niko'dan · © 2026 · MIT lisansı"
+            "value" : "Home Control ücretsiz ve açık kaynaklı. Niko.T'dan · © 2026 · MIT lisansı"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Home Control безкоштовна й з відкритим кодом. Від Niko · © 2026 · Ліцензія MIT"
+            "value" : "Home Control безкоштовна й з відкритим кодом. Від Niko.T · © 2026 · Ліцензія MIT"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Home Control miễn phí và mã nguồn mở. Bởi Niko · © 2026 · Giấy phép MIT"
+            "value" : "Home Control miễn phí và mã nguồn mở. Bởi Niko.T · © 2026 · Giấy phép MIT"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Home Control 免费且开源。作者 Niko · © 2026 · MIT 许可证"
+            "value" : "Home Control 免费且开源。作者 Niko.T · © 2026 · MIT 许可证"
           }
         }
       }

@@ -1,0 +1,62 @@
+// Home Control – © 2026 Niko.T (github.com/niko-apps) · MIT-Lizenz
+// Adressen dieses Servers: lokal (zu Hause) und remote (unterwegs, z. B. über Tailscale).
+"use strict";
+const http = require("http"), https = require("https");
+const { settings } = require("./core");
+
+const TAILSCALE = /^100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.\d+\.\d+$/;
+let gesehen = "";   // zuletzt so von unterwegs erreicht (nur angemeldete Handys)
+
+// „192.168.1.5“ → „http://192.168.1.5:8000“. Leer bleibt leer, Unbrauchbares ergibt null.
+function normal(wert, port = settings().port) {
+  const t = String(wert ?? "").trim();
+  if (!t) return "";
+  let u;
+  try { u = new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(t) ? t : "http://" + t); } catch { return null; }
+  if (!/^https?:$/.test(u.protocol) || !u.hostname || u.username || u.password || !/^[a-z0-9.:[\]-]+$/i.test(u.hostname)) return null;
+  const ohnePort = !/:\d+$/.test(t.replace(/^[a-z]+:\/\//i, "").split(/[/?#]/)[0]);
+  return `${u.protocol}//${u.hostname}${u.port ? ":" + u.port : ohnePort && u.protocol === "http:" ? ":" + port : ""}`;
+}
+
+function merke(host) {
+  const h = String(host || "").toLowerCase(), name = h.replace(/:\d+$/, "");
+  if (TAILSCALE.test(name) || /^[a-z0-9-]+(\.[a-z0-9-]+)*\.ts\.net$/.test(name)) gesehen = "http://" + h;
+}
+
+// Was die iPhone-App übernehmen kann: gleicher Port wie zu Hause, ohne https
+function fuerApp() {
+  const r = normal(settings().remoteUrl);
+  if (!r) return null;
+  const u = new URL(r);
+  return { host: u.hostname, port: Number(u.port || (u.protocol === "https:" ? 443 : 80)), https: u.protocol === "https:" };
+}
+
+async function info() {
+  const s = settings(), a = fuerApp();
+  return { lokal: normal(s.publicUrl) || "", automatisch: await require("./tts").baseUrl({ auto: true }).catch(() => ""), remote: normal(s.remoteUrl) || "", gesehen,
+    app: !a || (!a.https && a.port === Number(s.port)) };
+}
+
+// Fragt die Adresse ab: ok, zertifikat (abgelaufen oder ungültig), anders (ein anderes Gerät antwortet), aus (keine Antwort)
+function pruefe(wert, ms = 5000) {
+  const ziel = normal(wert);
+  if (!ziel) return Promise.resolve({ stand: "ungueltig" });
+  return new Promise((fertig) => {
+    const r = (ziel.startsWith("https:") ? https : http).get(ziel + "/health", { timeout: ms, agent: false }, (x) => {
+      let t = "";
+      x.setEncoding("utf8");
+      x.on("data", (c) => { t += c; if (t.length > 4000) r.destroy(); });
+      x.on("end", () => {
+        let j = null;
+        try { j = JSON.parse(t); } catch {}
+        fertig(j?.ok === true && j.engine === "node" && j.app ? { stand: "ok", version: String(j.version || "") } : { stand: "anders" });
+      });
+      x.on("error", () => fertig({ stand: "anders" }));
+    });
+    r.on("timeout", () => r.destroy(new Error("Zeit abgelaufen")));
+    r.on("error", (e) => fertig({ stand: /CERT|SELF_SIGNED|UNABLE_TO|ALTNAME/.test(e.code || "") ? (e.code === "CERT_HAS_EXPIRED" ? "abgelaufen" : "zertifikat") : "aus" }));
+    r.on("close", () => fertig({ stand: "aus" }));
+  });
+}
+
+module.exports = { normal, merke, info, pruefe, fuerApp };

@@ -68,6 +68,18 @@ Damit Home Assistant in die Daikin-Cloud darf, legst du bei Daikin einmal einen 
 
 ---
 
+## Flüstermodus (Mond mit Tannenbaum)
+Die leiseste Lüfterstufe gibt es auf der Fernbedienung, in der Daikin-Cloud aber nicht. Home Control spricht dafür direkt mit dem
+WLAN-Modul der Klimaanlage. Das geht sofort und ohne Internet, und es zählt nicht zu den begrenzten Abfragen bei Daikin.
+
+1. Startseite → Klimakarte → kleiner Pfeil.
+2. Unter **Lüfter** auf **Flüster** tippen (Mond mit Tannenbaum). Alles andere bleibt, wie es ist.
+3. Zurück geht es mit **Auto** oder einer Stufe von 1 bis 5.
+
+Einzurichten ist nichts: Home Control sucht die Anlagen selbst. Nach dem ersten Start dauert das bis zu einer Minute.
+Voraussetzung ist, dass Klimaanlage und Home Assistant im selben Heimnetz sind und das WLAN-Modul Anfragen aus dem Heimnetz annimmt
+(geprüft: Modul BRP069A4x mit Firmware 4_0_3). Beim **Entfeuchten** gibt es nur „Auto“.
+
 ## Wenn es hakt
 | Problem | Lösung |
 |---|---|
@@ -77,8 +89,12 @@ Damit Home Assistant in die Daikin-Cloud darf, legst du bei Daikin einmal einen 
 | Nach dem Zustimmen geht es nicht zurück | Bei Daikin zusätzlich `http://DEINE-ADRESSE/auth/external/callback` eintragen, mit der Adresse, unter der du Home Assistant öffnest. |
 | Falsche Client ID gespeichert | Einstellungen → Geräte & Dienste → drei Punkte oben rechts → **Anmeldedaten** → alten Eintrag löschen → Teil 4 neu. |
 | Werte ändern sich verzögert | Normal. Daikin erlaubt nur eine begrenzte Zahl Abfragen am Tag (andere Nutzer nennen 200). Die Erweiterung fragt deshalb selten nach. |
+| Knopf „Flüster“ fehlt | Klima-Fenster schließen und nach einer Minute neu öffnen. Fehlt er dann noch, ist die Anlage im Heimnetz nicht erreichbar, oder ihr WLAN-Modul antwortet nur der Daikin-Cloud. |
 | Geht plötzlich gar nichts | Störung bei Daikin? Nachsehen auf https://daikincloudsolutions.statuspage.io |
 
 **Wichtig:** Diesen Zugang nur für Home Assistant benutzen. Für ein zweites Programm eine eigene App bei Daikin anlegen, sonst werfen sie sich gegenseitig hinaus.
 
 *Quellen: [Anleitung der Erweiterung](https://github.com/jwillemsen/daikin_onecta), Anmeldeseite am 23.12.2026 angesehen. Die Seite „My Apps“ sieht man erst nach dem Anmelden. Ihre Knöpfe sind nach Berichten anderer Nutzer beschrieben und können etwas anders heißen.*
+
+---
+© 2026 Niko.T ([@niko-apps](https://github.com/niko-apps)) · Home Control

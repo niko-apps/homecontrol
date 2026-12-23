@@ -1,3 +1,4 @@
+// Home Control – © 2026 Niko.T (github.com/niko-apps) · MIT-Lizenz
 // Umzug von der alten Add-on-Kennung: Daten werden einmal komplett übernommen
 "use strict";
 const test = require("node:test");

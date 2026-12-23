@@ -1,3 +1,4 @@
+// Home Control – © 2026 Niko.T (github.com/niko-apps) · MIT-Lizenz
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.plugin.compose")

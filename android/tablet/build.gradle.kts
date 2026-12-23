@@ -1,3 +1,4 @@
+// Home Control – © 2026 Niko.T (github.com/niko-apps) · MIT-Lizenz
 // Home Control Tablet – Wand-Tablet-App (Vollbild-Dashboard, Aktivierungswort, Bildschirm an/aus)
 plugins {
     id("com.android.application")

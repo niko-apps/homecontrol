@@ -1,3 +1,4 @@
+// Home Control – © 2026 Niko.T (github.com/niko-apps) · MIT-Lizenz
 // Home Control – Tests für Gruppen, Sperrzeiten und Sperre (Home Guard).
 "use strict";
 const test = require("node:test");

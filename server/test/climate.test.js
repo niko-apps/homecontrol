@@ -1,3 +1,4 @@
+// Home Control – © 2026 Niko.T (github.com/niko-apps) · MIT-Lizenz
 "use strict";
 // Klima: Ausschalt-Timer, Luftreiniger und Schwenken links/rechts
 const test = require("node:test"), assert = require("node:assert"), os = require("os"), fs = require("fs"), path = require("path");

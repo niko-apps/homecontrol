@@ -1,3 +1,4 @@
+// Home Control – © 2026 Niko.T (github.com/niko-apps) · MIT-Lizenz
 // Telefonat: Bericht der App (kam der Ton wirklich heraus?) landet sauber im Protokoll
 const test = require("node:test"), assert = require("node:assert"), os = require("os"), fs = require("fs"), path = require("path");
 process.env.HOMECONTROL_DATA_DIR = fs.mkdtempSync(path.join(os.tmpdir(), "hc-"));

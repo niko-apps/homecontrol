@@ -1,3 +1,4 @@
+// Home Control – © 2026 Niko.T (github.com/niko-apps) · MIT-Lizenz
 // Abmelden, eigenes Passwort ändern, Personen ohne Gruppe, abgemeldete Wand-Tablets
 "use strict";
 const fs = require("fs"), os = require("os"), path = require("path");

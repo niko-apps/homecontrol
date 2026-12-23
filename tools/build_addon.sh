@@ -1,4 +1,5 @@
 #!/bin/sh
+# Home Control – © 2026 Niko.T (github.com/niko-apps) · MIT-Lizenz
 # Kopiert den Server ins Add-on-Verzeichnis (Build-Kontext für Home Assistant / Docker).
 set -e
 cd "$(dirname "$0")/.."

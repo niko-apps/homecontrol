@@ -9,3 +9,6 @@ Für Home Assistant **Container**, **Core** oder alles mit **Portainer** (Home A
    (Home Assistant → Profil → Sicherheit → Langlebige Zugangs-Token).
 
 Portainer: „Stacks → Add stack“ und den Inhalt von `docker-compose.yml` einfügen (mit `image:` statt `build:`, sobald das fertige Image veröffentlicht ist).
+
+---
+© 2026 Niko.T ([@niko-apps](https://github.com/niko-apps)) · Home Control

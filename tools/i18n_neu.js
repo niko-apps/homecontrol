@@ -1,3 +1,4 @@
+// Home Control – © 2026 Niko.T (github.com/niko-apps) · MIT-Lizenz
 // Neue, noch nicht übersetzte Texte finden. Aufruf: node tools/i18n_neu.js <texte.json aus i18n_extract> <ausgabe.json>
 // Lässt Code-Reste weg (Zeichen-Pfade, CSS-Klassen, Rechenausdrücke) und nimmt Texte vom Server aus tools/i18n/extra_de.json dazu.
 "use strict";

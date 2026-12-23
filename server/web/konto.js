@@ -1,5 +1,5 @@
 // Home Control – © 2026 Niko.T (github.com/niko-apps) · MIT-Lizenz
-// Roter Abmelden-Knopf über dem Mikrofon, eigenes Passwort ändern, Passwort-Feld für abgemeldete Wand-Tablets.
+// Abmelden unter „Mehr“ (Handy, Tablet und PC gleich), eigenes Passwort ändern, Passwort-Feld für abgemeldete Wand-Tablets.
 // Ein- und ausblenden: Einstellungen → Abmelden und Personenbilder (logoutPhone, logoutTablet).
 "use strict";
 window.HCKonto = (() => {
@@ -7,13 +7,8 @@ window.HCKonto = (() => {
   // f = { get(pfad), post(pfad, daten), weg() = im Browser abmelden, wieder() = Tablet ist wieder angemeldet }
   const start = (f) => { F = f; return laden(); };
   async function laden() { try { K = await F.get("konto"); } catch { return; } knopf(); if (K.abgemeldet) sperre(); else entsperren(); }
-  // Am Handy ist die Leiste unten zu schmal: Dort schwebt der Knopf über dem Mikrofon, sonst steht er in der Leiste
-  const schmal = matchMedia("(max-width:700px)"), ort = () => { const b = $("#raus"), N = $("#tabs"); if (!b || !N) return; b.classList.toggle("frei", schmal.matches); if (schmal.matches) document.body.append(b); else N.insertBefore(b, $(".mic", N)); };
-  schmal.addEventListener("change", ort);
-  function knopf() {
-    const N = $("#tabs"), m = N && $(".mic", N); let b = $("#raus"); if (!m) return; if (!K.knopf) { b?.remove(); return; } if (b) return;
-    b = document.createElement("button"); b.id = "raus"; b.className = "raus"; b.title = "Abmelden"; b.setAttribute("aria-label", "Abmelden"); b.innerHTML = `<i>${HCHome.ic("abmelden")}</i>`; b.onclick = fenster; N.insertBefore(b, m); ort();
-  }
+  // Abmelden steht auf jedem Gerät als Kachel unter „Mehr“. Auf Tablets gibt es „Mehr“ in der Leiste nur, wenn der Knopf eingeschaltet ist.
+  const knopf = () => document.body.classList.toggle("mitraus", !!K.knopf);
   function fenster() {
     const { esc, blatt, schliess, ic } = HCHome, w = blatt("Abmelden", K.tablet ? "Danach zeigt dieses Tablet nur noch das Passwort-Feld." : "Danach braucht dieses Gerät wieder ein Passwort.", `<div class="kt-wer">${ic("users")}<div>${K.name ? `<small>Angemeldet als</small><b data-noi18n>${esc(K.name)}</b>` : `<small>Angemeldet mit</small><b>App-Passwort</b>`}</div></div><div class="kt-knopf"><button class="kt-raus">${ic("abmelden")}<span>Abmelden</span></button>${K.passwort ? `<button class="chip kt-pw">${ic("lock")}<span>Passwort ändern</span></button>` : ""}</div><form class="kt-form" hidden><input type="password" name="alt" autocomplete="current-password" placeholder="Bisheriges Passwort" aria-label="Bisheriges Passwort"><input type="password" name="neu" autocomplete="new-password" placeholder="Neues Passwort" aria-label="Neues Passwort"><input type="password" name="noch" autocomplete="new-password" placeholder="Neues Passwort noch einmal" aria-label="Neues Passwort noch einmal"><button class="chip on" type="submit"><span>Passwort speichern</span></button><p class="lkhin">Mindestens 6 Zeichen. Auf deinen anderen Geräten meldest du dich danach neu an.</p></form><p class="ka-fehler" role="alert"></p>`), err = $(".ka-fehler", w), f = $(".kt-form", w);
     $(".kt-raus", w).onclick = async (e) => {
@@ -37,5 +32,7 @@ window.HCKonto = (() => {
     document.body.append(s); $("form", s).onsubmit = async (e) => { e.preventDefault(); const i = $("input", s), p = $(".ka-fehler", s); p.textContent = ""; try { await F.post("konto/anmelden", { passwort: i.value }); K.abgemeldet = false; entsperren(); F.wieder?.(); } catch (x) { p.textContent = x.message; i.value = ""; i.focus(); } };
   }
   function entsperren() { $("#ktsperre")?.remove(); document.body.classList.remove("abgemeldet"); }
-  return { start, laden, get stand() { return K; } };
+  // Kachel für das Blatt „Mehr“
+  const kachel = () => (K?.knopf ? `<button class="rauskachel" data-raus>${HCHome.ic("abmelden")}<span>Abmelden</span></button>` : "");
+  return { start, laden, fenster, kachel, get stand() { return K; } };
 })();

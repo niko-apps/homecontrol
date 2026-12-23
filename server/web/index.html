@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Home Control – © 2026 Niko.T (github.com/niko-apps) · MIT-Lizenz -->
 <html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
@@ -26,12 +27,7 @@
 </div>
 
 <nav id="tabs" class="g" hidden aria-label="Menü">
-  <button data-tab="overview" class="on"><i data-ic="house"></i><span>Start</span></button>
-  <button data-blatt="raeume"><i data-ic="sofa"></i><span>Räume</span></button>
-  <button data-tab="cameras"><i data-ic="camera"></i><span>Kameras</span></button>
-  <button data-tab="music" class="weg"><i data-ic="music"></i><span>Musik</span></button>
-  <button data-tab="automations" class="weg"><i data-ic="zap"></i><span>Automation</span></button>
-  <button data-tab="guard"><i data-ic="schild"></i><span>Guard</span></button>
+  <div class="tabl"></div>
   <button data-blatt="mehr"><i data-ic="gear"></i><span>Mehr</span></button>
   <button id="talkMic" class="mic" aria-label="Sprechen" title="Sprechen"><i data-ic="mic"></i></button>
 </nav>
@@ -253,14 +249,23 @@
         <p class="muted">Einmalige Bedingungen verfallen am nächsten Morgen um 7 Uhr. Türschlösser sind in Aufgaben gesperrt.</p>
         <div id="taskList"></div></div>
       <div class="card wide"><h2>🧠 Gedächtnis <button data-help="memory"></button></h2><div id="brainBox"></div></div>
+      <div class="card wide"><h2>💾 Speicher <button data-help="speicher"></button></h2><div id="speicherBox"></div></div>
     </div>
   </section>
 
   <!-- Einstellungen -->
   <section data-page="settings" hidden>
     <div class="grid">
+      <div class="card" id="adrKarte"><h2>🌐 Adressen <button data-help="adressen"></button></h2>
+        <p class="muted">So erreichen Handys, Tablets und Lautsprecher dieses Home Control.</p>
+        <label class="row"><span class="grow">Lokale IP-Adresse (zu Hause)<br><small class="muted" data-st="lokal"></small></span><input data-adr="lokal" inputmode="url" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="automatisch, z. B. http://192.168.1.5:8000"></label>
+        <label class="row"><span class="grow">Remote-IP-Adresse (unterwegs)<br><small class="muted" data-st="remote"></small></span><input data-adr="remote" inputmode="url" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="z. B. http://100.64.0.10:8000"></label>
+        <p class="muted small">Die Remote-Adresse kommt zum Beispiel von Tailscale. Die iPhone-App übernimmt sie beim nächsten Öffnen.</p>
+        <p class="muted small" id="adrGesehen" hidden></p>
+        <button class="sec" id="adrPruefen">Adressen prüfen</button>
+      </div>
       <div class="card wide" id="wallTabs"></div>
-      <div class="card"><h2>🎨 Aussehen <button data-help="theme"></button></h2>
+      <div class="card" id="ausKarte"><h2>🎨 Aussehen <button data-help="theme"></button></h2>
         <p class="muted">Gilt für dieses Gerät (Browser, Tablet).</p>
         <div class="seg" id="themeSeg"></div>
           <label class="row" data-noi18n><span class="grow">🌍 Sprache / Language</span><select id="langSel"></select></label>
@@ -272,16 +277,16 @@
         <div class="row2 mit3d" style="gap:8px;flex-wrap:wrap"><button class="sec" onclick="HCHaus.start()">🏗 Mein Haus anlegen</button><button class="sec" onclick="showTab('editor')">Räume bauen</button></div>
       </div>
       <div class="card tonk" id="tonKarte"></div>
-      <div class="card" id="kontoKarte"><h2>🔑 Abmelden und Personenbilder</h2>
-        <label class="row"><span class="grow">Abmelden-Knopf auf Handys und im Browser<br><small class="muted">Rot, über dem Mikrofon. Wer Home Control in Home Assistant öffnet, sieht ihn nicht.</small></span><input type="checkbox" data-set="logoutPhone"></label>
+      <div class="card" id="kontoKarte"><h2>🔑 Abmelden und Personenbilder <button data-help="konto"></button></h2>
+        <label class="row"><span class="grow">Abmelden-Knopf auf Handys und im Browser<br><small class="muted">Er steht unter „Mehr“. Wer Home Control in Home Assistant öffnet, sieht ihn nicht.</small></span><input type="checkbox" data-set="logoutPhone"></label>
         <label class="row"><span class="grow">Abmelden-Knopf auf Wand-Tablets<br><small class="muted">Nach dem Abmelden zeigt das Tablet nur noch das Passwort-Feld.</small></span><input type="checkbox" data-set="logoutTablet"></label>
         <label class="row"><span class="grow">Bilder der Personen</span><select data-set="personPics"><option value="farbe">Immer farbig</option><option value="weg">Schwarz-weiß, wenn jemand unterwegs ist</option><option value="sw">Immer schwarz-weiß</option></select></label>
       </div>
       <div class="card"><h2>🏠 Startseite <button data-help="start_page"></button></h2>
         <p class="muted">Welche Karten auf der Startseite stehen und in welcher Reihenfolge.</p>
-        <div class="row2" style="gap:8px;flex-wrap:wrap"><button class="sec" onclick="looksZeigen('start')">Karten auswählen</button><button class="sec" onclick="looksZeigen('raeume')">Räume und Bilder</button><button class="sec" onclick="looksZeigen('geraete')">Bewegung einstellen</button></div>
+        <div class="row2" style="gap:8px;flex-wrap:wrap"><button class="sec" onclick="looksZeigen('start')">Karten auswählen</button><button class="sec" onclick="looksZeigen('menue')">Menüleiste</button><button class="sec" onclick="looksZeigen('raeume')">Räume und Bilder</button><button class="sec" onclick="looksZeigen('geraete')">Bewegung einstellen</button></div>
       </div>
-      <div class="card"><h2>🤖 KI <button data-help="ai_brain"></button></h2>
+      <div class="card" id="kiKarte"><h2>🤖 KI <button data-help="ai_brain"></button></h2>
         <div class="seg" id="aiProvider"></div>
         <label class="row"><span class="grow">Gemini-Schlüssel <button data-help="gemini_key"></button> <small id="geminiKeyState"></small> <a class="keylink" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Schlüssel holen ↗</a></span><input type="password" data-secret="geminiKey" placeholder="neuen Schlüssel einfügen"></label>
         <label class="row"><span class="grow">Claude-Schlüssel <button data-help="claude_key"></button> <small id="anthropicKeyState"></small> <a class="keylink" href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">Schlüssel holen ↗</a></span><input type="password" data-secret="anthropicKey" placeholder="neuen Schlüssel einfügen"></label>
@@ -308,12 +313,11 @@
           <label class="row"><span class="grow">OpenAI</span><select data-set="openaiModel" data-models="openai"></select></label>
                   </details>
       </div>
-      <div class="card"><h2>📢 Durchsagen <button data-help="tts"></button></h2>
+      <div class="card" id="ttsKarte"><h2>📢 Durchsagen <button data-help="tts"></button></h2>
         <label class="row"><span class="grow">Lautsprecher</span><select data-set="ttsPlayer" id="ttsPlayer"></select></label>
         <label class="row"><span class="grow">Stimme</span><select data-set="ttsVoice" class="voices"></select></label>
         <div class="vtest" data-voice="ttsVoice"><select class="vpreset"></select><textarea rows="2" class="vtext"></textarea><div class="vrow"><button class="sec vplay">▶ Anhören</button><small class="vstate muted"></small></div></div>
         <label class="row"><span class="grow">Gemini-Sprachmodell</span><select data-set="ttsModel" data-models="geminiTts"></select></label>
-        <label class="row"><span class="grow">Adresse dieses Servers im Heimnetz</span><input data-set="publicUrl" placeholder="automatisch, z. B. http://192.168.1.5:8000"></label>
       </div>
       <div class="card" id="haCard"><h2>🏡 Home Assistant <button data-help="ha_conn"></button></h2>
         <p class="muted" id="haInfo"></p>
@@ -323,7 +327,7 @@
           <label class="row"><span class="grow">Langlebiger Token <small id="haTokenState"></small></span><input type="password" data-secret="haToken" placeholder="unverändert"></label>
         </div>
       </div>
-      <div class="card"><h2>📱 App &amp; Anrufe <button data-help="api_pass"></button></h2>
+      <div class="card" id="appKarte"><h2>📱 App &amp; Anrufe <button data-help="api_pass"></button></h2>
         <label class="row"><span class="grow">App-Passwort</span><button class="sec" id="btnShowSecret">Anzeigen</button></label>
         <label class="row"><span class="grow">Neues App-Passwort</span><input type="password" data-secret="apiSecret" placeholder="unverändert (mind. 8 Zeichen)"></label>
         <label class="row"><span class="grow">Anruf-Relay</span><input data-set="relayUrl"></label>
@@ -361,9 +365,12 @@
 <script src="filme.js"></script>
 <script src="start.js"></script>
 <script src="kalender.js"></script>
+<script src="kalender3.js"></script>
+<script src="kalender4.js"></script>
 <script src="kalender2.js"></script>
 <script src="glas.js"></script>
 <script src="konto.js"></script>
+<script src="menue.js"></script>
 <script src="app.js"></script>
 <script src="rooms.js"></script>
 <script src="editor.js"></script>

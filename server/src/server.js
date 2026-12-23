@@ -24,6 +24,7 @@ const extras = require("./extras");
 const climate = require("./climate");
 const wx = require("./wx");
 const kalender = require("./calendar");
+const kalmehr = require("./kalmehr"), kalaufgaben = require("./kalaufgaben");
 const kalenderDav = require("./caldavserver");
 const { VoiceCall } = require("./voice");
 
@@ -150,19 +151,19 @@ async function platzVon(req) {
 }
 async function mitAnzeige(req, v) {
   const L = require("./looks"), p = await platzVon(req), a = L.viewOf(p.wer, p.geraet), da = new Set(v.devices.map((d) => d.id));
-  v.start = a.start && a.start.filter((k) => !k.includes(".") || da.has(k)); v.cams = a.cams && a.cams.filter((c) => da.has(c.id)); v.mass = a.mass || {};
+  v.start = a.start && a.start.filter((k) => !k.includes(".") || da.has(k)); v.cams = a.cams && a.cams.filter((c) => da.has(c.id)); v.mass = a.mass || {}; v.menue = a.menue;
   v.anzeige = { eigen: a.eigen, person: p.name, ich: !!p.geraet, alle: (await actor(req)) === house.ADMIN };
   return v;
 }
 async function setzAnzeige(req, body) {
-  const L = require("./looks"), p = await platzVon(req), felder = ["start", "mass", "cams"].filter((f) => body[f] !== undefined);
+  const L = require("./looks"), p = await platzVon(req), felder = ["start", "mass", "cams", "menue"].filter((f) => body[f] !== undefined);
   if (!felder.length) throw new HttpError(400, "Nichts zum Speichern");
   if (body.fuer === "alle") await needAdmin(req, "die Anzeige für alle festlegen");
   else if (!p.geraet) throw new HttpError(400, "Dieses Gerät ist nicht bekannt");
   try {
     for (const f of felder) {
       const wert = body[f] ?? null; if (body.fuer !== "alle") { L.setView(p.wer, p.geraet, f, wert); continue; }
-      ({ start: L.setStart, mass: L.setMass, cams: L.setCams })[f](wert); if (p.geraet) L.setView(p.wer, p.geraet, f, null);   // wer „für alle“ festlegt, sieht das auch selbst
+      ({ start: L.setStart, mass: L.setMass, cams: L.setCams, menue: L.setMenue })[f](wert); if (p.geraet) L.setView(p.wer, p.geraet, f, null);   // wer „für alle“ festlegt, sieht das auch selbst
     }
   } catch (e) { throw new HttpError(400, e.message); }
   return { ok: true };
@@ -193,7 +194,7 @@ async function devicesFor(personId) {
 
 // ---------- App-Schnittstelle ----------
 async function appRoute(req, res, url, key) {
-  const body = req.method === "POST" ? await readJSONBody(req) : {};
+  const body = req.method === "POST" ? await readJSONBody(req, key === "POST /calendar/foto" ? 4_000_000 : 1_000_000) : {};
   const who = await whoIs(req, body);
   house.noteLogin(who.personId, who.phoneId ? "App" : "Weboberfläche");
   switch (key) {
@@ -249,7 +250,8 @@ async function appRoute(req, res, url, key) {
       const s = sessionOf(req);
       const p = phones.register(s ? { ...body, phone_id: s.phoneId, person_id: s.personId, kind: undefined } : body);
       log(`[HANDY] „${p.name}“ angemeldet (${p.relay ? "Relay" : p.voipToken ? "eigener Schlüssel" : p.fcmToken ? "Android" : "ohne Anruf"})`);
-      return json(res, { ok: true, count: phones.list().length, mode: p.relay ? "relay" : "own_key", phone_id: p.id });
+      const adr = require("./adressen"); if (!isIngress(req)) adr.merke(req.headers.host);
+      return json(res, { ok: true, count: phones.list().length, mode: p.relay ? "relay" : "own_key", phone_id: p.id, remote: adr.fuerApp() });
     }
 
     case "POST /event": {
@@ -308,13 +310,30 @@ async function appRoute(req, res, url, key) {
     case "POST /lights/mode": try { return json(res, await extras.setMode(who.personId, String(body.mode || ""), String(body.room || ""))); } catch (e) { throw new HttpError(403, e.message); }
     case "POST /lights/brightness": try { return json(res, await extras.setBrightness(who.personId, String(body.entity_id || ""), body.brightness)); } catch (e) { throw new HttpError(403, e.message); }
     // Kalender: Mit vollen Rechten sieht man alle eingeschalteten Kalender, sonst nur die freigegebenen
-    case "GET /calendar": { const w = await reader(req); return json(res, { ...kalender.view({ from: url.searchParams.get("from"), to: url.searchParams.get("to"), who: w }), personen: kalender.personen(await personsCached(), w, who.personId || null) }); }
+    case "GET /calendar": { const w = await reader(req); return json(res, { ...kalender.view({ from: url.searchParams.get("from"), to: url.searchParams.get("to"), who: w, ich: who.personId || null }), aufgaben: kalaufgaben.imKalender(String(url.searchParams.get("from") || ""), String(url.searchParams.get("to") || url.searchParams.get("from") || ""), w, who.personId || null), kategorien: kalmehr.kategorien(), einladungen: kalmehr.einladungen(w, who.personId || null).offen, ich: who.personId || null, personen: kalender.personen(await personsCached(), w, who.personId || null) }); }
     case "GET /calendar/handys": {   // wen und welche Handys man beim Erinnern auswählen kann
       const w = await reader(req), l = kalender.personen(await personsCached(), w, who.personId || null); if (!kalender.load().calendars.some((c) => kalender.mayEdit(c, w))) return json(res, { personen: [] });
       const g = await phones.geraete(l.map((p) => p.id)); return json(res, { personen: l.map((p) => ({ id: p.id, name: p.name, geraete: g[p.id] })) });
     }
-    case "POST /calendar/event": return json(res, await kalender.saveEvent(body, await reader(req)));
-    case "POST /calendar/event/delete": return json(res, await kalender.deleteEvent(body, await reader(req)));
+    case "POST /calendar/event": return json(res, await kalender.saveEvent(body, await reader(req), who.personId || null));
+    case "POST /calendar/event/delete": return json(res, await kalender.deleteEvent(body, await reader(req), who.personId || null));
+    case "GET /calendar/termin": { const w = await reader(req), ich = who.personId || null, f = kalender.find(url.searchParams.get("id")); if (!f || !(kalender.sees(f.cal, w) || (ich && kalender.einlOf(f.cal, f.o)?.an[ich]))) throw new HttpError(404, "Diesen Termin gibt es nicht mehr. Bitte die Ansicht neu laden."); return json(res, { event: kalender.toEvent(f.cal, f.o, w) }); }
+    case "GET /calendar/suche": return json(res, kalmehr.suche(Object.fromEntries(url.searchParams), await reader(req), who.personId || null));
+    case "GET /calendar/einblick": return json(res, kalmehr.einblick(Object.fromEntries(url.searchParams), await reader(req), who.personId || null));
+    case "POST /calendar/kategorie": return json(res, kalmehr.ordneZu(body, await reader(req)));
+    case "POST /calendar/kategorien": return json(res, kalmehr.speichereKategorie(body, await reader(req)));
+    case "GET /calendar/papierkorb": return json(res, kalmehr.papierkorb(await reader(req), who.personId || null));
+    case "POST /calendar/papierkorb": return json(res, await kalmehr.korbAktion(body, await reader(req), who.personId || null));
+    case "GET /calendar/einladungen": return json(res, kalmehr.einladungen(await reader(req), who.personId || null));
+    case "POST /calendar/einladung": return json(res, await kalmehr.antworte(body, await reader(req), who.personId || null));
+    case "GET /calendar/foto": return json(res, kalmehr.foto(Object.fromEntries(url.searchParams), await reader(req), who.personId || null));
+    case "POST /calendar/foto": return json(res, kalmehr.fotoDazu(body, await reader(req), who.personId || null));
+    case "POST /calendar/foto/loeschen": return json(res, kalmehr.fotoWeg(body, await reader(req), who.personId || null));
+    case "POST /calendar/datei": return json(res, kalmehr.datei(body, await reader(req), who.personId || null));
+    case "GET /calendar/aufgaben": return json(res, kalaufgaben.liste(await reader(req), who.personId || null));
+    case "POST /calendar/aufgabe": return json(res, kalaufgaben.speichere(body, await reader(req), who.personId || null));
+    case "POST /calendar/aufgabe/erledigt": return json(res, kalaufgaben.erledige(body, await reader(req), who.personId || null));
+    case "POST /calendar/aufgabe/loeschen": return json(res, kalaufgaben.loesche(body, await reader(req), who.personId || null));
     case "POST /calendar/ack": return json(res, require("./calremind").ack(body.id, await reader(req), who.personId || null));
     case "GET /tasks": return json(res, { tasks: tasks.listFor(who.personId) });
     case "POST /tasks/cancel": return json(res, tasks.cancel(String(body.id || ""), who.personId));
@@ -346,10 +365,14 @@ async function adminRoute(req, res, url, key) {
     case "POST /api/admin/calendar/calendar": return json(res, await kalender.saveCalendar(body));
     case "POST /api/admin/calendar/sync": await kalender.syncNow(body.id ? String(body.id) : null); return json(res, { ok: true, ...(await kalender.adminView(await personsCached())) });
     case "POST /api/admin/calendar/defaults": return json(res, kalender.saveDefaults(body));
+    case "GET /api/admin/calendar/feiertage": return json(res, await require("./feiertage").laender());
+    case "POST /api/admin/calendar/feiertage": { const F = require("./feiertage"); return json(res, await (body.weg ? F.entferne(body) : body.abbrechen ? F.abbrechen(body) : body.weiter ? F.fertig(body) : F.waehle(body))); }
     case "POST /api/admin/calendar/test-reminder": return json(res, await require("./calremind").test(body));
     case "GET /api/admin/overview": {
       const persons = [...(await ha.persons().catch(() => [])), ...house.localPersons()].map((p) => ({ ...p, avatar: require("./photos").avatar(p), hasPassword: logins.hasPassword(p.id) }));
+      const platz = await platzVon(req);
       return json(res, {
+        menue: require("./looks").viewOf(platz.wer, platz.geraet).menue,
         version: VERSION, appName: APP_NAME, addon: IS_ADDON, ingress: isIngress(req), backdrop: require("./backdrop").stamp(),
         ha: { configured: ha.configured(), live: ha.liveConnected() },
         settings: publicSettings(), aiProvider: ai.provider(), keyStatus: ai.keysStatus(),
@@ -364,6 +387,14 @@ async function adminRoute(req, res, url, key) {
     }
     case "GET /api/admin/secret": return json(res, { apiSecret: settings().apiSecret });
     case "POST /api/admin/checkKeys": return json(res, { ok: true, keyStatus: await ai.checkKeys() });
+    case "GET /api/admin/adressen": return json(res, await require("./adressen").info());
+    case "POST /api/admin/adressen": {
+      const A = require("./adressen"), neu = {};
+      for (const [k, ziel] of [["lokal", "publicUrl"], ["remote", "remoteUrl"]]) if (k in body) { neu[ziel] = A.normal(body[k]); if (neu[ziel] === null) throw new HttpError(400, "Das ist keine gültige Adresse."); }
+      if (Object.keys(neu).length) { saveSettings(neu); log("[EINSTELLUNGEN] geändert: " + Object.keys(neu).join(", ")); }
+      return json(res, { ...(await A.info()), settings: publicSettings() });
+    }
+    case "POST /api/admin/adressen/pruefen": return json(res, await require("./adressen").pruefe(body.adresse));
     case "GET /api/admin/log": return json(res, { log: logLines.slice(-200) });
     case "POST /api/admin/settings": {
       const patch = {};
@@ -535,6 +566,8 @@ async function adminRoute(req, res, url, key) {
       } catch (e) { throw new HttpError(400, e.message); }
       throw new HttpError(400, "Unbekannte Aktion");
     }
+    case "GET /api/admin/speicher": await needAdmin(req, "Speicher ansehen"); return json(res, await require("./speicher").uebersicht());
+    case "POST /api/admin/speicher": await needAdmin(req, "Speicher aufräumen"); return json(res, await require("./speicher").loesche(body, (await whoIs(req, {})).personName || ""));
     case "GET /api/admin/brain": return json(res, require("./brain").view());
     case "POST /api/admin/brain": return json(res, require("./brain").update(body));
     case "GET /api/admin/access": return json(res, { log: house.accessLog().slice(0, 150) });
@@ -610,7 +643,7 @@ async function adminRoute(req, res, url, key) {
     case "GET /api/admin/home": return json(res, await mitAnzeige(req, await require("./homeview").view(null, { all: true })));
     case "POST /api/admin/view": return json(res, await setzAnzeige(req, body));
     case "GET /api/admin/looks": { const L = require("./looks"), v = await mitAnzeige(req, await require("./homeview").view(null, { all: true })); const da = new Map(v.rooms.map((r) => [r.name, r])), alle = await ha.areas().catch(() => []);
-      return json(res, { farben: { shutter: v.shutter, frame: v.frame, glass: v.glass }, rooms: L.arrange([...new Set([...v.rooms.map((r) => r.name), ...alle.map((a) => a.name)])].map((name) => da.get(name) || { name, empty: true, devices: 0 }).map((r) => ({ name: r.name, empty: !v.devices.some((d) => d.room === r.name) && !r.speaker, devices: v.devices.filter((d) => d.room === r.name).length })), { all: true }), home: L.lookOf(""), devices: v.devices.map((d) => ({ id: d.id, name: d.name, room: d.room, kind: d.kind, art: d.art || "", image: d.image, imageV: d.imageV, on: !!d.on, level: d.level, pos: d.pos, locked: d.locked, ok: d.ok })), guard: L.load().guard, start: v.start, anzeige: v.anzeige, motion: L.load().motion }); }
+      return json(res, { farben: { shutter: v.shutter, frame: v.frame, glass: v.glass }, rooms: L.arrange([...new Set([...v.rooms.map((r) => r.name), ...alle.map((a) => a.name)])].map((name) => da.get(name) || { name, empty: true, devices: 0 }).map((r) => ({ name: r.name, empty: !v.devices.some((d) => d.room === r.name) && !r.speaker, devices: v.devices.filter((d) => d.room === r.name).length })), { all: true }), home: L.lookOf(""), devices: v.devices.map((d) => ({ id: d.id, name: d.name, room: d.room, kind: d.kind, art: d.art || "", image: d.image, imageV: d.imageV, on: !!d.on, level: d.level, pos: d.pos, locked: d.locked, ok: d.ok })), guard: L.load().guard, start: v.start, menue: v.menue, anzeige: v.anzeige, motion: L.load().motion }); }
     case "POST /api/admin/looks": {
       await needAdmin(req, "Räume und Bilder ändern"); const L = require("./looks");
       try {
@@ -805,7 +838,8 @@ function serveStatic(res, file, req, cache = "no-cache") {
 const APP_KEYS = new Set(["GET /backdrop", "GET /housephoto", "GET /tablet/config", "POST /tablet/assist", "POST /tablet/unlock", "POST /tablet/status", "GET /locks", "POST /chat", "POST /lock/action", "POST /voip/register", "POST /event", "GET /ui-settings",
   "POST /ui-settings", "GET /persons", "POST /voip/test", "GET /status", "GET /devices", "POST /control", "GET /tasks", "POST /tasks/cancel",
   "GET /home", "POST /view", "GET /wx", "POST /climate", "GET /music", "POST /music", "GET /guard", "POST /guard", "POST /announce", "GET /floorplan", "POST /floorplan/place", "GET /house-model", "GET /weather", "GET /lights", "POST /lights/mode",
-  "POST /lights/brightness", "GET /calendar", "GET /calendar/handys", "POST /calendar/event", "POST /calendar/event/delete", "POST /calendar/ack", "GET /konto", "POST /konto/abmelden", "POST /konto/anmelden", "POST /konto/passwort"]);
+  "POST /lights/brightness", "GET /calendar", "GET /calendar/handys", "POST /calendar/event", "POST /calendar/event/delete", "POST /calendar/ack", "GET /calendar/termin", "GET /calendar/suche", "GET /calendar/einblick", "POST /calendar/kategorie", "POST /calendar/kategorien", "GET /calendar/papierkorb", "POST /calendar/papierkorb",
+  "GET /calendar/einladungen", "POST /calendar/einladung", "GET /calendar/foto", "POST /calendar/foto", "POST /calendar/foto/loeschen", "POST /calendar/datei", "GET /calendar/aufgaben", "POST /calendar/aufgabe", "POST /calendar/aufgabe/erledigt", "POST /calendar/aufgabe/loeschen", "GET /konto", "POST /konto/abmelden", "POST /konto/anmelden", "POST /konto/passwort"]);
 // Ein abgemeldetes Wand-Tablet bekommt nur noch das, was es für die Anmeldung braucht
 const ABGEMELDET_OK = new Set(["GET /konto", "POST /konto/anmelden", "GET /tablet/config", "POST /tablet/status", "POST /tablet/unlock"]);
 
@@ -818,7 +852,7 @@ async function handle(req, res) {
   // Kalender für iPhone, Mac und Android (CalDAV): eigene Anmeldung mit Name und Passwort der Person
   if (kalenderDav.wants(req.method, url.pathname)) return kalenderDav.handle(req, res, url.pathname, { persons: personsCached, unsure: personsUnsure, lockedOut, noteFailed, readBody, ingress: isIngress(req) || !!req.headers["x-ingress-path"], ownNet: fromHome(req) });
 
-  if (key === "GET /health") return json(res, { ok: true, app: APP_NAME, version: VERSION, engine: "node", tasks: tasks.load().length, ha: ha.liveConnected() });
+  if (key === "GET /health") { res.setHeader("access-control-allow-origin", "*"); return json(res, { ok: true, app: APP_NAME, version: VERSION, engine: "node", tasks: tasks.load().length, ha: ha.liveConnected() }); }   // auch andere Seiten dürfen fragen (Adressen prüfen)
   if (req.method === "GET" && p.startsWith("/tts/")) {
     const f = tts.file(p.slice(5));
     return f ? send(res, 200, fs.readFileSync(f), "audio/wav") : send(res, 404, "Not Found", "text/plain");
@@ -837,7 +871,7 @@ async function handle(req, res) {
   if (req.method === "GET" && /^\/assets3d\/([a-z0-9_]+\/)?(textures\/)?[a-z0-9_]+\.(jpg|bin|gltf)$/.test(p)) return serveStatic(res, p.slice(1), req, "max-age=86400");
   if (req.method === "GET" && /^\/glas\/[a-z0-9-]+\.webp$/.test(p)) return serveStatic(res, p.slice(1), req, "max-age=604800");
   if (req.method === "GET" && /^\/lang\/[a-z]{2}\.js$/.test(p)) return serveStatic(res, p.slice(1), req);
-  if (req.method === "GET" && /^\/(app\.js|start\.js|start\.css|weather\.js|kalender\.js|kalender2\.js|glas\.js|konto\.js|geraete3d\.js|hintergrund\.js|grundriss\.js|raumbau\.js|meinhaus\.js|looks\.js|ordnen\.js|filme\.js|filme\/[a-z0-9_]+\.(?:mp4|png|webp)|wetter\/[a-z_]+\.webp|rights\.js|rooms\.js|editor\.js|automations\.js|music\.js|plan3d\.js|furniture3d\.js|site3d\.js|bau3d\.js|garten3d\.js|housegen\.js|roomview\.js|roomview\.css|roomfurn\.js|klima\.js|klima\.css|style\.css|glass\.css|glass\.js|overview\.js|devart\.js|music2\.js|music3\.js|accounts\.js|walltabs\.js|tablet\.js|tablet\.css|devart\.css|autoai\.js|logo\.svg|i18n\.js|help\.js|glyphs\.js)$/.test(p)) return serveStatic(res, p.slice(1), req);
+  if (req.method === "GET" && /^\/(app\.js|start\.js|start\.css|weather\.js|kalender\.js|kalender2\.js|kalender3\.js|kalender4\.js|glas\.js|konto\.js|geraete3d\.js|hintergrund\.js|grundriss\.js|raumbau\.js|meinhaus\.js|looks\.js|menue\.js|ordnen\.js|filme\.js|filme\/[a-z0-9_]+\.(?:mp4|png|webp)|wetter\/[a-z_]+\.webp|rights\.js|rooms\.js|editor\.js|automations\.js|music\.js|plan3d\.js|furniture3d\.js|site3d\.js|bau3d\.js|garten3d\.js|housegen\.js|roomview\.js|roomview\.css|roomfurn\.js|klima\.js|klima\.css|style\.css|glass\.css|glass\.js|overview\.js|devart\.js|music2\.js|music3\.js|accounts\.js|walltabs\.js|tablet\.js|tablet\.css|devart\.css|autoai\.js|logo\.svg|i18n\.js|help\.js|glyphs\.js)$/.test(p)) return serveStatic(res, p.slice(1), req);
 
   // Anmeldung in der App: „Wer bist du?“ und Passwort. Namen gibt es nur im eigenen Netz (Heimnetz, Tailscale).
   if (key === "GET /login/persons" || key === "POST /login") {

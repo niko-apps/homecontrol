@@ -80,3 +80,6 @@ Dort muss „✓ Logged in to github.com account …“ mit deinem Namen stehen.
 2. `.gitignore` sperrt private Ordner und Dateien.
 3. Vor jedem Speichern in Git sucht `tools/geheim_pruefen.py` nach Schlüsseln und privaten Angaben und bricht bei einem Fund ab.
 4. Hochgeladen wird nur ein frisches, leeres Paket, das `tools/github_paket.py` baut und noch einmal prüft. Die alte Git-Geschichte bleibt auf dem Mac.
+
+---
+© 2026 Niko.T ([@niko-apps](https://github.com/niko-apps)) · Home Control

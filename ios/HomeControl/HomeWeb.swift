@@ -182,6 +182,7 @@ final class HomeWeb: NSObject, ObservableObject {
         view = WKWebView(frame: .zero, configuration: config)
         super.init()
         config.userContentController.add(self, name: "hcApp")
+        config.userContentController.addScriptMessageHandler(self, contentWorld: .page, name: "hcFrage")
         view.navigationDelegate = self
         view.uiDelegate = self
         view.isOpaque = false
@@ -264,7 +265,9 @@ final class HomeWeb: NSObject, ObservableObject {
           if (location.host !== C.host) return;
           sessionStorage.setItem("hc_token", C.token);
           const send = (name, more) => webkit.messageHandlers.hcApp.postMessage({ name, ...more });
-          window.HCApp = { settings: () => send("settings"), signOut: () => send("signOut"), door: (id, label) => send("door", { id, label }) };
+          window.HCApp = { settings: () => send("settings"), signOut: () => send("signOut"), door: (id, label) => send("door", { id, label }),
+            teilen: ({ name: datei, ...x }) => send("teilen", { ...x, datei }), drucken: (x) => send("drucken", x), oeffne: (url) => send("oeffne", { url: String(url) }),
+            karten: (ort) => webkit.messageHandlers.hcFrage.postMessage({ name: "karten", ort: String(ort) }) };
           document.addEventListener("click", (e) => {
             const t = e.target.closest ? e.target : null; if (!t) return;
             if (t.closest("#talkMic, #mic")) { e.preventDefault(); e.stopImmediatePropagation(); send("talk"); }
@@ -346,8 +349,22 @@ extension HomeWeb: WKScriptMessageHandler {
         case "door":
             let id = body["id"] as? String ?? "", label = body["label"] as? String ?? ""
             Task { await openDoor(id: id, label: label) }
+        case "teilen":
+            HomeTools.shared.share(text: body["text"] as? String ?? "", title: body["titel"] as? String ?? "", calendar: body["ics"] as? String ?? "",
+                                   name: body["datei"] as? String ?? "", from: presenter, over: view)
+        case "drucken": HomeTools.shared.printPage(html: body["html"] as? String ?? "", title: body["titel"] as? String ?? "Home Control", landscape: body["quer"] as? Bool ?? false, over: view)
+        case "oeffne": HomeTools.shared.open(body["url"] as? String ?? "")
         default: break
         }
+    }
+}
+
+/// Fragen der Seite, auf die das iPhone antwortet: Welche Karten-Apps gibt es, und wo liegt diese Adresse?
+extension HomeWeb: WKScriptMessageHandlerWithReply {
+    func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage, replyHandler: @escaping @MainActor @Sendable (Any?, String?) -> Void) {
+        guard message.frameInfo.isMainFrame, isOwn(view.url), let body = message.body as? [String: Any], body["name"] as? String == "karten" else { return replyHandler(nil, "unbekannt") }
+        let address = String((body["ort"] as? String ?? "").prefix(300))
+        Task { replyHandler(await HomeTools.shared.places(address), nil) }
     }
 }
 

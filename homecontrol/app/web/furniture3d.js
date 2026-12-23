@@ -1,3 +1,4 @@
+// Home Control – © 2026 Niko.T (github.com/niko-apps) · MIT-Lizenz
 // Home Control – einfache Möbel für den 3D-Hausplan, je nach Raumart (aus Name und HA-Bereich erkannt).
 // Alles aus Grundkörpern gebaut (keine Modelldateien), Maße in Metern. Möbel stehen an der langen Wand des Raums.
 import * as THREE from "./vendor/three-0.187/three.module.js";

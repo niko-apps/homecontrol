@@ -1,3 +1,4 @@
+// Home Control – © 2026 Niko.T (github.com/niko-apps) · MIT-Lizenz
 // Übersetzte Listen (xx.txt: „Nummer<TAB>Text“, passend zu de.txt) in tools/i18n/src/xx.json und strings.json übernehmen.
 // Aufruf: node tools/i18n_einbauen.js <ordner>
 "use strict";

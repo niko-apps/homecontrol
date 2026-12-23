@@ -1,3 +1,4 @@
+// Home Control – © 2026 Niko.T (github.com/niko-apps) · MIT-Lizenz
 // Klang-Regler: Sonos-Entitäten werden in beiden Sprachen erkannt (z. B. „treble“ und „hohen“)
 "use strict";
 process.env.HOMECONTROL_DATA_DIR = require("fs").mkdtempSync(require("os").tmpdir() + "/hc-sound-");

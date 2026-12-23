@@ -26,6 +26,14 @@
   $$("#tabs [data-ic]").forEach((i) => (i.innerHTML = HCHome.ic(i.dataset.ic)));
   $$("#tabs [data-seite]").forEach((b) => (b.onclick = () => { if (b.dataset.seite === "start" && !$("#start").hidden) H?.geh(CFG?.room || ""); seite(b.dataset.seite); }));
 
+  // „Mehr“: die Seiten noch einmal groß, die App-Einstellungen und Abmelden. Am Handy immer da, auf Tablets mit eingeschaltetem Abmelden (body.mitraus)
+  function mehr(auf) {
+    const b = $("#mehr"), I = HCHome.ic; $("[data-mehr]").classList.toggle("offen", auf); b.hidden = !auf; if (!auf) return;
+    b.innerHTML = `<div class="blatt g" role="dialog" aria-label="Mehr"><div class="licht"></div><div class="bkopf"><img src="logo.svg" alt=""><div><b data-noi18n>Home Control</b></div><button class="auf zu" aria-label="Schließen">${I("x")}</button></div><div class="kacheln">${[["wetter", "Wetter", "sun"], ["kalender", "Kalender", "kalender"], ["kameras", "Kameras", "camera"]].filter(([s]) => !$(`[data-seite="${s}"]`).hidden).map(([s, t, i]) => `<button data-geh="${s}">${I(i)}<span>${t}</span></button>`).join("")}${window.HCApp ? `<button data-app>${I("phone")}<span>Diese App</span></button>` : ""}${HCKonto.kachel()}</div><p class="vonwem" data-noi18n>by Niko.T · <a href="https://github.com/niko-apps" target="_blank" rel="noopener">@niko-apps</a></p></div>`;
+    b.onclick = (e) => { const x = e.target.closest("button"); if (e.target !== b && !x) return; mehr(false); if (x?.dataset.geh) seite(x.dataset.geh); else if (x && "app" in x.dataset) HCApp.settings(); else if (x && "raus" in x.dataset) HCKonto.fenster(); };
+  }
+  $("[data-mehr]").onclick = () => mehr($("#mehr").hidden); addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#mehr").hidden) mehr(false); });
+
   let flashT; const flash = (m, ms = 4500) => { const e = $("#err"); e.textContent = m; e.hidden = false; clearTimeout(flashT); if (ms) flashT = setTimeout(() => (e.hidden = true), ms); };
   let aus = 0;
   function start() {

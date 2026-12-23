@@ -21,12 +21,26 @@ enum HCConfig {
 
     static var localHost: String {
         get { d.string(forKey: "hc_local_host") ?? "" }
-        set { d.set(newValue.trimmingCharacters(in: .whitespaces), forKey: "hc_local_host") }
+        set { d.set(bareHost(newValue), forKey: "hc_local_host") }
     }
 
     static var remoteHost: String {
         get { d.string(forKey: "hc_remote_host") ?? "" }
-        set { d.set(newValue.trimmingCharacters(in: .whitespaces), forKey: "hc_remote_host") }
+        set { d.set(bareHost(newValue), forKey: "hc_remote_host") }
+    }
+
+    /// „http://192.168.1.5:8000/“ → „192.168.1.5“: Wer die ganze Adresse einfügt, soll sich trotzdem verbinden können.
+    static func bareHost(_ text: String) -> String {
+        let t = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard t.contains("://") || t.contains("/") || t.contains(":") else { return t }
+        return URLComponents(string: t.contains("://") ? t : "http://" + t)?.host ?? t
+    }
+
+    /// Die Adresse für unterwegs steht einmal in Home Control (Einstellungen → Adressen) und gilt für alle iPhones.
+    static func takeRemote(from answer: [String: Any]?) {
+        guard let r = answer?["remote"] as? [String: Any], let host = r["host"] as? String, !host.isEmpty,
+              r["https"] as? Bool != true, (r["port"] as? Int ?? port) == port else { return }
+        if remoteHost != host { remoteHost = host }
     }
 
     static var port: Int {

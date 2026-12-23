@@ -1,3 +1,4 @@
+// Home Control – © 2026 Niko.T (github.com/niko-apps) · MIT-Lizenz
 providerToken = async () => "jwt";
 const results = []; const ok = (name, cond, extra="") => results.push((cond ? "✅ " : "❌ ") + name + (extra ? " – " + extra : ""));
 async function call(env, method, path, body, auth) {

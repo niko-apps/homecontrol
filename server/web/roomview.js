@@ -707,7 +707,7 @@ export async function openRoomView(roomId, opts = {}) {
     wireX(m); showM("light");
   }
   // Klima: alles, was die Anlage über Home Assistant anbietet
-  const FAN = { auto: "Auto", silence: "Leise", quiet: "Leise", low: "1", "1": "1", "2": "2", "3": "3", "4": "4", "5": "5", medium: "Mittel", high: "Hoch", middle: "Mittel", level1: "1", level2: "2", level3: "3", level4: "4", level5: "5" };
+  const FAN = { auto: "Auto", silence: "Flüster", quiet: "Flüster", low: "1", "1": "1", "2": "2", "3": "3", "4": "4", "5": "5", medium: "Mittel", high: "Hoch", middle: "Mittel", level1: "1", level2: "2", level3: "3", level4: "4", level5: "5" };
   const fanName = (f) => FAN[String(f).toLowerCase()] || f;
   const SWING = { off: "Fest", vertical: "↕ Hoch/Runter", horizontal: "↔ Links/Rechts", both: "3D", "3d": "3D", on: "Schwenken" };
   const swingName = (s) => SWING[String(s).toLowerCase()] || s;
@@ -723,7 +723,7 @@ export async function openRoomView(roomId, opts = {}) {
     m.innerHTML = topRow(ico("fan"), esc(c.name), `${c.area ? esc(c.area) + " · " : ""}${c.room != null ? "Raum " + fmt(c.room) + " °C" : ""}${c.humidity != null ? " · Luftfeuchte " + c.humidity + " %" : ""}`, `<span class="sw ${c.on ? "on" : ""}" data-pw></span>`)
       + `<div class="bigt"><button class="pm" data-d="-1">−</button><div class="deg">${c.target != null ? fmt(c.target) : "–"}<small> °C</small></div><button class="pm" data-d="1">+</button></div>`
       + `<div class="lbl">Modus</div>${chips(c.modes.filter((x) => x.id !== "off"), c.mode, (v) => (MODEI[v.id] ?? "") + v.name, "mode")}`
-      + `<div class="cols"><div><div class="lbl">Lüfter</div>${chips(c.fanModes, c.fan, fanName, "fan")}</div><div><div class="lbl">Lamellen</div>${chips(c.swingModes, c.swing, swingName, "swing")}</div></div>`
+      + `<div class="cols"><div><div class="lbl">Lüfter</div>${chips(c.fanModes, c.fan, fanName, "fan").replaceAll(">Auto<", " data-noi18n>Auto<")}</div><div><div class="lbl">Lamellen</div>${chips(c.swingModes, c.swing, swingName, "swing")}</div></div>`
       + `<div class="lbl">Sonderfunktionen</div>${chips(c.presetModes, c.preset, presetName, "preset")}`
       + `<div class="foot"><span>${c.action ? "Gerade: " + esc({ cooling: "kühlt", heating: "heizt", idle: "wartet", drying: "entfeuchtet", fan: "lüftet", off: "aus" }[c.action] || c.action) : ""}</span><span>Timer und Wochenplan folgen mit den Automationen</span></div>`;
     wireX(m);

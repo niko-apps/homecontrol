@@ -74,3 +74,6 @@ Die Seiten „3D-Haus“ und „Räume bauen“ verschwinden für alle. Dein Hau
 ## Was passiert mit meinen Fotos?
 - Zum Erkennen gehen sie an die KI, deren Schlüssel **du** unter **Einstellungen → 🤖 KI** eingetragen hast.
 - Ohne KI-Schlüssel klappt alles andere trotzdem: Vorlage, Zeichnen, eigenes Foto als Wand oder Dach.
+
+---
+© 2026 Niko.T ([@niko-apps](https://github.com/niko-apps)) · Home Control

@@ -1,3 +1,4 @@
+// Home Control – © 2026 Niko.T (github.com/niko-apps) · MIT-Lizenz
 // Home Control – Glas-Stil: schlichte Linien-Symbole statt Emojis im Hauptmenü.
 "use strict";
 (function () {

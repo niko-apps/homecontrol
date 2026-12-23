@@ -1,3 +1,4 @@
+/* Home Control – © 2026 Niko.T (github.com/niko-apps) · MIT-Lizenz */
 /* Klima-Karte – dunkles Design nach dem Vorbild-Video */
 :root{--bg:#121110;--card:#1c1c1e;--card2:#262628;--line:#2e2e31;--text:#f2f1ee;--muted:#8f8e8a;--mint:#72e5cf;--cool:#7cc4ff;--heat:#ff9d5c;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}

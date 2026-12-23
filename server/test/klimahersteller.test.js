@@ -1,3 +1,4 @@
+// Home Control – © 2026 Niko.T (github.com/niko-apps) · MIT-Lizenz
 // Klima-Hersteller: bekannte Marken, Suche in der ganzen Liste von Home Assistant, eigene Einträge; Farbe des Fensterglases
 "use strict";
 process.env.HOMECONTROL_DATA_DIR = require("fs").mkdtempSync(require("os").tmpdir() + "/hc-klima-");

@@ -17,6 +17,17 @@ Gefällt es nicht: **„Zurücksetzen“** stellt die normale Ansicht wieder her
 
 > **Jedes Gerät hat seine eigene Ansicht.** Dein Handy kann anders aussehen als das Wand-Tablet. „Für alle“ ist nur die Vorgabe für Geräte, auf denen noch nichts Eigenes eingestellt ist. Diese Vorgabe ändern nur Admins.
 
+## Menüleiste selbst zusammenstellen
+1. **Mehr → „Menü anpassen“** antippen.
+2. Rechts unter **„Dazunehmen“** auf **+** tippen. Zur Wahl stehen ganze Seiten (Kalender, Wetter, Klima …) und einzelne Karten aus den Einstellungen (Wand-Tablets, Aussehen, KI, Durchsagen, Adressen …).
+3. Links mit **✕** entfernen, mit den Pfeilen oder am Griff sortieren.
+4. Oben wählen, für wen es gilt: **„Nur dieses Gerät“** oder **„Für alle“**.
+
+- **„Mehr“** und das Mikrofon bleiben immer stehen. Was du entfernst, findest du unter „Mehr“.
+- Passt nicht alles hinein, lässt sich die Leiste schieben.
+- **„Automatisch“** stellt die gewohnte Leiste wieder her.
+- Die feste Leiste auf den Wand-Tablets und in der App ohne Admin-Rechte bleibt, wie sie ist.
+
 ## Tablet: App oder Kiosk?
 **Mehr → Einstellungen → Wand-Tablets**, dann beim Tablet wählen:
 
@@ -36,6 +47,7 @@ Home Control fragt Home Assistant, was dein Gerät kann, und zeigt genau diese K
 - **Kann dein Gerät etwas nicht**, erscheint der Knopf nicht.
 - **Fehlt etwas**, dann meldet der Hersteller es nicht an Home Assistant. Home Control kann es dann auch nicht zeigen.
 - **Bild ändern:** Mehr → Geräte → Alle Geräte → beim Gerät auf das kleine Bild tippen.
+- **Flüster** ist die leiseste Lüfterstufe (Mond mit Tannenbaum). Sie erscheint nur, wenn das Gerät sie kann. Mehr dazu: [Daikin](HowTo_Daikin.md).
 - **Mehrere Klimageräte** liegen auf der Startseite in einer Karte. Oben in der Karte wählst du, welches du bedienst. Wer nur ein Klimagerät sehen darf, bekommt die Karte ohne Auswahl, zum Beispiel ein Kind am eigenen Wand-Tablet.
 - **Neuer Hersteller:** Mehr → Geräte → Klima → „Klimagerät hinzufügen“. Dort suchst du den Hersteller. Fehlt er, trägst du ihn selbst ein.
 
@@ -50,6 +62,15 @@ Mit **„Auch auf der Karte zeigen“** steht das Symbol auch auf der Startseite
 ## Bilder der Personen
 Die Farbe der Seite färbt die Personenbilder nicht mehr mit. Unter **Mehr → Einstellungen → Abmelden und Personenbilder** wählst du: immer farbig, immer schwarz-weiß, oder schwarz-weiß, wenn jemand unterwegs ist.
 
+## Abmelden
+**Mehr → Abmelden** (rotes Symbol), auf Handy, Tablet und PC gleich. Unter **Mehr → Einstellungen → Abmelden und Personenbilder** legst du fest, auf welchen Geräten der Knopf zu sehen ist.
+
+## Speicher aufräumen
+**Mehr → Aufgaben und Gedächtnis → Speicher** zeigt, was wie viel Platz belegt. Bereich anhaken, Zeitraum wählen, löschen. Vorher siehst du, wie viele Einträge es sind.
+
 ## Farbe von Rollos und Fenstern
 **Mehr → Einstellungen → 🏠 Startseite → „Bewegung einstellen“**, dort **„Farbe von Rollläden und Fenstern“**.
 Alle Farben sind getrennt, zum Beispiel Rollos quarzgrau, Fensterrahmen weiß und das Fensterglas leicht grau getönt. Sie gelten für die Karten, die Räume und das 3D-Haus.
+
+---
+© 2026 Niko.T ([@niko-apps](https://github.com/niko-apps)) · Home Control

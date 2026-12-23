@@ -1,3 +1,4 @@
+// Home Control – © 2026 Niko.T (github.com/niko-apps) · MIT-Lizenz
 // Home Control – ein Foto pro Person (in Home Control aufgenommen oder gewählt), überall genutzt:
 // Übersicht · Personen, Personen-Seite, Musik „Wer hört?“, Raumansicht. Ohne eigenes Foto: Bild aus Home Assistant.
 "use strict";

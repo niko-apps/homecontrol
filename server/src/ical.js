@@ -566,6 +566,48 @@ function setTexts(ev, ch, old = null) {
   };
   put("title", "SUMMARY"); put("place", "LOCATION", "X-APPLE-STRUCTURED-LOCATION"); put("note", "DESCRIPTION", "X-ALT-DESC");
   if (ch.birthYear !== undefined) setProp(ev, "X-HC-BIRTHYEAR", ch.birthYear ? String(ch.birthYear) : null);
+  // Weitere Angaben: Link, „beschäftigt“, Wegezeit (so, wie Apple sie schreibt), Gäste. Ein einzelnes Vorkommen mit eigener Angabe behält sie.
+  const own = (read, k) => old && JSON.stringify(read(ev)) !== JSON.stringify(old[k]);
+  if (ch.url !== undefined && !own(urlOf, "url")) setProp(ev, "URL", ch.url || null, { VALUE: "URI" });
+  if (ch.busy !== undefined && !own(busyOf, "busy")) setProp(ev, "TRANSP", ch.busy ? "OPAQUE" : "TRANSPARENT");
+  if (ch.travel !== undefined && !own(travelOf, "travel")) { setProp(ev, TRAVEL, ch.travel ? `PT${ch.travel}M` : null, { VALUE: "DURATION" }); if (!ch.travel) for (const n of ["X-APPLE-TRAVEL-START", "X-APPLE-TRAVEL-ADVISORY-BEHAVIOR"]) setProp(ev, n, null); }
+  if (ch.guests !== undefined && !own((e) => guestsOf(e).map((g) => g.mail), "guests")) setGuests(ev, ch.guests, ch.orga);
+}
+const TRAVEL = "X-APPLE-TRAVEL-DURATION";
+const urlOf = (ev) => value(ev, "URL");
+const busyOf = (ev) => value(ev, "TRANSP").toUpperCase() !== "TRANSPARENT";
+const travelOf = (ev) => { const d = parseDuration(value(ev, TRAVEL)); return d > 0 ? Math.min(1440, Math.round(d / MIN)) : 0; };
+const mailOf = (p) => { const m = /^mailto:(.+)$/i.exec(p?.value.trim() || ""); let s = m ? m[1] : p?.params.EMAIL || ""; try { s = decodeURIComponent(s); } catch { /* so lassen */ } return s.trim().toLowerCase(); };
+const PART = { ACCEPTED: "ja", DECLINED: "nein", TENTATIVE: "vielleicht" }, PARTS = { ja: "ACCEPTED", nein: "DECLINED", vielleicht: "TENTATIVE" };
+const personOf = (p) => ({ name: String(p.params.CN || "").replace(/^"|"$/g, ""), mail: mailOf(p), st: PART[String(p.params.PARTSTAT || "").toUpperCase()] || "offen" });
+const orgaOf = (ev) => { const p = prop(ev, "ORGANIZER"); return p ? personOf(p) : null; };
+// Gäste ohne die Person, die einlädt
+const guestsOf = (ev) => { const o = orgaOf(ev)?.mail; return propsOf(ev, "ATTENDEE").map(personOf).filter((g) => (g.mail || g.name) && g.mail !== o); };
+function setGuests(ev, list, orga) {
+  const had = new Map(propsOf(ev, "ATTENDEE").map((p) => [mailOf(p), p])), me = orgaOf(ev)?.mail || orga?.mail || null; ev.props = ev.props.filter((p) => p.name !== "ATTENDEE");
+  if (!list.length) { setProp(ev, "ORGANIZER", null); return; }
+  const cn = (n) => (n ? { CN: n } : {}), line = (g, x) => ({ name: "ATTENDEE", params: { ...cn(g.name), CUTYPE: "INDIVIDUAL", ...x }, value: "mailto:" + g.mail });
+  if (me) { if (!prop(ev, "ORGANIZER")) setProp(ev, "ORGANIZER", "mailto:" + me, cn(orga?.name)); ev.props.push(had.get(me) || line({ name: orga?.name, mail: me }, { ROLE: "CHAIR", PARTSTAT: "ACCEPTED" })); }
+  for (const g of list) if (g.mail !== me) ev.props.push(had.get(g.mail) || line(g, { ROLE: "REQ-PARTICIPANT", PARTSTAT: "NEEDS-ACTION", RSVP: "TRUE" }));
+}
+// Auf eine erhaltene Einladung antworten: st = ja | nein | vielleicht, mails = eigene Adressen
+function answer(rootIn, uid, mails, st, { now = Date.now() } = {}) {
+  const root = clone(rootIn), g = group(root, uid); let n = 0;
+  for (const ev of [...g.masters, ...g.overrides]) for (const p of propsOf(ev, "ATTENDEE")) if (mails.includes(mailOf(p))) { p.params.PARTSTAT = PARTS[st]; delete p.params.RSVP; delete p.raw; n++; setProp(ev, "DTSTAMP", stamp(now)); }
+  return n ? done(root) : null;
+}
+// Gelöschtes Vorkommen einer Serie zurückholen: Ausnahme streichen, ein eigener Eintrag (own = Text) kommt wieder dazu. → null, wenn es die Serie so nicht mehr gibt
+function restoreOne(rootIn, uid, key, own = null, { now = Date.now() } = {}) {
+  const root = clone(rootIn), g = groups(root).get(uid), master = g?.masters[0]; if (!master || !isSeries(master)) return null;
+  const s = baseOf(master, root), local = localOfKey(s, key); let n = 0;
+  master.props = master.props.flatMap((p) => {
+    if (p.name !== "EXDATE") return [p];
+    const left = p.value.split(",").filter((v) => { const t = timeOf(p, root, v), hit = !!t && sameSlot(s, local, t); if (hit) n++; return !hit; });
+    return left.length ? [{ name: p.name, params: p.params, value: left.join(",") }] : [];
+  });
+  if (!n) return null;
+  if (own) { try { const r = parse(own), ev = overrideAt({ overrides: r.comps.filter((c) => c.name === "VEVENT" && value(c, "UID") === uid && prop(c, "RECURRENCE-ID")) }, r, s, local); if (ev) root.comps.splice(root.comps.lastIndexOf(master) + 1, 0, ev); } catch { /* dann eben das Vorkommen aus der Serie */ } }
+  bump(master, now); return done(root);
 }
 function create(ch, { zone = houseZone(), now = Date.now(), uid = crypto.randomUUID() } = {}) {
   const root = comp("VCALENDAR", [["VERSION", "2.0"], ["PRODID", "-//Home Control//Kalender//DE"], ["CALSCALE", "GREGORIAN"]].map(([name, v]) => ({ name, params: {}, value: v })));
@@ -573,7 +615,7 @@ function create(ch, { zone = houseZone(), now = Date.now(), uid = crypto.randomU
   const ev = comp("VEVENT", [["UID", uid], ["DTSTAMP", stamp(now)], ["CREATED", stamp(now)], ["LAST-MODIFIED", stamp(now)]].map(([name, v]) => ({ name, params: {}, value: v })));
   setSpan(ev, s); setTexts(ev, ch);
   if (repeat && repeat !== "custom") setProp(ev, "RRULE", ruleText(repeat, s));
-  if (s.allDay) setProp(ev, "TRANSP", "TRANSPARENT");
+  if (s.allDay && ch.busy === undefined) setProp(ev, "TRANSP", "TRANSPARENT");
   if (!s.allDay) ensureZone(root, zone, s.form === "tz" ? s.tzid : null, toUtc(zone, s.local));
   root.comps.push(ev);
   return { root, uid };
@@ -617,7 +659,7 @@ const sameSpan = (b, n) => !!b && b.allDay === n.allDay && b.local === n.local &
 function editAll(rootIn, uid, key, ch, { zone = houseZone(), now = Date.now() } = {}) {
   const root = clone(rootIn), g = group(root, uid), master = g.masters[0];
   if (!master) { const ev = g.overrides.find((o) => { const t = timeOf(prop(o, "RECURRENCE-ID"), root); return !key || (t && (t.allDay ? ymd(t.local) : stamp(t.utc)) === key); }) || g.overrides[0]; applyTimes(root, ev, ch, zone); setTexts(ev, ch); bump(ev, now); return done(root); }
-  const old = { title: text(master, "SUMMARY"), place: text(master, "LOCATION"), note: text(master, "DESCRIPTION") };
+  const old = { title: text(master, "SUMMARY"), place: text(master, "LOCATION"), note: text(master, "DESCRIPTION"), url: urlOf(master), busy: busyOf(master), travel: travelOf(master), guests: guestsOf(master).map((g) => g.mail) };
   const s = baseOf(master, root); if (!s) throw new Error("Dieser Termin hat keinen gültigen Beginn.");
   const was = repeatOf(master, root), want = ch.repeat === undefined ? undefined : cleanRepeat(ch.repeat);
   const keepRule = want === undefined || want === "custom" || sameRepeat(was, want);
@@ -704,5 +746,5 @@ function removeOne(rootIn, uid, key, { now = Date.now() } = {}) {
 
 module.exports = {
   parse, serialize, decode, keepText, sameRepeat, propsOf, clone, fold, esc, unesc, prop, text, value, setProp, comp, parseTime, parseDuration, parseRule, ruleTimes, iana, zoneFor, houseZone, toLocal, toUtc, isoIn, UTC,
-  groups, span, timeOf, occurrences, bounds, repeatOf, repeatText, cleanRepeat, create, editOne, editAll, removeOne, dayOf, dateStr, ymd, stamp, floorDay, isSeries, DAY, HOUR, MIN,
+  groups, span, timeOf, occurrences, bounds, repeatOf, repeatText, cleanRepeat, create, editOne, editAll, removeOne, restoreOne, answer, urlOf, busyOf, travelOf, guestsOf, orgaOf, dayOf, dateStr, ymd, stamp, floorDay, isSeries, DAY, HOUR, MIN,
 };

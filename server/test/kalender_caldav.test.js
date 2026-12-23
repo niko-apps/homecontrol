@@ -1,3 +1,4 @@
+// Home Control – © 2026 Niko.T (github.com/niko-apps) · MIT-Lizenz
 // CalDAV: unser Client gegen unseren eigenen Server (echtes HTTP auf diesem Rechner) und gegen einen nachgebauten Anbieter nach Art von iCloud
 "use strict";
 process.env.TZ = "Europe/Berlin";

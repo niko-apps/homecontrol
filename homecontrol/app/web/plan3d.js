@@ -1,3 +1,4 @@
+// Home Control – © 2026 Niko.T (github.com/niko-apps) · MIT-Lizenz
 // Home Control – 3D-Haus wie ein Architektur-Modell: das ganze Gebäude auf seinem Grundstück. Antippen öffnet
 // Erdgeschoss, Keller oder Außenbereich (das Obere hebt sich weg). Räume mit Licht leuchten warm, Schilder zeigen
 // Temperatur/Feuchte. Geräte lassen sich per Ziehen & Ablegen innen und außen platzieren. Läuft komplett lokal (three.js).

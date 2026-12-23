@@ -1,3 +1,4 @@
+// Home Control – © 2026 Niko.T (github.com/niko-apps) · MIT-Lizenz
 // Räume und Bilder, Alarm-Verlauf, Wetter-Zusatz
 "use strict";
 const fs = require("fs"), os = require("os"), path = require("path"), test = require("node:test"), assert = require("node:assert");
@@ -77,4 +78,11 @@ test("Lieblingsorte: mehrere anlegen, keine doppelten, sortieren, entfernen", ()
   const L = W.addPlace({ name: "Thessaloniki", region: "Griechenland", lat: 40.64, lon: 22.94 }), b = L[1]; assert.strictEqual(L.length, 2);
   if (a.id !== b.id) assert.deepStrictEqual(W.orderPlaces([b.id, a.id]).map((x) => x.name), ["Thessaloniki", "Köln"]);
   assert.notStrictEqual(a.id, b.id); assert.deepStrictEqual(W.removePlace(b.id).map((x) => x.name), ["Köln"]); W.removePlace(a.id); assert.throws(() => W.addPlace({ name: "X", lat: 999, lon: 0 }));
+});
+test("Menüleiste: je Gerät, Vorgabe für alle, falsche Werte", () => {
+  assert.strictEqual(L.viewOf("person.m", "web-mmmmmmmm").menue, null); L.setMenue(["overview", "calendar", "overview"]);
+  assert.deepStrictEqual(L.viewOf("person.m", "web-mmmmmmmm").menue, ["overview", "calendar"]);
+  L.setView("person.m", "web-mmmmmmmm", "menue", ["overview", "karte:ki"]); assert.deepStrictEqual(L.viewOf("person.m", "web-mmmmmmmm").menue, ["overview", "karte:ki"]); assert.deepStrictEqual(L.viewOf("person.n", "web-nnnnnnnn").menue, ["overview", "calendar"]);
+  for (const x of [[], "overview", ["<b>"], ["karte:"], ["karte:../x"], Array(41).fill("music")]) assert.throws(() => L.setMenue(x), /Unbekannter/);
+  L.setView("person.m", "web-mmmmmmmm", "menue", null); assert.deepStrictEqual(L.viewOf("person.m", "web-mmmmmmmm").menue, ["overview", "calendar"]); L.setMenue(null); assert.strictEqual(L.viewOf("person.m", "web-mmmmmmmm").menue, null); L.dropViews({ person: "person.m" });
 });

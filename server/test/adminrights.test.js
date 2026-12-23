@@ -1,3 +1,4 @@
+// Home Control – © 2026 Niko.T (github.com/niko-apps) · MIT-Lizenz
 // Verwaltung schaltet mit vollen Rechten, auch wenn die Standard-Gruppe (unbekannte Personen) fast nichts darf.
 "use strict";
 process.env.SUPERVISOR_TOKEN = "test";   // Ingress gibt es nur im Add-on
