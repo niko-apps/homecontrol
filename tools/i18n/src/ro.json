@@ -4219,7 +4219,30 @@
   "Es ist kein GitHub-Projekt eingestellt.": "Nu este configurat niciun proiect GitHub.",
   "Das ist kein GitHub-Schlüssel. Er beginnt mit „github_pat_“.": "Aceasta nu este o cheie GitHub. Ea începe cu „github_pat_”.",
   "Trage zuerst den GitHub-Schlüssel ein.": "Introdu mai întâi cheia GitHub.",
-  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "GitHub raportează o eroare ({0}). Încearcă din nou peste câteva minute."
+  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "GitHub raportează o eroare ({0}). Încearcă din nou peste câteva minute.",
+  "Alle Karten verschieben oder ihre Größe ändern.": "Mută toate cardurile sau schimbă-le dimensiunea.",
+  "Auf die Startseite": "Pe pagina de start",
+  "Das Gerät selbst bleibt erhalten.": "Dispozitivul în sine rămâne.",
+  "Das Mikrofon ist gesperrt. Klicke neben der Adresse auf das Symbol und erlaube es für diese Seite.": "Microfonul este blocat. Dă clic pe simbolul de lângă adresă și permite-l pentru această pagină.",
+  "Der Browser gibt das Mikrofon nur auf einer sicheren Seite frei. Deine Adresse beginnt mit http.": "Browserul permite microfonul doar pe o pagină sigură. Adresa ta începe cu http.",
+  "Dort geht das Mikrofon direkt. Beim ersten Mal meldest du dich bei Home Assistant an.": "Acolo microfonul merge imediat. Prima dată te conectezi la Home Assistant.",
+  "Ich habe nichts gehört. Versuche es noch einmal.": "Nu am auzit nimic. Încearcă din nou.",
+  "Ich höre zu. Nach einer kurzen Pause geht es von selbst weiter.": "Ascult. După o scurtă pauză continuă de la sine.",
+  "Karte": "Card",
+  "Kein Mikrofon gefunden.": "Nu s-a găsit niciun microfon.",
+  "Klicke in das Textfeld und drücke die Mikrofon-Taste (F5).": "Dă clic în câmpul de text și apasă tasta microfonului (F5).",
+  "Klicke in das Textfeld und drücke die Windows-Taste und H.": "Dă clic în câmpul de text și apasă tasta Windows și H.",
+  "Mit der Tastatur diktieren": "Dictează cu tastatura",
+  "Sichere Seite öffnen": "Deschide pagina sigură",
+  "Sprechen statt tippen": "Vorbește în loc să scrii",
+  "Steht dann als erste Karte auf der Startseite.": "Va fi primul card de pe pagina de start.",
+  "Steht jetzt ganz vorne.": "Este acum primul.",
+  "Steht nicht mehr auf der Startseite.": "Nu mai este pe pagina de start.",
+  "Tippe an, was auf die Startseite soll. Es steht dann ganz vorne.": "Atinge ce vrei pe pagina de start. Va fi primul.",
+  "Tippe in das Textfeld und dann auf der Tastatur auf das Mikrofon.": "Atinge câmpul de text, apoi microfonul de pe tastatură.",
+  "Von der Startseite nehmen": "Scoate de pe pagina de start",
+  "Was möchtest du mit dieser Karte machen?": "Ce vrei să faci cu acest card?",
+  "Ganz nach vorne": "Pe primul loc"
  },
  "help": {
   "overview": [
@@ -4404,7 +4427,7 @@
   ],
   "start_page": [
    "Configurează pagina de start",
-   "• **Alege carduri:** ce carduri stau pe pagina de start.\n• **Mutare:** jos de tot pe pagina de start atinge **Mută cardurile**. Apoi tragi fiecare card la locul lui.\n• **Schimbarea mărimii:** trage de marginea cardului. Butoanele și textul se adaptează.\n• **Fixează:** după aceea nu se mai mișcă nimic.\n\nFiecare dispozitiv poate avea propria pagină de start, de exemplu alta pe telefon decât pe tableta de perete. **Pentru toți** este setarea implicită pentru dispozitivele pe care nu s-a setat nimic propriu.\n\n**Bară de meniu:** La **Mai mult → Adaptează meniul** alegi ce pagini și carduri stau în bară. **Mai mult** rămâne mereu."
+   "• **Alege carduri:** ce carduri stau pe pagina de start.\n• **Mutare:** jos de tot pe pagina de start atinge **Mută cardurile**. Apoi tragi fiecare card la locul lui.\n• **Mai rapid:** dă clic dreapta pe un card sau ține-l apăsat, apoi atinge **Pe primul loc**.\n• **Schimbarea mărimii:** trage de marginea cardului. Butoanele și textul se adaptează.\n• **Fixează:** după aceea nu se mai mișcă nimic.\n\nFiecare dispozitiv poate avea propria pagină de start, de exemplu alta pe telefon decât pe tableta de perete. **Pentru toți** este setarea implicită pentru dispozitivele pe care nu s-a setat nimic propriu.\n\n**Bară de meniu:** La **Mai mult → Adaptează meniul** alegi ce pagini și carduri stau în bară. **Mai mult** rămâne mereu."
   ],
   "calendar": [
    "Calendar și mementouri",

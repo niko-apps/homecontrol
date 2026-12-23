@@ -4219,7 +4219,30 @@
   "Es ist kein GitHub-Projekt eingestellt.": "Není nastavený žádný projekt GitHub.",
   "Das ist kein GitHub-Schlüssel. Er beginnt mit „github_pat_“.": "To není klíč GitHub. Začíná na „github_pat_“.",
   "Trage zuerst den GitHub-Schlüssel ein.": "Nejdřív zadej klíč GitHub.",
-  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "GitHub hlásí chybu ({0}). Zkus to znovu za pár minut."
+  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "GitHub hlásí chybu ({0}). Zkus to znovu za pár minut.",
+  "Alle Karten verschieben oder ihre Größe ändern.": "Přesunout všechny karty nebo změnit jejich velikost.",
+  "Auf die Startseite": "Na úvodní stránku",
+  "Das Gerät selbst bleibt erhalten.": "Samotné zařízení zůstane zachováno.",
+  "Das Mikrofon ist gesperrt. Klicke neben der Adresse auf das Symbol und erlaube es für diese Seite.": "Mikrofon je zablokovaný. Klikni na symbol vedle adresy a povol ho pro tuto stránku.",
+  "Der Browser gibt das Mikrofon nur auf einer sicheren Seite frei. Deine Adresse beginnt mit http.": "Prohlížeč povolí mikrofon jen na zabezpečené stránce. Tvoje adresa začíná na http.",
+  "Dort geht das Mikrofon direkt. Beim ersten Mal meldest du dich bei Home Assistant an.": "Tam mikrofon funguje hned. Poprvé se přihlásíš do Home Assistant.",
+  "Ich habe nichts gehört. Versuche es noch einmal.": "Nic jsem neslyšel. Zkus to znovu.",
+  "Ich höre zu. Nach einer kurzen Pause geht es von selbst weiter.": "Poslouchám. Po krátké pauze to samo pokračuje.",
+  "Karte": "Karta",
+  "Kein Mikrofon gefunden.": "Nebyl nalezen žádný mikrofon.",
+  "Klicke in das Textfeld und drücke die Mikrofon-Taste (F5).": "Klikni do textového pole a stiskni klávesu mikrofonu (F5).",
+  "Klicke in das Textfeld und drücke die Windows-Taste und H.": "Klikni do textového pole a stiskni klávesu Windows a H.",
+  "Mit der Tastatur diktieren": "Diktovat klávesnicí",
+  "Sichere Seite öffnen": "Otevřít zabezpečenou stránku",
+  "Sprechen statt tippen": "Mluvit místo psaní",
+  "Steht dann als erste Karte auf der Startseite.": "Bude to první karta na úvodní stránce.",
+  "Steht jetzt ganz vorne.": "Teď je úplně vpředu.",
+  "Steht nicht mehr auf der Startseite.": "Už není na úvodní stránce.",
+  "Tippe an, was auf die Startseite soll. Es steht dann ganz vorne.": "Klepni na to, co má být na úvodní stránce. Bude úplně vpředu.",
+  "Tippe in das Textfeld und dann auf der Tastatur auf das Mikrofon.": "Klepni do textového pole a pak na mikrofon na klávesnici.",
+  "Von der Startseite nehmen": "Odebrat z úvodní stránky",
+  "Was möchtest du mit dieser Karte machen?": "Co chceš s touto kartou udělat?",
+  "Ganz nach vorne": "Úplně dopředu"
  },
  "help": {
   "overview": [
@@ -4404,7 +4427,7 @@
   ],
   "start_page": [
    "Nastavení úvodní stránky",
-   "• **Výběr karet:** které karty budou na úvodní stránce.\n• **Přesouvání:** úplně dole na úvodní stránce klepni na **Přesouvat karty**. Potom přetáhneš každou kartu na její místo.\n• **Změna velikosti:** táhni za okraj karty. Tlačítka a písmo se přizpůsobí.\n• **Zamknout:** potom už se nic neposune.\n\nKaždé zařízení může mít vlastní úvodní stránku, třeba jinou na telefonu než na nástěnném tabletu. **Pro všechny** je výchozí nastavení pro zařízení, na kterých ještě nic vlastního nastaveno není.\n\n**Lišta nabídky:** V **Více → Upravit nabídku** vybíráš, které stránky a karty jsou na liště. **Více** zůstává vždy."
+   "• **Výběr karet:** které karty budou na úvodní stránce.\n• **Přesouvání:** úplně dole na úvodní stránce klepni na **Přesouvat karty**. Potom přetáhneš každou kartu na její místo.\n• **Rychleji:** klikni na kartu pravým tlačítkem nebo ji podrž, pak klepni na **Úplně dopředu**.\n• **Změna velikosti:** táhni za okraj karty. Tlačítka a písmo se přizpůsobí.\n• **Zamknout:** potom už se nic neposune.\n\nKaždé zařízení může mít vlastní úvodní stránku, třeba jinou na telefonu než na nástěnném tabletu. **Pro všechny** je výchozí nastavení pro zařízení, na kterých ještě nic vlastního nastaveno není.\n\n**Lišta nabídky:** V **Více → Upravit nabídku** vybíráš, které stránky a karty jsou na liště. **Více** zůstává vždy."
   ],
   "calendar": [
    "Kalendář a připomínky",

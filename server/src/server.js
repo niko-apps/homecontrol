@@ -388,6 +388,7 @@ async function adminRoute(req, res, url, key) {
     }
     case "GET /api/admin/secret": return json(res, { apiSecret: settings().apiSecret });
     case "POST /api/admin/checkKeys": return json(res, { ok: true, keyStatus: await ai.checkKeys() });
+    case "GET /api/admin/sicher": return json(res, { url: await require("./adressen").sicher() });
     case "GET /api/admin/adressen": return json(res, await require("./adressen").info());
     case "POST /api/admin/adressen": {
       const A = require("./adressen"), neu = {};

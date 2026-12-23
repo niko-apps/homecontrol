@@ -1,14 +1,21 @@
 ---
 title: How-to – Startseite, Tablets, Klima und Farben
 tags: [home-control, anleitung, startseite, tablet, klima]
-stand: 2026-12-23
+stand: 2026-12-24
 ---
 
 # Startseite, Tablets, Klima und Farben einstellen
 
+## Eine Karte nach vorne holen (geht am schnellsten)
+- **Am PC:** mit der **rechten Maustaste** auf die Karte klicken, dann **„Ganz nach vorne“**.
+- **Am Handy oder Tablet:** die Karte **lange drücken**, dann **„Ganz nach vorne“**.
+- **Lampe steht noch nicht auf der Startseite?** Oben den Raum antippen, dort dasselbe machen und **„Auf die Startseite“** wählen.
+
+Im selben Fenster steht auch **„Von der Startseite nehmen“**. Verklickt? Unten erscheint kurz **„Rückgängig“**.
+
 ## Karten verschieben und größer oder kleiner machen
-1. Auf der Startseite ganz nach unten gehen und **„Karten bewegen“** antippen.
-2. **Verschieben:** Karte in der Mitte anfassen und ziehen.
+1. Karte mit rechts anklicken oder lange drücken, dann **„Karten bewegen“**. Der Knopf steht auch ganz unten auf der Startseite.
+2. **Verschieben:** Karte in der Mitte anfassen und ziehen. Oder auf der Karte **„Ganz nach vorne“** antippen.
 3. **Größe:** am Rand oder an der Ecke ziehen. Knöpfe und Schrift passen sich von selbst an.
 4. Unten wählen, für wen es gilt: **„Nur dieses Gerät“** oder **„Für alle“**.
 5. **„Festsetzen“** antippen. Danach verrutscht nichts mehr.

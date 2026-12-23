@@ -4219,7 +4219,30 @@
   "Es ist kein GitHub-Projekt eingestellt.": "Chưa cài đặt dự án GitHub nào.",
   "Das ist kein GitHub-Schlüssel. Er beginnt mit „github_pat_“.": "Đó không phải khóa GitHub. Khóa bắt đầu bằng “github_pat_”.",
   "Trage zuerst den GitHub-Schlüssel ein.": "Hãy nhập khóa GitHub trước.",
-  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "GitHub báo lỗi ({0}). Hãy thử lại sau vài phút."
+  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "GitHub báo lỗi ({0}). Hãy thử lại sau vài phút.",
+  "Alle Karten verschieben oder ihre Größe ändern.": "Di chuyển tất cả thẻ hoặc đổi kích thước.",
+  "Auf die Startseite": "Đưa lên trang chủ",
+  "Das Gerät selbst bleibt erhalten.": "Bản thân thiết bị vẫn được giữ lại.",
+  "Das Mikrofon ist gesperrt. Klicke neben der Adresse auf das Symbol und erlaube es für diese Seite.": "Micrô đang bị chặn. Nhấp vào biểu tượng cạnh địa chỉ và cho phép cho trang này.",
+  "Der Browser gibt das Mikrofon nur auf einer sicheren Seite frei. Deine Adresse beginnt mit http.": "Trình duyệt chỉ cho phép micrô trên trang an toàn. Địa chỉ của bạn bắt đầu bằng http.",
+  "Dort geht das Mikrofon direkt. Beim ersten Mal meldest du dich bei Home Assistant an.": "Ở đó micrô hoạt động ngay. Lần đầu bạn đăng nhập vào Home Assistant.",
+  "Ich habe nichts gehört. Versuche es noch einmal.": "Tôi không nghe thấy gì. Hãy thử lại.",
+  "Ich höre zu. Nach einer kurzen Pause geht es von selbst weiter.": "Tôi đang nghe. Sau một khoảng dừng ngắn sẽ tự tiếp tục.",
+  "Karte": "Thẻ",
+  "Kein Mikrofon gefunden.": "Không tìm thấy micrô.",
+  "Klicke in das Textfeld und drücke die Mikrofon-Taste (F5).": "Nhấp vào ô văn bản và nhấn phím micrô (F5).",
+  "Klicke in das Textfeld und drücke die Windows-Taste und H.": "Nhấp vào ô văn bản và nhấn phím Windows cùng H.",
+  "Mit der Tastatur diktieren": "Đọc chính tả bằng bàn phím",
+  "Sichere Seite öffnen": "Mở trang an toàn",
+  "Sprechen statt tippen": "Nói thay vì gõ",
+  "Steht dann als erste Karte auf der Startseite.": "Sẽ là thẻ đầu tiên trên trang chủ.",
+  "Steht jetzt ganz vorne.": "Hiện đang ở vị trí đầu tiên.",
+  "Steht nicht mehr auf der Startseite.": "Không còn trên trang chủ.",
+  "Tippe an, was auf die Startseite soll. Es steht dann ganz vorne.": "Chạm vào mục bạn muốn có trên trang chủ. Nó sẽ ở vị trí đầu tiên.",
+  "Tippe in das Textfeld und dann auf der Tastatur auf das Mikrofon.": "Chạm vào ô văn bản, rồi chạm vào micrô trên bàn phím.",
+  "Von der Startseite nehmen": "Bỏ khỏi trang chủ",
+  "Was möchtest du mit dieser Karte machen?": "Bạn muốn làm gì với thẻ này?",
+  "Ganz nach vorne": "Lên đầu tiên"
  },
  "help": {
   "overview": [
@@ -4404,7 +4427,7 @@
   ],
   "start_page": [
    "Thiết lập trang chủ",
-   "• **Chọn thẻ:** thẻ nào nằm trên trang chủ.\n• **Di chuyển:** chạm **Di chuyển thẻ** ở cuối trang chủ. Sau đó kéo từng thẻ vào chỗ của nó.\n• **Đổi kích thước:** kéo ở mép thẻ. Nút và chữ tự điều chỉnh.\n• **Cố định:** sau đó không gì bị xê dịch nữa.\n\nMỗi thiết bị có thể có trang chủ riêng, ví dụ trên điện thoại khác với máy tính bảng treo tường. **Cho tất cả** là mặc định cho các thiết bị chưa thiết lập riêng.\n\n**Thanh menu:** Trong **Thêm → Tùy chỉnh menu**, bạn chọn trang và thẻ nào nằm trên thanh. **Thêm** luôn ở đó."
+   "• **Chọn thẻ:** thẻ nào nằm trên trang chủ.\n• **Di chuyển:** chạm **Di chuyển thẻ** ở cuối trang chủ. Sau đó kéo từng thẻ vào chỗ của nó.\n• **Nhanh hơn:** nhấp chuột phải hoặc nhấn giữ một thẻ, rồi chạm **Lên đầu tiên**.\n• **Đổi kích thước:** kéo ở mép thẻ. Nút và chữ tự điều chỉnh.\n• **Cố định:** sau đó không gì bị xê dịch nữa.\n\nMỗi thiết bị có thể có trang chủ riêng, ví dụ trên điện thoại khác với máy tính bảng treo tường. **Cho tất cả** là mặc định cho các thiết bị chưa thiết lập riêng.\n\n**Thanh menu:** Trong **Thêm → Tùy chỉnh menu**, bạn chọn trang và thẻ nào nằm trên thanh. **Thêm** luôn ở đó."
   ],
   "calendar": [
    "Lịch và lời nhắc",

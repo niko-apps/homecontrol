@@ -59,4 +59,20 @@ function pruefe(wert, ms = 5000) {
   });
 }
 
-module.exports = { normal, merke, info, pruefe, fuerApp };
+// Sichere Adresse (https) dieser Oberfläche: über Home Assistant (Home-Assistant-Cloud oder eigene https-Adresse).
+// Nur dort geben Browser das Mikrofon frei. Leer, wenn es keine gibt oder Home Control nicht als Add-on läuft.
+let sicherMerk = { at: 0, url: "" };
+async function sicher(ha = require("./ha")) {
+  if (Date.now() - sicherMerk.at < 300_000) return sicherMerk.url;
+  let url = "";
+  try {
+    const [netz, seiten] = await Promise.all([ha.wsCall("network/url"), ha.wsCall("get_panels")]);
+    const basis = [netz?.cloud, netz?.external].find((u) => /^https:\/\/[^/]+/.test(String(u || "")));
+    const seite = Object.values(seiten || {}).find((p) => /(^|_)homecontrol$/.test(String(p?.config?.addon || "")));
+    if (basis && seite && /^[\w-]+$/.test(seite.url_path)) url = basis.replace(/\/+$/, "") + "/" + seite.url_path;
+  } catch { return ""; }   // Home Assistant gerade nicht erreichbar: beim nächsten Mal wieder fragen
+  sicherMerk = { at: Date.now(), url };
+  return url;
+}
+
+module.exports = { normal, merke, info, pruefe, fuerApp, sicher, _vergiss: () => (sicherMerk = { at: 0, url: "" }) };

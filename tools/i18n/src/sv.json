@@ -4219,7 +4219,30 @@
   "Es ist kein GitHub-Projekt eingestellt.": "Inget GitHub-projekt är inställt.",
   "Das ist kein GitHub-Schlüssel. Er beginnt mit „github_pat_“.": "Det är ingen GitHub-nyckel. Den börjar med ”github_pat_”.",
   "Trage zuerst den GitHub-Schlüssel ein.": "Ange GitHub-nyckeln först.",
-  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "GitHub rapporterar ett fel ({0}). Försök igen om några minuter."
+  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "GitHub rapporterar ett fel ({0}). Försök igen om några minuter.",
+  "Alle Karten verschieben oder ihre Größe ändern.": "Flytta alla kort eller ändra deras storlek.",
+  "Auf die Startseite": "Till startsidan",
+  "Das Gerät selbst bleibt erhalten.": "Själva enheten finns kvar.",
+  "Das Mikrofon ist gesperrt. Klicke neben der Adresse auf das Symbol und erlaube es für diese Seite.": "Mikrofonen är blockerad. Klicka på symbolen bredvid adressen och tillåt den för den här sidan.",
+  "Der Browser gibt das Mikrofon nur auf einer sicheren Seite frei. Deine Adresse beginnt mit http.": "Webbläsaren tillåter bara mikrofonen på en säker sida. Din adress börjar med http.",
+  "Dort geht das Mikrofon direkt. Beim ersten Mal meldest du dich bei Home Assistant an.": "Där fungerar mikrofonen direkt. Första gången loggar du in i Home Assistant.",
+  "Ich habe nichts gehört. Versuche es noch einmal.": "Jag hörde ingenting. Försök igen.",
+  "Ich höre zu. Nach einer kurzen Pause geht es von selbst weiter.": "Jag lyssnar. Efter en kort paus fortsätter det av sig självt.",
+  "Karte": "Kort",
+  "Kein Mikrofon gefunden.": "Ingen mikrofon hittades.",
+  "Klicke in das Textfeld und drücke die Mikrofon-Taste (F5).": "Klicka i textfältet och tryck på mikrofontangenten (F5).",
+  "Klicke in das Textfeld und drücke die Windows-Taste und H.": "Klicka i textfältet och tryck på Windows-tangenten och H.",
+  "Mit der Tastatur diktieren": "Diktera med tangentbordet",
+  "Sichere Seite öffnen": "Öppna säker sida",
+  "Sprechen statt tippen": "Prata i stället för att skriva",
+  "Steht dann als erste Karte auf der Startseite.": "Blir första kortet på startsidan.",
+  "Steht jetzt ganz vorne.": "Ligger nu allra först.",
+  "Steht nicht mehr auf der Startseite.": "Finns inte längre på startsidan.",
+  "Tippe an, was auf die Startseite soll. Es steht dann ganz vorne.": "Tryck på det du vill ha på startsidan. Det hamnar allra först.",
+  "Tippe in das Textfeld und dann auf der Tastatur auf das Mikrofon.": "Tryck i textfältet och sedan på mikrofonen på tangentbordet.",
+  "Von der Startseite nehmen": "Ta bort från startsidan",
+  "Was möchtest du mit dieser Karte machen?": "Vad vill du göra med det här kortet?",
+  "Ganz nach vorne": "Allra först"
  },
  "help": {
   "overview": [
@@ -4404,7 +4427,7 @@
   ],
   "start_page": [
    "Ställ in startsidan",
-   "• **Välj kort:** vilka kort som visas på startsidan.\n• **Flytta:** tryck längst ner på startsidan på **Flytta kort**. Sedan drar du varje kort på plats.\n• **Ändra storlek:** dra i kanten på kortet. Knappar och text anpassar sig.\n• **Lås fast:** sedan flyttar sig ingenting längre.\n\nVarje enhet kan ha sin egen startsida, till exempel en annan på mobilen än på väggsurfplattan. **För alla** är standard för enheter där inget eget har ställts in än.\n\n**Menyrad:** Under **Mer → Anpassa menyn** väljer du vilka sidor och kort som finns i raden. **Mer** finns alltid kvar."
+   "• **Välj kort:** vilka kort som visas på startsidan.\n• **Flytta:** tryck längst ner på startsidan på **Flytta kort**. Sedan drar du varje kort på plats.\n• **Snabbare:** högerklicka på ett kort eller håll det intryckt och tryck sedan på **Allra först**.\n• **Ändra storlek:** dra i kanten på kortet. Knappar och text anpassar sig.\n• **Lås fast:** sedan flyttar sig ingenting längre.\n\nVarje enhet kan ha sin egen startsida, till exempel en annan på mobilen än på väggsurfplattan. **För alla** är standard för enheter där inget eget har ställts in än.\n\n**Menyrad:** Under **Mer → Anpassa menyn** väljer du vilka sidor och kort som finns i raden. **Mer** finns alltid kvar."
   ],
   "calendar": [
    "Kalender och påminnelser",

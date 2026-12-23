@@ -4219,7 +4219,30 @@
   "Es ist kein GitHub-Projekt eingestellt.": "尚未设置 GitHub 项目。",
   "Das ist kein GitHub-Schlüssel. Er beginnt mit „github_pat_“.": "这不是 GitHub 密钥。密钥以“github_pat_”开头。",
   "Trage zuerst den GitHub-Schlüssel ein.": "请先填写 GitHub 密钥。",
-  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "GitHub 报告了一个错误（{0}）。请几分钟后再试。"
+  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "GitHub 报告了一个错误（{0}）。请几分钟后再试。",
+  "Alle Karten verschieben oder ihre Größe ändern.": "移动所有卡片或更改大小。",
+  "Auf die Startseite": "放到首页",
+  "Das Gerät selbst bleibt erhalten.": "设备本身会保留。",
+  "Das Mikrofon ist gesperrt. Klicke neben der Adresse auf das Symbol und erlaube es für diese Seite.": "麦克风已被阻止。请点击地址旁边的图标，并允许此页面使用。",
+  "Der Browser gibt das Mikrofon nur auf einer sicheren Seite frei. Deine Adresse beginnt mit http.": "浏览器只在安全页面上允许使用麦克风。你的地址以 http 开头。",
+  "Dort geht das Mikrofon direkt. Beim ersten Mal meldest du dich bei Home Assistant an.": "在那里麦克风可以直接使用。第一次需要登录 Home Assistant。",
+  "Ich habe nichts gehört. Versuche es noch einmal.": "我什么也没听到。请再试一次。",
+  "Ich höre zu. Nach einer kurzen Pause geht es von selbst weiter.": "我在听。稍作停顿后会自动继续。",
+  "Karte": "卡片",
+  "Kein Mikrofon gefunden.": "未找到麦克风。",
+  "Klicke in das Textfeld und drücke die Mikrofon-Taste (F5).": "点击文本框，然后按麦克风键（F5）。",
+  "Klicke in das Textfeld und drücke die Windows-Taste und H.": "点击文本框，然后按 Windows 键和 H。",
+  "Mit der Tastatur diktieren": "用键盘听写",
+  "Sichere Seite öffnen": "打开安全页面",
+  "Sprechen statt tippen": "用说话代替打字",
+  "Steht dann als erste Karte auf der Startseite.": "它将成为首页上的第一张卡片。",
+  "Steht jetzt ganz vorne.": "现在排在最前面。",
+  "Steht nicht mehr auf der Startseite.": "已不在首页上。",
+  "Tippe an, was auf die Startseite soll. Es steht dann ganz vorne.": "点按要放到首页的内容。它会排在最前面。",
+  "Tippe in das Textfeld und dann auf der Tastatur auf das Mikrofon.": "点按文本框，然后点按键盘上的麦克风。",
+  "Von der Startseite nehmen": "从首页移除",
+  "Was möchtest du mit dieser Karte machen?": "你想对这张卡片做什么？",
+  "Ganz nach vorne": "移到最前"
  },
  "help": {
   "overview": [
@@ -4404,7 +4427,7 @@
   ],
   "start_page": [
    "设置首页",
-   "• **选择卡片：** 决定首页上显示哪些卡片。\n• **移动：** 在首页最下方点按 **移动卡片**，然后把每张卡片拖到合适的位置。\n• **改大小：** 拖动卡片边缘。按钮和文字会随之调整。\n• **锁定：** 之后什么都不会移位。\n\n每台设备都可以有自己的首页，例如手机和墙上平板不一样。**所有设备** 是尚未单独设置的设备所使用的默认值。\n\n**菜单栏：** 在 **更多 → 自定义菜单** 中选择菜单栏里显示哪些页面和卡片。**更多** 始终保留。"
+   "• **选择卡片：** 决定首页上显示哪些卡片。\n• **移动：** 在首页最下方点按 **移动卡片**，然后把每张卡片拖到合适的位置。\n• **更快：** 右键点击或长按卡片，然后点按 **移到最前**。\n• **改大小：** 拖动卡片边缘。按钮和文字会随之调整。\n• **锁定：** 之后什么都不会移位。\n\n每台设备都可以有自己的首页，例如手机和墙上平板不一样。**所有设备** 是尚未单独设置的设备所使用的默认值。\n\n**菜单栏：** 在 **更多 → 自定义菜单** 中选择菜单栏里显示哪些页面和卡片。**更多** 始终保留。"
   ],
   "calendar": [
    "日历和提醒",

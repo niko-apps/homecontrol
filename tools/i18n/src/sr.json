@@ -4219,7 +4219,30 @@
   "Es ist kein GitHub-Projekt eingestellt.": "Није подешен GitHub пројекат.",
   "Das ist kein GitHub-Schlüssel. Er beginnt mit „github_pat_“.": "То није GitHub кључ. Он почиње са „github_pat_“.",
   "Trage zuerst den GitHub-Schlüssel ein.": "Прво унеси GitHub кључ.",
-  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "GitHub јавља грешку ({0}). Покушај поново за неколико минута."
+  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "GitHub јавља грешку ({0}). Покушај поново за неколико минута.",
+  "Alle Karten verschieben oder ihre Größe ändern.": "Помери све картице или промени њихову величину.",
+  "Auf die Startseite": "На почетну страницу",
+  "Das Gerät selbst bleibt erhalten.": "Сам уређај остаје.",
+  "Das Mikrofon ist gesperrt. Klicke neben der Adresse auf das Symbol und erlaube es für diese Seite.": "Микрофон је блокиран. Кликни на симбол поред адресе и дозволи га за ову страницу.",
+  "Der Browser gibt das Mikrofon nur auf einer sicheren Seite frei. Deine Adresse beginnt mit http.": "Прегледач дозвољава микрофон само на безбедној страници. Твоја адреса почиње са http.",
+  "Dort geht das Mikrofon direkt. Beim ersten Mal meldest du dich bei Home Assistant an.": "Тамо микрофон ради одмах. Први пут се пријављујеш у Home Assistant.",
+  "Ich habe nichts gehört. Versuche es noch einmal.": "Ништа нисам чуо. Покушај поново.",
+  "Ich höre zu. Nach einer kurzen Pause geht es von selbst weiter.": "Слушам. После кратке паузе наставља се само.",
+  "Karte": "Картица",
+  "Kein Mikrofon gefunden.": "Микрофон није пронађен.",
+  "Klicke in das Textfeld und drücke die Mikrofon-Taste (F5).": "Кликни у поље за текст и притисни тастер за микрофон (F5).",
+  "Klicke in das Textfeld und drücke die Windows-Taste und H.": "Кликни у поље за текст и притисни тастер Windows и H.",
+  "Mit der Tastatur diktieren": "Диктирај тастатуром",
+  "Sichere Seite öffnen": "Отвори безбедну страницу",
+  "Sprechen statt tippen": "Говори уместо куцања",
+  "Steht dann als erste Karte auf der Startseite.": "Биће прва картица на почетној страници.",
+  "Steht jetzt ganz vorne.": "Сада је на самом почетку.",
+  "Steht nicht mehr auf der Startseite.": "Више није на почетној страници.",
+  "Tippe an, was auf die Startseite soll. Es steht dann ganz vorne.": "Додирни шта желиш на почетној страници. Биће на самом почетку.",
+  "Tippe in das Textfeld und dann auf der Tastatur auf das Mikrofon.": "Додирни поље за текст, а затим микрофон на тастатури.",
+  "Von der Startseite nehmen": "Уклони са почетне странице",
+  "Was möchtest du mit dieser Karte machen?": "Шта желиш да урадиш са овом картицом?",
+  "Ganz nach vorne": "На сам почетак"
  },
  "help": {
   "overview": [
@@ -4404,7 +4427,7 @@
   ],
   "start_page": [
    "Подеси почетну страницу",
-   "• **Изабери картице:** које картице стоје на почетној страници.\n• **Померање:** на самом дну почетне странице додирни **Померај картице**. Затим вуци сваку картицу на њено место.\n• **Промена величине:** вуци ивицу картице. Дугмад и текст се прилагођавају.\n• **Закључај положај:** после тога ништа се више не помера.\n\nСваки уређај може да има своју почетну страницу, на пример другачију на телефону него на зидном таблету. **За све** је подразумевано подешавање за уређаје на којима још ништа своје није подешено.\n\n**Трака менија:** Под **Више → Прилагоди мени** бираш које су странице и картице у траци. **Више** увек остаје."
+   "• **Изабери картице:** које картице стоје на почетној страници.\n• **Померање:** на самом дну почетне странице додирни **Померај картице**. Затим вуци сваку картицу на њено место.\n• **Брже:** кликни картицу десним тастером миша или је дуго притисни, затим додирни **На сам почетак**.\n• **Промена величине:** вуци ивицу картице. Дугмад и текст се прилагођавају.\n• **Закључај положај:** после тога ништа се више не помера.\n\nСваки уређај може да има своју почетну страницу, на пример другачију на телефону него на зидном таблету. **За све** је подразумевано подешавање за уређаје на којима још ништа своје није подешено.\n\n**Трака менија:** Под **Више → Прилагоди мени** бираш које су странице и картице у траци. **Више** увек остаје."
   ],
   "calendar": [
    "Календар и подсетници",

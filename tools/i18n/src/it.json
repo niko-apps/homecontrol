@@ -4219,7 +4219,30 @@
   "Es ist kein GitHub-Projekt eingestellt.": "Non è impostato nessun progetto GitHub.",
   "Das ist kein GitHub-Schlüssel. Er beginnt mit „github_pat_“.": "Questa non è una chiave GitHub. Inizia con «github_pat_».",
   "Trage zuerst den GitHub-Schlüssel ein.": "Inserisci prima la chiave GitHub.",
-  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "GitHub segnala un errore ({0}). Riprova tra qualche minuto."
+  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "GitHub segnala un errore ({0}). Riprova tra qualche minuto.",
+  "Alle Karten verschieben oder ihre Größe ändern.": "Sposta tutte le schede o cambia la loro dimensione.",
+  "Auf die Startseite": "Nella pagina iniziale",
+  "Das Gerät selbst bleibt erhalten.": "Il dispositivo stesso rimane.",
+  "Das Mikrofon ist gesperrt. Klicke neben der Adresse auf das Symbol und erlaube es für diese Seite.": "Il microfono è bloccato. Fai clic sul simbolo accanto all'indirizzo e consentilo per questa pagina.",
+  "Der Browser gibt das Mikrofon nur auf einer sicheren Seite frei. Deine Adresse beginnt mit http.": "Il browser consente il microfono solo su una pagina sicura. Il tuo indirizzo inizia con http.",
+  "Dort geht das Mikrofon direkt. Beim ersten Mal meldest du dich bei Home Assistant an.": "Lì il microfono funziona subito. La prima volta accedi a Home Assistant.",
+  "Ich habe nichts gehört. Versuche es noch einmal.": "Non ho sentito nulla. Riprova.",
+  "Ich höre zu. Nach einer kurzen Pause geht es von selbst weiter.": "Ti ascolto. Dopo una breve pausa continua da solo.",
+  "Karte": "Scheda",
+  "Kein Mikrofon gefunden.": "Nessun microfono trovato.",
+  "Klicke in das Textfeld und drücke die Mikrofon-Taste (F5).": "Fai clic nel campo di testo e premi il tasto microfono (F5).",
+  "Klicke in das Textfeld und drücke die Windows-Taste und H.": "Fai clic nel campo di testo e premi il tasto Windows e H.",
+  "Mit der Tastatur diktieren": "Detta con la tastiera",
+  "Sichere Seite öffnen": "Apri pagina sicura",
+  "Sprechen statt tippen": "Parla invece di scrivere",
+  "Steht dann als erste Karte auf der Startseite.": "Sarà la prima scheda della pagina iniziale.",
+  "Steht jetzt ganz vorne.": "Ora è in primo piano.",
+  "Steht nicht mehr auf der Startseite.": "Non è più nella pagina iniziale.",
+  "Tippe an, was auf die Startseite soll. Es steht dann ganz vorne.": "Tocca ciò che vuoi nella pagina iniziale. Sarà al primo posto.",
+  "Tippe in das Textfeld und dann auf der Tastatur auf das Mikrofon.": "Tocca il campo di testo e poi il microfono sulla tastiera.",
+  "Von der Startseite nehmen": "Togli dalla pagina iniziale",
+  "Was möchtest du mit dieser Karte machen?": "Che cosa vuoi fare con questa scheda?",
+  "Ganz nach vorne": "Al primo posto"
  },
  "help": {
   "overview": [
@@ -4404,7 +4427,7 @@
   ],
   "start_page": [
    "Configura la pagina iniziale",
-   "• **Scegli le schede:** quali schede compaiono nella pagina iniziale.\n• **Sposta:** in fondo alla pagina iniziale tocca **Sposta le schede**. Poi trascina ogni scheda al suo posto.\n• **Cambia dimensioni:** trascina il bordo della scheda. Pulsanti e testi si adattano.\n• **Blocca:** dopo non si sposta più nulla.\n\nOgni dispositivo può avere la propria pagina iniziale, per esempio diversa sul telefono e sul tablet a parete. **Per tutti** è l'impostazione predefinita per i dispositivi che non hanno ancora nulla di personale.\n\n**Barra del menu:** In **Altro → Adatta il menu** scegli quali pagine e schede stanno nella barra. **Altro** resta sempre."
+   "• **Scegli le schede:** quali schede compaiono nella pagina iniziale.\n• **Sposta:** in fondo alla pagina iniziale tocca **Sposta le schede**. Poi trascina ogni scheda al suo posto.\n• **Più veloce:** fai clic destro su una scheda o tienila premuta, poi tocca **Al primo posto**.\n• **Cambia dimensioni:** trascina il bordo della scheda. Pulsanti e testi si adattano.\n• **Blocca:** dopo non si sposta più nulla.\n\nOgni dispositivo può avere la propria pagina iniziale, per esempio diversa sul telefono e sul tablet a parete. **Per tutti** è l'impostazione predefinita per i dispositivi che non hanno ancora nulla di personale.\n\n**Barra del menu:** In **Altro → Adatta il menu** scegli quali pagine e schede stanno nella barra. **Altro** resta sempre."
   ],
   "calendar": [
    "Calendario e promemoria",

@@ -4219,7 +4219,30 @@
   "Es ist kein GitHub-Projekt eingestellt.": "Aucun projet GitHub n’est configuré.",
   "Das ist kein GitHub-Schlüssel. Er beginnt mit „github_pat_“.": "Ce n’est pas une clé GitHub. Elle commence par « github_pat_ ».",
   "Trage zuerst den GitHub-Schlüssel ein.": "Saisis d’abord la clé GitHub.",
-  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "GitHub signale une erreur ({0}). Réessaie dans quelques minutes."
+  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "GitHub signale une erreur ({0}). Réessaie dans quelques minutes.",
+  "Alle Karten verschieben oder ihre Größe ändern.": "Déplacer toutes les cartes ou changer leur taille.",
+  "Auf die Startseite": "Sur la page d'accueil",
+  "Das Gerät selbst bleibt erhalten.": "L'appareil lui-même est conservé.",
+  "Das Mikrofon ist gesperrt. Klicke neben der Adresse auf das Symbol und erlaube es für diese Seite.": "Le microphone est bloqué. Clique sur le symbole à côté de l'adresse et autorise-le pour cette page.",
+  "Der Browser gibt das Mikrofon nur auf einer sicheren Seite frei. Deine Adresse beginnt mit http.": "Le navigateur n'autorise le microphone que sur une page sécurisée. Ton adresse commence par http.",
+  "Dort geht das Mikrofon direkt. Beim ersten Mal meldest du dich bei Home Assistant an.": "Là, le microphone fonctionne directement. La première fois, tu te connectes à Home Assistant.",
+  "Ich habe nichts gehört. Versuche es noch einmal.": "Je n'ai rien entendu. Réessaie.",
+  "Ich höre zu. Nach einer kurzen Pause geht es von selbst weiter.": "J'écoute. Après une courte pause, cela continue tout seul.",
+  "Karte": "Carte",
+  "Kein Mikrofon gefunden.": "Aucun microphone trouvé.",
+  "Klicke in das Textfeld und drücke die Mikrofon-Taste (F5).": "Clique dans le champ de texte et appuie sur la touche microphone (F5).",
+  "Klicke in das Textfeld und drücke die Windows-Taste und H.": "Clique dans le champ de texte et appuie sur la touche Windows et H.",
+  "Mit der Tastatur diktieren": "Dicter avec le clavier",
+  "Sichere Seite öffnen": "Ouvrir la page sécurisée",
+  "Sprechen statt tippen": "Parler au lieu d'écrire",
+  "Steht dann als erste Karte auf der Startseite.": "Ce sera la première carte de la page d'accueil.",
+  "Steht jetzt ganz vorne.": "Est maintenant tout devant.",
+  "Steht nicht mehr auf der Startseite.": "N'est plus sur la page d'accueil.",
+  "Tippe an, was auf die Startseite soll. Es steht dann ganz vorne.": "Touche ce que tu veux sur la page d'accueil. Ce sera tout devant.",
+  "Tippe in das Textfeld und dann auf der Tastatur auf das Mikrofon.": "Touche le champ de texte, puis le microphone sur le clavier.",
+  "Von der Startseite nehmen": "Retirer de la page d'accueil",
+  "Was möchtest du mit dieser Karte machen?": "Que veux-tu faire avec cette carte ?",
+  "Ganz nach vorne": "Tout devant"
  },
  "help": {
   "overview": [
@@ -4404,7 +4427,7 @@
   ],
   "start_page": [
    "Configurer la page d'accueil",
-   "• **Choisir les cartes :** quelles cartes figurent sur la page d'accueil.\n• **Déplacer :** tout en bas de la page d'accueil, touche **Déplacer les cartes**. Fais ensuite glisser chaque carte à sa place.\n• **Changer la taille :** tire sur le bord de la carte. Boutons et texte s'adaptent.\n• **Bloquer :** après cela, plus rien ne bouge.\n\nChaque appareil peut avoir sa propre page d'accueil, par exemple différente sur le téléphone et sur la tablette murale. **Pour tous** est le réglage par défaut des appareils qui n'ont encore rien de personnel.\n\n**Barre de menu :** Sous **Plus → Adapter le menu**, tu choisis les pages et les cartes de la barre. **Plus** reste toujours."
+   "• **Choisir les cartes :** quelles cartes figurent sur la page d'accueil.\n• **Déplacer :** tout en bas de la page d'accueil, touche **Déplacer les cartes**. Fais ensuite glisser chaque carte à sa place.\n• **Plus rapide :** fais un clic droit sur une carte ou appuie longuement dessus, puis touche **Tout devant**.\n• **Changer la taille :** tire sur le bord de la carte. Boutons et texte s'adaptent.\n• **Bloquer :** après cela, plus rien ne bouge.\n\nChaque appareil peut avoir sa propre page d'accueil, par exemple différente sur le téléphone et sur la tablette murale. **Pour tous** est le réglage par défaut des appareils qui n'ont encore rien de personnel.\n\n**Barre de menu :** Sous **Plus → Adapter le menu**, tu choisis les pages et les cartes de la barre. **Plus** reste toujours."
   ],
   "calendar": [
    "Calendrier et rappels",

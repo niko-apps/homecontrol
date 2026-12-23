@@ -4219,7 +4219,30 @@
   "Es ist kein GitHub-Projekt eingestellt.": "Ayarlanmış bir GitHub projesi yok.",
   "Das ist kein GitHub-Schlüssel. Er beginnt mit „github_pat_“.": "Bu bir GitHub anahtarı değil. “github_pat_” ile başlar.",
   "Trage zuerst den GitHub-Schlüssel ein.": "Önce GitHub anahtarını gir.",
-  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "GitHub bir hata bildiriyor ({0}). Birkaç dakika sonra tekrar dene."
+  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "GitHub bir hata bildiriyor ({0}). Birkaç dakika sonra tekrar dene.",
+  "Alle Karten verschieben oder ihre Größe ändern.": "Tüm kartları taşı veya boyutlarını değiştir.",
+  "Auf die Startseite": "Ana sayfaya",
+  "Das Gerät selbst bleibt erhalten.": "Cihazın kendisi kalır.",
+  "Das Mikrofon ist gesperrt. Klicke neben der Adresse auf das Symbol und erlaube es für diese Seite.": "Mikrofon engellendi. Adresin yanındaki simgeye tıkla ve bu sayfa için izin ver.",
+  "Der Browser gibt das Mikrofon nur auf einer sicheren Seite frei. Deine Adresse beginnt mit http.": "Tarayıcı mikrofona yalnızca güvenli bir sayfada izin verir. Adresin http ile başlıyor.",
+  "Dort geht das Mikrofon direkt. Beim ersten Mal meldest du dich bei Home Assistant an.": "Orada mikrofon hemen çalışır. İlk seferde Home Assistant'a giriş yaparsın.",
+  "Ich habe nichts gehört. Versuche es noch einmal.": "Hiçbir şey duymadım. Tekrar dene.",
+  "Ich höre zu. Nach einer kurzen Pause geht es von selbst weiter.": "Dinliyorum. Kısa bir aradan sonra kendiliğinden devam eder.",
+  "Karte": "Kart",
+  "Kein Mikrofon gefunden.": "Mikrofon bulunamadı.",
+  "Klicke in das Textfeld und drücke die Mikrofon-Taste (F5).": "Metin alanına tıkla ve mikrofon tuşuna (F5) bas.",
+  "Klicke in das Textfeld und drücke die Windows-Taste und H.": "Metin alanına tıkla ve Windows tuşu ile H'ye bas.",
+  "Mit der Tastatur diktieren": "Klavyeyle dikte et",
+  "Sichere Seite öffnen": "Güvenli sayfayı aç",
+  "Sprechen statt tippen": "Yazmak yerine konuş",
+  "Steht dann als erste Karte auf der Startseite.": "Ana sayfadaki ilk kart olur.",
+  "Steht jetzt ganz vorne.": "Artık en önde.",
+  "Steht nicht mehr auf der Startseite.": "Artık ana sayfada değil.",
+  "Tippe an, was auf die Startseite soll. Es steht dann ganz vorne.": "Ana sayfada olmasını istediğine dokun. En önde durur.",
+  "Tippe in das Textfeld und dann auf der Tastatur auf das Mikrofon.": "Metin alanına, sonra klavyedeki mikrofona dokun.",
+  "Von der Startseite nehmen": "Ana sayfadan kaldır",
+  "Was möchtest du mit dieser Karte machen?": "Bu kartla ne yapmak istiyorsun?",
+  "Ganz nach vorne": "En öne"
  },
  "help": {
   "overview": [
@@ -4404,7 +4427,7 @@
   ],
   "start_page": [
    "Ana sayfayı ayarla",
-   "• **Kart seç:** Ana sayfada hangi kartların duracağı.\n• **Taşıma:** ana sayfanın en altında **Kartları taşı**'ya dokun. Sonra her kartı yerine sürükle.\n• **Boyutu değiştirme:** kartın kenarından sürükle. Düğmeler ve yazılar uyum sağlar.\n• **Sabitle:** Sonrasında hiçbir şey kaymaz.\n\nHer cihazın kendi ana sayfası olabilir, örneğin telefonda duvar tabletinden farklı. **Herkes için**, henüz kendine özel bir ayarı olmayan cihazlar için varsayılandır.\n\n**Menü çubuğu:** **Daha fazla → Menüyü düzenle** altında çubukta hangi sayfaların ve kartların duracağını seçersin. **Daha fazla** her zaman kalır."
+   "• **Kart seç:** Ana sayfada hangi kartların duracağı.\n• **Taşıma:** ana sayfanın en altında **Kartları taşı**'ya dokun. Sonra her kartı yerine sürükle.\n• **Daha hızlı:** karta sağ tıkla veya uzun bas, sonra **En öne** seçeneğine dokun.\n• **Boyutu değiştirme:** kartın kenarından sürükle. Düğmeler ve yazılar uyum sağlar.\n• **Sabitle:** Sonrasında hiçbir şey kaymaz.\n\nHer cihazın kendi ana sayfası olabilir, örneğin telefonda duvar tabletinden farklı. **Herkes için**, henüz kendine özel bir ayarı olmayan cihazlar için varsayılandır.\n\n**Menü çubuğu:** **Daha fazla → Menüyü düzenle** altında çubukta hangi sayfaların ve kartların duracağını seçersin. **Daha fazla** her zaman kalır."
   ],
   "calendar": [
    "Takvim ve hatırlatmalar",

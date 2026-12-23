@@ -4219,7 +4219,30 @@
   "Es ist kein GitHub-Projekt eingestellt.": "لم يتم تعيين أي مشروع GitHub.",
   "Das ist kein GitHub-Schlüssel. Er beginnt mit „github_pat_“.": "هذا ليس مفتاح GitHub. فهو يبدأ بـ «github_pat_».",
   "Trage zuerst den GitHub-Schlüssel ein.": "أدخل مفتاح GitHub أولًا.",
-  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "يبلغ GitHub عن خطأ ({0}). حاول مرة أخرى بعد بضع دقائق."
+  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "يبلغ GitHub عن خطأ ({0}). حاول مرة أخرى بعد بضع دقائق.",
+  "Alle Karten verschieben oder ihre Größe ändern.": "تحريك جميع البطاقات أو تغيير حجمها.",
+  "Auf die Startseite": "إلى الصفحة الرئيسية",
+  "Das Gerät selbst bleibt erhalten.": "يبقى الجهاز نفسه كما هو.",
+  "Das Mikrofon ist gesperrt. Klicke neben der Adresse auf das Symbol und erlaube es für diese Seite.": "الميكروفون محظور. انقر على الرمز بجانب العنوان واسمح به لهذه الصفحة.",
+  "Der Browser gibt das Mikrofon nur auf einer sicheren Seite frei. Deine Adresse beginnt mit http.": "لا يسمح المتصفح بالميكروفون إلا في صفحة آمنة. عنوانك يبدأ بـ http.",
+  "Dort geht das Mikrofon direkt. Beim ersten Mal meldest du dich bei Home Assistant an.": "يعمل الميكروفون هناك مباشرة. في المرة الأولى تسجّل الدخول إلى Home Assistant.",
+  "Ich habe nichts gehört. Versuche es noch einmal.": "لم أسمع شيئًا. حاول مرة أخرى.",
+  "Ich höre zu. Nach einer kurzen Pause geht es von selbst weiter.": "أنا أستمع. بعد توقف قصير تتم المتابعة تلقائيًا.",
+  "Karte": "بطاقة",
+  "Kein Mikrofon gefunden.": "لم يتم العثور على ميكروفون.",
+  "Klicke in das Textfeld und drücke die Mikrofon-Taste (F5).": "انقر في حقل النص واضغط مفتاح الميكروفون (F5).",
+  "Klicke in das Textfeld und drücke die Windows-Taste und H.": "انقر في حقل النص واضغط مفتاح Windows مع H.",
+  "Mit der Tastatur diktieren": "الإملاء بلوحة المفاتيح",
+  "Sichere Seite öffnen": "فتح الصفحة الآمنة",
+  "Sprechen statt tippen": "تحدث بدلًا من الكتابة",
+  "Steht dann als erste Karte auf der Startseite.": "ستكون البطاقة الأولى في الصفحة الرئيسية.",
+  "Steht jetzt ganz vorne.": "أصبحت الآن في المقدمة.",
+  "Steht nicht mehr auf der Startseite.": "لم تعد في الصفحة الرئيسية.",
+  "Tippe an, was auf die Startseite soll. Es steht dann ganz vorne.": "اضغط على ما تريده في الصفحة الرئيسية. سيظهر في المقدمة.",
+  "Tippe in das Textfeld und dann auf der Tastatur auf das Mikrofon.": "اضغط في حقل النص ثم على الميكروفون في لوحة المفاتيح.",
+  "Von der Startseite nehmen": "إزالة من الصفحة الرئيسية",
+  "Was möchtest du mit dieser Karte machen?": "ماذا تريد أن تفعل بهذه البطاقة؟",
+  "Ganz nach vorne": "إلى المقدمة"
  },
  "help": {
   "overview": [
@@ -4404,7 +4427,7 @@
   ],
   "start_page": [
    "إعداد الصفحة الرئيسية",
-   "• **اختيار البطاقات:** ما البطاقات الموجودة في الصفحة الرئيسية.\n• **التحريك:** في أسفل الصفحة الرئيسية المس **تحريك البطاقات**. ثم اسحب كل بطاقة إلى مكانها.\n• **تغيير الحجم:** اسحب من حافة البطاقة. تتكيّف الأزرار والخط تلقائيًا.\n• **تثبيت:** بعد ذلك لا يتحرك شيء.\n\nيمكن لكل جهاز أن تكون له صفحته الرئيسية الخاصة، مثلًا مختلفة على الهاتف عنها على الجهاز اللوحي الجداري. **للجميع** هو الإعداد الافتراضي للأجهزة التي لم يُضبط عليها شيء خاص بعد.\n\n**شريط القائمة:** ضمن **المزيد → تخصيص القائمة** تختار الصفحات والبطاقات التي تظهر في الشريط. يبقى **المزيد** دائمًا."
+   "• **اختيار البطاقات:** ما البطاقات الموجودة في الصفحة الرئيسية.\n• **التحريك:** في أسفل الصفحة الرئيسية المس **تحريك البطاقات**. ثم اسحب كل بطاقة إلى مكانها.\n• **أسرع:** انقر بزر الفأرة الأيمن على البطاقة أو اضغط عليها مطولًا، ثم اضغط **إلى المقدمة**.\n• **تغيير الحجم:** اسحب من حافة البطاقة. تتكيّف الأزرار والخط تلقائيًا.\n• **تثبيت:** بعد ذلك لا يتحرك شيء.\n\nيمكن لكل جهاز أن تكون له صفحته الرئيسية الخاصة، مثلًا مختلفة على الهاتف عنها على الجهاز اللوحي الجداري. **للجميع** هو الإعداد الافتراضي للأجهزة التي لم يُضبط عليها شيء خاص بعد.\n\n**شريط القائمة:** ضمن **المزيد → تخصيص القائمة** تختار الصفحات والبطاقات التي تظهر في الشريط. يبقى **المزيد** دائمًا."
   ],
   "calendar": [
    "التقويم والتذكيرات",

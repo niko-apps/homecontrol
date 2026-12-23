@@ -4219,7 +4219,30 @@
   "Es ist kein GitHub-Projekt eingestellt.": "No GitHub project is set.",
   "Das ist kein GitHub-Schlüssel. Er beginnt mit „github_pat_“.": "That is not a GitHub key. It starts with “github_pat_”.",
   "Trage zuerst den GitHub-Schlüssel ein.": "Enter the GitHub key first.",
-  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "GitHub reports an error ({0}). Try again in a few minutes."
+  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "GitHub reports an error ({0}). Try again in a few minutes.",
+  "Alle Karten verschieben oder ihre Größe ändern.": "Move all cards or change their size.",
+  "Auf die Startseite": "Add to start page",
+  "Das Gerät selbst bleibt erhalten.": "The device itself stays.",
+  "Das Mikrofon ist gesperrt. Klicke neben der Adresse auf das Symbol und erlaube es für diese Seite.": "The microphone is blocked. Click the icon next to the address and allow it for this page.",
+  "Der Browser gibt das Mikrofon nur auf einer sicheren Seite frei. Deine Adresse beginnt mit http.": "The browser only allows the microphone on a secure page. Your address starts with http.",
+  "Dort geht das Mikrofon direkt. Beim ersten Mal meldest du dich bei Home Assistant an.": "The microphone works there right away. The first time, you sign in to Home Assistant.",
+  "Ich habe nichts gehört. Versuche es noch einmal.": "I didn't hear anything. Please try again.",
+  "Ich höre zu. Nach einer kurzen Pause geht es von selbst weiter.": "I'm listening. After a short pause it continues by itself.",
+  "Karte": "Card",
+  "Kein Mikrofon gefunden.": "No microphone found.",
+  "Klicke in das Textfeld und drücke die Mikrofon-Taste (F5).": "Click the text field and press the microphone key (F5).",
+  "Klicke in das Textfeld und drücke die Windows-Taste und H.": "Click the text field and press the Windows key and H.",
+  "Mit der Tastatur diktieren": "Dictate with the keyboard",
+  "Sichere Seite öffnen": "Open secure page",
+  "Sprechen statt tippen": "Speak instead of typing",
+  "Steht dann als erste Karte auf der Startseite.": "It will be the first card on the start page.",
+  "Steht jetzt ganz vorne.": "Now at the very front.",
+  "Steht nicht mehr auf der Startseite.": "No longer on the start page.",
+  "Tippe an, was auf die Startseite soll. Es steht dann ganz vorne.": "Tap what you want on the start page. It will be at the very front.",
+  "Tippe in das Textfeld und dann auf der Tastatur auf das Mikrofon.": "Tap the text field, then the microphone on the keyboard.",
+  "Von der Startseite nehmen": "Remove from start page",
+  "Was möchtest du mit dieser Karte machen?": "What would you like to do with this card?",
+  "Ganz nach vorne": "To the very front"
  },
  "help": {
   "overview": [
@@ -4404,7 +4427,7 @@
   ],
   "start_page": [
    "Set up the start page",
-   "• **Choose cards:** which cards are on the start page.\n• **Move:** tap **Move cards** at the very bottom of the start page. Then drag each card into place.\n• **Change size:** drag the edge of the card. Buttons and text adjust to fit.\n• **Lock in place:** after that nothing slips any more.\n\nEvery device can have its own start page, for example different on the phone than on the wall tablet. **For everyone** is the default for devices that don’t have their own settings yet.\n\n**Menu bar:** Under **More → Customise menu** you choose which pages and cards are in the bar. **More** always stays."
+   "• **Choose cards:** which cards are on the start page.\n• **Move:** tap **Move cards** at the very bottom of the start page. Then drag each card into place.\n• **Faster:** right-click a card or press and hold it, then tap **To the very front**.\n• **Change size:** drag the edge of the card. Buttons and text adjust to fit.\n• **Lock in place:** after that nothing slips any more.\n\nEvery device can have its own start page, for example different on the phone than on the wall tablet. **For everyone** is the default for devices that don’t have their own settings yet.\n\n**Menu bar:** Under **More → Customise menu** you choose which pages and cards are in the bar. **More** always stays."
   ],
   "calendar": [
    "Calendar and reminders",

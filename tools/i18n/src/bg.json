@@ -4219,7 +4219,30 @@
   "Es ist kein GitHub-Projekt eingestellt.": "Не е зададен проект в GitHub.",
   "Das ist kein GitHub-Schlüssel. Er beginnt mit „github_pat_“.": "Това не е ключ за GitHub. Той започва с „github_pat_“.",
   "Trage zuerst den GitHub-Schlüssel ein.": "Първо въведи ключа за GitHub.",
-  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "GitHub съобщава за грешка ({0}). Опитай пак след няколко минути."
+  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "GitHub съобщава за грешка ({0}). Опитай пак след няколко минути.",
+  "Alle Karten verschieben oder ihre Größe ändern.": "Премести всички карти или промени размера им.",
+  "Auf die Startseite": "На началната страница",
+  "Das Gerät selbst bleibt erhalten.": "Самото устройство остава.",
+  "Das Mikrofon ist gesperrt. Klicke neben der Adresse auf das Symbol und erlaube es für diese Seite.": "Микрофонът е блокиран. Щракни върху иконата до адреса и го разреши за тази страница.",
+  "Der Browser gibt das Mikrofon nur auf einer sicheren Seite frei. Deine Adresse beginnt mit http.": "Браузърът разрешава микрофона само на защитена страница. Твоят адрес започва с http.",
+  "Dort geht das Mikrofon direkt. Beim ersten Mal meldest du dich bei Home Assistant an.": "Там микрофонът работи веднага. Първия път влизаш в Home Assistant.",
+  "Ich habe nichts gehört. Versuche es noch einmal.": "Не чух нищо. Опитай отново.",
+  "Ich höre zu. Nach einer kurzen Pause geht es von selbst weiter.": "Слушам. След кратка пауза продължава само.",
+  "Karte": "Карта",
+  "Kein Mikrofon gefunden.": "Не е намерен микрофон.",
+  "Klicke in das Textfeld und drücke die Mikrofon-Taste (F5).": "Щракни в текстовото поле и натисни клавиша с микрофон (F5).",
+  "Klicke in das Textfeld und drücke die Windows-Taste und H.": "Щракни в текстовото поле и натисни клавиша Windows и H.",
+  "Mit der Tastatur diktieren": "Диктуване с клавиатурата",
+  "Sichere Seite öffnen": "Отвори защитената страница",
+  "Sprechen statt tippen": "Говори вместо да пишеш",
+  "Steht dann als erste Karte auf der Startseite.": "Ще бъде първата карта на началната страница.",
+  "Steht jetzt ganz vorne.": "Вече е най-отпред.",
+  "Steht nicht mehr auf der Startseite.": "Вече не е на началната страница.",
+  "Tippe an, was auf die Startseite soll. Es steht dann ganz vorne.": "Докосни какво да има на началната страница. Ще застане най-отпред.",
+  "Tippe in das Textfeld und dann auf der Tastatur auf das Mikrofon.": "Докосни текстовото поле и после микрофона на клавиатурата.",
+  "Von der Startseite nehmen": "Махни от началната страница",
+  "Was möchtest du mit dieser Karte machen?": "Какво искаш да направиш с тази карта?",
+  "Ganz nach vorne": "Най-отпред"
  },
  "help": {
   "overview": [
@@ -4404,7 +4427,7 @@
   ],
   "start_page": [
    "Настрой началната страница",
-   "• **Избери карти:** кои карти да са на началната страница.\n• **Преместване:** най-долу на началната страница докосни **Мести картите**. После влачиш всяка карта на мястото ѝ.\n• **Промяна на размера:** дърпай края на картата. Бутоните и текстът се нагаждат.\n• **Фиксирай:** след това нищо не се размества.\n\nВсяко устройство може да има своя начална страница, например на телефона различна от тази на стенния таблет. **За всички** е настройката по подразбиране за устройства, на които още няма нищо собствено.\n\n**Лента с меню:** В **Още → Настрой менюто** избираш кои страници и карти да са в лентата. **Още** остава винаги."
+   "• **Избери карти:** кои карти да са на началната страница.\n• **Преместване:** най-долу на началната страница докосни **Мести картите**. После влачиш всяка карта на мястото ѝ.\n• **По-бързо:** щракни с десния бутон върху картата или я задръж, после докосни **Най-отпред**.\n• **Промяна на размера:** дърпай края на картата. Бутоните и текстът се нагаждат.\n• **Фиксирай:** след това нищо не се размества.\n\nВсяко устройство може да има своя начална страница, например на телефона различна от тази на стенния таблет. **За всички** е настройката по подразбиране за устройства, на които още няма нищо собствено.\n\n**Лента с меню:** В **Още → Настрой менюто** избираш кои страници и карти да са в лентата. **Още** остава винаги."
   ],
   "calendar": [
    "Календар и напомняния",

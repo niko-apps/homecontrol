@@ -4219,7 +4219,30 @@
   "Es ist kein GitHub-Projekt eingestellt.": "GitHub-projektia ei ole asetettu.",
   "Das ist kein GitHub-Schlüssel. Er beginnt mit „github_pat_“.": "Tämä ei ole GitHub-avain. Se alkaa merkeillä ”github_pat_”.",
   "Trage zuerst den GitHub-Schlüssel ein.": "Syötä ensin GitHub-avain.",
-  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "GitHub ilmoittaa virheestä ({0}). Yritä uudelleen muutaman minuutin kuluttua."
+  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "GitHub ilmoittaa virheestä ({0}). Yritä uudelleen muutaman minuutin kuluttua.",
+  "Alle Karten verschieben oder ihre Größe ändern.": "Siirrä kaikkia kortteja tai muuta niiden kokoa.",
+  "Auf die Startseite": "Aloitussivulle",
+  "Das Gerät selbst bleibt erhalten.": "Itse laite säilyy.",
+  "Das Mikrofon ist gesperrt. Klicke neben der Adresse auf das Symbol und erlaube es für diese Seite.": "Mikrofoni on estetty. Napsauta osoitteen vieressä olevaa kuvaketta ja salli se tälle sivulle.",
+  "Der Browser gibt das Mikrofon nur auf einer sicheren Seite frei. Deine Adresse beginnt mit http.": "Selain sallii mikrofonin vain suojatulla sivulla. Osoitteesi alkaa http.",
+  "Dort geht das Mikrofon direkt. Beim ersten Mal meldest du dich bei Home Assistant an.": "Siellä mikrofoni toimii heti. Ensimmäisellä kerralla kirjaudut Home Assistantiin.",
+  "Ich habe nichts gehört. Versuche es noch einmal.": "En kuullut mitään. Yritä uudelleen.",
+  "Ich höre zu. Nach einer kurzen Pause geht es von selbst weiter.": "Kuuntelen. Lyhyen tauon jälkeen jatketaan itsestään.",
+  "Karte": "Kortti",
+  "Kein Mikrofon gefunden.": "Mikrofonia ei löytynyt.",
+  "Klicke in das Textfeld und drücke die Mikrofon-Taste (F5).": "Napsauta tekstikenttää ja paina mikrofoninäppäintä (F5).",
+  "Klicke in das Textfeld und drücke die Windows-Taste und H.": "Napsauta tekstikenttää ja paina Windows-näppäintä ja H.",
+  "Mit der Tastatur diktieren": "Sanele näppäimistöllä",
+  "Sichere Seite öffnen": "Avaa suojattu sivu",
+  "Sprechen statt tippen": "Puhu kirjoittamisen sijaan",
+  "Steht dann als erste Karte auf der Startseite.": "Siitä tulee aloitussivun ensimmäinen kortti.",
+  "Steht jetzt ganz vorne.": "On nyt aivan ensimmäisenä.",
+  "Steht nicht mehr auf der Startseite.": "Ei ole enää aloitussivulla.",
+  "Tippe an, was auf die Startseite soll. Es steht dann ganz vorne.": "Napauta, mitä haluat aloitussivulle. Se tulee aivan ensimmäiseksi.",
+  "Tippe in das Textfeld und dann auf der Tastatur auf das Mikrofon.": "Napauta tekstikenttää ja sitten näppäimistön mikrofonia.",
+  "Von der Startseite nehmen": "Poista aloitussivulta",
+  "Was möchtest du mit dieser Karte machen?": "Mitä haluat tehdä tällä kortilla?",
+  "Ganz nach vorne": "Aivan ensimmäiseksi"
  },
  "help": {
   "overview": [
@@ -4404,7 +4427,7 @@
   ],
   "start_page": [
    "Aloitussivun asetukset",
-   "• **Valitse kortit:** mitkä kortit ovat aloitussivulla.\n• **Siirtäminen:** napauta aloitussivun alareunassa **Siirrä kortteja**. Sitten vedät jokaisen kortin paikalleen.\n• **Koon muuttaminen:** vedä kortin reunasta. Painikkeet ja teksti mukautuvat.\n• **Lukitse:** sen jälkeen mikään ei enää liiku.\n\nJokaisella laitteella voi olla oma aloitussivunsa, esimerkiksi puhelimessa erilainen kuin seinätabletissa. **Kaikille** on oletus laitteille, joille ei ole vielä asetettu mitään omaa.\n\n**Valikkopalkki:** Kohdassa **Lisää → Muokkaa valikkoa** valitset, mitkä sivut ja kortit näkyvät palkissa. **Lisää** pysyy aina."
+   "• **Valitse kortit:** mitkä kortit ovat aloitussivulla.\n• **Siirtäminen:** napauta aloitussivun alareunassa **Siirrä kortteja**. Sitten vedät jokaisen kortin paikalleen.\n• **Nopeammin:** napsauta korttia hiiren oikealla painikkeella tai paina sitä pitkään ja napauta **Aivan ensimmäiseksi**.\n• **Koon muuttaminen:** vedä kortin reunasta. Painikkeet ja teksti mukautuvat.\n• **Lukitse:** sen jälkeen mikään ei enää liiku.\n\nJokaisella laitteella voi olla oma aloitussivunsa, esimerkiksi puhelimessa erilainen kuin seinätabletissa. **Kaikille** on oletus laitteille, joille ei ole vielä asetettu mitään omaa.\n\n**Valikkopalkki:** Kohdassa **Lisää → Muokkaa valikkoa** valitset, mitkä sivut ja kortit näkyvät palkissa. **Lisää** pysyy aina."
   ],
   "calendar": [
    "Kalenteri ja muistutukset",

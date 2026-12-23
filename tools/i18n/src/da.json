@@ -4219,7 +4219,30 @@
   "Es ist kein GitHub-Projekt eingestellt.": "Der er ikke valgt noget GitHub-projekt.",
   "Das ist kein GitHub-Schlüssel. Er beginnt mit „github_pat_“.": "Det er ikke en GitHub-nøgle. Den begynder med „github_pat_“.",
   "Trage zuerst den GitHub-Schlüssel ein.": "Indtast først GitHub-nøglen.",
-  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "GitHub melder en fejl ({0}). Prøv igen om et par minutter."
+  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "GitHub melder en fejl ({0}). Prøv igen om et par minutter.",
+  "Alle Karten verschieben oder ihre Größe ändern.": "Flyt alle kort eller ændr deres størrelse.",
+  "Auf die Startseite": "Til startsiden",
+  "Das Gerät selbst bleibt erhalten.": "Selve enheden bliver.",
+  "Das Mikrofon ist gesperrt. Klicke neben der Adresse auf das Symbol und erlaube es für diese Seite.": "Mikrofonen er blokeret. Klik på symbolet ved siden af adressen, og tillad den for denne side.",
+  "Der Browser gibt das Mikrofon nur auf einer sicheren Seite frei. Deine Adresse beginnt mit http.": "Browseren tillader kun mikrofonen på en sikker side. Din adresse begynder med http.",
+  "Dort geht das Mikrofon direkt. Beim ersten Mal meldest du dich bei Home Assistant an.": "Der virker mikrofonen med det samme. Første gang logger du ind i Home Assistant.",
+  "Ich habe nichts gehört. Versuche es noch einmal.": "Jeg hørte ikke noget. Prøv igen.",
+  "Ich höre zu. Nach einer kurzen Pause geht es von selbst weiter.": "Jeg lytter. Efter en kort pause fortsætter det af sig selv.",
+  "Karte": "Kort",
+  "Kein Mikrofon gefunden.": "Ingen mikrofon fundet.",
+  "Klicke in das Textfeld und drücke die Mikrofon-Taste (F5).": "Klik i tekstfeltet, og tryk på mikrofontasten (F5).",
+  "Klicke in das Textfeld und drücke die Windows-Taste und H.": "Klik i tekstfeltet, og tryk på Windows-tasten og H.",
+  "Mit der Tastatur diktieren": "Diktér med tastaturet",
+  "Sichere Seite öffnen": "Åbn sikker side",
+  "Sprechen statt tippen": "Tal i stedet for at skrive",
+  "Steht dann als erste Karte auf der Startseite.": "Bliver det første kort på startsiden.",
+  "Steht jetzt ganz vorne.": "Står nu helt forrest.",
+  "Steht nicht mehr auf der Startseite.": "Er ikke længere på startsiden.",
+  "Tippe an, was auf die Startseite soll. Es steht dann ganz vorne.": "Tryk på det, der skal på startsiden. Det står så helt forrest.",
+  "Tippe in das Textfeld und dann auf der Tastatur auf das Mikrofon.": "Tryk i tekstfeltet og derefter på mikrofonen på tastaturet.",
+  "Von der Startseite nehmen": "Fjern fra startsiden",
+  "Was möchtest du mit dieser Karte machen?": "Hvad vil du gøre med dette kort?",
+  "Ganz nach vorne": "Helt forrest"
  },
  "help": {
   "overview": [
@@ -4404,7 +4427,7 @@
   ],
   "start_page": [
    "Indret startsiden",
-   "• **Vælg kort:** hvilke kort der står på startsiden.\n• **Flyt:** tryk helt nederst på startsiden på **Flyt kort**. Så trækker du hvert kort på plads.\n• **Skift størrelse:** træk i kanten af kortet. Knapper og skrift tilpasser sig.\n• **Lås fast:** derefter rykker intet sig mere.\n\nHver enhed kan have sin egen startside, for eksempel en anden på mobilen end på vægtabletten. **For alle** er standarden for enheder, hvor der ikke er sat noget eget op endnu.\n\n**Menulinje:** Under **Mere → Tilpas menu** vælger du, hvilke sider og kort der står i linjen. **Mere** bliver der altid."
+   "• **Vælg kort:** hvilke kort der står på startsiden.\n• **Flyt:** tryk helt nederst på startsiden på **Flyt kort**. Så trækker du hvert kort på plads.\n• **Hurtigere:** højreklik på et kort, eller hold det nede, og tryk så på **Helt forrest**.\n• **Skift størrelse:** træk i kanten af kortet. Knapper og skrift tilpasser sig.\n• **Lås fast:** derefter rykker intet sig mere.\n\nHver enhed kan have sin egen startside, for eksempel en anden på mobilen end på vægtabletten. **For alle** er standarden for enheder, hvor der ikke er sat noget eget op endnu.\n\n**Menulinje:** Under **Mere → Tilpas menu** vælger du, hvilke sider og kort der står i linjen. **Mere** bliver der altid."
   ],
   "calendar": [
    "Kalender og påmindelser",

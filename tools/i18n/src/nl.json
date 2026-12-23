@@ -4219,7 +4219,30 @@
   "Es ist kein GitHub-Projekt eingestellt.": "Er is geen GitHub-project ingesteld.",
   "Das ist kein GitHub-Schlüssel. Er beginnt mit „github_pat_“.": "Dat is geen GitHub-sleutel. Hij begint met „github_pat_”.",
   "Trage zuerst den GitHub-Schlüssel ein.": "Voer eerst de GitHub-sleutel in.",
-  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "GitHub meldt een fout ({0}). Probeer het over een paar minuten opnieuw."
+  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "GitHub meldt een fout ({0}). Probeer het over een paar minuten opnieuw.",
+  "Alle Karten verschieben oder ihre Größe ändern.": "Alle kaarten verplaatsen of hun grootte wijzigen.",
+  "Auf die Startseite": "Naar de startpagina",
+  "Das Gerät selbst bleibt erhalten.": "Het apparaat zelf blijft bestaan.",
+  "Das Mikrofon ist gesperrt. Klicke neben der Adresse auf das Symbol und erlaube es für diese Seite.": "De microfoon is geblokkeerd. Klik op het symbool naast het adres en sta hem toe voor deze pagina.",
+  "Der Browser gibt das Mikrofon nur auf einer sicheren Seite frei. Deine Adresse beginnt mit http.": "De browser staat de microfoon alleen toe op een beveiligde pagina. Jouw adres begint met http.",
+  "Dort geht das Mikrofon direkt. Beim ersten Mal meldest du dich bei Home Assistant an.": "Daar werkt de microfoon meteen. De eerste keer log je in bij Home Assistant.",
+  "Ich habe nichts gehört. Versuche es noch einmal.": "Ik heb niets gehoord. Probeer het opnieuw.",
+  "Ich höre zu. Nach einer kurzen Pause geht es von selbst weiter.": "Ik luister. Na een korte pauze gaat het vanzelf verder.",
+  "Karte": "Kaart",
+  "Kein Mikrofon gefunden.": "Geen microfoon gevonden.",
+  "Klicke in das Textfeld und drücke die Mikrofon-Taste (F5).": "Klik in het tekstveld en druk op de microfoontoets (F5).",
+  "Klicke in das Textfeld und drücke die Windows-Taste und H.": "Klik in het tekstveld en druk op de Windows-toets en H.",
+  "Mit der Tastatur diktieren": "Dicteren met het toetsenbord",
+  "Sichere Seite öffnen": "Beveiligde pagina openen",
+  "Sprechen statt tippen": "Spreken in plaats van typen",
+  "Steht dann als erste Karte auf der Startseite.": "Wordt de eerste kaart op de startpagina.",
+  "Steht jetzt ganz vorne.": "Staat nu helemaal vooraan.",
+  "Steht nicht mehr auf der Startseite.": "Staat niet meer op de startpagina.",
+  "Tippe an, was auf die Startseite soll. Es steht dann ganz vorne.": "Tik aan wat op de startpagina moet. Het staat dan helemaal vooraan.",
+  "Tippe in das Textfeld und dann auf der Tastatur auf das Mikrofon.": "Tik in het tekstveld en daarna op de microfoon op het toetsenbord.",
+  "Von der Startseite nehmen": "Van de startpagina halen",
+  "Was möchtest du mit dieser Karte machen?": "Wat wil je met deze kaart doen?",
+  "Ganz nach vorne": "Helemaal vooraan"
  },
  "help": {
   "overview": [
@@ -4404,7 +4427,7 @@
   ],
   "start_page": [
    "Startpagina inrichten",
-   "• **Kaarten kiezen:** welke kaarten op de startpagina staan.\n• **Verplaatsen:** tik helemaal onderaan de startpagina op **Kaarten verplaatsen**. Sleep dan elke kaart op zijn plek.\n• **Grootte wijzigen:** sleep aan de rand van de kaart. Knoppen en tekst passen zich aan.\n• **Vastzetten:** daarna verschuift er niets meer.\n\nElk apparaat kan zijn eigen startpagina hebben, bijvoorbeeld op de telefoon anders dan op de wandtablet. **Voor alle** is de standaard voor apparaten waarop nog niets eigens is ingesteld.\n\n**Menubalk:** Onder **Meer → Menu aanpassen** kies je welke pagina's en kaarten in de balk staan. **Meer** blijft altijd staan."
+   "• **Kaarten kiezen:** welke kaarten op de startpagina staan.\n• **Verplaatsen:** tik helemaal onderaan de startpagina op **Kaarten verplaatsen**. Sleep dan elke kaart op zijn plek.\n• **Sneller:** klik met de rechtermuisknop op een kaart of houd hem ingedrukt en tik op **Helemaal vooraan**.\n• **Grootte wijzigen:** sleep aan de rand van de kaart. Knoppen en tekst passen zich aan.\n• **Vastzetten:** daarna verschuift er niets meer.\n\nElk apparaat kan zijn eigen startpagina hebben, bijvoorbeeld op de telefoon anders dan op de wandtablet. **Voor alle** is de standaard voor apparaten waarop nog niets eigens is ingesteld.\n\n**Menubalk:** Onder **Meer → Menu aanpassen** kies je welke pagina's en kaarten in de balk staan. **Meer** blijft altijd staan."
   ],
   "calendar": [
    "Agenda en herinneringen",

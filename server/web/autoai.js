@@ -33,8 +33,9 @@ function drawAiCard() {
   const sec = $('[data-page="automations"]'); if (!sec) return;
   let card = $("#auAi");
   if (!card) { card = h("div", { class: "card auai", id: "auAi" }); sec.insertBefore(card, sec.querySelector(".card")); }
-  card.innerHTML = "";
+  const getippt = $("#auAiText")?.value || ""; card.innerHTML = "";
   const ta = h("textarea", { id: "auAiText", rows: 2, placeholder: "Sag oder schreib, was passieren soll … z. B. „Jeden Morgen um 7 die Rollos im Schlafzimmer hoch“" });
+  ta.value = getippt;
   ta.onkeydown = (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); aiSend(); } };
   const mic = h("button", { class: "auai-mic" + (AI.rec ? " rec" : ""), title: "Sprechen", onclick: aiMic }, h("span", { class: "auai-wave" }), "🎤");
   card.append(
@@ -42,6 +43,7 @@ function drawAiCard() {
       h("div", { class: "auai-orb" }),
       h("div", { class: "grow" }, h("h2", {}, "Automation mit Claude"), h("p", { class: "muted small" }, "Einfach sagen, was passieren soll. Claude baut die Automation – du prüfst und speicherst."))),
     h("div", { class: "auai-in" }, mic, ta, h("button", { class: "auai-go", disabled: AI.busy, onclick: () => aiSend() }, AI.busy ? "…" : "Erstellen")),
+    AI.hinweis || AI.rec ? h("p", { class: "muted small", role: "status" }, AI.rec ? "Ich höre zu. Nach einer kurzen Pause geht es von selbst weiter." : AI.hinweis) : "",
     AI.hist.length || AI.draft ? "" : h("div", { class: "auai-ex" }, ...AI_EX.map((x) => h("button", { class: "chipbtn", onclick: () => { ta.value = x; aiSend(); } }, x))),
     h("div", { id: "auAiOut" }));
   if (!(D?.keyStatus || {}).anthropicKey && !(D?.settings || {}).useHaAi) card.append(h("p", { class: "muted small" }, "Tipp: Unter Einstellungen → KI „Claude von Home Assistant mitbenutzen“ anhaken oder den Claude-Schlüssel eintragen. Sonst nutzt Home Control Gemini."));
@@ -73,7 +75,7 @@ function aiDrawOut() {
 async function aiSend(audio) {
   const ta = $("#auAiText"); const text = (ta?.value || "").trim();
   if (!text && !audio) return ta?.focus();
-  AI.busy = true;
+  AI.busy = true; AI.hinweis = ""; if (ta) ta.value = "";
   if (text) AI.hist.push({ role: "user", text });
   drawAiCard();
   try {
@@ -99,29 +101,41 @@ async function aiSave() {
 // Mikrofon: erst die Spracherkennung des Browsers, sonst Aufnahme → Server (Gemini schreibt mit)
 async function aiMic() {
   if (AI.rec) { AI.rec.stop(); return; }
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (SR) {
+  AI.hinweis = ""; if (!mikroDa()) return mikroHilfe($("#auAiText"));
+  // Firefox kennt die Spracherkennung dem Namen nach, meldet sich nach dem Start aber nie. Dort nimmt Home Control gleich selbst auf.
+  const SR = !/Firefox\//.test(navigator.userAgent) && (window.SpeechRecognition || window.webkitSpeechRecognition);
+  if (SR && !AI.ohneSR) {
     const r = new SR(); r.lang = "de-DE"; r.interimResults = true; r.continuous = false;
     AI.rec = r; drawAiCard();
-    let final = "";
+    let final = "", fehler = "";
     r.onresult = (e) => { let t = ""; for (const x of e.results) t += x[0].transcript; final = t; const ta = $("#auAiText"); if (ta) ta.value = t; };
-    r.onerror = () => {};
-    r.onend = () => { AI.rec = null; drawAiCard(); const ta = $("#auAiText"); if (ta) ta.value = final; if (final.trim()) aiSend(); };
-    r.start(); return;
+    let stumm; const wache = () => { stumm = setTimeout(async () => {   // meldet sich gar nicht: selbst aufnehmen. Solange der Browser noch nach der Erlaubnis fragt, warten.
+      const p = await navigator.permissions?.query({ name: "microphone" }).catch(() => null); if (!stumm) return; if (p?.state === "prompt") return wache();
+      r.onend = r.onerror = r.onresult = null; try { r.abort(); } catch { /* läuft gar nicht */ } AI.rec = null; AI.ohneSR = true; aiMic();
+    }, 3000); }, da = () => { clearTimeout(stumm); stumm = 0; };
+    r.onstart = r.onaudiostart = da;
+    r.onerror = (e) => { da(); fehler = e.error || "unbekannt"; };
+    r.onend = () => {
+      da(); AI.rec = null; if (!final.trim()) AI.hinweis = fehler === "audio-capture" ? "Kein Mikrofon gefunden." : fehler === "aborted" ? "" : "Ich habe nichts gehört. Versuche es noch einmal.";
+      drawAiCard(); const ta = $("#auAiText"); if (ta && final) ta.value = final; if (final.trim()) return aiSend();
+      if (fehler === "not-allowed") { AI.hinweis = ""; drawAiCard(); mikroHilfe($("#auAiText"), true); }
+      else if (fehler && !/^(no-speech|audio-capture|aborted)$/.test(fehler)) { AI.ohneSR = true; aiMic(); }   // die Erkennung des Browsers fehlt oder streikt: selbst aufnehmen
+    };
+    try { wache(); r.start(); return; } catch { da(); AI.rec = null; }
   }
-  if (!navigator.mediaDevices?.getUserMedia) return alert("Dieser Browser kann nicht aufnehmen. Bitte tippen.");
-  const stream = await navigator.mediaDevices.getUserMedia({ audio: true }).catch(() => null);
-  if (!stream) return alert("Kein Zugriff aufs Mikrofon.");
-  const mr = new MediaRecorder(stream), parts = [];
+  let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); }
+  catch (e) { if (e.name !== "NotFoundError") return mikroHilfe($("#auAiText"), true); AI.hinweis = "Kein Mikrofon gefunden."; return drawAiCard(); }
+  const mr = aufnahme(stream), parts = [];
   mr.ondataavailable = (e) => parts.push(e.data);
   mr.onstop = async () => {
     stream.getTracks().forEach((t) => t.stop()); AI.rec = null;
-    const blob = new Blob(parts, { type: mr.mimeType });
+    const blob = new Blob(parts, { type: mr.mimeType || parts[0]?.type || "audio/webm" }); if (blob.size < 1500) { AI.hinweis = "Ich habe nichts gehört. Versuche es noch einmal."; return drawAiCard(); }
     const b64 = await new Promise((ok) => { const fr = new FileReader(); fr.onload = () => ok(String(fr.result).split(",")[1]); fr.readAsDataURL(blob); });
-    aiSend({ audio: b64, type: mr.mimeType });
+    aiSend({ audio: b64, type: blob.type });
   };
   AI.rec = { stop: () => mr.stop() }; mr.start(); drawAiCard();
-  setTimeout(() => AI.rec && mr.state === "recording" && mr.stop(), 15000);
+  bisStille(stream, () => mr.state === "recording", () => mr.stop());
 }
 
 window.auAiFocus = () => { drawAiCard(); $("#auAiText")?.focus(); $("#auAi")?.scrollIntoView({ behavior: "smooth", block: "start" }); };

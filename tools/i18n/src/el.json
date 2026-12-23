@@ -4219,7 +4219,30 @@
   "Es ist kein GitHub-Projekt eingestellt.": "Δεν έχει οριστεί έργο GitHub.",
   "Das ist kein GitHub-Schlüssel. Er beginnt mit „github_pat_“.": "Αυτό δεν είναι κλειδί GitHub. Ξεκινά με «github_pat_».",
   "Trage zuerst den GitHub-Schlüssel ein.": "Καταχώρισε πρώτα το κλειδί GitHub.",
-  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "Το GitHub αναφέρει σφάλμα ({0}). Δοκίμασε ξανά σε λίγα λεπτά."
+  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "Το GitHub αναφέρει σφάλμα ({0}). Δοκίμασε ξανά σε λίγα λεπτά.",
+  "Alle Karten verschieben oder ihre Größe ändern.": "Μετακίνησε όλες τις κάρτες ή άλλαξε το μέγεθός τους.",
+  "Auf die Startseite": "Στην αρχική σελίδα",
+  "Das Gerät selbst bleibt erhalten.": "Η ίδια η συσκευή παραμένει.",
+  "Das Mikrofon ist gesperrt. Klicke neben der Adresse auf das Symbol und erlaube es für diese Seite.": "Το μικρόφωνο είναι αποκλεισμένο. Κάνε κλικ στο σύμβολο δίπλα στη διεύθυνση και επίτρεψέ το για αυτή τη σελίδα.",
+  "Der Browser gibt das Mikrofon nur auf einer sicheren Seite frei. Deine Adresse beginnt mit http.": "Ο περιηγητής επιτρέπει το μικρόφωνο μόνο σε ασφαλή σελίδα. Η διεύθυνσή σου αρχίζει με http.",
+  "Dort geht das Mikrofon direkt. Beim ersten Mal meldest du dich bei Home Assistant an.": "Εκεί το μικρόφωνο λειτουργεί αμέσως. Την πρώτη φορά συνδέεσαι στο Home Assistant.",
+  "Ich habe nichts gehört. Versuche es noch einmal.": "Δεν άκουσα τίποτα. Δοκίμασε ξανά.",
+  "Ich höre zu. Nach einer kurzen Pause geht es von selbst weiter.": "Ακούω. Μετά από μια μικρή παύση συνεχίζει μόνο του.",
+  "Karte": "Κάρτα",
+  "Kein Mikrofon gefunden.": "Δεν βρέθηκε μικρόφωνο.",
+  "Klicke in das Textfeld und drücke die Mikrofon-Taste (F5).": "Κάνε κλικ στο πεδίο κειμένου και πάτησε το πλήκτρο μικροφώνου (F5).",
+  "Klicke in das Textfeld und drücke die Windows-Taste und H.": "Κάνε κλικ στο πεδίο κειμένου και πάτησε το πλήκτρο Windows και H.",
+  "Mit der Tastatur diktieren": "Υπαγόρευση με το πληκτρολόγιο",
+  "Sichere Seite öffnen": "Άνοιγμα ασφαλούς σελίδας",
+  "Sprechen statt tippen": "Μίλησε αντί να πληκτρολογείς",
+  "Steht dann als erste Karte auf der Startseite.": "Θα είναι η πρώτη κάρτα στην αρχική σελίδα.",
+  "Steht jetzt ganz vorne.": "Είναι τώρα εντελώς μπροστά.",
+  "Steht nicht mehr auf der Startseite.": "Δεν είναι πια στην αρχική σελίδα.",
+  "Tippe an, was auf die Startseite soll. Es steht dann ganz vorne.": "Πάτησε ό,τι θέλεις στην αρχική σελίδα. Θα μπει εντελώς μπροστά.",
+  "Tippe in das Textfeld und dann auf der Tastatur auf das Mikrofon.": "Πάτησε στο πεδίο κειμένου και μετά στο μικρόφωνο του πληκτρολογίου.",
+  "Von der Startseite nehmen": "Αφαίρεση από την αρχική σελίδα",
+  "Was möchtest du mit dieser Karte machen?": "Τι θέλεις να κάνεις με αυτή την κάρτα;",
+  "Ganz nach vorne": "Εντελώς μπροστά"
  },
  "help": {
   "overview": [
@@ -4404,7 +4427,7 @@
   ],
   "start_page": [
    "Ρύθμιση αρχικής σελίδας",
-   "• **Επιλογή καρτών:** ποιες κάρτες υπάρχουν στην αρχική σελίδα.\n• **Μετακίνηση:** στο τέλος της αρχικής σελίδας πάτα **Μετακίνηση καρτών**. Μετά σύρε κάθε κάρτα στη θέση της.\n• **Αλλαγή μεγέθους:** σύρε την άκρη της κάρτας. Τα κουμπιά και τα γράμματα προσαρμόζονται.\n• **Κλείδωμα θέσης:** μετά δεν μετακινείται τίποτα.\n\nΚάθε συσκευή μπορεί να έχει δική της αρχική σελίδα, για παράδειγμα διαφορετική στο κινητό απ' ό,τι στο tablet τοίχου. Το **Για όλους** είναι η προεπιλογή για συσκευές όπου δεν έχει ρυθμιστεί κάτι δικό τους.\n\n**Γραμμή μενού:** Στο **Περισσότερα → Προσαρμογή μενού** επιλέγεις ποιες σελίδες και κάρτες βρίσκονται στη γραμμή. Το **Περισσότερα** μένει πάντα."
+   "• **Επιλογή καρτών:** ποιες κάρτες υπάρχουν στην αρχική σελίδα.\n• **Μετακίνηση:** στο τέλος της αρχικής σελίδας πάτα **Μετακίνηση καρτών**. Μετά σύρε κάθε κάρτα στη θέση της.\n• **Πιο γρήγορα:** κάνε δεξί κλικ σε μια κάρτα ή κράτησέ την πατημένη και μετά πάτησε **Εντελώς μπροστά**.\n• **Αλλαγή μεγέθους:** σύρε την άκρη της κάρτας. Τα κουμπιά και τα γράμματα προσαρμόζονται.\n• **Κλείδωμα θέσης:** μετά δεν μετακινείται τίποτα.\n\nΚάθε συσκευή μπορεί να έχει δική της αρχική σελίδα, για παράδειγμα διαφορετική στο κινητό απ' ό,τι στο tablet τοίχου. Το **Για όλους** είναι η προεπιλογή για συσκευές όπου δεν έχει ρυθμιστεί κάτι δικό τους.\n\n**Γραμμή μενού:** Στο **Περισσότερα → Προσαρμογή μενού** επιλέγεις ποιες σελίδες και κάρτες βρίσκονται στη γραμμή. Το **Περισσότερα** μένει πάντα."
   ],
   "calendar": [
    "Ημερολόγιο και υπενθυμίσεις",

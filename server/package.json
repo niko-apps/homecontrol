@@ -1,6 +1,6 @@
 {
   "name": "homecontrol-server",
-  "version": "0.13.5",
+  "version": "0.13.6",
   "description": "Home Control – Sprach- und Chat-Assistent für Home Assistant",
   "main": "src/main.js",
   "type": "commonjs",

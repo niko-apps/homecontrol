@@ -63,9 +63,9 @@ window.HCOrdnen = (() => {
       for (const [k, d] of decken) if (!k.isConnected) { d.remove(); decken.delete(k); }
       for (const k of o.karten()) {
         if (decken.has(k)) continue;
-        const d = HCHome.el(`<div class="zdeck" tabindex="0" role="button" aria-label="Karte verschieben"><span class="zgriff">${I("hoch")}</span>${o.weg ? `<button class="zweg" aria-label="Entfernen">${I("x")}</button>` : ""}${o.groesse ? `<i class="zk r" data-k="r"></i><i class="zk l" data-k="l"></i><i class="zk u" data-k="u"></i><i class="zk ru" data-k="ru"></i>` : ""}</div>`);
+        const d = HCHome.el(`<div class="zdeck" tabindex="0" role="button" aria-label="Karte verschieben"><span class="zgriff">${I("hoch")}</span><button class="zvorn" title="Ganz nach vorne">${I("vorn")}<span>Ganz nach vorne</span></button>${o.weg ? `<button class="zweg" aria-label="Entfernen">${I("x")}</button>` : ""}${o.groesse ? `<i class="zk r" data-k="r"></i><i class="zk l" data-k="l"></i><i class="zk u" data-k="u"></i><i class="zk ru" data-k="ru"></i>` : ""}</div>`);
         k.append(d); decken.set(k, d);
-        d.addEventListener("click", (e) => { e.stopPropagation(); e.preventDefault(); if (e.target.closest(".zweg")) { geaendert = true; o.weg(k); } });
+        d.addEventListener("click", (e) => { e.stopPropagation(); e.preventDefault(); if (e.target.closest(".zweg")) { geaendert = true; o.weg(k); } else if (e.target.closest(".zvorn")) { const a = o.karten()[0]; if (a === k) return; geaendert = true; gleiten(() => a.before(k)); k.scrollIntoView({ block: "center", behavior: "smooth" }); d.focus({ preventScroll: true }); } });
         d.addEventListener("pointerdown", (e) => runter(e, k, d));
         d.addEventListener("touchmove", (e) => { if (zug?.los) e.preventDefault(); }, { passive: false });
         d.addEventListener("keydown", (e) => {
@@ -82,7 +82,7 @@ window.HCOrdnen = (() => {
       for (const x of l) { const a = alt.get(x), n = x.getBoundingClientRect(), dx = a.left - n.left, dy = a.top - n.top; if (Math.abs(dx) + Math.abs(dy) < 1) continue; x.animate([{ translate: `${dx}px ${dy}px` }, { translate: "0 0" }], { duration: 260, easing: "cubic-bezier(.2,.8,.2,1)" }); }
     }
     function runter(e, k, d) {
-      if (zug || e.target.closest(".zweg") || (e.pointerType === "mouse" && e.button)) return;
+      if (zug || e.target.closest(".zweg,.zvorn") || (e.pointerType === "mouse" && e.button)) return;
       const kante = e.target.closest(".zk")?.dataset.k, griff = e.target.closest(".zgriff"); maus = { x: e.clientX, y: e.clientY };
       zug = { k, d, id: e.pointerId, kante, x0: e.clientX, y0: e.clientY, los: false, letzte: null, zeit: 0 };
       const los = () => {

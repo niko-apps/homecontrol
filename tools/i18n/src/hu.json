@@ -4219,7 +4219,30 @@
   "Es ist kein GitHub-Projekt eingestellt.": "Nincs GitHub-projekt beállítva.",
   "Das ist kein GitHub-Schlüssel. Er beginnt mit „github_pat_“.": "Ez nem GitHub-kulcs. A kulcs eleje „github_pat_”.",
   "Trage zuerst den GitHub-Schlüssel ein.": "Először add meg a GitHub-kulcsot.",
-  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "A GitHub hibát jelez ({0}). Próbáld újra pár perc múlva."
+  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "A GitHub hibát jelez ({0}). Próbáld újra pár perc múlva.",
+  "Alle Karten verschieben oder ihre Größe ändern.": "Az összes kártya mozgatása vagy átméretezése.",
+  "Auf die Startseite": "A kezdőlapra",
+  "Das Gerät selbst bleibt erhalten.": "Maga az eszköz megmarad.",
+  "Das Mikrofon ist gesperrt. Klicke neben der Adresse auf das Symbol und erlaube es für diese Seite.": "A mikrofon le van tiltva. Kattints a cím melletti jelre, és engedélyezd ezen az oldalon.",
+  "Der Browser gibt das Mikrofon nur auf einer sicheren Seite frei. Deine Adresse beginnt mit http.": "A böngésző csak biztonságos oldalon engedi a mikrofont. A címed http-vel kezdődik.",
+  "Dort geht das Mikrofon direkt. Beim ersten Mal meldest du dich bei Home Assistant an.": "Ott a mikrofon azonnal működik. Első alkalommal bejelentkezel a Home Assistantba.",
+  "Ich habe nichts gehört. Versuche es noch einmal.": "Nem hallottam semmit. Próbáld újra.",
+  "Ich höre zu. Nach einer kurzen Pause geht es von selbst weiter.": "Figyelek. Rövid szünet után magától folytatódik.",
+  "Karte": "Kártya",
+  "Kein Mikrofon gefunden.": "Nem található mikrofon.",
+  "Klicke in das Textfeld und drücke die Mikrofon-Taste (F5).": "Kattints a szövegmezőbe, és nyomd meg a mikrofon gombot (F5).",
+  "Klicke in das Textfeld und drücke die Windows-Taste und H.": "Kattints a szövegmezőbe, és nyomd meg a Windows billentyűt és a H-t.",
+  "Mit der Tastatur diktieren": "Diktálás a billentyűzettel",
+  "Sichere Seite öffnen": "Biztonságos oldal megnyitása",
+  "Sprechen statt tippen": "Beszéd gépelés helyett",
+  "Steht dann als erste Karte auf der Startseite.": "Ez lesz az első kártya a kezdőlapon.",
+  "Steht jetzt ganz vorne.": "Most a legelső helyen áll.",
+  "Steht nicht mehr auf der Startseite.": "Már nincs a kezdőlapon.",
+  "Tippe an, was auf die Startseite soll. Es steht dann ganz vorne.": "Koppints arra, amit a kezdőlapon szeretnél. A legelső helyre kerül.",
+  "Tippe in das Textfeld und dann auf der Tastatur auf das Mikrofon.": "Koppints a szövegmezőre, majd a billentyűzeten a mikrofonra.",
+  "Von der Startseite nehmen": "Levétel a kezdőlapról",
+  "Was möchtest du mit dieser Karte machen?": "Mit szeretnél ezzel a kártyával?",
+  "Ganz nach vorne": "A legelső helyre"
  },
  "help": {
   "overview": [
@@ -4404,7 +4427,7 @@
   ],
   "start_page": [
    "Kezdőlap beállítása",
-   "• **Kártyák kiválasztása:** mely kártyák legyenek a kezdőlapon.\n• **Mozgatás:** a kezdőlap legalján koppints a **Kártyák mozgatása** gombra. Utána minden kártyát a helyére húzhatsz.\n• **Méretezés:** húzd a kártya szélét. A gombok és a betűk igazodnak.\n• **Rögzítés:** utána semmi sem csúszik el.\n\nMinden eszköznek lehet saját kezdőlapja, például telefonon más, mint a fali táblagépen. A **Mindenkinek** az alapbeállítás azokra az eszközökre, amelyeken még nincs saját beállítás.\n\n**Menüsáv:** A **Több → Menü testreszabása** alatt választod ki, mely oldalak és kártyák legyenek a sávban. A **Több** mindig ott marad."
+   "• **Kártyák kiválasztása:** mely kártyák legyenek a kezdőlapon.\n• **Mozgatás:** a kezdőlap legalján koppints a **Kártyák mozgatása** gombra. Utána minden kártyát a helyére húzhatsz.\n• **Gyorsabban:** kattints jobb gombbal a kártyára vagy tartsd nyomva, majd koppints erre: **A legelső helyre**.\n• **Méretezés:** húzd a kártya szélét. A gombok és a betűk igazodnak.\n• **Rögzítés:** utána semmi sem csúszik el.\n\nMinden eszköznek lehet saját kezdőlapja, például telefonon más, mint a fali táblagépen. A **Mindenkinek** az alapbeállítás azokra az eszközökre, amelyeken még nincs saját beállítás.\n\n**Menüsáv:** A **Több → Menü testreszabása** alatt választod ki, mely oldalak és kártyák legyenek a sávban. A **Több** mindig ott marad."
   ],
   "calendar": [
    "Naptár és emlékeztetők",

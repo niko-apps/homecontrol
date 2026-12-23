@@ -30,3 +30,15 @@ test("Adresse prüfen: Home Control, anderes Gerät, keine Antwort", async () =>
   } finally { for (const s of [hc, fremd, stumm]) { s.closeAllConnections(); s.close(); } }
   assert.strictEqual((await A.pruefe(url({ address: () => ({ port: 9 }) }), 800)).stand, "aus");
 });
+
+test("Sichere Adresse: Cloud oder eigene https-Adresse, sonst leer", async () => {
+  const seiten = { config: { url_path: "config", config: null }, x: { url_path: "local_homecontrol", config: { addon: "local_homecontrol" } } };
+  const ha = (netz, p = seiten) => ({ wsCall: async (t) => (t === "network/url" ? netz : p) }), frage = (...a) => { A._vergiss(); return A.sicher(ha(...a)); };
+  assert.equal(await frage({ cloud: "https://beispiel.ui.nabu.casa", external: null }), "https://beispiel.ui.nabu.casa/local_homecontrol");
+  assert.equal(await frage({ cloud: null, external: "https://haus.example/" }), "https://haus.example/local_homecontrol");
+  assert.equal(await frage({ cloud: null, external: "http://haus.example" }), "", "ohne https kein Mikrofon");
+  assert.equal(await frage({ cloud: "https://beispiel.ui.nabu.casa" }, { config: seiten.config }), "", "kein Add-on");
+  assert.equal(await frage({ cloud: "https://beispiel.ui.nabu.casa" }, { x: { url_path: "../boese", config: { addon: "local_homecontrol" } } }), "");
+  A._vergiss(); assert.equal(await A.sicher({ wsCall: async () => { throw new Error("weg"); } }), "", "Fehler wird nicht gemerkt");
+  assert.equal(await A.sicher(ha({ cloud: "https://beispiel.ui.nabu.casa" })), "https://beispiel.ui.nabu.casa/local_homecontrol");
+});

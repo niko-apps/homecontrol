@@ -6,7 +6,7 @@ const path = require("path");
 const crypto = require("crypto");
 
 const APP_NAME = "Home Control";
-const VERSION = "0.13.5";
+const VERSION = "0.13.6";
 
 // Als Home-Assistant-Add-on liegt alles in /data (wird mitgesichert).
 // Als Docker-Container: Ordner per HOMECONTROL_DATA_DIR (Standard /data), lokal zum Testen ./data.

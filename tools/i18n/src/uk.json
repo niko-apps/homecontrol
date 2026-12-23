@@ -4219,7 +4219,30 @@
   "Es ist kein GitHub-Projekt eingestellt.": "Проєкт GitHub не вказано.",
   "Das ist kein GitHub-Schlüssel. Er beginnt mit „github_pat_“.": "Це не ключ GitHub. Він починається з «github_pat_».",
   "Trage zuerst den GitHub-Schlüssel ein.": "Спочатку введи ключ GitHub.",
-  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "GitHub повідомляє про помилку ({0}). Спробуй ще раз за кілька хвилин."
+  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "GitHub повідомляє про помилку ({0}). Спробуй ще раз за кілька хвилин.",
+  "Alle Karten verschieben oder ihre Größe ändern.": "Перемістити всі картки або змінити їхній розмір.",
+  "Auf die Startseite": "На головну сторінку",
+  "Das Gerät selbst bleibt erhalten.": "Сам пристрій залишиться.",
+  "Das Mikrofon ist gesperrt. Klicke neben der Adresse auf das Symbol und erlaube es für diese Seite.": "Мікрофон заблоковано. Натисни на значок біля адреси й дозволь його для цієї сторінки.",
+  "Der Browser gibt das Mikrofon nur auf einer sicheren Seite frei. Deine Adresse beginnt mit http.": "Браузер дозволяє мікрофон лише на захищеній сторінці. Твоя адреса починається з http.",
+  "Dort geht das Mikrofon direkt. Beim ersten Mal meldest du dich bei Home Assistant an.": "Там мікрофон працює одразу. Першого разу потрібно увійти в Home Assistant.",
+  "Ich habe nichts gehört. Versuche es noch einmal.": "Нічого не чути. Спробуй ще раз.",
+  "Ich höre zu. Nach einer kurzen Pause geht es von selbst weiter.": "Слухаю. Після короткої паузи все продовжиться саме.",
+  "Karte": "Картка",
+  "Kein Mikrofon gefunden.": "Мікрофон не знайдено.",
+  "Klicke in das Textfeld und drücke die Mikrofon-Taste (F5).": "Клацни в текстове поле й натисни клавішу мікрофона (F5).",
+  "Klicke in das Textfeld und drücke die Windows-Taste und H.": "Клацни в текстове поле й натисни клавішу Windows та H.",
+  "Mit der Tastatur diktieren": "Диктувати з клавіатури",
+  "Sichere Seite öffnen": "Відкрити захищену сторінку",
+  "Sprechen statt tippen": "Говорити замість набору",
+  "Steht dann als erste Karte auf der Startseite.": "Буде першою карткою на головній сторінці.",
+  "Steht jetzt ganz vorne.": "Тепер на першому місці.",
+  "Steht nicht mehr auf der Startseite.": "Більше немає на головній сторінці.",
+  "Tippe an, was auf die Startseite soll. Es steht dann ganz vorne.": "Торкнися того, що має бути на головній сторінці. Воно стане на перше місце.",
+  "Tippe in das Textfeld und dann auf der Tastatur auf das Mikrofon.": "Торкнися текстового поля, а потім мікрофона на клавіатурі.",
+  "Von der Startseite nehmen": "Прибрати з головної сторінки",
+  "Was möchtest du mit dieser Karte machen?": "Що зробити з цією карткою?",
+  "Ganz nach vorne": "На перше місце"
  },
  "help": {
   "overview": [
@@ -4404,7 +4427,7 @@
   ],
   "start_page": [
    "Налаштувати головну сторінку",
-   "• **Вибрати картки:** які картки будуть на головній сторінці.\n• **Перемістити:** у самому низу головної сторінки натисни **Рухати картки**. Потім перетягни кожну картку на своє місце.\n• **Змінити розмір:** тягни за край картки. Кнопки й текст підлаштуються.\n• **Закріпити:** після цього нічого не зсунеться.\n\nКожен пристрій може мати власну головну сторінку, наприклад на телефоні одну, а на настінному планшеті іншу. **Для всіх** — це типове налаштування для пристроїв, де ще не задано власного.\n\n**Панель меню:** У розділі **Більше → Налаштувати меню** ти вибираєш, які сторінки й картки є на панелі. **Більше** залишається завжди."
+   "• **Вибрати картки:** які картки будуть на головній сторінці.\n• **Перемістити:** у самому низу головної сторінки натисни **Рухати картки**. Потім перетягни кожну картку на своє місце.\n• **Швидше:** клацни картку правою кнопкою миші або утримуй її, потім торкнися **На перше місце**.\n• **Змінити розмір:** тягни за край картки. Кнопки й текст підлаштуються.\n• **Закріпити:** після цього нічого не зсунеться.\n\nКожен пристрій може мати власну головну сторінку, наприклад на телефоні одну, а на настінному планшеті іншу. **Для всіх** — це типове налаштування для пристроїв, де ще не задано власного.\n\n**Панель меню:** У розділі **Більше → Налаштувати меню** ти вибираєш, які сторінки й картки є на панелі. **Більше** залишається завжди."
   ],
   "calendar": [
    "Календар і нагадування",

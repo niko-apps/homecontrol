@@ -2,6 +2,13 @@
 
 Home Control by Niko.T · [github.com/niko-apps/homecontrol](https://github.com/niko-apps/homecontrol)
 
+## 0.13.6 – 2026-12-24
+
+- Start page: right-click a card (or press and hold it) to move it to the very front, add it from a room or remove it, with undo. / Startseite: Karte mit rechts anklicken (oder lange drücken) und ganz nach vorne holen, aus einem Raum dazunehmen oder entfernen, mit „Rückgängig“.
+- New cards now appear first instead of last. / Neue Karten stehen jetzt vorne statt am Ende.
+- The room bar ends at the edge of the cards. / Das Laufband der Räume endet am Rand der Karten.
+- Microphone: works in Firefox, stops by itself after a pause and explains what to do when the browser blocks it. / Mikrofon: funktioniert in Firefox, hört nach einer Pause von selbst auf und erklärt, was hilft, wenn der Browser es sperrt.
+
 ## 0.13.5 – 2026-12-24
 
 - Your own background photo now fills the whole window at any width. / Dein eigenes Hintergrundfoto füllt jetzt bei jeder Breite das ganze Fenster.

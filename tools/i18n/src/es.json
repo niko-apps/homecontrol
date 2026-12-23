@@ -4219,7 +4219,30 @@
   "Es ist kein GitHub-Projekt eingestellt.": "No hay ningún proyecto de GitHub configurado.",
   "Das ist kein GitHub-Schlüssel. Er beginnt mit „github_pat_“.": "Eso no es una clave de GitHub. Empieza por «github_pat_».",
   "Trage zuerst den GitHub-Schlüssel ein.": "Introduce primero la clave de GitHub.",
-  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "GitHub informa de un error ({0}). Inténtalo de nuevo en unos minutos."
+  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "GitHub informa de un error ({0}). Inténtalo de nuevo en unos minutos.",
+  "Alle Karten verschieben oder ihre Größe ändern.": "Mover todas las tarjetas o cambiar su tamaño.",
+  "Auf die Startseite": "A la página de inicio",
+  "Das Gerät selbst bleibt erhalten.": "El dispositivo en sí se conserva.",
+  "Das Mikrofon ist gesperrt. Klicke neben der Adresse auf das Symbol und erlaube es für diese Seite.": "El micrófono está bloqueado. Haz clic en el símbolo junto a la dirección y permítelo para esta página.",
+  "Der Browser gibt das Mikrofon nur auf einer sicheren Seite frei. Deine Adresse beginnt mit http.": "El navegador solo permite el micrófono en una página segura. Tu dirección empieza por http.",
+  "Dort geht das Mikrofon direkt. Beim ersten Mal meldest du dich bei Home Assistant an.": "Allí el micrófono funciona directamente. La primera vez inicias sesión en Home Assistant.",
+  "Ich habe nichts gehört. Versuche es noch einmal.": "No he oído nada. Inténtalo de nuevo.",
+  "Ich höre zu. Nach einer kurzen Pause geht es von selbst weiter.": "Te escucho. Tras una breve pausa sigue por sí solo.",
+  "Karte": "Tarjeta",
+  "Kein Mikrofon gefunden.": "No se ha encontrado ningún micrófono.",
+  "Klicke in das Textfeld und drücke die Mikrofon-Taste (F5).": "Haz clic en el campo de texto y pulsa la tecla del micrófono (F5).",
+  "Klicke in das Textfeld und drücke die Windows-Taste und H.": "Haz clic en el campo de texto y pulsa la tecla Windows y H.",
+  "Mit der Tastatur diktieren": "Dictar con el teclado",
+  "Sichere Seite öffnen": "Abrir página segura",
+  "Sprechen statt tippen": "Hablar en lugar de escribir",
+  "Steht dann als erste Karte auf der Startseite.": "Será la primera tarjeta de la página de inicio.",
+  "Steht jetzt ganz vorne.": "Ahora está la primera.",
+  "Steht nicht mehr auf der Startseite.": "Ya no está en la página de inicio.",
+  "Tippe an, was auf die Startseite soll. Es steht dann ganz vorne.": "Toca lo que quieras en la página de inicio. Aparecerá en primer lugar.",
+  "Tippe in das Textfeld und dann auf der Tastatur auf das Mikrofon.": "Toca el campo de texto y luego el micrófono del teclado.",
+  "Von der Startseite nehmen": "Quitar de la página de inicio",
+  "Was möchtest du mit dieser Karte machen?": "¿Qué quieres hacer con esta tarjeta?",
+  "Ganz nach vorne": "Al principio"
  },
  "help": {
   "overview": [
@@ -4404,7 +4427,7 @@
   ],
   "start_page": [
    "Configurar la página de inicio",
-   "• **Elegir tarjetas:** qué tarjetas aparecen en la página de inicio.\n• **Mover:** toca **Mover tarjetas** abajo del todo en la página de inicio. Después arrastra cada tarjeta a su sitio.\n• **Cambiar el tamaño:** tira del borde de la tarjeta. Los botones y el texto se adaptan.\n• **Fijar:** después ya no se mueve nada.\n\nCada dispositivo puede tener su propia página de inicio, por ejemplo distinta en el móvil y en la tablet de pared. **Para todos** es el ajuste por defecto en los dispositivos que todavía no tienen nada propio.\n\n**Barra de menú:** En **Más → Adaptar el menú** eliges qué páginas y tarjetas aparecen en la barra. **Más** siempre se queda."
+   "• **Elegir tarjetas:** qué tarjetas aparecen en la página de inicio.\n• **Mover:** toca **Mover tarjetas** abajo del todo en la página de inicio. Después arrastra cada tarjeta a su sitio.\n• **Más rápido:** haz clic derecho en una tarjeta o mantenla pulsada y luego toca **Al principio**.\n• **Cambiar el tamaño:** tira del borde de la tarjeta. Los botones y el texto se adaptan.\n• **Fijar:** después ya no se mueve nada.\n\nCada dispositivo puede tener su propia página de inicio, por ejemplo distinta en el móvil y en la tablet de pared. **Para todos** es el ajuste por defecto en los dispositivos que todavía no tienen nada propio.\n\n**Barra de menú:** En **Más → Adaptar el menú** eliges qué páginas y tarjetas aparecen en la barra. **Más** siempre se queda."
   ],
   "calendar": [
    "Calendario y recordatorios",

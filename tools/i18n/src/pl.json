@@ -4219,7 +4219,30 @@
   "Es ist kein GitHub-Projekt eingestellt.": "Nie ustawiono żadnego projektu GitHub.",
   "Das ist kein GitHub-Schlüssel. Er beginnt mit „github_pat_“.": "To nie jest klucz GitHub. Zaczyna się od „github_pat_”.",
   "Trage zuerst den GitHub-Schlüssel ein.": "Najpierw wpisz klucz GitHub.",
-  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "GitHub zgłasza błąd ({0}). Spróbuj ponownie za kilka minut."
+  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "GitHub zgłasza błąd ({0}). Spróbuj ponownie za kilka minut.",
+  "Alle Karten verschieben oder ihre Größe ändern.": "Przesuń wszystkie karty lub zmień ich rozmiar.",
+  "Auf die Startseite": "Na stronę startową",
+  "Das Gerät selbst bleibt erhalten.": "Samo urządzenie pozostaje.",
+  "Das Mikrofon ist gesperrt. Klicke neben der Adresse auf das Symbol und erlaube es für diese Seite.": "Mikrofon jest zablokowany. Kliknij symbol obok adresu i zezwól na niego na tej stronie.",
+  "Der Browser gibt das Mikrofon nur auf einer sicheren Seite frei. Deine Adresse beginnt mit http.": "Przeglądarka udostępnia mikrofon tylko na bezpiecznej stronie. Twój adres zaczyna się od http.",
+  "Dort geht das Mikrofon direkt. Beim ersten Mal meldest du dich bei Home Assistant an.": "Tam mikrofon działa od razu. Za pierwszym razem logujesz się do Home Assistant.",
+  "Ich habe nichts gehört. Versuche es noch einmal.": "Nic nie słyszałem. Spróbuj jeszcze raz.",
+  "Ich höre zu. Nach einer kurzen Pause geht es von selbst weiter.": "Słucham. Po krótkiej przerwie wszystko potoczy się samo.",
+  "Karte": "Karta",
+  "Kein Mikrofon gefunden.": "Nie znaleziono mikrofonu.",
+  "Klicke in das Textfeld und drücke die Mikrofon-Taste (F5).": "Kliknij pole tekstowe i naciśnij klawisz mikrofonu (F5).",
+  "Klicke in das Textfeld und drücke die Windows-Taste und H.": "Kliknij pole tekstowe i naciśnij klawisz Windows oraz H.",
+  "Mit der Tastatur diktieren": "Dyktowanie z klawiatury",
+  "Sichere Seite öffnen": "Otwórz bezpieczną stronę",
+  "Sprechen statt tippen": "Mów zamiast pisać",
+  "Steht dann als erste Karte auf der Startseite.": "Będzie pierwszą kartą na stronie startowej.",
+  "Steht jetzt ganz vorne.": "Jest teraz na samym początku.",
+  "Steht nicht mehr auf der Startseite.": "Nie ma jej już na stronie startowej.",
+  "Tippe an, was auf die Startseite soll. Es steht dann ganz vorne.": "Dotknij tego, co ma być na stronie startowej. Będzie na samym początku.",
+  "Tippe in das Textfeld und dann auf der Tastatur auf das Mikrofon.": "Dotknij pola tekstowego, a potem mikrofonu na klawiaturze.",
+  "Von der Startseite nehmen": "Usuń ze strony startowej",
+  "Was möchtest du mit dieser Karte machen?": "Co chcesz zrobić z tą kartą?",
+  "Ganz nach vorne": "Na sam początek"
  },
  "help": {
   "overview": [
@@ -4404,7 +4427,7 @@
   ],
   "start_page": [
    "Ustaw stronę startową",
-   "• **Wybierz karty:** które karty są na stronie startowej.\n• **Przesuwanie:** na samym dole strony startowej dotknij **Przesuwaj karty**. Potem przeciągasz każdą kartę na miejsce.\n• **Zmiana rozmiaru:** przeciągnij za krawędź karty. Przyciski i tekst się dopasują.\n• **Zablokuj:** potem nic się już nie przesunie.\n\nKażde urządzenie może mieć własną stronę startową, np. inną na telefonie niż na tablecie ściennym. **Dla wszystkich** to ustawienie domyślne dla urządzeń, na których nie ustawiono jeszcze nic własnego.\n\n**Pasek menu:** W **Więcej → Dostosuj menu** wybierasz, które strony i karty są na pasku. **Więcej** zostaje zawsze."
+   "• **Wybierz karty:** które karty są na stronie startowej.\n• **Przesuwanie:** na samym dole strony startowej dotknij **Przesuwaj karty**. Potem przeciągasz każdą kartę na miejsce.\n• **Szybciej:** kliknij kartę prawym przyciskiem myszy lub przytrzymaj ją, a potem dotknij **Na sam początek**.\n• **Zmiana rozmiaru:** przeciągnij za krawędź karty. Przyciski i tekst się dopasują.\n• **Zablokuj:** potem nic się już nie przesunie.\n\nKażde urządzenie może mieć własną stronę startową, np. inną na telefonie niż na tablecie ściennym. **Dla wszystkich** to ustawienie domyślne dla urządzeń, na których nie ustawiono jeszcze nic własnego.\n\n**Pasek menu:** W **Więcej → Dostosuj menu** wybierasz, które strony i karty są na pasku. **Więcej** zostaje zawsze."
   ],
   "calendar": [
    "Kalendarz i przypomnienia",

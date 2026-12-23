@@ -4219,7 +4219,30 @@
   "Es ist kein GitHub-Projekt eingestellt.": "ยังไม่ได้ตั้งค่าโปรเจกต์ GitHub",
   "Das ist kein GitHub-Schlüssel. Er beginnt mit „github_pat_“.": "นี่ไม่ใช่คีย์ GitHub คีย์จะขึ้นต้นด้วย “github_pat_”",
   "Trage zuerst den GitHub-Schlüssel ein.": "ใส่คีย์ GitHub ก่อน",
-  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "GitHub แจ้งข้อผิดพลาด ({0}) ลองอีกครั้งในอีกไม่กี่นาที"
+  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "GitHub แจ้งข้อผิดพลาด ({0}) ลองอีกครั้งในอีกไม่กี่นาที",
+  "Alle Karten verschieben oder ihre Größe ändern.": "ย้ายการ์ดทั้งหมดหรือเปลี่ยนขนาด",
+  "Auf die Startseite": "ไปที่หน้าแรก",
+  "Das Gerät selbst bleibt erhalten.": "ตัวอุปกรณ์ยังคงอยู่",
+  "Das Mikrofon ist gesperrt. Klicke neben der Adresse auf das Symbol und erlaube es für diese Seite.": "ไมโครโฟนถูกบล็อก คลิกสัญลักษณ์ข้างที่อยู่แล้วอนุญาตสำหรับหน้านี้",
+  "Der Browser gibt das Mikrofon nur auf einer sicheren Seite frei. Deine Adresse beginnt mit http.": "เบราว์เซอร์อนุญาตไมโครโฟนเฉพาะในหน้าที่ปลอดภัย ที่อยู่ของคุณขึ้นต้นด้วย http",
+  "Dort geht das Mikrofon direkt. Beim ersten Mal meldest du dich bei Home Assistant an.": "ที่นั่นไมโครโฟนใช้ได้ทันที ครั้งแรกให้เข้าสู่ระบบ Home Assistant",
+  "Ich habe nichts gehört. Versuche es noch einmal.": "ไม่ได้ยินอะไรเลย ลองอีกครั้ง",
+  "Ich höre zu. Nach einer kurzen Pause geht es von selbst weiter.": "กำลังฟัง หลังหยุดสั้น ๆ จะดำเนินการต่อเอง",
+  "Karte": "การ์ด",
+  "Kein Mikrofon gefunden.": "ไม่พบไมโครโฟน",
+  "Klicke in das Textfeld und drücke die Mikrofon-Taste (F5).": "คลิกช่องข้อความแล้วกดปุ่มไมโครโฟน (F5)",
+  "Klicke in das Textfeld und drücke die Windows-Taste und H.": "คลิกช่องข้อความแล้วกดปุ่ม Windows และ H",
+  "Mit der Tastatur diktieren": "พิมพ์ด้วยเสียงผ่านแป้นพิมพ์",
+  "Sichere Seite öffnen": "เปิดหน้าที่ปลอดภัย",
+  "Sprechen statt tippen": "พูดแทนการพิมพ์",
+  "Steht dann als erste Karte auf der Startseite.": "จะเป็นการ์ดแรกบนหน้าแรก",
+  "Steht jetzt ganz vorne.": "ตอนนี้อยู่หน้าสุดแล้ว",
+  "Steht nicht mehr auf der Startseite.": "ไม่อยู่บนหน้าแรกแล้ว",
+  "Tippe an, was auf die Startseite soll. Es steht dann ganz vorne.": "แตะสิ่งที่ต้องการบนหน้าแรก จะอยู่หน้าสุด",
+  "Tippe in das Textfeld und dann auf der Tastatur auf das Mikrofon.": "แตะช่องข้อความ แล้วแตะไมโครโฟนบนแป้นพิมพ์",
+  "Von der Startseite nehmen": "นำออกจากหน้าแรก",
+  "Was möchtest du mit dieser Karte machen?": "ต้องการทำอะไรกับการ์ดนี้",
+  "Ganz nach vorne": "ไปหน้าสุด"
  },
  "help": {
   "overview": [
@@ -4404,7 +4427,7 @@
   ],
   "start_page": [
    "ตั้งค่าหน้าแรก",
-   "• **เลือกการ์ด:** การ์ดใดจะอยู่บนหน้าแรก\n• **ย้าย:** แตะ **ย้ายการ์ด** ที่ด้านล่างสุดของหน้าแรก แล้วลากการ์ดแต่ละใบไปยังที่ของมัน\n• **ปรับขนาด:** ลากที่ขอบการ์ด ปุ่มและตัวอักษรจะปรับตาม\n• **ล็อกตำแหน่ง:** หลังจากนั้นจะไม่มีอะไรเลื่อนอีก\n\nแต่ละอุปกรณ์มีหน้าแรกของตัวเองได้ เช่น บนมือถือต่างจากแท็บเล็ตติดผนัง **สำหรับทุกเครื่อง** คือค่าเริ่มต้นของอุปกรณ์ที่ยังไม่ได้ตั้งค่าเอง\n\n**แถบเมนู:** ที่ **เพิ่มเติม → ปรับแต่งเมนู** คุณเลือกได้ว่าจะให้หน้าและการ์ดใดอยู่ในแถบ **เพิ่มเติม** จะอยู่เสมอ"
+   "• **เลือกการ์ด:** การ์ดใดจะอยู่บนหน้าแรก\n• **ย้าย:** แตะ **ย้ายการ์ด** ที่ด้านล่างสุดของหน้าแรก แล้วลากการ์ดแต่ละใบไปยังที่ของมัน\n• **เร็วกว่า:** คลิกขวาที่การ์ดหรือกดค้างไว้ แล้วแตะ **ไปหน้าสุด**\n• **ปรับขนาด:** ลากที่ขอบการ์ด ปุ่มและตัวอักษรจะปรับตาม\n• **ล็อกตำแหน่ง:** หลังจากนั้นจะไม่มีอะไรเลื่อนอีก\n\nแต่ละอุปกรณ์มีหน้าแรกของตัวเองได้ เช่น บนมือถือต่างจากแท็บเล็ตติดผนัง **สำหรับทุกเครื่อง** คือค่าเริ่มต้นของอุปกรณ์ที่ยังไม่ได้ตั้งค่าเอง\n\n**แถบเมนู:** ที่ **เพิ่มเติม → ปรับแต่งเมนู** คุณเลือกได้ว่าจะให้หน้าและการ์ดใดอยู่ในแถบ **เพิ่มเติม** จะอยู่เสมอ"
   ],
   "calendar": [
    "ปฏิทินและการเตือนความจำ",

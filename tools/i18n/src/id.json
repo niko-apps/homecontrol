@@ -4219,7 +4219,30 @@
   "Es ist kein GitHub-Projekt eingestellt.": "Belum ada proyek GitHub yang diatur.",
   "Das ist kein GitHub-Schlüssel. Er beginnt mit „github_pat_“.": "Itu bukan kunci GitHub. Kunci GitHub diawali “github_pat_”.",
   "Trage zuerst den GitHub-Schlüssel ein.": "Isi kunci GitHub dulu.",
-  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "GitHub melaporkan kesalahan ({0}). Coba lagi dalam beberapa menit."
+  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "GitHub melaporkan kesalahan ({0}). Coba lagi dalam beberapa menit.",
+  "Alle Karten verschieben oder ihre Größe ändern.": "Geser semua kartu atau ubah ukurannya.",
+  "Auf die Startseite": "Ke halaman awal",
+  "Das Gerät selbst bleibt erhalten.": "Perangkatnya sendiri tetap ada.",
+  "Das Mikrofon ist gesperrt. Klicke neben der Adresse auf das Symbol und erlaube es für diese Seite.": "Mikrofon diblokir. Klik simbol di samping alamat dan izinkan untuk halaman ini.",
+  "Der Browser gibt das Mikrofon nur auf einer sicheren Seite frei. Deine Adresse beginnt mit http.": "Browser hanya mengizinkan mikrofon di halaman aman. Alamatmu diawali dengan http.",
+  "Dort geht das Mikrofon direkt. Beim ersten Mal meldest du dich bei Home Assistant an.": "Di sana mikrofon langsung berfungsi. Pertama kali kamu masuk ke Home Assistant.",
+  "Ich habe nichts gehört. Versuche es noch einmal.": "Saya tidak mendengar apa pun. Coba lagi.",
+  "Ich höre zu. Nach einer kurzen Pause geht es von selbst weiter.": "Saya mendengarkan. Setelah jeda singkat, proses berlanjut sendiri.",
+  "Karte": "Kartu",
+  "Kein Mikrofon gefunden.": "Mikrofon tidak ditemukan.",
+  "Klicke in das Textfeld und drücke die Mikrofon-Taste (F5).": "Klik kolom teks lalu tekan tombol mikrofon (F5).",
+  "Klicke in das Textfeld und drücke die Windows-Taste und H.": "Klik kolom teks lalu tekan tombol Windows dan H.",
+  "Mit der Tastatur diktieren": "Dikte dengan keyboard",
+  "Sichere Seite öffnen": "Buka halaman aman",
+  "Sprechen statt tippen": "Bicara, bukan mengetik",
+  "Steht dann als erste Karte auf der Startseite.": "Akan menjadi kartu pertama di halaman awal.",
+  "Steht jetzt ganz vorne.": "Sekarang berada paling depan.",
+  "Steht nicht mehr auf der Startseite.": "Tidak lagi di halaman awal.",
+  "Tippe an, was auf die Startseite soll. Es steht dann ganz vorne.": "Ketuk yang ingin kamu taruh di halaman awal. Letaknya paling depan.",
+  "Tippe in das Textfeld und dann auf der Tastatur auf das Mikrofon.": "Ketuk kolom teks, lalu mikrofon di keyboard.",
+  "Von der Startseite nehmen": "Hapus dari halaman awal",
+  "Was möchtest du mit dieser Karte machen?": "Apa yang ingin kamu lakukan dengan kartu ini?",
+  "Ganz nach vorne": "Paling depan"
  },
  "help": {
   "overview": [
@@ -4404,7 +4427,7 @@
   ],
   "start_page": [
    "Atur halaman awal",
-   "• **Pilih kartu:** kartu mana yang ada di halaman awal.\n• **Memindahkan:** di bagian paling bawah halaman awal, ketuk **Geser kartu**. Lalu seret setiap kartu ke tempatnya.\n• **Ubah ukuran:** tarik tepi kartu. Tombol dan tulisan ikut menyesuaikan.\n• **Kunci posisi:** setelah itu tidak ada yang bergeser lagi.\n\nSetiap perangkat bisa punya halaman awal sendiri, misalnya beda di ponsel dan di tablet dinding. **Untuk semua** adalah bawaan untuk perangkat yang belum punya pengaturan sendiri.\n\n**Bilah menu:** Di **Lainnya → Sesuaikan menu** kamu memilih halaman dan kartu mana yang ada di bilah. **Lainnya** selalu tetap ada."
+   "• **Pilih kartu:** kartu mana yang ada di halaman awal.\n• **Memindahkan:** di bagian paling bawah halaman awal, ketuk **Geser kartu**. Lalu seret setiap kartu ke tempatnya.\n• **Lebih cepat:** klik kanan kartu atau tekan lama, lalu ketuk **Paling depan**.\n• **Ubah ukuran:** tarik tepi kartu. Tombol dan tulisan ikut menyesuaikan.\n• **Kunci posisi:** setelah itu tidak ada yang bergeser lagi.\n\nSetiap perangkat bisa punya halaman awal sendiri, misalnya beda di ponsel dan di tablet dinding. **Untuk semua** adalah bawaan untuk perangkat yang belum punya pengaturan sendiri.\n\n**Bilah menu:** Di **Lainnya → Sesuaikan menu** kamu memilih halaman dan kartu mana yang ada di bilah. **Lainnya** selalu tetap ada."
   ],
   "calendar": [
    "Kalender dan pengingat",

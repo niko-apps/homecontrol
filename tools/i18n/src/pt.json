@@ -4219,7 +4219,30 @@
   "Es ist kein GitHub-Projekt eingestellt.": "Nenhum projeto do GitHub está configurado.",
   "Das ist kein GitHub-Schlüssel. Er beginnt mit „github_pat_“.": "Isso não é uma chave do GitHub. Ela começa com “github_pat_”.",
   "Trage zuerst den GitHub-Schlüssel ein.": "Primeiro informe a chave do GitHub.",
-  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "O GitHub informa um erro ({0}). Tente novamente em alguns minutos."
+  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "O GitHub informa um erro ({0}). Tente novamente em alguns minutos.",
+  "Alle Karten verschieben oder ihre Größe ändern.": "Mover todos os cartões ou mudar o tamanho.",
+  "Auf die Startseite": "Para a página inicial",
+  "Das Gerät selbst bleibt erhalten.": "O próprio dispositivo mantém-se.",
+  "Das Mikrofon ist gesperrt. Klicke neben der Adresse auf das Symbol und erlaube es für diese Seite.": "O microfone está bloqueado. Clica no símbolo ao lado do endereço e permite-o para esta página.",
+  "Der Browser gibt das Mikrofon nur auf einer sicheren Seite frei. Deine Adresse beginnt mit http.": "O navegador só permite o microfone numa página segura. O teu endereço começa por http.",
+  "Dort geht das Mikrofon direkt. Beim ersten Mal meldest du dich bei Home Assistant an.": "Lá o microfone funciona logo. Na primeira vez inicias sessão no Home Assistant.",
+  "Ich habe nichts gehört. Versuche es noch einmal.": "Não ouvi nada. Tenta novamente.",
+  "Ich höre zu. Nach einer kurzen Pause geht es von selbst weiter.": "Estou a ouvir. Após uma curta pausa continua sozinho.",
+  "Karte": "Cartão",
+  "Kein Mikrofon gefunden.": "Nenhum microfone encontrado.",
+  "Klicke in das Textfeld und drücke die Mikrofon-Taste (F5).": "Clica no campo de texto e carrega na tecla do microfone (F5).",
+  "Klicke in das Textfeld und drücke die Windows-Taste und H.": "Clica no campo de texto e carrega na tecla Windows e H.",
+  "Mit der Tastatur diktieren": "Ditar com o teclado",
+  "Sichere Seite öffnen": "Abrir página segura",
+  "Sprechen statt tippen": "Falar em vez de escrever",
+  "Steht dann als erste Karte auf der Startseite.": "Será o primeiro cartão da página inicial.",
+  "Steht jetzt ganz vorne.": "Está agora em primeiro lugar.",
+  "Steht nicht mehr auf der Startseite.": "Já não está na página inicial.",
+  "Tippe an, was auf die Startseite soll. Es steht dann ganz vorne.": "Toca no que queres na página inicial. Fica em primeiro lugar.",
+  "Tippe in das Textfeld und dann auf der Tastatur auf das Mikrofon.": "Toca no campo de texto e depois no microfone do teclado.",
+  "Von der Startseite nehmen": "Retirar da página inicial",
+  "Was möchtest du mit dieser Karte machen?": "O que queres fazer com este cartão?",
+  "Ganz nach vorne": "Para o início"
  },
  "help": {
   "overview": [
@@ -4404,7 +4427,7 @@
   ],
   "start_page": [
    "Configurar a página inicial",
-   "• **Escolher cartões:** quais cartões ficam na página inicial.\n• **Mover:** bem embaixo da página inicial, toque em **Mover cartões**. Depois arraste cada cartão para o lugar.\n• **Mudar o tamanho:** arraste a borda do cartão. Botões e letras se ajustam.\n• **Fixar no lugar:** depois disso nada mais sai do lugar.\n\nCada dispositivo pode ter sua própria página inicial, por exemplo diferente no celular e no tablet de parede. **Para todos** é o padrão para dispositivos que ainda não têm nada próprio configurado.\n\n**Barra de menu:** Em **Mais → Ajustar o menu** você escolhe quais páginas e cartões ficam na barra. **Mais** fica sempre."
+   "• **Escolher cartões:** quais cartões ficam na página inicial.\n• **Mover:** bem embaixo da página inicial, toque em **Mover cartões**. Depois arraste cada cartão para o lugar.\n• **Mais rápido:** clica com o botão direito num cartão ou mantém-no premido e depois toca em **Para o início**.\n• **Mudar o tamanho:** arraste a borda do cartão. Botões e letras se ajustam.\n• **Fixar no lugar:** depois disso nada mais sai do lugar.\n\nCada dispositivo pode ter sua própria página inicial, por exemplo diferente no celular e no tablet de parede. **Para todos** é o padrão para dispositivos que ainda não têm nada próprio configurado.\n\n**Barra de menu:** Em **Mais → Ajustar o menu** você escolhe quais páginas e cartões ficam na barra. **Mais** fica sempre."
   ],
   "calendar": [
    "Calendário e lembretes",

@@ -4219,7 +4219,30 @@
   "Es ist kein GitHub-Projekt eingestellt.": "Nije postavljen nijedan GitHub projekt.",
   "Das ist kein GitHub-Schlüssel. Er beginnt mit „github_pat_“.": "To nije GitHub ključ. Počinje s „github_pat_”.",
   "Trage zuerst den GitHub-Schlüssel ein.": "Najprije unesi GitHub ključ.",
-  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "GitHub javlja pogrešku ({0}). Pokušaj ponovno za nekoliko minuta."
+  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "GitHub javlja pogrešku ({0}). Pokušaj ponovno za nekoliko minuta.",
+  "Alle Karten verschieben oder ihre Größe ändern.": "Pomakni sve kartice ili promijeni njihovu veličinu.",
+  "Auf die Startseite": "Na početnu stranicu",
+  "Das Gerät selbst bleibt erhalten.": "Sam uređaj ostaje.",
+  "Das Mikrofon ist gesperrt. Klicke neben der Adresse auf das Symbol und erlaube es für diese Seite.": "Mikrofon je blokiran. Klikni simbol pokraj adrese i dopusti ga za ovu stranicu.",
+  "Der Browser gibt das Mikrofon nur auf einer sicheren Seite frei. Deine Adresse beginnt mit http.": "Preglednik dopušta mikrofon samo na sigurnoj stranici. Tvoja adresa počinje s http.",
+  "Dort geht das Mikrofon direkt. Beim ersten Mal meldest du dich bei Home Assistant an.": "Ondje mikrofon radi odmah. Prvi put se prijavljuješ u Home Assistant.",
+  "Ich habe nichts gehört. Versuche es noch einmal.": "Nisam ništa čuo. Pokušaj ponovno.",
+  "Ich höre zu. Nach einer kurzen Pause geht es von selbst weiter.": "Slušam. Nakon kratke stanke nastavlja se samo od sebe.",
+  "Karte": "Kartica",
+  "Kein Mikrofon gefunden.": "Mikrofon nije pronađen.",
+  "Klicke in das Textfeld und drücke die Mikrofon-Taste (F5).": "Klikni u tekstno polje i pritisni tipku za mikrofon (F5).",
+  "Klicke in das Textfeld und drücke die Windows-Taste und H.": "Klikni u tekstno polje i pritisni tipku Windows i H.",
+  "Mit der Tastatur diktieren": "Diktiraj tipkovnicom",
+  "Sichere Seite öffnen": "Otvori sigurnu stranicu",
+  "Sprechen statt tippen": "Govori umjesto tipkanja",
+  "Steht dann als erste Karte auf der Startseite.": "Bit će prva kartica na početnoj stranici.",
+  "Steht jetzt ganz vorne.": "Sada je na samom početku.",
+  "Steht nicht mehr auf der Startseite.": "Više nije na početnoj stranici.",
+  "Tippe an, was auf die Startseite soll. Es steht dann ganz vorne.": "Dodirni što želiš na početnoj stranici. Bit će na samom početku.",
+  "Tippe in das Textfeld und dann auf der Tastatur auf das Mikrofon.": "Dodirni tekstno polje, a zatim mikrofon na tipkovnici.",
+  "Von der Startseite nehmen": "Ukloni s početne stranice",
+  "Was möchtest du mit dieser Karte machen?": "Što želiš učiniti s ovom karticom?",
+  "Ganz nach vorne": "Na sam početak"
  },
  "help": {
   "overview": [
@@ -4404,7 +4427,7 @@
   ],
   "start_page": [
    "Uredi početnu stranicu",
-   "• **Odaberi kartice:** koje kartice stoje na početnoj stranici.\n• **Pomicanje:** na samom dnu početne stranice dodirni **Pomiči kartice**. Zatim povuci svaku karticu na njezino mjesto.\n• **Promjena veličine:** povuci rub kartice. Gumbi i tekst se prilagođavaju.\n• **Zaključaj položaj:** nakon toga ništa se više ne pomiče.\n\nSvaki uređaj može imati svoju početnu stranicu, na primjer drukčiju na mobitelu nego na zidnom tabletu. **Za sve** je zadana postavka za uređaje na kojima još ništa vlastito nije postavljeno.\n\n**Traka izbornika:** Pod **Više → Prilagodi izbornik** biraš koje su stranice i kartice u traci. **Više** uvijek ostaje."
+   "• **Odaberi kartice:** koje kartice stoje na početnoj stranici.\n• **Pomicanje:** na samom dnu početne stranice dodirni **Pomiči kartice**. Zatim povuci svaku karticu na njezino mjesto.\n• **Brže:** klikni karticu desnom tipkom miša ili je dugo pritisni, zatim dodirni **Na sam početak**.\n• **Promjena veličine:** povuci rub kartice. Gumbi i tekst se prilagođavaju.\n• **Zaključaj položaj:** nakon toga ništa se više ne pomiče.\n\nSvaki uređaj može imati svoju početnu stranicu, na primjer drukčiju na mobitelu nego na zidnom tabletu. **Za sve** je zadana postavka za uređaje na kojima još ništa vlastito nije postavljeno.\n\n**Traka izbornika:** Pod **Više → Prilagodi izbornik** biraš koje su stranice i kartice u traci. **Više** uvijek ostaje."
   ],
   "calendar": [
    "Kalendar i podsjetnici",

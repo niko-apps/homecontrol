@@ -4219,7 +4219,30 @@
   "Es ist kein GitHub-Projekt eingestellt.": "कोई GitHub प्रोजेक्ट सेट नहीं है।",
   "Das ist kein GitHub-Schlüssel. Er beginnt mit „github_pat_“.": "यह GitHub कुंजी नहीं है। यह “github_pat_” से शुरू होती है।",
   "Trage zuerst den GitHub-Schlüssel ein.": "पहले GitHub कुंजी दर्ज करें।",
-  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "GitHub ने एक त्रुटि बताई है ({0})। कुछ मिनट बाद फिर कोशिश करें।"
+  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "GitHub ने एक त्रुटि बताई है ({0})। कुछ मिनट बाद फिर कोशिश करें।",
+  "Alle Karten verschieben oder ihre Größe ändern.": "सभी कार्ड खिसकाएँ या उनका आकार बदलें।",
+  "Auf die Startseite": "होम पेज पर",
+  "Das Gerät selbst bleibt erhalten.": "डिवाइस खुद बना रहता है।",
+  "Das Mikrofon ist gesperrt. Klicke neben der Adresse auf das Symbol und erlaube es für diese Seite.": "माइक्रोफ़ोन अवरुद्ध है। पते के पास वाले चिह्न पर क्लिक करें और इस पेज के लिए अनुमति दें।",
+  "Der Browser gibt das Mikrofon nur auf einer sicheren Seite frei. Deine Adresse beginnt mit http.": "ब्राउज़र माइक्रोफ़ोन की अनुमति केवल सुरक्षित पेज पर देता है। आपका पता http से शुरू होता है।",
+  "Dort geht das Mikrofon direkt. Beim ersten Mal meldest du dich bei Home Assistant an.": "वहाँ माइक्रोफ़ोन तुरंत काम करता है। पहली बार आप Home Assistant में साइन इन करते हैं।",
+  "Ich habe nichts gehört. Versuche es noch einmal.": "मैंने कुछ नहीं सुना। फिर से कोशिश करें।",
+  "Ich höre zu. Nach einer kurzen Pause geht es von selbst weiter.": "मैं सुन रहा हूँ। थोड़े विराम के बाद यह अपने आप आगे बढ़ता है।",
+  "Karte": "कार्ड",
+  "Kein Mikrofon gefunden.": "कोई माइक्रोफ़ोन नहीं मिला।",
+  "Klicke in das Textfeld und drücke die Mikrofon-Taste (F5).": "टेक्स्ट फ़ील्ड में क्लिक करें और माइक्रोफ़ोन कुंजी (F5) दबाएँ।",
+  "Klicke in das Textfeld und drücke die Windows-Taste und H.": "टेक्स्ट फ़ील्ड में क्लिक करें और Windows कुंजी तथा H दबाएँ।",
+  "Mit der Tastatur diktieren": "कीबोर्ड से बोलकर लिखें",
+  "Sichere Seite öffnen": "सुरक्षित पेज खोलें",
+  "Sprechen statt tippen": "टाइप करने के बजाय बोलें",
+  "Steht dann als erste Karte auf der Startseite.": "यह होम पेज का पहला कार्ड होगा।",
+  "Steht jetzt ganz vorne.": "अब सबसे आगे है।",
+  "Steht nicht mehr auf der Startseite.": "अब होम पेज पर नहीं है।",
+  "Tippe an, was auf die Startseite soll. Es steht dann ganz vorne.": "होम पेज पर जो चाहिए उस पर टैप करें। वह सबसे आगे होगा।",
+  "Tippe in das Textfeld und dann auf der Tastatur auf das Mikrofon.": "टेक्स्ट फ़ील्ड पर और फिर कीबोर्ड के माइक्रोफ़ोन पर टैप करें।",
+  "Von der Startseite nehmen": "होम पेज से हटाएँ",
+  "Was möchtest du mit dieser Karte machen?": "आप इस कार्ड के साथ क्या करना चाहते हैं?",
+  "Ganz nach vorne": "सबसे आगे"
  },
  "help": {
   "overview": [
@@ -4404,7 +4427,7 @@
   ],
   "start_page": [
    "होम पेज सेट करें",
-   "• **कार्ड चुनें:** होम पेज पर कौन-से कार्ड रहें।\n• **खिसकाना:** होम पेज पर सबसे नीचे **कार्ड खिसकाएँ** पर टैप करें। फिर हर कार्ड को उसकी जगह पर खींचें।\n• **आकार बदलें:** कार्ड के किनारे से खींचें। बटन और लिखावट अपने-आप ढल जाते हैं।\n• **लॉक करें:** इसके बाद कुछ नहीं खिसकता।\n\nहर डिवाइस का अपना होम पेज हो सकता है, जैसे फ़ोन पर दीवार वाले टैबलेट से अलग। **सबके लिए** उन डिवाइस की डिफ़ॉल्ट सेटिंग है जिन पर अभी अपना कुछ सेट नहीं है।\n\n**मेनू बार:** **और → मेनू बदलें** में आप चुनते हैं कि पट्टी में कौन से पेज और कार्ड रहें। **और** हमेशा रहता है।"
+   "• **कार्ड चुनें:** होम पेज पर कौन-से कार्ड रहें।\n• **खिसकाना:** होम पेज पर सबसे नीचे **कार्ड खिसकाएँ** पर टैप करें। फिर हर कार्ड को उसकी जगह पर खींचें।\n• **और तेज़:** कार्ड पर राइट-क्लिक करें या उसे देर तक दबाएँ, फिर **सबसे आगे** पर टैप करें।\n• **आकार बदलें:** कार्ड के किनारे से खींचें। बटन और लिखावट अपने-आप ढल जाते हैं।\n• **लॉक करें:** इसके बाद कुछ नहीं खिसकता।\n\nहर डिवाइस का अपना होम पेज हो सकता है, जैसे फ़ोन पर दीवार वाले टैबलेट से अलग। **सबके लिए** उन डिवाइस की डिफ़ॉल्ट सेटिंग है जिन पर अभी अपना कुछ सेट नहीं है।\n\n**मेनू बार:** **और → मेनू बदलें** में आप चुनते हैं कि पट्टी में कौन से पेज और कार्ड रहें। **और** हमेशा रहता है।"
   ],
   "calendar": [
    "कैलेंडर और रिमाइंडर",

@@ -4219,7 +4219,30 @@
   "Es ist kein GitHub-Projekt eingestellt.": "Проект GitHub не указан.",
   "Das ist kein GitHub-Schlüssel. Er beginnt mit „github_pat_“.": "Это не ключ GitHub. Он начинается с «github_pat_».",
   "Trage zuerst den GitHub-Schlüssel ein.": "Сначала введи ключ GitHub.",
-  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "GitHub сообщает об ошибке ({0}). Попробуй снова через несколько минут."
+  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "GitHub сообщает об ошибке ({0}). Попробуй снова через несколько минут.",
+  "Alle Karten verschieben oder ihre Größe ändern.": "Переместить все карточки или изменить их размер.",
+  "Auf die Startseite": "На главную страницу",
+  "Das Gerät selbst bleibt erhalten.": "Само устройство останется.",
+  "Das Mikrofon ist gesperrt. Klicke neben der Adresse auf das Symbol und erlaube es für diese Seite.": "Микрофон заблокирован. Нажми на значок рядом с адресом и разреши его для этой страницы.",
+  "Der Browser gibt das Mikrofon nur auf einer sicheren Seite frei. Deine Adresse beginnt mit http.": "Браузер разрешает микрофон только на защищённой странице. Твой адрес начинается с http.",
+  "Dort geht das Mikrofon direkt. Beim ersten Mal meldest du dich bei Home Assistant an.": "Там микрофон работает сразу. В первый раз нужно войти в Home Assistant.",
+  "Ich habe nichts gehört. Versuche es noch einmal.": "Ничего не слышно. Попробуй ещё раз.",
+  "Ich höre zu. Nach einer kurzen Pause geht es von selbst weiter.": "Слушаю. После короткой паузы всё продолжится само.",
+  "Karte": "Карточка",
+  "Kein Mikrofon gefunden.": "Микрофон не найден.",
+  "Klicke in das Textfeld und drücke die Mikrofon-Taste (F5).": "Щёлкни в текстовое поле и нажми клавишу микрофона (F5).",
+  "Klicke in das Textfeld und drücke die Windows-Taste und H.": "Щёлкни в текстовое поле и нажми клавишу Windows и H.",
+  "Mit der Tastatur diktieren": "Диктовать с клавиатуры",
+  "Sichere Seite öffnen": "Открыть защищённую страницу",
+  "Sprechen statt tippen": "Говорить вместо набора",
+  "Steht dann als erste Karte auf der Startseite.": "Будет первой карточкой на главной странице.",
+  "Steht jetzt ganz vorne.": "Теперь на первом месте.",
+  "Steht nicht mehr auf der Startseite.": "Больше нет на главной странице.",
+  "Tippe an, was auf die Startseite soll. Es steht dann ganz vorne.": "Коснись того, что нужно на главной странице. Оно встанет на первое место.",
+  "Tippe in das Textfeld und dann auf der Tastatur auf das Mikrofon.": "Коснись текстового поля, затем микрофона на клавиатуре.",
+  "Von der Startseite nehmen": "Убрать с главной страницы",
+  "Was möchtest du mit dieser Karte machen?": "Что сделать с этой карточкой?",
+  "Ganz nach vorne": "На первое место"
  },
  "help": {
   "overview": [
@@ -4404,7 +4427,7 @@
   ],
   "start_page": [
    "Настроить главную страницу",
-   "• **Выбрать карточки:** какие карточки будут на главной странице.\n• **Переместить:** в самом низу главной страницы нажми **Двигать карточки**. Затем перетащи каждую карточку на своё место.\n• **Изменить размер:** тяни за край карточки. Кнопки и текст подстроятся.\n• **Закрепить:** после этого ничего не сдвинется.\n\nУ каждого устройства может быть своя главная страница, например на телефоне одна, а на настенном планшете другая. **Для всех** — это настройка по умолчанию для устройств, где ещё не задано своё.\n\n**Панель меню:** В разделе **Ещё → Настроить меню** ты выбираешь, какие страницы и карточки есть на панели. **Ещё** остаётся всегда."
+   "• **Выбрать карточки:** какие карточки будут на главной странице.\n• **Переместить:** в самом низу главной страницы нажми **Двигать карточки**. Затем перетащи каждую карточку на своё место.\n• **Быстрее:** щёлкни по карточке правой кнопкой мыши или удерживай её, затем коснись **На первое место**.\n• **Изменить размер:** тяни за край карточки. Кнопки и текст подстроятся.\n• **Закрепить:** после этого ничего не сдвинется.\n\nУ каждого устройства может быть своя главная страница, например на телефоне одна, а на настенном планшете другая. **Для всех** — это настройка по умолчанию для устройств, где ещё не задано своё.\n\n**Панель меню:** В разделе **Ещё → Настроить меню** ты выбираешь, какие страницы и карточки есть на панели. **Ещё** остаётся всегда."
   ],
   "calendar": [
    "Календарь и напоминания",

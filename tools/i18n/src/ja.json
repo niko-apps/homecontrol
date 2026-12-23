@@ -4219,7 +4219,30 @@
   "Es ist kein GitHub-Projekt eingestellt.": "GitHub プロジェクトが設定されていません。",
   "Das ist kein GitHub-Schlüssel. Er beginnt mit „github_pat_“.": "これは GitHub キーではありません。キーは「github_pat_」で始まります。",
   "Trage zuerst den GitHub-Schlüssel ein.": "先に GitHub キーを入力してください。",
-  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "GitHub がエラーを返しました（{0}）。数分後にもう一度お試しください。"
+  "GitHub meldet einen Fehler ({0}). Versuche es in ein paar Minuten noch einmal.": "GitHub がエラーを返しました（{0}）。数分後にもう一度お試しください。",
+  "Alle Karten verschieben oder ihre Größe ändern.": "すべてのカードを移動したり、大きさを変えたりします。",
+  "Auf die Startseite": "スタートページへ",
+  "Das Gerät selbst bleibt erhalten.": "機器そのものは残ります。",
+  "Das Mikrofon ist gesperrt. Klicke neben der Adresse auf das Symbol und erlaube es für diese Seite.": "マイクがブロックされています。アドレスの横の記号をクリックして、このページで許可してください。",
+  "Der Browser gibt das Mikrofon nur auf einer sicheren Seite frei. Deine Adresse beginnt mit http.": "ブラウザーは安全なページでのみマイクを許可します。あなたのアドレスは http で始まっています。",
+  "Dort geht das Mikrofon direkt. Beim ersten Mal meldest du dich bei Home Assistant an.": "そこではマイクがすぐに使えます。初回は Home Assistant にサインインします。",
+  "Ich habe nichts gehört. Versuche es noch einmal.": "何も聞こえませんでした。もう一度試してください。",
+  "Ich höre zu. Nach einer kurzen Pause geht es von selbst weiter.": "聞いています。少し間があくと自動で先に進みます。",
+  "Karte": "カード",
+  "Kein Mikrofon gefunden.": "マイクが見つかりません。",
+  "Klicke in das Textfeld und drücke die Mikrofon-Taste (F5).": "入力欄をクリックして、マイクキー（F5）を押してください。",
+  "Klicke in das Textfeld und drücke die Windows-Taste und H.": "入力欄をクリックして、Windows キーと H を押してください。",
+  "Mit der Tastatur diktieren": "キーボードで音声入力",
+  "Sichere Seite öffnen": "安全なページを開く",
+  "Sprechen statt tippen": "入力の代わりに話す",
+  "Steht dann als erste Karte auf der Startseite.": "スタートページの最初のカードになります。",
+  "Steht jetzt ganz vorne.": "いちばん前に移動しました。",
+  "Steht nicht mehr auf der Startseite.": "スタートページから外しました。",
+  "Tippe an, was auf die Startseite soll. Es steht dann ganz vorne.": "スタートページに置きたいものをタップしてください。いちばん前に表示されます。",
+  "Tippe in das Textfeld und dann auf der Tastatur auf das Mikrofon.": "入力欄をタップし、キーボードのマイクをタップしてください。",
+  "Von der Startseite nehmen": "スタートページから外す",
+  "Was möchtest du mit dieser Karte machen?": "このカードをどうしますか？",
+  "Ganz nach vorne": "いちばん前へ"
  },
  "help": {
   "overview": [
@@ -4404,7 +4427,7 @@
   ],
   "start_page": [
    "スタートページを設定",
-   "• **カードを選択：** スタートページに表示するカードを選びます。\n• **移動：** スタートページのいちばん下の **カードを動かす** をタップし、各カードを好きな場所にドラッグします。\n• **サイズ変更：** カードの端をドラッグします。ボタンと文字も合わせて調整されます。\n• **固定する：** もうずれなくなります。\n\n端末ごとに専用のスタートページを持てます。たとえば、スマホと壁掛けタブレットで別にできます。**全員分** は、まだ独自設定がない端末の既定値です。\n\n**メニューバー:** **その他 → メニューを編集** で、バーに置くページとカードを選びます。**その他** はいつも残ります。"
+   "• **カードを選択：** スタートページに表示するカードを選びます。\n• **移動：** スタートページのいちばん下の **カードを動かす** をタップし、各カードを好きな場所にドラッグします。\n• **もっと速く：** カードを右クリックするか長押しして、**いちばん前へ** をタップします。\n• **サイズ変更：** カードの端をドラッグします。ボタンと文字も合わせて調整されます。\n• **固定する：** もうずれなくなります。\n\n端末ごとに専用のスタートページを持てます。たとえば、スマホと壁掛けタブレットで別にできます。**全員分** は、まだ独自設定がない端末の既定値です。\n\n**メニューバー:** **その他 → メニューを編集** で、バーに置くページとカードを選びます。**その他** はいつも残ります。"
   ],
   "calendar": [
    "カレンダーとリマインダー",

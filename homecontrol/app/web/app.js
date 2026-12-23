@@ -1059,18 +1059,47 @@ load().then(() => { const t = location.hash.slice(1); if (t && $(`section[data-p
 setInterval(() => { if (!document.hidden && D && TAB === "overview" && !document.activeElement.matches("input,select")) reload(); }, 20000);
 
 
+// ---------- Mikrofon im Browser ----------
+// Browser geben das Mikrofon nur auf sicheren Seiten (https) frei. Zu Hause läuft Home Control meistens über http: Dann zeigt dieses Fenster, was trotzdem geht.
+const mikroDa = () => !!(window.isSecureContext && navigator.mediaDevices?.getUserMedia && window.MediaRecorder);
+function mikroHilfe(feld, gesperrt = false) {
+  const ua = navigator.userAgent, handy = /iPhone|iPad|Android/.test(ua) || (/Mac/.test(ua) && navigator.maxTouchPoints > 1);
+  const wie = handy ? "Tippe in das Textfeld und dann auf der Tastatur auf das Mikrofon." : /Windows/.test(ua) ? "Klicke in das Textfeld und drücke die Windows-Taste und H." : /Mac/.test(ua) ? "Klicke in das Textfeld und drücke die Mikrofon-Taste (F5)." : "";
+  const zeile = (i, t, u) => `<i>${HCHome.ic(i)}</i><div><b>${t}</b><small>${u}</small></div>`;
+  const w = HCHome.blatt("Sprechen statt tippen", gesperrt ? "Das Mikrofon ist gesperrt. Klicke neben der Adresse auf das Symbol und erlaube es für diese Seite." : "Der Browser gibt das Mikrofon nur auf einer sicheren Seite frei. Deine Adresse beginnt mit http.",
+    `<div class="lkliste kmenue">${wie ? `<button class="lkz g" data-feld>${zeile("mic", "Mit der Tastatur diktieren", wie)}</button>` : ""}<a class="lkz g" data-sicher target="_blank" rel="noopener" hidden>${zeile("lock", "Sichere Seite öffnen", "Dort geht das Mikrofon direkt. Beim ersten Mal meldest du dich bei Home Assistant an.")}</a></div>`);
+  const k = w.querySelector("[data-feld]"), s = w.querySelector("[data-sicher]"); if (k) k.onclick = () => { HCHome.schliess(); feld?.focus(); };
+  if (!gesperrt && !window.HCApp) api("api/admin/sicher").then((r) => { if (/^https:\/\//.test(r?.url || "")) { s.href = r.url; s.hidden = false; } }).catch(() => {});
+}
+const aufnahme = (stream) => { const type = ["audio/webm;codecs=opus", "audio/ogg;codecs=opus", "audio/mp4"].find((t) => MediaRecorder.isTypeSupported?.(t)); return new MediaRecorder(stream, type ? { mimeType: type } : {}); };
+// Hört mit, bis nach dem Sprechen kurz Ruhe ist (oder spätestens nach 15 s), und ruft dann „ende“
+let mikroTon = null;
+function bisStille(stream, laeuft, ende) {
+  try {
+    mikroTon = mikroTon || new AudioContext(); mikroTon.resume?.(); const an = mikroTon.createAnalyser(); mikroTon.createMediaStreamSource(stream).connect(an);
+    const buf = new Uint8Array(an.fftSize), t0 = Date.now(); let ruhe = 0, sprach = false;
+    const tick = () => {
+      if (!laeuft()) return;
+      an.getByteTimeDomainData(buf); let laut = 0; for (const v of buf) laut = Math.max(laut, Math.abs(v - 128));
+      const jetzt = Date.now(); if (laut > 12) { sprach = true; ruhe = 0; } else if (sprach && !ruhe) ruhe = jetzt;
+      if ((sprach && ruhe && jetzt - ruhe > 1300) || jetzt - t0 > 15000) return ende();
+      requestAnimationFrame(tick);
+    };
+    tick();
+  } catch { setTimeout(() => laeuft() && ende(), 8000); }
+}
+
 // ---------- Sprechen & Schreiben (für Wandtablet / Browser) ----------
 (() => {
   const root = $("#talk"); if (!root) return;
   const panel = $("#talkPanel"), logBox = $("#talkLog"), mic = $("#talkMic"), txt = $("#talkText"), spk = $("#talkSpeak");
-  let rec = null, chunks = [], stopTimer = null, hist = [], ctxA = null, busy = false;
+  let rec = null, chunks = [], hist = [], busy = false;
   spk.checked = localStorage.getItem("hc_talk_speak") !== "0";
   spk.onchange = () => localStorage.setItem("hc_talk_speak", spk.checked ? "1" : "0");
   const roomSel = $("#talkRoom");
   const fillRooms = () => { if (roomSel.options.length > 1) return; loadEntities().then(() => { for (const a of ENT?.areas || []) roomSel.append(h("option", { value: a, selected: a === localStorage.getItem("hc_talk_room") }, a)); }).catch(() => {}); };
   roomSel.onfocus = fillRooms; setTimeout(fillRooms, 3000);
   roomSel.onchange = () => localStorage.setItem("hc_talk_room", roomSel.value);
-  const canMic = !!(window.isSecureContext && navigator.mediaDevices?.getUserMedia && window.MediaRecorder);
   const say = (who, text, cls = "") => { if (logBox.querySelector("p.muted")) logBox.innerHTML = ""; logBox.append(h("div", { class: "tl " + who + " " + cls }, text)); logBox.scrollTop = 1e9; };
   const open = () => { panel.hidden = false; root.classList.add("open"); };
   const close = () => { panel.hidden = true; root.classList.remove("open"); };
@@ -1092,14 +1121,13 @@ setInterval(() => { if (!document.hidden && D && TAB === "overview" && !document
   const sendText = () => { const t = txt.value.trim(); if (!t || busy) return; txt.value = ""; say("me", t); send({ text: t }); };
   $("#talkSend").onclick = sendText;
   txt.onkeydown = (e) => { if (e.key === "Enter") sendText(); };
-  function stop() { clearTimeout(stopTimer); if (rec && rec.state === "recording") rec.stop(); }
+  function stop() { if (rec && rec.state === "recording") rec.stop(); }
   async function start() {
     let stream;
     try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); }
-    catch (e) { return say("hv", "Kein Zugriff aufs Mikrofon: " + e.message + ". Bitte im Browser erlauben.", "err"); }
+    catch (e) { return e.name === "NotFoundError" ? say("hv", "Kein Mikrofon gefunden.", "err") : mikroHilfe(txt, true); }
     chunks = [];
-    const type = ["audio/webm;codecs=opus", "audio/ogg;codecs=opus", "audio/mp4"].find((t) => MediaRecorder.isTypeSupported?.(t)) || "";
-    rec = new MediaRecorder(stream, type ? { mimeType: type } : {});
+    rec = aufnahme(stream);
     rec.ondataavailable = (e) => e.data.size && chunks.push(e.data);
     rec.onstop = async () => {
       stream.getTracks().forEach((t) => t.stop()); mic.classList.remove("rec");
@@ -1109,30 +1137,13 @@ setInterval(() => { if (!document.hidden && D && TAB === "overview" && !document
       send({ audio: b64, type: blob.type });
     };
     rec.start(); mic.classList.add("rec");
-    // Stille erkennen: nach ~1,3 s Ruhe (oder spätestens 15 s) automatisch beenden
-    try {
-      ctxA = ctxA || new AudioContext(); const an = ctxA.createAnalyser(); ctxA.createMediaStreamSource(stream).connect(an);
-      const buf = new Uint8Array(an.fftSize); let quietSince = 0, spoke = false; const t0 = Date.now();
-      const tick = () => {
-        if (!rec || rec.state !== "recording") return;
-        an.getByteTimeDomainData(buf); let peak = 0; for (const v of buf) peak = Math.max(peak, Math.abs(v - 128));
-        const now = Date.now();
-        if (peak > 12) { spoke = true; quietSince = 0; } else if (spoke && !quietSince) quietSince = now;
-        if ((spoke && quietSince && now - quietSince > 1300) || now - t0 > 15000) return stop();
-        requestAnimationFrame(tick);
-      };
-      tick();
-    } catch { stopTimer = setTimeout(stop, 8000); }
+    bisStille(stream, () => rec?.state === "recording", stop);
   }
   mic.onclick = () => {
     open();
     if (busy) return;
     if (rec && rec.state === "recording") return stop();
-    if (!canMic) {
-      txt.focus();
-      if (!root.dataset.hinted) { root.dataset.hinted = "1"; say("hv", "Das Mikrofon geht im Browser nur bei einer sicheren Verbindung (https, z. B. über die Home-Assistant-Cloud oder Fully Kiosk mit freigegebenem Mikrofon). Schreiben klappt hier immer.", "err"); }
-      return;
-    }
+    if (!mikroDa()) return mikroHilfe(txt);
     start();
   };
   // nur zeigen, wenn man angemeldet ist (Hauptbereich sichtbar)
