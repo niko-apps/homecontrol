@@ -25,6 +25,7 @@
 const { readJSON, writeJSON } = require("./core");
 const house = require("./house");
 const ha = require("./ha");
+const lampe = require("./lampe");
 
 const FILE = "house_model.json";
 const KINDS = new Set(["room", "stairs", "passage", "corridor", "shared", "rented"]);
@@ -516,8 +517,7 @@ function merge(ids, name) {
 
 // ---------- Ansicht mit Live-Werten aus Home Assistant ----------
 // Geräte pro Raum: fest zugeordnet + automatisch über den HA-Bereich. Dazu Temperatur, Feuchte, Anwesenheit, Licht.
-// Schalter zählen nur als Licht, wenn sie danach heißen (sonst leuchtet z. B. der Raum mit der Waschmaschinen-Steckdose).
-const LAMP_RE = /licht|lampe|leuchte|light|lamp|strahler|spot/i;
+// Schalter zählen nur als Licht, wenn sie danach heißen (sonst leuchtet z. B. der Raum mit der Waschmaschinen-Steckdose), siehe lampe.js.
 // Temperaturen von Geräten selbst (NAS-Festplatte, CPU, Akku …) sind keine Raumtemperatur.
 const DEVICE_TEMP_RE = /cpu|prozessor|laufwerk|festplatt|disk|drive|volume|chip|soc|akku|batter|core|board|nas|router|wifi|wlan/i;
 function roomTemp(s) {
@@ -560,8 +560,8 @@ async function view(personId, { all = false } = {}) {
     if (domain === "sensor" && dc === "humidity" && i.humidity == null && Number.isFinite(val)) i.humidity = Math.round(val);
     if (domain === "binary_sensor" && ["occupancy", "presence", "motion"].includes(dc) && s.state === "on") i.occupied = true;
     if (!known.has(s.entity_id)) continue;                   // nur Geräte aus der Haus-Karte anzeigen (und schalten)
-    if (s.state === "on" && (domain === "light" || (domain === "switch" && LAMP_RE.test(`${s.entity_id} ${s.attributes?.friendly_name || ""}`)))) i.lightsOn++;
-    const d = { id: s.entity_id, name: s.attributes?.friendly_name || s.entity_id, domain, state: s.state, fixed: fixed.get(s.entity_id) === rid };
+    const licht = domain === "light" || lampe.ist(s.entity_id, s.attributes?.friendly_name); if (s.state === "on" && licht) i.lightsOn++;
+    const d = { id: s.entity_id, name: s.attributes?.friendly_name || s.entity_id, domain, state: s.state, fixed: fixed.get(s.entity_id) === rid, ...(licht && domain !== "light" ? { licht: true } : {}) };
     if (s.attributes?.unit_of_measurement) d.unit = String(s.attributes.unit_of_measurement);
     if (domain === "light" && s.state === "on" && Number.isFinite(s.attributes?.brightness)) d.brightness = Math.round(s.attributes.brightness / 2.55);
     if (domain === "light" && s.state === "on" && Array.isArray(s.attributes?.rgb_color) && /hs|xy|rgb/.test(s.attributes?.color_mode || "")) d.rgb = s.attributes.rgb_color.slice(0, 3).map(Number);
@@ -570,7 +570,7 @@ async function view(personId, { all = false } = {}) {
     i.devices.push(d);
   }
   const dress = (r) => ({ ...r, fixedIds: r.devices || [], areaNames: (r.haAreas || []).map((a) => areaNames[a] || a), ...info.get(r.id) });
-  const dev = (id) => { const s = byId.get(id); return { id, name: s?.attributes?.friendly_name || id, domain: id.split(".")[0], state: s?.state ?? "unavailable", room: roomOf(id) }; };
+  const dev = (id) => { const s = byId.get(id); return { id, name: s?.attributes?.friendly_name || id, domain: id.split(".")[0], state: s?.state ?? "unavailable", room: roomOf(id), ...(lampe.ist(id, s?.attributes?.friendly_name) ? { licht: true } : {}) }; };
   const placements = Object.entries(model.placements || {}).filter(([id]) => known.has(id)).map(([id, p]) => ({ ...dev(id), ...p }));
   return {
     name: model.name, width: model.width, depth: model.depth,

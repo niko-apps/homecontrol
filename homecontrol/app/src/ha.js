@@ -3,6 +3,7 @@
 // Als Add-on automatisch über den Supervisor (kein Schlüssel nötig), sonst mit URL + Token.
 "use strict";
 const { settings, log, IS_ADDON } = require("./core");
+const rollo = require("./rollo");
 
 function normalize(raw) {
   let s = String(raw || "").trim().replace(/\/+$/, "");
@@ -50,9 +51,11 @@ async function request(pathname, { method = "GET", body, raw = false, timeout = 
   throw lastErr || new Error("Home Assistant nicht erreichbar");
 }
 
-const states = () => request("/states");
-const state = (id) => request("/states/" + encodeURIComponent(id));
-async function callService(domain, service, data = {}, returnResponse = false) {
+// Rollläden: Öffnung immer in „wirklich offen“ (rollo.js rechnet um, wenn die Mitte eingestellt ist)
+const states = async () => { const l = await request("/states"); return Array.isArray(l) ? l.map(rollo.lesen) : l; };
+const state = async (id) => rollo.lesen(await request("/states/" + encodeURIComponent(id)));
+async function callService(domain, service, data = {}, returnResponse = false, { roh = false } = {}) {
+  if (service === "set_cover_position" && !roh) { const l = rollo.schreiben(data); if (l.length > 1) return (await Promise.all(l.map((d) => callService(domain, service, d, returnResponse, { roh: true })))).flat(); data = l[0]; }
   return request(`/services/${domain}/${service}${returnResponse ? "?return_response" : ""}`, { method: "POST", body: data });
 }
 async function template(tpl) {

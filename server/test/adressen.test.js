@@ -42,3 +42,9 @@ test("Sichere Adresse: Cloud oder eigene https-Adresse, sonst leer", async () =>
   A._vergiss(); assert.equal(await A.sicher({ wsCall: async () => { throw new Error("weg"); } }), "", "Fehler wird nicht gemerkt");
   assert.equal(await A.sicher(ha({ cloud: "https://beispiel.ui.nabu.casa" })), "https://beispiel.ui.nabu.casa/local_homecontrol");
 });
+test("Sichere Seite selbst eingetragen: nur https, mit Pfad, geht vor der automatischen", async () => {
+  assert.equal(A.sichereSeite(" https://haus.example/homecontrol/ "), "https://haus.example/homecontrol"); assert.equal(A.sichereSeite("haus.example"), "https://haus.example"); assert.equal(A.sichereSeite(""), "");
+  for (const x of ["http://haus.example", "https://a:b@haus.example", "javascript:alert(1)", "https://haus.example/<b>", "https://"]) assert.equal(A.sichereSeite(x), null, x);
+  const ha = { wsCall: async (t) => (t === "network/url" ? { cloud: "https://beispiel.ui.nabu.casa" } : { x: { url_path: "local_homecontrol", config: { addon: "local_homecontrol" } } }) };
+  require("../src/core").saveSettings({ sicherUrl: "https://haus.example" }); A._vergiss(); assert.equal(await A.sicher(ha), "https://haus.example"); assert.equal(await A.sicher(ha, true), "https://beispiel.ui.nabu.casa/local_homecontrol", "die automatische bleibt abfragbar"); require("../src/core").saveSettings({ sicherUrl: "" });
+});

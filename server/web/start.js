@@ -51,20 +51,24 @@ const HCHome = (() => {
   const MODI = { cool: ["Kühlen", "snow", "#58c8ff", "Kühlt auf"], heat: ["Heizen", "heiz", "#ff5238", "Heizt auf"], heat_cool: ["Automatik", "refresh", "#ffc48a", "Automatik"], auto: ["Automatik", "refresh", "#ffc48a", "Automatik"], dry: ["Entfeuchten", "drop", "#3ef2d0", "Entfeuchtet"], fan_only: ["Lüften", "prop", "#efe8df", "Lüftet"] };
 
   // ---------- 3D-Zeichner (ohne WebGL: gezeichnete Bilder aus devart.js) ----------
-  let G = null, tot = false; const FIT = { ac: 1.42, tv: 1.35, bed: 1.2, vac: 1.05, vinyl: 1.1, lamp: .87, shutter: .86, heizk: 1.5, standk: .95, lock: .8, speaker: .74, phone: .74, siren: .82 };   // Breite zu Höhe, die ganz ins Bild passen muss
-  const KANN = ["lamp", "plug", "ac", "shutter", "vac", "cam", "lock", "phone", "tv", "speaker", "vinyl", "bed", "siren", "heizk", "standk"], kann = (a) => KANN.includes(a) || !!window.HCFilm?.hat(a);
+  let G = null, tot = false; const FIT = { ac: 1.42, tv: 1.35, bed: 1.2, vac: 1.05, vinyl: 1.1, lamp: .87, shutter: .86, heizk: 1.5, standk: .95, lock: .8, speaker: .74, phone: .74, siren: .82, stehlampe: .62, tischlampe: .82, birne: .72, deckenl: 1.35, spots: 1.3, led: 1.35, wandl: .9, venti: .74, kaffee: .9, wama: .92, pc: 1.25, thermo: 1, kamaussen: 1.05, kaminnen: .85 };   // Breite zu Höhe, die ganz ins Bild passen muss
+  const KANN = ["lamp", "plug", "ac", "shutter", "vac", "cam", "lock", "phone", "tv", "speaker", "vinyl", "bed", "siren", "heizk", "standk", "stehlampe", "tischlampe", "birne", "deckenl", "spots", "led", "wandl", "venti", "kaffee", "wama", "pc", "thermo", "kamaussen", "kaminnen"], SAMML = new Map(), kann = (a) => KANN.includes(a) || SAMML.has(a) || !!window.HCFilm?.hat(a);
+  // Bildersammlung (sammlung.js): „f_<id>“ → eigenes Foto, das sich bewegt. adr macht aus dem Pfad eine Adresse mit Anmeldung, nur = die Liste ist vollständig
+  function sammlung(l, adr, nur) { if (nur) for (const k of [...SAMML.keys()]) if (k !== "f_vorschau") SAMML.delete(k); for (const e of l || []) if (SAMML.get("f_" + e.id)?.v !== e.v) SAMML.set("f_" + e.id, { ...e, quelle: adr(`sammlungbild?id=${e.id}&v=${e.v}`) }); if (l?.length || nur) G?.sammlung([...SAMML.values()]); }
+  function vorschau(e) { if (e) SAMML.set("f_vorschau", e); else SAMML.delete("f_vorschau"); G?.sammlung([...SAMML.values()]); }   // Bild, das gerade bearbeitet wird
   const wartet = [], takt = new Set();
-  const bereit = import("./geraete3d.js").then((m) => { m.start(1024); G = m; for (const [c, k, f] of wartet.splice(0)) if (c.isConnected || c.dataset.neu) G.attach(c, k, f); }).catch((e) => { tot = true; console.warn("3D nicht möglich: " + e.message); for (const w of wartet.splice(0)) ersatz(...w); });
+  const bereit = import("./geraete3d.js").then((m) => { m.start(1024); G = m; m.sammlung([...SAMML.values()]); for (const [c, k, f] of wartet.splice(0)) if (c.isConnected || c.dataset.neu) G.attach(c, k, f); }).catch((e) => { tot = true; console.warn("3D nicht möglich: " + e.message); for (const w of wartet.splice(0)) ersatz(...w); });
   const ERS = { ac: "climate", lamp: "light", cam: "camera", vac: "vacuum", shutter: "cover", vinyl: "vinyl", lock: "lock", speaker: "speaker", plug: "switch", tv: "tv", bed: "switch", siren: "lock", phone: "speaker", kal: "generic" };
   function ersatz(c, k, f) { try { const s = f(), a = devArt(ERS[k] || "switch", { on: !!(s.on ?? s.locked), level: s.b ?? (s.p != null ? s.p / 100 : 1), mode: "cool" }); a.classList.add("ersatz"); c.replaceWith(a); } catch {} }
   const drei = (c, k, f) => { if (window.HCFilm?.hat(k)) return HCFilm.an(c, k, f); if (tot) return ersatz(c, k, f); if (G) G.attach(c, k, f); else { c.dataset.neu = "1"; wartet.push([c, k, f]); } };
   const los = (r) => { G?.detachAll(r); window.HCFilm?.los(r); };
   // Ein Bild nach Wahl: 3D-Art („decke“, „lamp“ …) oder „foto“ (hochgeladen, auch GIF). stand() liefert das Gerät mit seinem Zustand
   const FARBEN = { rollo: "", rahmen: "", glas: "" };   // Farbe der Rollläden und Fensterrahmen (Seite „Räume und Bilder“)
-  const stand3d = (d) => ({ on: d.on ?? (d.kind === "lock" ? !!d.locked : d.kind === "camera" ? d.ok : (d.pos ?? 0) > 0), b: d.level != null ? d.level / 100 : 1, k: d.kelvin || 3000, color: d.color || (d.kind === "climate" ? (MODI[d.mode] || MODI.cool)[2] : null), locked: d.locked ?? !d.on, p: d.pos ?? (d.on ? 100 : 0), pos: 0, vol: .6, speed: .5, dir: 0, label: "", alarm: false, mode: d.on ? "away" : "off", farbe: FARBEN.rollo, rahmen: FARBEN.rahmen, glas: FARBEN.glas });
+  const stand3d = (d) => ({ on: d.on ?? (d.kind === "lock" ? !!d.locked : d.kind === "camera" ? d.ok : (d.pos ?? 0) > 0), b: d.level != null ? d.level / 100 : 1, k: d.kelvin || 3000, color: d.color || (d.kind === "climate" ? (MODI[d.mode] || MODI.cool)[2] : null), locked: d.locked ?? !d.on, p: d.pos ?? (d.on ? 100 : 0), pos: 0, vol: .6, speed: .5, dir: 0, label: "", alarm: false, temp: d.inside ?? NaN, ziel: d.target ?? NaN, aktiv: d.action ? !/idle|off/.test(d.action) : true, dim: !!d.dim, mode: d.on ? "away" : "off", farbe: FARBEN.rollo, rahmen: FARBEN.rahmen, glas: FARBEN.glas });
   // Schalter und Steckdosen, deren Name verrät, was daran hängt, bekommen gleich das passende Bild
-  const NAME = [[/heizdecke|w[äa]rmedecke|heizmatte/i, "decke"], [/ventilator|\bfan\b/i, "venti"], [/kaffee|espresso/i, "kaffee"], [/waschmasch|trockner/i, "wama"], [/heizung|heizk[öo]rper|radiator|heizl[üu]fter/i, "heizung"], [/computer|monitor|\bpc\b|\bmac\b/i, "pc"], [/stehlampe|leselampe/i, "stehlampe"], [/fernseher|\btv\b/i, "tv"], [/\bled\b|lichterkette/i, "led"]];
-  const autoArt = (d) => { if (d.kind === "climate") return d.modes?.length && !d.modes.some((m) => /cool|dry|fan/.test(m.id)) && kann("heizk") ? "heizk" : ""; const n = d.name + " " + d.id.replace(/[._]/g, " "); return ["switch", "fan"].includes(d.kind) && !/steckdose|stecker/i.test(n) ? NAME.find(([r, a]) => kann(a) && r.test(n))?.[1] || "" : ""; };
+  const LICHT = [[/stehlampe|stehleuchte|leselampe|bogenlampe|floor.?lamp/i, "stehlampe"], [/tischlampe|tischleuchte|nachttisch|schreibtischl|table.?lamp|\bgo\b/i, "tischlampe"], [/wandl(ampe|euchte|icht)|wall.?l(amp|ight)/i, "wandl"], [/\bled|lichterkette|lightstrip|led-?(band|streifen|strip)|\bstrip\b/i, "led"], [/spots?\b|strahler/i, "spots"]];   // Lampen, deren Name sagt, wie sie aussehen
+  const NAME = [[/heizdecke|w[äa]rmedecke|heizmatte/i, "decke"], [/ventilator|\bfan\b/i, "venti"], [/kaffee|espresso/i, "kaffee"], [/waschmasch|trockner/i, "wama"], [/heizung|heizk[öo]rper|radiator|heizl[üu]fter/i, "heizk"], [/computer|monitor|\bpc\b|\bmac\b/i, "pc"], [/stehlampe|leselampe/i, "stehlampe"], [/fernseher|\btv\b/i, "tv"], [/\bled\b|lichterkette/i, "led"]];
+  const autoArt = (d) => { if (d.kind === "climate") return d.modes?.length && !d.modes.some((m) => /cool|dry|fan/.test(m.id)) && kann("heizk") ? "heizk" : ""; const n = d.name + " " + d.id.replace(/[._]/g, " "); if (d.kind === "light") return LICHT.find(([r]) => r.test(n))?.[1] || ""; return ["switch", "fan"].includes(d.kind) && !/steckdose|stecker/i.test(n) ? NAME.find(([r, a]) => kann(a) && r.test(n))?.[1] || "" : ""; };
   // Bewegungsstärke an die Bilder in r geben. Eigene GIFs kennen nur an und aus: bei 0 steht ihr erstes Bild
   function bewegSetz(r, v) {
     for (const c of $$("canvas", r)) if (c.dataset.mv !== String(v)) c.dataset.mv = v;
@@ -79,7 +83,8 @@ const HCHome = (() => {
     if (art === "foto") { if (!d.image) return null; const e = document.createElement("img"); e.className = "eigenbild"; e.alt = ""; e.draggable = false; e.src = "images/" + encodeURIComponent(d.image) + "?v=" + (d.imageV || 1); return { el: e, start() {} }; }
     if (/^g_/.test(art)) { const e = document.createElement("img"); e.className = "eigenbild glasbild"; e.alt = ""; e.draggable = false; e.src = `glas/${art.slice(2).replace(/_/g, "-")}.webp`; const f = () => { if (e.isConnected) e.dataset.lebt = "1"; else if (e.dataset.lebt) return takt.delete(f); const an = !!stand3d(stand()).on; if (e._an !== an) e.classList.toggle("an", (e._an = an)); }; return { el: e, start: () => takt.add(f) }; }
     if (!kann(art)) return null;
-    const c = document.createElement("canvas"); c.setAttribute("aria-hidden", "true"); c.dataset.fit = FIT[art] || 1; return { el: c, start: () => drei(c, art, () => stand3d(stand())) };
+    if (tot && SAMML.has(art)) { const e = document.createElement("img"); e.className = "eigenbild"; e.alt = ""; e.src = SAMML.get(art).quelle; return { el: e, start() {} }; }   // ohne 3D: das Foto selbst
+    const c = document.createElement("canvas"); c.setAttribute("aria-hidden", "true"); c.dataset.fit = FIT[art] || Math.min(1.6, Math.max(.7, SAMML.get(art)?.verh || 1)); return { el: c, start: () => drei(c, art, () => stand3d(stand())) };
   }
   let laeuft = false; const ruhig = matchMedia("(prefers-reduced-motion:reduce)").matches;
   // Schwache Tablets: kommen über 4 Sekunden weniger als 22 Bilder pro Sekunde an, wird das Glas ohne Weichzeichner gemalt („sparsam“)
@@ -203,10 +208,11 @@ const HCHome = (() => {
       document.documentElement.dataset.leute = S.d?.bilder || "farbe";
       if (window.HCBg && S.d?.tone && !HCBg.zieht) HCBg.farbe(S.d.tone);
       if (!window.HCBg || !S.d) return; const r = S.raum && o.aktiv?.() !== false && S.d.rooms.find((x) => x.name === S.raum), l = r?.bg ? r : S.d.home || {}, n = r?.bg ? S.raum : "";   // auf anderen Seiten gilt „Zuhause“
-      HCBg.zeig(l.bg || "", l.bg === "foto" && l.photo ? o.art("backdrop?room=" + encodeURIComponent(n) + "&v=" + l.photo) : !l.bg && S.d.backdrop ? o.art("backdrop?v=" + S.d.backdrop) : "", l.fade);
+      HCBg.zeig(l.bg || "", l.bg === "foto" && l.photo ? o.art("backdrop?room=" + encodeURIComponent(n) + "&v=" + l.photo) : !l.bg && S.d.backdrop ? o.art("backdrop?v=" + S.d.backdrop) : "", (r || l).fade);
     }
 
     // ---------- Welche Karten? ----------
+    const FAHRT = new Map();   // Rollläden, die gerade unterwegs sind: { p Ziel, von, neu, seit, bis }
     const GR = { climate: 0, light: 1, cover: 2, camera: 3, lock: 4, vacuum: 6, tv: 7, motor: 8, switch: 9, fan: 9 };
     const bewegt = (k) => String(S.d?.motion?.[k] ?? S.d?.motion?.["*"] ?? 50);   // Bewegungsstärke je Gerät
     const kurzKey = (k) => (k.startsWith("u:") ? k.split(":").slice(0, 2).join(":") : k);
@@ -229,9 +235,16 @@ const HCHome = (() => {
       const box = musikBox(), einzeln = L.map((d) => ({ key: d.id, bau: BAU[d.kind], d })), out = S.raum ? einzeln : klimaEins(einzeln), sz = S.raum ? (S.d.scenes || []).filter((x) => x.room === S.raum) : (S.d.scenes || []).filter((x) => x.art === "ha" || !o.unten); if (box) { const at = S.raum ? Math.min(out.length, 3) : Math.min(out.length, 4); out.splice(at, 0, { key: "musik", bau: BAU.musik, d: box }); }
       if (all.some((d) => d.kind === "light" && d.can && (!S.raum || d.room === S.raum)) && S.li?.modes?.length) out.push({ key: "stimmung", bau: BAU.stimmung, d: {} });
       if (S.raum ? sz.length || (o.onScene && out.length) : sz.length) out.splice(S.raum ? Math.min(out.length, 1) : out.length, 0, { key: "szenen", bau: BAU.szenen, d: sz });
+      if (S.raum) return raumWahl(out, all);
       if (!S.raum && S.kal?.calendars.length && window.HCKal) out.splice(Math.min(out.length, 3), 0, { key: "kalender", bau: BAU.kalender, d: {} });
       if (!S.raum && o.unten) out.push(...o.unten().map((u) => ({ key: u.key, bau: u.bau, d: {} })));
       return out;
+    }
+    // Raum: selbst ausgesuchte Karten zuerst, in ihrer Reihenfolge. Neue Geräte des Raums kommen von selbst dazu, abgewählte bleiben weg.
+    function raumWahl(auto, all) {
+      const r = !S.nurAuto && S.d.rooms.find((x) => x.name === S.raum); if (!r?.karten) return auto; const da = new Map(auto.map((x) => [kurzKey(x.key), x]));
+      const eigen = r.karten.map((k) => { if (da.has(k)) return da.get(k); if (k === "kalender") return S.kal?.calendars.length && window.HCKal ? { key: "kalender", bau: BAU.kalender, d: {} } : null; const d = all.find((x) => x.id === k); return d && { key: k, bau: BAU[d.kind], d }; }).filter(Boolean);
+      return [...eigen, ...auto.filter((x) => !r.karten.includes(kurzKey(x.key)) && !r.weg.includes(kurzKey(x.key)))];
     }
     const sigVon = (L) => S.raum + "|" + L.map((x) => x.key + (x.d.art || "") + (x.ids ? x.d.id + x.ids.join("+") : "")).join();
     const neueKarte = (x) => { const k = x.bau(x.d, x); if (x.d.kind) eigenBild(k, x.d); k.art = x.d.art; k.raum = S.raum; k.wer = x.d.id; k.ids = x.ids; return k; };
@@ -251,8 +264,8 @@ const HCHome = (() => {
         K.replaceChildren(...[...S.karten.values()].map((k) => k.el)); for (const x of L) if (!haelt(x.d.id || x.key)) S.karten.get(x.key)?.zeig(x.d);
         fuellen();
         $(".kwahlz", root)?.remove(); const frei = !S.raum && L.length && S.d.anzeige?.ich;
-        if (frei || (!S.raum && o.onCards)) { const z = el(`<div class="kwahlz">${frei ? `<button class="kwahl g" data-bew>${ic("hoch")}<span>Karten bewegen</span></button>` : ""}${o.onCards ? `<button class="kwahl g" data-wahl>${ic("gear")}<span>Karten auswählen</span></button>` : ""}</div>`), b = $("[data-bew]", z), w = $("[data-wahl]", z); if (b) b.onclick = kartenBewegen; if (w) w.onclick = o.onCards; root.append(z); }
-        if (!L.length) K.append(el(`<article class="k g leerk">${S.raum && o.admin ? `<b>In diesem Raum ist noch kein Gerät.</b><small>Weise in Home Assistant ein Gerät diesem Bereich zu, oder wähle unter „Mehr → Geräte“ ein vorhandenes aus und stelle dort den Raum ein. Danach erscheint es hier von selbst.</small><div class="chips"><button class="chip on" data-geraete>Geräte wählen</button><button class="chip" data-raeume>Räume einrichten</button></div>` : `<b>Hier ist noch nichts freigegeben.</b><small>Geräte wählst du unter „Mehr → Geräte“ aus. Was jede Person sieht, stellst du unter „Personen“ ein.</small>`}</article>`)); $$("[data-geraete]", K).forEach((b) => (b.onclick = () => o.onDevices?.())); $$("[data-raeume]", K).forEach((b) => (b.onclick = () => o.onLooks?.()));
+        if (frei || o.onCards) { const z = el(`<div class="kwahlz">${frei ? `<button class="kwahl g" data-bew>${ic("hoch")}<span>Karten bewegen</span></button>` : ""}${o.onCards ? `<button class="kwahl g" data-wahl>${ic("gear")}<span>Karten auswählen / ändern</span></button>` : ""}</div>`), b = $("[data-bew]", z), w = $("[data-wahl]", z); if (b) b.onclick = kartenBewegen; if (w) w.onclick = () => o.onCards(S.raum); K.before(z); }
+        if (!L.length) K.append(el(`<article class="k g leerk">${S.raum && o.admin ? `<b>In diesem Raum ist noch kein Gerät.</b><small>Tippe auf „Geräte wählen“ und suche aus, was in diesem Raum stehen soll.</small><div class="chips"><button class="chip on" data-geraete>Geräte wählen</button><button class="chip" data-raeume>Räume einrichten</button></div>` : `<b>Hier ist noch nichts freigegeben.</b><small>Geräte wählst du unter „Mehr → Geräte“ aus. Was jede Person sieht, stellst du unter „Personen“ ein.</small>`}</article>`)); $$("[data-geraete]", K).forEach((b) => (b.onclick = () => (S.raum && o.onCards ? o.onCards(S.raum) : o.onDevices?.()))); $$("[data-raeume]", K).forEach((b) => (b.onclick = () => o.onLooks?.()));
       }
       for (const x of L) { const k = S.karten.get(x.key), m = bewegt(x.d.id || kurzKey(x.key)); if (!k) continue; bewegSetz(k.el, m); if (x.key === "musik" ? Date.now() > S.muHalt : !haelt(x.d.id || x.key)) k.zeig(x.d); if (k.el.classList.contains("mass")) HCMasse.passe(k.el); }
     }
@@ -354,12 +367,19 @@ const HCHome = (() => {
         return { el: c, zeig };
       },
       cover(d0) {
-        let d = d0; const st = { p: d.pos ?? (d.state === "closed" ? 0 : 100), farbe: S.d?.shutter, rahmen: S.d?.frame, glas: S.d?.glass }, c = karte("rollo h2", `<div class="titel"><div><b></b><small></small></div><button class="auf ho" aria-label="ganz auf">${ic("auf")}</button><button class="auf stopp" aria-label="Stopp">${ic("halt")}</button><button class="auf ru" aria-label="ganz zu">${ic("ab")}</button></div><div class="unten"><div class="reg"><div class="dots" role="slider" aria-label="Öffnung" tabindex="0"></div><output></output></div><div class="chips">${[0, 25, 50, 75, 100].map((p) => `<button class="chip" data-p="${p}">${p === 0 ? "Zu" : p === 100 ? "Auf" : p + " %"}</button>`).join("")}</div></div>`, "shutter", () => st, .86);
-        const fahr = (p) => { st.p = p; halt(d.id, 9000); mal(); d.canPos && p % 100 ? tu(d, "set_cover_position", { position: p }) : tu(d, p >= 50 ? "open_cover" : "close_cover"); halt(d.id, 9000); };
+        let d = d0; const st = { p: d.pos ?? (d.state === "closed" ? 0 : 100), farbe: S.d?.shutter, rahmen: S.d?.frame, glas: S.d?.glass }, c = karte("rollo h2", `<div class="titel"><div><b></b><small></small></div><button class="auf ho" aria-label="ganz auf">${ic("auf")}</button><button class="auf stopp" aria-label="Stopp">${ic("halt")}</button><button class="auf ru" aria-label="ganz zu">${ic("ab")}</button></div><div class="unten"><div class="reg"><div class="dots" role="slider" aria-label="Öffnung" tabindex="0"></div><output></output></div><div class="chips">${[0, 25, 50, 75, 100].map((p) => `<button class="chip" data-p="${p}">${p === 0 ? "Zu" : p === 100 ? "Auf" : p + " %"}</button>`).join("")}${o.admin && window.HCRollo ? `<button class="chip rein" aria-label="Rollladen einstellen" title="Rollladen einstellen">${ic("gear")}</button>` : ""}</div></div>`, "shutter", () => st, .86);
+        // Viele Rollladen-Schalter melden ihre Stellung erst, wenn sie stehen. Bis dahin gilt das Ziel, sonst springt das Bild zwischendurch zurück.
+        const wo = (n) => n.pos ?? (n.state === "closed" ? 0 : n.state === "open" ? 100 : null);
+        function unterwegs(n) {
+          const f = FAHRT.get(n.id), p = wo(n), t = Date.now(); if (!f) return null; if (p == null) return t < f.bis ? f : (FAHRT.delete(n.id), null);
+          if (p !== f.neu) { f.neu = p; f.seit = t; } const da = Math.abs(p - f.p) <= 2, steht = p !== f.von && !n.moving && t - f.seit > 8000;   // angekommen, oder unterwegs angehalten
+          if (da || steht || t > f.bis) { FAHRT.delete(n.id); return null; } return f;
+        }
+        const fahr = (p) => { const s = p > (st.now ?? st.p) ? d.auf : d.ab; FAHRT.set(d.id, { p, von: wo(d), neu: wo(d), seit: Date.now(), bis: Date.now() + (s ? s * 1200 + 8000 : 75000) }); st.auf = d.auf; st.ab = d.ab; st.p = p; halt(d.id, 9000); mal(); d.canPos && p % 100 ? tu(d, "set_cover_position", { position: p }) : tu(d, p >= 50 ? "open_cover" : "close_cover"); halt(d.id, 9000); };
         const r = regler($(".dots", c), st.p, (v, f) => { st.p = v; halt(d.id, 9000); mal(true); if (f) fahr(v); }, { farbe: "#ffc27a", n: 20 });
-        $$(".chip", c).forEach((b) => (b.onclick = () => fahr(+b.dataset.p))); $(".ho", c).onclick = () => fahr(100); $(".ru", c).onclick = () => fahr(0); $(".stopp", c).onclick = () => { st.p = st.now ?? st.p; mal(); tu(d, "stop_cover"); };
-        function mal(z) { const p = st.p; txt($("small", c), p <= 0 ? "Geschlossen" : p >= 100 ? "Ganz offen" : Math.round(p) + " %", p > 0 && p < 100 ? " offen" : ""); $("output", c).textContent = Math.round(p) + " %"; if (!z) r.set(p); $$(".chip", c).forEach((b) => b.classList.toggle("on", Math.abs(+b.dataset.p - p) < 1)); schein(c, "#ff9c55", .12 + p / 150); }
-        function zeig(n) { d = n; st.farbe = S.d?.shutter; st.rahmen = S.d?.frame; st.glas = S.d?.glass; $(".titel b", c).textContent = kurz(d, "Rollladen"); fest(c, d); if (!r.zieht) { st.p = d.pos ?? (d.state === "closed" ? 0 : d.state === "open" ? 100 : st.p); mal(); } $$('.chip[data-p="25"],.chip[data-p="50"],.chip[data-p="75"]', c).forEach((b) => (b.hidden = !d.canPos)); $(".reg", c).hidden = !d.canPos; }
+        $$(".chip[data-p]", c).forEach((b) => (b.onclick = () => fahr(+b.dataset.p))); $(".ho", c).onclick = () => fahr(100); $(".ru", c).onclick = () => fahr(0); if ($(".rein", c)) $(".rein", c).onclick = () => HCRollo.zeig(d, { nachher: laden }); $(".stopp", c).onclick = () => { FAHRT.delete(d.id); st.p = st.now ?? st.p; mal(); tu(d, "stop_cover"); };
+        function mal(z) { const p = st.p; txt($("small", c), p <= 0 ? "Geschlossen" : p >= 100 ? "Ganz offen" : Math.round(p) + " %", p > 0 && p < 100 ? " offen" : ""); $("output", c).textContent = Math.round(p) + " %"; if (!z) r.set(p); $$(".chip[data-p]", c).forEach((b) => b.classList.toggle("on", Math.abs(+b.dataset.p - p) < 1)); schein(c, "#ff9c55", .12 + p / 150); }
+        function zeig(n) { d = n; st.farbe = S.d?.shutter; st.rahmen = S.d?.frame; st.glas = S.d?.glass; $(".titel b", c).textContent = kurz(d, "Rollladen"); fest(c, d); if (!r.zieht) { const p = unterwegs(d)?.p ?? wo(d) ?? st.p; if (p !== st.p) { st.p = p; st.auf = st.ab = null; } mal(); } $$('.chip[data-p="25"],.chip[data-p="50"],.chip[data-p="75"]', c).forEach((b) => (b.hidden = !d.canPos)); $(".reg", c).hidden = !d.canPos; }
         return { el: c, zeig };
       },
       motor(d0) {   // Lattenrost, Sessel, Tisch: fährt, solange nicht gestoppt wird
@@ -548,7 +568,7 @@ const HCHome = (() => {
         const alt = new Map((S.d?.devices || []).map((d) => [d.id, d])), n = await o.get(P.home);
         // Gerade bedientes Gerät: eigenen Stand behalten, bis Home Assistant nachgekommen ist
         n.devices = n.devices.map((d) => { const a = alt.get(d.id); return a && haelt(d.id) ? a : a?.lastMode ? { ...d, lastMode: a.lastMode } : d; });
-        S.d = n; FARBEN.rollo = n.shutter; FARBEN.rahmen = n.frame; FARBEN.glas = n.glass; if (S.raum && !n.rooms.some((r) => r.name === S.raum)) S.raum = "";
+        S.d = n; sammlung(n.sammlung, o.art); FARBEN.rollo = n.shutter; FARBEN.rahmen = n.frame; FARBEN.glas = n.glass; if (S.raum && !n.rooms.some((r) => r.name === S.raum)) S.raum = "";
         if (!S.li && n.devices.some((d) => d.kind === "light")) S.li = await o.get(P.lights).catch(() => null);
         hinten(); leiste(); kopf(); karten(); S.offen?.(); o.ok?.();
       } catch (e) { o.offline?.(e.message); } laedt = false;
@@ -561,7 +581,7 @@ const HCHome = (() => {
     kopf(); schleife(); wetterLaden(); musikLaden().then(laden).then(() => kalLaden());
     const T1 = setInterval(() => { kopf(); if (sichtbar()) { laden(); wetterLaden(); kalLaden(); } }, o.takt || 5000), T2 = setInterval(() => { if (sichtbar()) musikLaden(); }, 4000);
     document.addEventListener("visibilitychange", () => { if (sichtbar()) { laden(); musikLaden(); } });
-    return { laden, musikLaden, geh, hinten, wetterNeu: () => { wxAt = 0; wetterLaden(); }, kalNeu: () => kalLaden(true), raum: () => S.raum, S, bewegt, startKarten: () => { if (!S.d) return []; const r = S.raum, s = S.d.start; S.raum = ""; S.d.start = null; try { return auswahl().flatMap((x) => x.ids || [kurzKey(x.key)]); } finally { S.raum = r; S.d.start = s; } }, klimaFenster, neu: () => { S.sig = ""; S.libs = null; karten(); }, ende: () => { tot = true; clearInterval(T1); clearInterval(T2); } };
+    return { laden, musikLaden, geh, hinten, wetterNeu: () => { wxAt = 0; wetterLaden(); }, kalNeu: () => kalLaden(true), raum: () => S.raum, S, bewegt, startKarten: () => { if (!S.d) return []; const r = S.raum, s = S.d.start; S.raum = ""; S.d.start = null; try { return auswahl().flatMap((x) => x.ids || [kurzKey(x.key)]); } finally { S.raum = r; S.d.start = s; } }, raumKarten: (n) => { if (!S.d) return { auto: [], jetzt: [] }; const r = S.raum, L = () => auswahl().map((x) => kurzKey(x.key)); S.raum = n; try { S.nurAuto = true; const auto = L(); S.nurAuto = false; return { auto, jetzt: L() }; } finally { S.raum = r; S.nurAuto = false; } }, klimaFenster, neu: () => { S.sig = ""; S.libs = null; karten(); }, ende: () => { tot = true; clearInterval(T1); clearInterval(T2); } };
   }
 
   // ==================== Kamera-Seite ====================
@@ -608,5 +628,5 @@ const HCHome = (() => {
     }
     mal(); return { hinzu };
   }
-  return { FARBEN, blatt, schliess, FESTE, GERAET, mount, kameras, bewegSetz, bildEl, stand3d, autoArt, kann, karte, schein, schalter, setSw, regler, akku, ic, txt, esc, el, drei, los, schleife, bereit, raumIcon };
+  return { sammlung, vorschau, FARBEN, blatt, schliess, FESTE, GERAET, mount, kameras, bewegSetz, bildEl, stand3d, autoArt, kann, karte, schein, schalter, setSw, regler, akku, ic, txt, esc, el, drei, los, schleife, bereit, raumIcon };
 })();

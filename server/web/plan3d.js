@@ -258,7 +258,7 @@ export async function mount(el, { load, onRoom, onToggle, onPlace, onUnplace, on
       const on = ON.includes(p.state);
       const puck = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.05, 20), on ? M.glow() : M.bollard());
       puck.position.set(p.x, y + 0.03, p.y); dynamic.add(puck);
-      if (p.domain === "light" && on && glow++ < 12) {
+      if ((p.domain === "light" || p.licht) && on && glow++ < 12) {
         const L = new THREE.PointLight(0xffb062, fl ? 4 : 6, fl ? 4 : 6.5, 1.5); L.position.set(p.x, y + (fl ? 1.6 : 0.4), p.y); dynamic.add(L);
         const s = glowSprite(fl ? 1.4 : 2.2, 0xffb35c, 0.6); s.position.set(p.x, y + 0.2, p.y); dynamic.add(s);
       }

@@ -5,6 +5,7 @@
 "use strict";
 const ha = require("./ha");
 const house = require("./house");
+const lampe = require("./lampe");
 
 const num = (v) => { const n = Number(v); return v !== null && v !== "" && Number.isFinite(n) ? n : null; };
 const KIND = { light: "light", cover: "cover", climate: "climate", lock: "lock", camera: "camera", vacuum: "vacuum", lawn_mower: "vacuum", switch: "switch", input_boolean: "switch",
@@ -22,10 +23,11 @@ function device(e, s, room, bat, clim) {
   const name = e.name && e.name !== e.id ? e.name : a.friendly_name || e.id;
   if (dom === "media_player" && !TV.test(e.id + " " + name + " " + (a.device_class || ""))) return null;   // Boxen stehen auf der Musik-Karte
   if (dom === "cover" && BED.test(name + " " + e.id)) kind = "motor";
+  if (kind === "switch" && lampe.ist(e.id, name)) kind = "light";   // Lampe an einem Schaltmodul
   const d = { id: e.id, kind, name, room, image: e.image || null, state: s?.state ?? "unavailable", ok: !!s && !(s.state === "unavailable" || (s.state === "unknown" && !["scene", "script", "button", "cover"].includes(dom))), battery: bat(e.id, a) };
   if (kind === "light") Object.assign(d, { on: s?.state === "on", level: s?.state === "on" ? (a.brightness != null ? Math.max(1, Math.round(a.brightness / 2.55)) : 100) : 0,
     dim: (a.supported_color_modes || []).some((m) => m !== "onoff"), warm: (a.supported_color_modes || []).some((m) => /color_temp|hs|xy|rgb/.test(m)), kelvin: num(a.color_temp_kelvin), color: a.rgb_color && /hs|xy|rgb/.test(a.color_mode || "") ? `rgb(${a.rgb_color.slice(0, 3).map(Number).join(",")})` : null });
-  else if (kind === "cover" || kind === "motor") Object.assign(d, { pos: num(a.current_position), canPos: a.current_position != null || !!(a.supported_features & 4), moving: /opening|closing/.test(s?.state || "") ? s.state : null });
+  else if (kind === "cover" || kind === "motor") Object.assign(d, { pos: num(a.current_position), canPos: a.current_position != null || !!(a.supported_features & 4), moving: /opening|closing/.test(s?.state || "") ? s.state : null, ...(({ auf, ab }) => ({ auf, ab }))(require("./rollo").von(e.id) || {}) });
   else if (kind === "climate") { const c = clim.get(e.id); if (!c) return null; Object.assign(d, c, { kind: "climate", id: e.id, name, room: room || c.area, inside: c.room }); }
   else if (kind === "lock") Object.assign(d, { locked: s?.state === "locked", busy: /ing$/.test(s?.state || "") });
   else if (kind === "vacuum") Object.assign(d, { on: /cleaning|mowing/.test(s?.state || ""), docked: s?.state === "docked", fan: a.fan_speed || null });
@@ -57,11 +59,12 @@ async function view(personId, { all = false } = {}) {
     const t = sens.find((s) => s.attributes.device_class === "temperature" && roomTemp(s) != null), hu = sens.find((s) => s.attributes.device_class === "humidity" && num(s.state) != null);
     const spk = Object.values(speakers).includes(name);
     // Räume ohne Geräte sieht nur, wer verwalten darf (Kinder und Gäste sehen nur Räume mit etwas darin)
-    const empty = !used.has(name) && !spk; if (empty && !(all || house.rightsOf(personId).admin)) continue;
+    const empty = !used.has(name) && !spk && !L.lookOf(name, looks).karten?.some((k) => devices.some((d) => d.id === k)); if (empty && !(all || house.rightsOf(personId).admin)) continue;
     rooms.push({ name, empty, temp: t ? roomTemp(t) : null, hum: hu ? Math.round(num(hu.state)) : null, speaker: spk, on: devices.filter((d) => d.room === name && d.on && ["light", "climate", "switch", "fan"].includes(d.kind)).length });
   }
   const guard = require("./guard"), g = guard.load(), r = house.rightsOf(personId), photos = require("./photos");
-  return { rooms: L.arrange(rooms), home: L.lookOf(""), scenes: scenes(personId, all, devices), devices, speakers, backdrop: require("./backdrop").stamp(), tone: looks.tone, bilder: ["sw", "weg"].includes(require("./core").settings().personPics) ? require("./core").settings().personPics : "farbe", motion: Object.fromEntries(Object.entries(looks.motion).filter(([k]) => !k.includes(".") || devices.some((d) => d.id === k))), ...farben(), guard: { mode: g.mode, look: looks.guard, alarm: guard.alarmNow() }, admin: all || r.admin, limits: all || r.admin ? {} : r.limits,
+  const sicht = (l) => l?.filter((k) => !k.includes(".") || devices.some((d) => d.id === k));
+  return { rooms: L.arrange(rooms).map((x) => (x.karten && !all ? { ...x, karten: sicht(x.karten), weg: sicht(x.weg) } : x)), home: L.lookOf(""), scenes: scenes(personId, all, devices), devices, speakers, backdrop: require("./backdrop").stamp(), tone: looks.tone, sammlung: require("./sammlung").fuer(devices.map((d) => d.art).filter((a) => /^f_/.test(a || ""))), bilder: ["sw", "weg"].includes(require("./core").settings().personPics) ? require("./core").settings().personPics : "farbe", motion: Object.fromEntries(Object.entries(looks.motion).filter(([k]) => !k.includes(".") || devices.some((d) => d.id === k))), ...farben(), guard: { mode: g.mode, look: looks.guard, alarm: guard.alarmNow() }, admin: all || r.admin, limits: all || r.admin ? {} : r.limits,
     people: [...persons, ...(all ? house.localPersons() : [])].filter((p) => p.home !== null).map((p) => ({ id: p.id, name: p.name, home: !!p.home, avatar: photos.avatar(p) })) };
 }
 

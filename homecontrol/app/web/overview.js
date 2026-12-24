@@ -91,7 +91,7 @@ function renderOverview() {
   keyWarning(); if (!HOME) hintergrund();
   if (!HOME) {
     HOME = HCHome.mount({ aktiv: () => TAB === "overview",
-      root: $("#start"), admin: true, get: api, post, art: mitToken, cam: kamBild, unten: () => OVK(), onDevices: () => showTab("map"), onLooks: () => looksZeigen(), onCards: () => looksZeigen("start"), onScene: (raum, name) => { showTab("automations"); setTimeout(() => window.auNeu?.(raum, name), 350); },
+      root: $("#start"), admin: true, get: api, post, art: mitToken, cam: kamBild, unten: () => OVK(), onDevices: () => showTab("map"), onLooks: () => looksZeigen(), onCards: (raum) => (raum ? raumKartenZeigen(raum) : looksZeigen("start")), onScene: (raum, name) => { showTab("automations"); setTimeout(() => window.auNeu?.(raum, name), 350); },
       paths: { home: "api/admin/home", control: "api/admin/control", climate: "api/admin/climate", music: "api/admin/music", wx: "api/admin/wx", view: "api/admin/view" },
       onWeather: () => showTab("weather"), onCalendar: (x) => { showTab("calendar"); KALS?.geh(x); }, onGuard: () => showTab("guard"), onPeople: () => showTab("people"), onLight: () => showTab("lights"), onCameras: (id) => { KAM = id; showTab("cameras"); }, onMusicAll: (box) => { if (box) { muSel = box.id; localStorage.setItem("hc_music_speaker", muSel); } showTab("music"); },
       profile: () => (HOME?.S.mu?.profiles || []).find((p) => p.id === muLib.profile) || null,

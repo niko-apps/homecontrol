@@ -33,6 +33,7 @@ ${k || `<p>Herausgeber von Home Control ist Niko.T. Kontakt: <a href="https://gi
 <li><b>Künstliche Intelligenz</b> (Google Gemini, Claude, ChatGPT oder eine KI bei dir zu Hause) bekommt, was du schreibst oder sagst, dazu die nötigen Angaben über dein Zuhause und Bilder, die du ihr gibst. Benutzt wird dein eigener Schlüssel.</li>
 <li><b>Wetter</b> (Open-Meteo, Bright Sky) bekommt den Ort deines Zuhauses als Koordinaten oder den Ortsnamen, nach dem du suchst.</li>
 <li><b>Kalender und Musik</b> (zum Beispiel iCloud, GMX, Google, Music Assistant) nur, wenn du ein Konto verbindest.</li>
+<li><b>Produktbilder:</b> Suchst du ein Bild für ein Gerät, lädt dein Server die Gerätelisten von zigbee2mqtt.io und templates.blakadder.com oder die Produktseite, deren Link du eingibst. Dein Suchwort bleibt dabei auf deinem Server. Nur mit „Im Internet suchen“ geht es an die Google-Bildersuche in deinem Browser.</li>
 <li><b>Karten-Apps</b> bekommen eine Adresse erst, wenn du darauf tippst.</li></ul>
 <h2>Das Anruf-Relay</h2>
 <p>Damit dein Server dein Handy anrufen kann, geht ein kurzes Signal über ein Relay des Herausgebers an Apple oder Google. Das Relay speichert je Handy:</p>
@@ -71,6 +72,7 @@ ${k || `<p>Home Control is published by Niko.T. Contact: <a href="https://github
 <li><b>Artificial intelligence</b> (Google Gemini, Claude, ChatGPT or an AI in your home) receives what you write or say, the details about your home it needs, and pictures you give it. Your own key is used.</li>
 <li><b>Weather</b> (Open-Meteo, Bright Sky) receives the location of your home as coordinates or the place name you search for.</li>
 <li><b>Calendars and music</b> (for example iCloud, GMX, Google, Music Assistant) only if you connect an account.</li>
+<li><b>Product pictures:</b> when you look for a picture of a device, your server loads the device lists of zigbee2mqtt.io and templates.blakadder.com, or the product page whose link you enter. Your search words stay on your server. Only “Search the internet” passes them to Google image search in your browser.</li>
 <li><b>Map apps</b> receive an address only when you tap it.</li></ul>
 <h2>The call relay</h2>
 <p>To let your server call your phone, a short signal travels through a relay run by the publisher to Apple or Google. For each phone the relay stores:</p>

@@ -30,12 +30,15 @@ function setFoto(name, data) {
 
 // ---------- ändern ----------
 const nameOk = (n) => { const s = String(n ?? "").trim(); if (s.length > 60) throw new Error("Der Raumname ist zu lang (höchstens 60 Zeichen)"); return s; };
+const kartenListe = (l) => { if (!Array.isArray(l) || l.length > 80 || !l.every((k) => KARTE.test(String(k)))) throw new Error("Unbekannte Karte"); return [...new Set(l.map(String))]; };
 function setRoom(name, p = {}) {
   const l = load(), n = nameOk(name), r = { ...(Object.hasOwn(l.rooms, n) ? l.rooms[n] : {}) };
   for (const k of ["icon", "bg"]) if (k in p) { const v = String(p[k] || ""); if (v && !WORT.test(v)) throw new Error("Unbekannte Auswahl"); if (v) r[k] = v; else delete r[k]; }
   if ("hide" in p) { if (p.hide && n !== HOME) r.hide = true; else delete r.hide; }
-  if ("fade" in p) { const v = Math.round(Number(p.fade)); if (p.fade == null || v === FADE) delete r.fade; else if (!(v >= 0 && v <= 100)) throw new Error("Stärke bitte zwischen 0 und 100"); else r.fade = v; }   // wie stark der Hintergrund durchscheint
+  if ("fade" in p) { const v = Math.round(Number(p.fade)); if (p.fade == null) delete r.fade; else if (!(v >= 0 && v <= 100)) throw new Error("Stärke bitte zwischen 0 und 100"); else r.fade = v; }   // wie stark der Hintergrund durchscheint
   if ("photo" in p) { setFoto(n, p.photo); if (p.photo) r.bg = "foto"; else if (r.bg === "foto") delete r.bg; }
+  // Karten im Raum: karten = selbst ausgesuchte Reihenfolge, weg = Geräte des Raums, die nicht zu sehen sein sollen; null = automatisch
+  if ("karten" in p) { if (p.karten == null) { delete r.karten; delete r.weg; } else { r.karten = kartenListe(p.karten); r.weg = kartenListe(p.weg || []).filter((k) => !r.karten.includes(k)); } }
   if (Object.keys(r).length) l.rooms[n] = r; else delete l.rooms[n];
   return save(l);
 }
@@ -144,6 +147,7 @@ function arrange(rooms, { all = false } = {}) {
   return rooms.map((r, i) => ({ ...r, ...lookOf(r.name, l), i })).filter((r) => all || !r.hide)
     .sort((a, b) => (pos.get(a.name) ?? 1e6) - (pos.get(b.name) ?? 1e6) || !!a.empty - !!b.empty || a.i - b.i).map(({ i, ...r }) => r);
 }
-function lookOf(name, l = load()) { const r = Object.hasOwn(l.rooms, name) ? l.rooms[name] : {}; return { icon: r.icon || "", bg: r.bg || "", fade: r.fade ?? FADE, photo: r.bg === "foto" ? fotoStamp(name) : 0, hide: !!r.hide }; }
+// Stärke des Hintergrunds: eigene des Raums; bei „Wie Zuhause“ sonst die von Zuhause (fadeEigen sagt, ob es eine eigene ist)
+function lookOf(name, l = load()) { const o = (n) => (Object.hasOwn(l.rooms, n) ? l.rooms[n] : {}), r = o(name); return { icon: r.icon || "", bg: r.bg || "", fade: r.fade ?? (name && !r.bg ? o(HOME).fade : null) ?? FADE, fadeEigen: r.fade != null, ...(r.karten ? { karten: r.karten, weg: r.weg || [] } : {}), photo: r.bg === "foto" ? fotoStamp(name) : 0, hide: !!r.hide }; }
 
 module.exports = { setMenue, setHausfarbe, setMotion, setTone, setStart, setMass, setCams, viewOf, setView, dropViews, load, setRoom, setOrder, setDevice, setIcon, setGuard, createRoom, arrange, lookOf, foto };

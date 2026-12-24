@@ -14,7 +14,7 @@ stand: 2026-12-24
 Im selben Fenster steht auch **„Von der Startseite nehmen“**. Verklickt? Unten erscheint kurz **„Rückgängig“**.
 
 ## Karten verschieben und größer oder kleiner machen
-1. Karte mit rechts anklicken oder lange drücken, dann **„Karten bewegen“**. Der Knopf steht auch ganz unten auf der Startseite.
+1. Karte mit rechts anklicken oder lange drücken, dann **„Karten bewegen“**. Der Knopf steht auch oben auf der Startseite, gleich unter den Räumen.
 2. **Verschieben:** Karte in der Mitte anfassen und ziehen. Oder auf der Karte **„Ganz nach vorne“** antippen.
 3. **Größe:** am Rand oder an der Ecke ziehen. Knöpfe und Schrift passen sich von selbst an.
 4. Unten wählen, für wen es gilt: **„Nur dieses Gerät“** oder **„Für alle“**.
@@ -23,6 +23,19 @@ Im selben Fenster steht auch **„Von der Startseite nehmen“**. Verklickt? Unt
 Gefällt es nicht: **„Zurücksetzen“** stellt die normale Ansicht wieder her.
 
 > **Jedes Gerät hat seine eigene Ansicht.** Dein Handy kann anders aussehen als das Wand-Tablet. „Für alle“ ist nur die Vorgabe für Geräte, auf denen noch nichts Eigenes eingestellt ist. Diese Vorgabe ändern nur Admins.
+
+## Karten auswählen: für die Startseite und für jeden Raum
+**Startseite:** oben **„Karten auswählen / ändern“** antippen. Unter **„Dazunehmen“** auf ein Gerät tippen, mit **✕** wieder wegnehmen, mit den Pfeilen oder am Griff sortieren.
+
+**Ein Raum:** oben den Raum antippen, dann **„Karten auswählen / ändern“**. Oder **Mehr → Räume und Bilder**, dort beim Raum **„Karten auswählen“**.
+
+- Ein Gerät darf in mehreren Räumen stehen. Beim Wegnehmen bleibt das Gerät selbst erhalten.
+- Unter **„Noch nicht in Home Control“** stehen Geräte aus Home Assistant, die noch fehlen. Antippen nimmt sie dazu.
+- **Gerät steht im falschen Raum?** Mehr → Räume und Bilder → Geräte, das Gerät antippen und den Raum ändern.
+- Die Karten eines Raums gelten für alle im Haus. Jeder sieht nur, was er sehen darf. Ändern dürfen sie nur Admins.
+
+## Bild und Stärke für jeden Raum
+**Mehr → Räume und Bilder**, dann den Raum antippen. Der Regler für die Stärke geht immer, auch wenn der Raum das Bild von „Zuhause“ zeigt. Ein eigenes Foto brauchst du dafür nicht. **„Gleich stark wie Zuhause“** stellt den Raum wieder auf den Wert von „Zuhause“.
 
 ## Menüleiste selbst zusammenstellen
 1. **Mehr → „Menü anpassen“** antippen.
@@ -65,6 +78,8 @@ Home Control fragt Home Assistant, was dein Gerät kann, und zeigt genau diese K
 4. Oder **Eigenes Bild wählen** und ein Foto nehmen.
 
 Mit **„Auch auf der Karte zeigen“** steht das Symbol auch auf der Startseite und im Raum. Sonst bleibt dort das bewegte Bild.
+
+> Das echte Bild deines Geräts suchen und bewegen: siehe [Eigene Bilder für Geräte](HowTo_Eigene_Bilder.md).
 
 ## Bilder der Personen
 Die Farbe der Seite färbt die Personenbilder nicht mehr mit. Unter **Mehr → Einstellungen → Abmelden und Personenbilder** wählst du: immer farbig, immer schwarz-weiß, oder schwarz-weiß, wenn jemand unterwegs ist.

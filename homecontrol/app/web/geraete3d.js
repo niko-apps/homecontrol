@@ -4,6 +4,7 @@
 // Schwache Geräte (Wand-Tablets): frame() misst, wie lange ein Bild dauert, und zeichnet dann seltener statt zu ruckeln.
 import * as THREE from "./vendor/three-0.187/three.module.js";
 import { RoundedBoxGeometry } from "./vendor/three-0.187/RoundedBoxGeometry.js";
+import { mehr } from "./bilder3d.js";
 const PI = Math.PI, lerp = (a, b, k) => a + (b - a) * k, clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 let R, ENV, SIZE = 1024;
 
@@ -175,8 +176,14 @@ const MAKE = {
     const clip = new THREE.Plane(new THREE.Vector3(0, -1, 0), H / 2 + .04), sm = phys({ color: 0x6c6960, roughness: .4, metalness: .3, clearcoat: .3, clippingPlanes: [clip], envMapIntensity: 1.05 }), gap = phys({ color: 0x1c1c1b, roughness: .8, clippingPlanes: [clip] }), cur = new THREE.Group(); g.add(cur);
     for (let i = 0; i < N; i++) { const l = box(W, h * .9, .075, .032, sm, 4); l.position.set(0, H / 2 - h * (i + .5), .06); cur.add(l); const q = box(W, h * .2, .03, .01, gap, 2); q.position.set(0, H / 2 - h * (i + 1), .045); cur.add(q); }
     const end = box(W + .02, .085, .11, .03, phys({ color: 0x4f4d47, metalness: .5, roughness: .35, clippingPlanes: [clip] })); end.position.set(0, -H / 2 + .03, .06); cur.add(end);
-    const licht = glow(0xffb469, 4, 0); licht.position.set(0, -.5, .5); g.add(licht); let p = null, fa = "", ra = "", gt = "";
-    return { s, c, up(t, dt, st) { if (st.farbe && st.farbe !== fa) { fa = st.farbe; for (const m of [sm, qg]) m.color.set(fa); end.material.color.set(fa).multiplyScalar(.72); } if (st.rahmen && st.rahmen !== ra) { ra = st.rahmen; wh.color.set(ra); } if ((st.glas || "") !== gt) { gt = st.glas || ""; gf.visible = !!gt; if (gt) { gf.material.color.set(gt); gf.material.opacity = glasDicht(gt); } } const z = clamp((st.p ?? 50) / 100); if (p == null) p = z; const d = z - p, v = dt * .3; const f = Math.abs(d) > .002; p += Math.abs(d) < v ? d : Math.sign(d) * v; st.now = Math.round(p * 100); st.moving = f; cur.position.y = p * (H - .1) + (f ? Math.sin(t * 60) * .003 : 0); licht.material.opacity = .04 + p * .1; } };
+    const licht = glow(0xffb469, 4, 0); licht.position.set(0, -.5, .5); g.add(licht); let p = null, v = 0, fa = "", ra = "", gt = ""; const ziel = (st) => clamp((st.p ?? 50) / 100);
+    // eilig: fährt gerade, bekommt beim Zeichnen Vorrang (frame). Laufzeit in Sekunden für die ganze Strecke: st.auf und st.ab, sonst 3,4
+    return { s, c, eilig: (st) => p != null && Math.abs(ziel(st) - p) > .0015, up(t, dt, st) { if (st.farbe && st.farbe !== fa) { fa = st.farbe; for (const m of [sm, qg]) m.color.set(fa); end.material.color.set(fa).multiplyScalar(.72); } if (st.rahmen && st.rahmen !== ra) { ra = st.rahmen; wh.color.set(ra); } if ((st.glas || "") !== gt) { gt = st.glas || ""; gf.visible = !!gt; if (gt) { gf.material.color.set(gt); gf.material.opacity = glasDicht(gt); } } const z = ziel(st); if (p == null) p = z;
+      for (let n = Math.max(1, Math.ceil(dt / .012)), h = dt / n; n--;) {   // sanft anfahren, gleichmäßig fahren, sanft bremsen
+        const d = z - p, voll = 1 / Math.max(2, (d > 0 ? st.auf : st.ab) || 3.4), zug = voll / .5, will = Math.sign(d) * Math.min(voll, Math.sqrt(2 * zug * Math.abs(d)));
+        v += Math.max(-zug * 1.6 * h, Math.min(zug * 1.6 * h, will - v)); if (Math.abs(d) < .0015 && Math.abs(v) < voll * .25) { p = z; v = 0; break; } p = clamp(p + v * h);
+      }
+      st.now = Math.round(p * 100); st.moving = p !== z; cur.position.y = p * (H - .1); licht.material.opacity = .04 + p * .1; } };
   },
   // Plattenspieler
   vinyl() {
@@ -273,19 +280,40 @@ const MAKE = {
     return { s, c, up(t, dt, st) { const z = st.dir ? (st.dir > 0 ? 1 : 0) : st.p != null ? st.p / 100 : .45; h = lerp(h, z, clamp(dt * .9)); kopf.rotation.z = -h * .85; fu.rotation.z = h * .3; g.rotation.y = Math.sin(t * .3) * .05 * MA; } };
   },
 };
+const MEHR = mehr({ THREE, PI, lerp, clamp, tex, phys, glowMat, glow, shadow, box, lathe, smooth, stage, B: { get V() { return MV; }, get T() { return MT; }, get A() { return MA; } } }); Object.assign(MAKE, MEHR.arten);   // weitere Bilder: bilder3d.js
 const live = new Map(), pool = {};
 export const KINDS = Object.keys(MAKE);
 // Bild anmelden: <canvas> + Art + Funktion, die den Zustand liefert. Fertige Modelle werden wiederverwendet (sonst wächst der Speicher).
 export function attach(cv2, kind, state) { release(cv2); const d = pool[kind]?.pop() || MAKE[kind](); live.set(cv2, { d, kind, state, x: cv2.getContext("2d"), w: 0 }); }
+// Bilder aus der Sammlung: jeder Eintrag wird zur Art „f_<id>“. Ändert er sich, zeichnen laufende Karten gleich den neuen Stand
+const SAMML = new Map(), TEX = new Map(), LADER = new THREE.TextureLoader();
+function textur(q) { let t = TEX.get(q); if (!t) { t = typeof q === "string" ? LADER.load(q) : new THREE.CanvasTexture(q); t.premultiplyAlpha = true; t.anisotropy = 8; TEX.set(q, t); } return t; }
+export function sammlung(liste) {
+  const da = new Set(liste.map((e) => "f_" + e.id)); for (const [k] of SAMML) if (!da.has(k)) { SAMML.delete(k); weg(k); delete MAKE[k]; }
+  for (const e of liste) { const k = "f_" + e.id; if (SAMML.get(k)?.v === e.v) continue; SAMML.set(k, e); weg(k); MAKE[k] = () => MEHR.foto(e, textur(e.quelle)); for (const [c, x] of live) if (x.kind === k) { frei(x.d); x.d = MAKE[k](); x.sig = ""; } }
+  const q = new Set([...SAMML.values()].map((e) => e.quelle)); for (const [k, t] of TEX) if (!q.has(k)) { TEX.delete(k); t.dispose(); }
+}
+const frei = (d) => d.s.traverse((o) => { o.geometry?.dispose(); for (const m of [].concat(o.material || [])) { if (!o.isSprite && m.map && m.map !== SHADOW) m.map.dispose(); m.dispose(); } });
+const weg = (k) => { for (const d of pool[k] || []) frei(d); delete pool[k]; };
 function release(c) { const e = live.get(c); if (!e) return; live.delete(c); if (e.kind !== "shutter") (pool[e.kind] ||= []).push(e.d); else e.d.s.traverse((o) => { o.geometry?.dispose(); for (const m of [].concat(o.material || [])) { m.map?.dispose(); m.dispose(); } }); }
+export const stand = (c) => live.get(c)?.state();   // Zustand eines Bildes (für die Prüfung)
 export function detachAll(root) { for (const c of [...live.keys()]) if (!root || root.contains(c)) release(c); }
-let T0 = performance.now(), lastT = 0, cost = 0, due = 0;
+let T0 = performance.now(), cost = 0, due = 0, bildtakt = 16, vorher = 0, platz = 0, rest = 0, reihe = 0;
 export function frame() {
-  const now = performance.now(); if (now < due || !live.size || R.getContext().isContextLost()) return;
-  const t = (now - T0) / 1000, dt = Math.min(.12, t - lastT); lastT = t; let n = 0;
+  const now = performance.now(), ab = now - vorher; vorher = now; if (ab < 200) bildtakt += (ab - bildtakt) * .12; if (!live.size || R.getContext().isContextLost()) return;
+  const t = (now - T0) / 1000, da = []; let n = 0;
   for (const [c, e] of live) {
     if (!c.isConnected) { release(c); continue; }
-    const r = c.getBoundingClientRect(); if (!r.width || r.bottom < -40 || r.top > innerHeight + 40) continue;
+    const r = c.getBoundingClientRect(); if (!r.width || r.bottom < -40 || r.top > innerHeight + 40) continue; da.push([c, e]);
+  }
+  // Fährt ein Rollladen, wird er in jedem Bild gemalt. Die anderen Karten kommen reihum dran, so viele, wie das Gerät flüssig schafft.
+  const eilig = da.filter(([, e]) => e.d.eilig?.(e.state())); let L = da;
+  if (eilig.length) {
+    const andere = da.filter((x) => !eilig.includes(x)); if (!rest) platz = Math.min(andere.length, 2); platz = bildtakt > 20 ? Math.max(.25, platz * .94) : Math.min(andere.length, platz + .04);
+    rest += platz; const m = Math.min(andere.length, Math.floor(rest)); rest = Math.max(.001, rest - Math.floor(rest)); L = [...eilig]; for (let i = 0; i < m; i++) L.push(andere[(reihe + i) % andere.length]); reihe += m;
+  } else { rest = 0; if (now < due) return; }
+  for (const [c, e] of L) {
+    const dt = Math.min(.12, t - (e.t ?? t)); e.t = t;
     const { d } = e, q = Math.min(cost > 14 ? 1.25 : 2, devicePixelRatio || 1), w = Math.min(SIZE, Math.round(c.clientWidth * q)), h = Math.min(SIZE, Math.round(c.clientHeight * q)); if (!w || !h) continue; if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
     const a = w / h; d.c.aspect = a; const B = d.c.userData.base ||= d.c.fov, want = +(c.dataset.fit || 1); d.c.fov = a >= want ? B : 2 * Math.atan(Math.tan(B * PI / 360) * want / a) * 180 / PI; d.c.updateProjectionMatrix();
     const st = e.state(), mv = +(c.dataset.mv ?? 50); bewegung(mv);
@@ -293,5 +321,5 @@ export function frame() {
       let k = w + "," + h; for (const n in st) if (n !== "pos") k += "," + (typeof st[n] === "object" ? !!st[n] : st[n]); if (k !== e.sig) { e.sig = k; e.seit = now; } else if (now - e.seit > 5000 && now - e.zuletzt < 1000) continue; e.zuletzt = now; }
     d.up(t, dt, st); R.setViewport(0, 0, w, h); R.setScissor(0, 0, w, h); R.setScissorTest(true); R.clear(); R.render(d.s, d.c); e.x.clearRect(0, 0, w, h); e.x.drawImage(R.domElement, 0, SIZE - h, w, h, 0, 0, w, h); n++;
   }
-  const ms = performance.now() - now; if (n) cost = cost ? cost * .92 + ms * .08 : ms; due = now + (cost > 30 ? cost * 3 : cost > 9 ? 40 : cost > 5 ? 25 : 0);
+  const ms = performance.now() - now; if (n && !eilig.length) cost = cost ? cost * .92 + ms * .08 : ms; due = now + (cost > 30 ? cost * 3 : cost > 9 ? 40 : cost > 5 ? 25 : 0);
 }

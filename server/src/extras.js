@@ -4,6 +4,7 @@
 const { settings, readJSON, writeJSON, log } = require("./core");
 const ha = require("./ha");
 const house = require("./house");
+const lampe = require("./lampe");
 
 // ---------- Wetter ----------
 const CONDITIONS = {
@@ -76,7 +77,7 @@ async function statsTick() {
   const now = Date.now(), mins = (now - lastTick) / 60000; lastTick = now;
   try {
     const s = stats();
-    for (const st of await ha.states()) if (st.entity_id.startsWith("light.") && st.state === "on") s.minutes[st.entity_id] = (s.minutes[st.entity_id] || 0) + mins;
+    for (const st of await ha.states()) if (st.state === "on" && (st.entity_id.startsWith("light.") || lampe.ist(st.entity_id, st.attributes?.friendly_name))) s.minutes[st.entity_id] = (s.minutes[st.entity_id] || 0) + mins;
     writeJSON(STATS, s);
   } catch { /* HA gerade weg */ }
 }
@@ -85,7 +86,7 @@ async function lights(personId) {
   const [states, areas, technical] = await Promise.all([ha.states(), areaMap(), ha.technicalIds()]);
   const byId = new Map(states.map((s) => [s.entity_id, s]));
   const st = stats();
-  const list = house.all().filter((e) => e.domain === "light" && house.canSee(personId, e.id) && !technical.has(e.id)).map((e) => {
+  const list = house.all().filter((e) => (e.domain === "light" || lampe.ist(e.id, e.name)) && house.canSee(personId, e.id) && !technical.has(e.id)).map((e) => {
     const s = byId.get(e.id), a = s?.attributes || {};
     return {
       id: e.id, name: e.name || a.friendly_name || e.id, room: e.area || areas.get(e.id) || "Ohne Raum", image: e.image || null,
@@ -115,26 +116,29 @@ async function setMode(personId, mode, room = "") {
   const ids = v.rooms.filter((r) => !room || r.name === room).flatMap((r) => r.lights).filter((l) => l.canControl && l.available).map((l) => l.id);
   if (!ids.length) throw new Error("Keine Lichter, die du schalten darfst.");
   const dimmable = new Set(v.rooms.flatMap((r) => r.lights).filter((l) => l.dimmable).map((l) => l.id));
-  if (!m.data) await ha.callService("light", "turn_off", { entity_id: ids });
+  // Lampen an einem Schaltmodul kennen nur an und aus: bei gedämpften Stimmungen bleiben sie, wie sie sind
+  const modul = ids.filter((id) => !id.startsWith("light.")); for (const id of modul) ids.splice(ids.indexOf(id), 1);
+  for (const id of modul) if (!m.data || m.data.brightness_pct >= 70) await ha.callService(id.split(".")[0], m.data ? "turn_on" : "turn_off", { entity_id: id });
+  if (!m.data) { if (ids.length) await ha.callService("light", "turn_off", { entity_id: ids }); }
   else {
     const dim = ids.filter((id) => dimmable.has(id)), plain = ids.filter((id) => !dimmable.has(id));
     if (dim.length) await ha.callService("light", "turn_on", { entity_id: dim, ...m.data }).catch(() => ha.callService("light", "turn_on", { entity_id: dim, brightness_pct: m.data.brightness_pct }));
     if (plain.length) await ha.callService("light", "turn_on", { entity_id: plain });
   }
-  log(`[LICHT] Stimmung „${m.name}“${room ? " in " + room : " im ganzen Haus"} (${ids.length} Lichter)`);
-  return { ok: true, count: ids.length };
+  log(`[LICHT] Stimmung „${m.name}“${room ? " in " + room : " im ganzen Haus"} (${ids.length + modul.length} Lichter)`);
+  return { ok: true, count: ids.length + modul.length };
 }
 
 async function setBrightness(personId, id, pct) {
   house.checkControl(personId, id, "turn_on");
   const p = Math.max(0, Math.min(100, Math.round(Number(pct))));
-  if (p === 0) await ha.callService("light", "turn_off", { entity_id: id });
+  if (!id.startsWith("light.")) await ha.callService(id.split(".")[0], p ? "turn_on" : "turn_off", { entity_id: id });
+  else if (p === 0) await ha.callService("light", "turn_off", { entity_id: id });
   else await ha.callService("light", "turn_on", { entity_id: id, brightness_pct: p });
   return { ok: true };
 }
 
 // Raum-Szenen der Raumansicht: wirken auf die übergebenen Geräte eines Raums (Lichter; „Alles aus“ auch Medien und Schalter).
-const LAMP_RE = /licht|lampe|leuchte|light|lamp|strahler|spot/i;
 const SCENES = {
   kino: { name: "Kino", light: { brightness_pct: 10, color_temp_kelvin: 2200 } },
   gemuetlich: { name: "Gemütlich", light: { brightness_pct: 45, color_temp_kelvin: 2700 } },
@@ -154,7 +158,7 @@ async function roomScene(personId, scene, ids) {
     for (const id of list) {
       const d = id.split(".")[0];
       if (d === "media_player" && states.get(id)?.state === "playing" && ok(id, "media_pause")) { await ha.callService("media_player", "media_pause", { entity_id: id }).catch(() => {}); n++; }
-      if (d === "switch" && LAMP_RE.test(`${id} ${states.get(id)?.attributes?.friendly_name || ""}`) && ok(id, "turn_off")) { await ha.callService("switch", "turn_off", { entity_id: id }).catch(() => {}); n++; }
+      if (lampe.ist(id, house.find(id)?.name || states.get(id)?.attributes?.friendly_name) && ok(id, "turn_off")) { await ha.callService(d, "turn_off", { entity_id: id }).catch(() => {}); n++; }
     }
   } else if (lights.length) {
     const dim = lights.filter((id) => (states.get(id)?.attributes?.supported_color_modes || []).some((m) => m !== "onoff"));

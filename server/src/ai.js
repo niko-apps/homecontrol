@@ -188,7 +188,7 @@ async function transcribe(buf, mime) {
   const r = await post(geminiUrl(s.geminiModel, "generateContent"), { "x-goog-api-key": s.geminiKey }, {
     contents: [{ role: "user", parts: [{ inlineData: { mimeType: String(mime || "audio/webm").split(";")[0], data: buf.toString("base64") } },
       { text: "Schreibe wörtlich auf, was in dieser Aufnahme gesagt wird (meist Deutsch). Nur den gesprochenen Text, ohne Erklärung. Wenn nichts verständlich ist, antworte mit einem leeren Text." }] }],
-  }, 30000);
+  }, Math.min(120000, 30000 + buf.length / 50));   // lange Aufnahmen brauchen länger
   return (r.candidates?.[0]?.content?.parts || []).map((x) => x.text || "").join("").trim().replace(/^["„“]|["“”]$/g, "");
 }
 

@@ -31,9 +31,16 @@ function fuerApp() {
   return { host: u.hostname, port: Number(u.port || (u.protocol === "https:" ? 443 : 80)), https: u.protocol === "https:" };
 }
 
+// Sichere Seite, selbst eingetragen (Tailscale, Proxy-Manager): so, wie sie im Browser steht, auch mit Pfad. Leer bleibt leer, ohne https ergibt null.
+function sichereSeite(wert) {
+  const t = String(wert ?? "").trim(); if (!t) return ""; let u; try { u = new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(t) ? t : "https://" + t); } catch { return null; }
+  if (u.protocol !== "https:" || u.username || u.password || !/^[a-z0-9.:[\]-]+$/i.test(u.hostname) || !/^[\w\-./]*$/.test(u.pathname)) return null;
+  return u.origin + u.pathname.replace(/\/+$/, "");
+}
+
 async function info() {
   const s = settings(), a = fuerApp();
-  return { lokal: normal(s.publicUrl) || "", automatisch: await require("./tts").baseUrl({ auto: true }).catch(() => ""), remote: normal(s.remoteUrl) || "", gesehen,
+  return { lokal: normal(s.publicUrl) || "", automatisch: await require("./tts").baseUrl({ auto: true }).catch(() => ""), remote: normal(s.remoteUrl) || "", sicher: sichereSeite(s.sicherUrl) || "", sicherAuto: await sicher(undefined, true), gesehen,
     app: !a || (!a.https && a.port === Number(s.port)) };
 }
 
@@ -62,7 +69,8 @@ function pruefe(wert, ms = 5000) {
 // Sichere Adresse (https) dieser Oberfläche: über Home Assistant (Home-Assistant-Cloud oder eigene https-Adresse).
 // Nur dort geben Browser das Mikrofon frei. Leer, wenn es keine gibt oder Home Control nicht als Add-on läuft.
 let sicherMerk = { at: 0, url: "" };
-async function sicher(ha = require("./ha")) {
+async function sicher(ha = require("./ha"), nurAuto = false) {
+  const eigen = !nurAuto && sichereSeite(settings().sicherUrl); if (eigen) return eigen;
   if (Date.now() - sicherMerk.at < 300_000) return sicherMerk.url;
   let url = "";
   try {
@@ -75,4 +83,4 @@ async function sicher(ha = require("./ha")) {
   return url;
 }
 
-module.exports = { normal, merke, info, pruefe, fuerApp, sicher, _vergiss: () => (sicherMerk = { at: 0, url: "" }) };
+module.exports = { normal, sichereSeite, merke, info, pruefe, fuerApp, sicher, _vergiss: () => (sicherMerk = { at: 0, url: "" }) };

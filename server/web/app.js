@@ -918,13 +918,14 @@ function renderAdressen() {
   const k = $("#adrKarte"), F = (n) => $(`[data-adr="${n}"]`, k), st = (n, c, t) => { const e = $(`[data-st="${n}"]`, k); e.className = c || "muted"; e.textContent = t; }; let A = {};
   const zeig = (r) => {
     A = r; if (r.settings) D.settings = r.settings;
-    for (const n of ["lokal", "remote"]) { if (document.activeElement !== F(n)) F(n).value = r[n]; st(n, "", ""); }
+    for (const n of ["lokal", "remote", "sicher"]) { if (document.activeElement !== F(n)) F(n).value = r[n]; st(n, "", ""); }
+    if (!r.sicher && r.sicherAuto) st("sicher", "okc", "Schon da: Home Assistant hat eine sichere Adresse.");
     if (!r.app) st("remote", "warnc", "Die iPhone-App kann diese Adresse nicht benutzen. Sie braucht http:// und denselben Port wie zu Hause.");
     const g = $("#adrGesehen"), neu = r.gesehen && r.gesehen !== r.remote; g.hidden = !neu; g.innerHTML = "";
     if (neu) g.append(h("span", {}, "Zuletzt von unterwegs benutzt:"), " ", h("b", { "data-noi18n": "" }, r.gesehen), " ", h("button", { class: "sec small", onclick: () => sichern("remote", r.gesehen) }, "Übernehmen"));
   };
   const sichern = async (n, v) => { try { zeig(await post("api/admin/adressen", { [n]: v })); F(n).value = A[n]; } catch (e) { st(n, "warnc", e.message); } };
-  for (const n of ["lokal", "remote"]) F(n).onchange = () => sichern(n, F(n).value);
+  for (const n of ["lokal", "remote", "sicher"]) F(n).onchange = () => sichern(n, F(n).value);
   // Antwortet der Server sich selbst nicht (Tailscale im Container), fragt zusätzlich dieser Browser
   const frage = async (adresse) => {
     const r = await post("api/admin/adressen/pruefen", { adresse });
@@ -1067,11 +1068,12 @@ function mikroHilfe(feld, gesperrt = false) {
   const wie = handy ? "Tippe in das Textfeld und dann auf der Tastatur auf das Mikrofon." : /Windows/.test(ua) ? "Klicke in das Textfeld und drücke die Windows-Taste und H." : /Mac/.test(ua) ? "Klicke in das Textfeld und drücke die Mikrofon-Taste (F5)." : "";
   const zeile = (i, t, u) => `<i>${HCHome.ic(i)}</i><div><b>${t}</b><small>${u}</small></div>`;
   const w = HCHome.blatt("Sprechen statt tippen", gesperrt ? "Das Mikrofon ist gesperrt. Klicke neben der Adresse auf das Symbol und erlaube es für diese Seite." : "Der Browser gibt das Mikrofon nur auf einer sicheren Seite frei. Deine Adresse beginnt mit http.",
-    `<div class="lkliste kmenue">${wie ? `<button class="lkz g" data-feld>${zeile("mic", "Mit der Tastatur diktieren", wie)}</button>` : ""}<a class="lkz g" data-sicher target="_blank" rel="noopener" hidden>${zeile("lock", "Sichere Seite öffnen", "Dort geht das Mikrofon direkt. Beim ersten Mal meldest du dich bei Home Assistant an.")}</a></div>`);
+    `<div class="lkliste kmenue">${wie ? `<button class="lkz g" data-feld>${zeile("mic", "Mit der Tastatur diktieren", wie)}</button>` : ""}<a class="lkz g" data-sicher target="_blank" rel="noopener" hidden>${zeile("lock", "Sichere Seite öffnen", "Dort geht das Mikrofon direkt. Beim ersten Mal meldest du dich dort an.")}</a>${gesperrt || window.HCApp ? "" : `<button class="lkz g" data-weg>${zeile("book", "Sichere Seite einrichten", "Über Nabu Casa, Tailscale oder einen Proxy-Manager im Heimnetz. So geht es Schritt für Schritt.")}</button>`}</div>`);
+  const n = w.querySelector("[data-weg]"); if (n) n.onclick = () => { HCHome.schliess(); showHelp("mikrofon"); };
   const k = w.querySelector("[data-feld]"), s = w.querySelector("[data-sicher]"); if (k) k.onclick = () => { HCHome.schliess(); feld?.focus(); };
   if (!gesperrt && !window.HCApp) api("api/admin/sicher").then((r) => { if (/^https:\/\//.test(r?.url || "")) { s.href = r.url; s.hidden = false; } }).catch(() => {});
 }
-const aufnahme = (stream) => { const type = ["audio/webm;codecs=opus", "audio/ogg;codecs=opus", "audio/mp4"].find((t) => MediaRecorder.isTypeSupported?.(t)); return new MediaRecorder(stream, type ? { mimeType: type } : {}); };
+const aufnahme = (stream) => { const type = ["audio/webm;codecs=opus", "audio/ogg;codecs=opus", "audio/mp4"].find((t) => MediaRecorder.isTypeSupported?.(t)); return new MediaRecorder(stream, { audioBitsPerSecond: 32000, ...(type ? { mimeType: type } : {}) }); };
 // Hört mit, bis nach dem Sprechen kurz Ruhe ist (oder spätestens nach 15 s), und ruft dann „ende“
 let mikroTon = null;
 function bisStille(stream, laeuft, ende) {

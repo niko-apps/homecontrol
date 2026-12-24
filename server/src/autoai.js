@@ -130,11 +130,11 @@ const ENGINE_NAME = { ha: "Claude (über Home Assistant)", claude: "Claude", gem
 
 async function draft({ text, audio, type, history }) {
   const s = settings();
-  let heard = String(text || "").trim().slice(0, 1500);
-  if (!heard && typeof audio === "string") {
+  let heard = String(text || "").trim().slice(0, 8000);
+  if (typeof audio === "string") {
     const buf = Buffer.from(audio, "base64");
     if (buf.length < 800) throw new Error("Aufnahme zu kurz");
-    heard = await ai.transcribe(buf, type);
+    heard = (heard + " " + (await ai.transcribe(buf, type))).trim().slice(0, 8000);   // schon Getipptes und Gesprochenes gehören zusammen
   }
   if (!heard) throw new Error("Ich habe nichts verstanden.");
   const haEnt = s.useHaAi ? await haEntity() : "";

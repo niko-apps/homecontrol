@@ -16,7 +16,7 @@ test("Räume und Bilder: falsche Werte werden abgelehnt", () => {
   assert.throws(() => L.setRoom("Bad", { bg: "../../x" })); assert.throws(() => L.setDevice("x", "decke")); assert.throws(() => L.setDevice("switch.a", "<b>"));
   assert.throws(() => L.setRoom("Bad", { photo: "data:image/png;base64,AAAA" }));
   assert.strictEqual(L.lookOf("__proto__").icon, "");
-  assert.strictEqual(L.lookOf("Bad").fade, 30); L.setRoom("Bad", { fade: 60 }); assert.strictEqual(L.lookOf("Bad").fade, 60); assert.throws(() => L.setRoom("Bad", { fade: 140 })); L.setRoom("Bad", { fade: 30 }); assert.strictEqual(L.load().rooms.Bad.fade, undefined);
+  assert.strictEqual(L.lookOf("Bad").fade, 30); L.setRoom("Bad", { fade: 60 }); assert.strictEqual(L.lookOf("Bad").fade, 60); assert.throws(() => L.setRoom("Bad", { fade: 140 })); L.setRoom("Bad", { fade: null }); assert.strictEqual(L.load().rooms.Bad?.fade, undefined);
   L.setRoom("", { fade: 0 }); assert.strictEqual(L.lookOf("").fade, 0);
 });
 test("Bild je Gerät setzen und wieder entfernen", () => {
@@ -85,4 +85,14 @@ test("Menüleiste: je Gerät, Vorgabe für alle, falsche Werte", () => {
   L.setView("person.m", "web-mmmmmmmm", "menue", ["overview", "karte:ki"]); assert.deepStrictEqual(L.viewOf("person.m", "web-mmmmmmmm").menue, ["overview", "karte:ki"]); assert.deepStrictEqual(L.viewOf("person.n", "web-nnnnnnnn").menue, ["overview", "calendar"]);
   for (const x of [[], "overview", ["<b>"], ["karte:"], ["karte:../x"], Array(41).fill("music")]) assert.throws(() => L.setMenue(x), /Unbekannter/);
   L.setView("person.m", "web-mmmmmmmm", "menue", null); assert.deepStrictEqual(L.viewOf("person.m", "web-mmmmmmmm").menue, ["overview", "calendar"]); L.setMenue(null); assert.strictEqual(L.viewOf("person.m", "web-mmmmmmmm").menue, null); L.dropViews({ person: "person.m" });
+});
+test("Karten pro Raum: eigene Auswahl, abgewählte Geräte, wieder automatisch", () => {
+  L.setRoom("Büro", { karten: ["light.a", "musik", "light.a"], weg: ["switch.b", "light.a"] }); assert.deepStrictEqual(L.lookOf("Büro").karten, ["light.a", "musik"]); assert.deepStrictEqual(L.lookOf("Büro").weg, ["switch.b"]);
+  assert.throws(() => L.setRoom("Büro", { karten: ["<b>"] })); assert.throws(() => L.setRoom("Büro", { karten: "light.a" })); assert.deepStrictEqual(L.lookOf("Büro").karten, ["light.a", "musik"]);
+  L.setRoom("Büro", { karten: null }); assert.ok(!("karten" in L.lookOf("Büro")) && !("weg" in L.lookOf("Büro")));
+});
+test("Stärke des Hintergrunds: eigene je Raum, sonst wie Zuhause", () => {
+  L.setRoom("", { fade: 60 }); assert.strictEqual(L.lookOf("Flur").fade, 60); assert.strictEqual(L.lookOf("Flur").fadeEigen, false);
+  L.setRoom("Flur", { fade: 30 }); assert.strictEqual(L.lookOf("Flur").fade, 30); assert.strictEqual(L.lookOf("Flur").fadeEigen, true); assert.strictEqual(L.lookOf("").fade, 60, "Zuhause bleibt");
+  L.setRoom("Flur", { fade: null }); assert.strictEqual(L.lookOf("Flur").fade, 60); L.setRoom("Flur", { bg: "meer" }); assert.strictEqual(L.lookOf("Flur").fade, 30, "eigenes Bild: normale Stärke"); L.setRoom("Flur", { bg: "" }); L.setRoom("", { fade: null });
 });

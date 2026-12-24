@@ -262,6 +262,8 @@
         <label class="row"><span class="grow">Remote-IP-Adresse (unterwegs)<br><small class="muted" data-st="remote"></small></span><input data-adr="remote" inputmode="url" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="z. B. http://100.64.0.10:8000"></label>
         <p class="muted small">Die Remote-Adresse kommt zum Beispiel von Tailscale. Die iPhone-App übernimmt sie beim nächsten Öffnen.</p>
         <p class="muted small" id="adrGesehen" hidden></p>
+        <label class="row"><span class="grow">Sichere Seite für das Mikrofon (https) <button data-help="mikrofon"></button><br><small class="muted" data-st="sicher"></small></span><input data-adr="sicher" inputmode="url" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="z. B. https://zuhause.example.de"></label>
+        <p class="muted small">Browser geben das Mikrofon nur auf Seiten mit https frei. Das geht über Nabu Casa, Tailscale oder einen Proxy-Manager im Heimnetz.</p>
         <button class="sec" id="adrPruefen">Adressen prüfen</button>
       </div>
       <div class="card wide" id="wallTabs"></div>
@@ -284,7 +286,7 @@
       </div>
       <div class="card"><h2>🏠 Startseite <button data-help="start_page"></button></h2>
         <p class="muted">Welche Karten auf der Startseite stehen und in welcher Reihenfolge.</p>
-        <div class="row2" style="gap:8px;flex-wrap:wrap"><button class="sec" onclick="looksZeigen('start')">Karten auswählen</button><button class="sec" onclick="looksZeigen('menue')">Menüleiste</button><button class="sec" onclick="looksZeigen('raeume')">Räume und Bilder</button><button class="sec" onclick="looksZeigen('geraete')">Bewegung einstellen</button></div>
+        <div class="row2" style="gap:8px;flex-wrap:wrap"><button class="sec" onclick="looksZeigen('start')">Karten auswählen / ändern</button><button class="sec" onclick="looksZeigen('menue')">Menüleiste</button><button class="sec" onclick="looksZeigen('raeume')">Räume und Bilder</button><button class="sec" onclick="looksZeigen('geraete')">Bewegung einstellen</button></div>
       </div>
       <div class="card" id="kiKarte"><h2>🤖 KI <button data-help="ai_brain"></button></h2>
         <div class="seg" id="aiProvider"></div>
@@ -383,6 +385,8 @@
 <script src="music.js"></script>
 <script src="rights.js"></script>
 <script src="overview.js"></script>
+<script src="rollo.js"></script>
+<script src="sammlung.js"></script>
 <script src="looks.js"></script>
 <script src="seiten.js"></script>
 <script src="ordnen.js"></script>

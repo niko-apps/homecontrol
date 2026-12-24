@@ -357,7 +357,7 @@ const PATCHABLE = new Set(Object.keys(core.DEFAULTS).concat(["apnsKeyId", "apnsT
 PATCHABLE.delete("ghToken");   // nur über „Öffentliche Seiten“, mit Prüfung bei GitHub
 
 async function adminRoute(req, res, url, key) {
-  const body = req.method === "POST" ? await readJSONBody(req, key === "POST /api/admin/house-ai" ? 8_000_000 : 1_000_000) : {};
+  const body = req.method === "POST" ? await readJSONBody(req, /^POST \/api\/admin\/(house-ai|automations|sammlung)$/.test(key) ? 8_000_000 : 1_000_000) : {};
   if (/^(GET|POST) \/api\/admin\/calendar(\/|$)/.test(key)) await needAdmin(req, "Kalender verwalten");
   switch (key) {
     // Kalender: Konten, Rechte, Erinnerungen (nur mit vollen Rechten)
@@ -393,6 +393,7 @@ async function adminRoute(req, res, url, key) {
     case "POST /api/admin/adressen": {
       const A = require("./adressen"), neu = {};
       for (const [k, ziel] of [["lokal", "publicUrl"], ["remote", "remoteUrl"]]) if (k in body) { neu[ziel] = A.normal(body[k]); if (neu[ziel] === null) throw new HttpError(400, "Das ist keine gültige Adresse."); }
+      if ("sicher" in body) { neu.sicherUrl = A.sichereSeite(body.sicher); if (neu.sicherUrl === null) throw new HttpError(400, "Diese Adresse muss mit https:// beginnen."); }
       if (Object.keys(neu).length) { saveSettings(neu); log("[EINSTELLUNGEN] geändert: " + Object.keys(neu).join(", ")); }
       return json(res, { ...(await A.info()), settings: publicSettings() });
     }
@@ -656,7 +657,13 @@ async function adminRoute(req, res, url, key) {
     case "GET /api/admin/home": return json(res, await mitAnzeige(req, await require("./homeview").view(null, { all: true })));
     case "POST /api/admin/view": return json(res, await setzAnzeige(req, body));
     case "GET /api/admin/looks": { const L = require("./looks"), v = await mitAnzeige(req, await require("./homeview").view(null, { all: true })); const da = new Map(v.rooms.map((r) => [r.name, r])), alle = await ha.areas().catch(() => []);
-      return json(res, { farben: { shutter: v.shutter, frame: v.frame, glass: v.glass }, rooms: L.arrange([...new Set([...v.rooms.map((r) => r.name), ...alle.map((a) => a.name)])].map((name) => da.get(name) || { name, empty: true, devices: 0 }).map((r) => ({ name: r.name, empty: !v.devices.some((d) => d.room === r.name) && !r.speaker, devices: v.devices.filter((d) => d.room === r.name).length })), { all: true }), home: L.lookOf(""), devices: v.devices.map((d) => ({ id: d.id, name: d.name, room: d.room, kind: d.kind, art: d.art || "", image: d.image, imageV: d.imageV, on: !!d.on, level: d.level, pos: d.pos, locked: d.locked, ok: d.ok })), guard: L.load().guard, start: v.start, menue: v.menue, anzeige: v.anzeige, motion: L.load().motion }); }
+      return json(res, { farben: { shutter: v.shutter, frame: v.frame, glass: v.glass }, rooms: L.arrange([...new Set([...v.rooms.map((r) => r.name), ...alle.map((a) => a.name)])].map((name) => da.get(name) || { name, empty: true, devices: 0 }).map((r) => ({ name: r.name, empty: !v.devices.some((d) => d.room === r.name) && !r.speaker, devices: v.devices.filter((d) => d.room === r.name).length })), { all: true }), home: L.lookOf(""), devices: v.devices.map((d) => ({ id: d.id, name: d.name, room: d.room, kind: d.kind, art: d.art || "", image: d.image, imageV: d.imageV, on: !!d.on, level: d.level, pos: d.pos, inside: d.inside, target: d.target, mode: d.mode, dim: d.dim, locked: d.locked, ok: d.ok })), guard: L.load().guard, sammlung: require("./sammlung").liste(), start: v.start, menue: v.menue, anzeige: v.anzeige, motion: L.load().motion }); }
+    // Rollladen einstellen: Laufzeit und Mitte (rollo.js). „fahr“ bewegt ihn beim Einstellen
+    case "GET /api/admin/rollo": try { return json(res, await require("./rollo").ansicht(url.searchParams.get("id"))); } catch (e) { throw new HttpError(400, e.message); }
+    case "POST /api/admin/rollo": {
+      await needAdmin(req, "Rollläden einstellen"); const R = require("./rollo");
+      try { return json(res, body.fahr ? await R.fahre(body.id, body.fahr) : { ok: true, werte: R.setze(body.id, body) }); } catch (e) { throw new HttpError(400, e.message); }
+    }
     case "POST /api/admin/looks": {
       await needAdmin(req, "Räume und Bilder ändern"); const L = require("./looks");
       try {
@@ -664,6 +671,20 @@ async function adminRoute(req, res, url, key) {
         else if (body.action === "icon") L.setIcon(body.id, body.icon); else if (body.action === "guard") L.setGuard(body.id); else if (body.action === "hausfarbe") L.setHausfarbe(body);  else if (body.action === "motion") L.setMotion(body.id, body.value); else if (body.action === "tone") return json(res, { ok: true, tone: L.setTone(body.tone).tone }); else if (body.action === "create") return json(res, { ok: true, ...(await L.createRoom(body.name)) }); else throw new Error("Unbekannte Aktion");
         return json(res, { ok: true });
       } catch (e) { throw new HttpError(400, e.message); }
+    }
+    // Bildersammlung (sammlung.js) und Produktsuche (produkte.js, fragt erst auf Klick im Internet nach)
+    case "POST /api/admin/sammlung": {
+      await needAdmin(req, "Bilder ändern"); const M = require("./sammlung");
+      try { return json(res, body.action === "loeschen" ? { ok: true, frei: M.loeschen(String(body.id)) } : { ok: true, bild: M.speichern(body) }); } catch (e) { throw new HttpError(400, e.message); }
+    }
+    case "GET /api/admin/produkte": {
+      await needAdmin(req, "nach Bildern suchen"); const P = require("./produkte"), q = String(url.searchParams.get("q") || "").trim().slice(0, 1900);
+      if (url.searchParams.has("fuer")) return json(res, { vorschlag: await P.vorschlag(url.searchParams.get("fuer")) });
+      try { return json(res, /^https?:\/\//i.test(q) ? await P.link(q) : await P.suche(q)); } catch (e) { throw new HttpError(400, e.message); }
+    }
+    case "GET /api/admin/produktbild": {
+      await needAdmin(req, "nach Bildern suchen");
+      try { const b = await require("./produkte").bild(url.searchParams.get("b")); return send(res, 200, b.data, b.type, { "cache-control": "private, max-age=86400", "x-content-type-options": "nosniff" }); } catch { return send(res, 404, "Kein Bild", "text/plain"); }
     }
     case "POST /api/admin/backdrop": {
       await needAdmin(req, "Das Hintergrundbild ändern");
@@ -848,7 +869,7 @@ function serveStatic(res, file, req, cache = "no-cache") {
   send(res, 200, data, MIME[path.extname(p)] || "application/octet-stream", { "cache-control": cache });
 }
 
-const APP_KEYS = new Set(["GET /backdrop", "GET /housephoto", "GET /tablet/config", "POST /tablet/assist", "POST /tablet/unlock", "POST /tablet/status", "GET /locks", "POST /chat", "POST /lock/action", "POST /voip/register", "POST /event", "GET /ui-settings",
+const APP_KEYS = new Set(["GET /backdrop", "GET /sammlungbild", "GET /housephoto", "GET /tablet/config", "POST /tablet/assist", "POST /tablet/unlock", "POST /tablet/status", "GET /locks", "POST /chat", "POST /lock/action", "POST /voip/register", "POST /event", "GET /ui-settings",
   "POST /ui-settings", "GET /persons", "POST /voip/test", "GET /status", "GET /devices", "POST /control", "GET /tasks", "POST /tasks/cancel",
   "GET /home", "POST /view", "GET /wx", "POST /climate", "GET /music", "POST /music", "GET /guard", "POST /guard", "POST /announce", "GET /floorplan", "POST /floorplan/place", "GET /house-model", "GET /weather", "GET /lights", "POST /lights/mode",
   "POST /lights/brightness", "GET /calendar", "GET /calendar/handys", "POST /calendar/event", "POST /calendar/event/delete", "POST /calendar/ack", "GET /calendar/termin", "GET /calendar/suche", "GET /calendar/einblick", "POST /calendar/kategorie", "POST /calendar/kategorien", "GET /calendar/papierkorb", "POST /calendar/papierkorb",
@@ -884,7 +905,7 @@ async function handle(req, res) {
   if (req.method === "GET" && /^\/assets3d\/([a-z0-9_]+\/)?(textures\/)?[a-z0-9_]+\.(jpg|bin|gltf)$/.test(p)) return serveStatic(res, p.slice(1), req, "max-age=86400");
   if (req.method === "GET" && /^\/glas\/[a-z0-9-]+\.webp$/.test(p)) return serveStatic(res, p.slice(1), req, "max-age=604800");
   if (req.method === "GET" && /^\/lang\/[a-z]{2}\.js$/.test(p)) return serveStatic(res, p.slice(1), req);
-  if (req.method === "GET" && /^\/(app\.js|start\.js|start\.css|weather\.js|kalender\.js|kalender2\.js|kalender3\.js|kalender4\.js|glas\.js|konto\.js|geraete3d\.js|hintergrund\.js|grundriss\.js|raumbau\.js|meinhaus\.js|looks\.js|menue\.js|seiten\.js|ordnen\.js|filme\.js|filme\/[a-z0-9_]+\.(?:mp4|png|webp)|wetter\/[a-z_]+\.webp|rights\.js|rooms\.js|editor\.js|automations\.js|music\.js|plan3d\.js|furniture3d\.js|site3d\.js|bau3d\.js|garten3d\.js|housegen\.js|roomview\.js|roomview\.css|roomfurn\.js|klima\.js|klima\.css|style\.css|glass\.css|glass\.js|overview\.js|devart\.js|music2\.js|music3\.js|accounts\.js|walltabs\.js|tablet\.js|tablet\.css|devart\.css|autoai\.js|logo\.svg|i18n\.js|help\.js|glyphs\.js)$/.test(p)) return serveStatic(res, p.slice(1), req);
+  if (req.method === "GET" && /^\/(app\.js|start\.js|start\.css|weather\.js|kalender\.js|kalender2\.js|kalender3\.js|kalender4\.js|glas\.js|konto\.js|geraete3d\.js|bilder3d\.js|hintergrund\.js|grundriss\.js|raumbau\.js|meinhaus\.js|looks\.js|rollo\.js|menue\.js|seiten\.js|ordnen\.js|filme\.js|filme\/[a-z0-9_]+\.(?:mp4|png|webp)|wetter\/[a-z_]+\.webp|rights\.js|rooms\.js|editor\.js|automations\.js|music\.js|plan3d\.js|furniture3d\.js|site3d\.js|bau3d\.js|garten3d\.js|housegen\.js|roomview\.js|roomview\.css|roomfurn\.js|klima\.js|klima\.css|style\.css|glass\.css|glass\.js|overview\.js|devart\.js|sammlung\.js|music2\.js|music3\.js|accounts\.js|walltabs\.js|tablet\.js|tablet\.css|devart\.css|autoai\.js|logo\.svg|i18n\.js|help\.js|glyphs\.js)$/.test(p)) return serveStatic(res, p.slice(1), req);
 
   // Anmeldung in der App: „Wer bist du?“ und Passwort. Namen gibt es nur im eigenen Netz (Heimnetz, Tailscale).
   if (key === "GET /login/persons" || key === "POST /login") {
@@ -916,6 +937,7 @@ async function handle(req, res) {
       return send(res, 200, img.data, img.type, { "x-bild-alter": String(img.alter) });
     }
     if (key === "GET /backdrop") { const b = url.searchParams.has("room") ? require("./looks").foto(url.searchParams.get("room")) : require("./backdrop").read(); return b ? send(res, 200, b, "image/jpeg", { "cache-control": "private, max-age=86400" }) : send(res, 404, "Kein Bild", "text/plain"); }
+    if (key === "GET /sammlungbild") { const b = require("./sammlung").bild(url.searchParams.get("id")); return b ? send(res, 200, b.data, b.type, { "cache-control": "private, max-age=2592000, immutable", "x-content-type-options": "nosniff" }) : send(res, 404, "Kein Bild", "text/plain"); }
     if (key === "GET /housephoto") { const b = model.housePhoto(url.searchParams.get("id")); return b ? send(res, 200, b, "image/jpeg", { "cache-control": "private, max-age=2592000, immutable" }) : send(res, 404, "Kein Bild", "text/plain"); }
     if (key === "GET /api/admin/music/art") {
       try { const img = await require("./music").art(String(url.searchParams.get("entity") || "")); return send(res, 200, img.data, img.type, { "cache-control": "max-age=60" }); }

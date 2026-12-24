@@ -2,6 +2,22 @@
 
 Home Control by Niko.T · [github.com/niko-apps/homecontrol](https://github.com/niko-apps/homecontrol)
 
+## 0.14.0 – 2026-12-24
+
+- Pictures of your own devices: search for the product, paste a link or take a photo. Home Control removes the background and brings the picture to life: lamps glow with their real brightness, screens switch on and off, cameras move and show a red light, displays show the real temperature. / Bilder von deinen eigenen Geräten: Produkt suchen, Link einfügen oder Foto nehmen. Home Control entfernt den Hintergrund und macht das Bild lebendig: Lampen leuchten so hell wie in echt, Bildschirme gehen an und aus, Kameras bewegen sich und zeigen ein rotes Licht, Anzeigen zeigen die echte Temperatur.
+- All pictures are kept in a collection on your server and can be used for any device. / Alle Bilder liegen in einer Sammlung auf deinem Server und lassen sich für jedes Gerät nehmen.
+- New moving pictures: floor lamp, table lamp, bulb, ceiling light, spotlights, LED strip, wall light, fan, coffee machine, washing machine, computer, thermostat, outdoor and indoor camera. / Neue bewegte Bilder: Stehlampe, Tischlampe, Glühbirne, Deckenleuchte, Strahler, LED-Band, Wandleuchte, Ventilator, Kaffeemaschine, Waschmaschine, Computer, Thermostat, Außen- und Innenkamera.
+
+## 0.13.7 – 2026-12-24
+
+- Choose the cards of every room, just like on the start page. Devices that are missing in Home Control can be added right there. / Karten für jeden Raum auswählen, genau wie auf der Startseite. Geräte, die in Home Control noch fehlen, lassen sich dort gleich dazunehmen.
+- “Move cards” and “Choose / change cards” now sit at the top. / „Karten bewegen“ und „Karten auswählen / ändern“ stehen jetzt oben.
+- The strength of the background picture can be set for every room, even without its own photo. / Die Stärke des Hintergrundbilds lässt sich für jeden Raum einstellen, auch ohne eigenes Foto.
+- A lamp behind a switch module is now shown as a lamp, not as a socket. / Eine Lampe an einem Schalt-Modul erscheint jetzt als Lampe statt als Steckdose.
+- Roller shutters move smoothly and no longer jump back. New: set up a roller shutter (end positions, travel time, middle). / Rollläden fahren ruhig und springen nicht mehr zurück. Neu: Rollladen einstellen (Endpunkte, Laufzeit, Mitte).
+- Dictating an automation: the microphone stays on until you tap “Done”. / Automation einsprechen: Das Mikrofon bleibt an, bis du auf „Fertig“ tippst.
+- Microphone in the browser: three ways to a secure page (Nabu Casa, Tailscale, proxy manager), as help and as a guide in 30 languages. / Mikrofon im Browser: drei Wege zu einer sicheren Seite (Nabu Casa, Tailscale, Proxy-Manager), als Hilfe und als Anleitung in 30 Sprachen.
+
 ## 0.13.6 – 2026-12-24
 
 - Start page: right-click a card (or press and hold it) to move it to the very front, add it from a room or remove it, with undo. / Startseite: Karte mit rechts anklicken (oder lange drücken) und ganz nach vorne holen, aus einem Raum dazunehmen oder entfernen, mit „Rückgängig“.

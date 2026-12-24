@@ -6,7 +6,7 @@ const path = require("path");
 const crypto = require("crypto");
 
 const APP_NAME = "Home Control";
-const VERSION = "0.13.6";
+const VERSION = "0.14.0";
 
 // Als Home-Assistant-Add-on liegt alles in /data (wird mitgesichert).
 // Als Docker-Container: Ordner per HOMECONTROL_DATA_DIR (Standard /data), lokal zum Testen ./data.
@@ -76,7 +76,7 @@ const DEFAULTS = {
   quietEnabled: true, quietStart: "22:30", quietEnd: "07:00",
   eventCooldownSec: 300,
   relayUrl: "https://homecontrol-relay.nikoapps.workers.dev",
-  publicUrl: "", remoteUrl: "",   // Adresse dieses Servers zu Hause (leer = automatisch) und unterwegs, z. B. Tailscale (siehe adressen.js)
+  publicUrl: "", remoteUrl: "", sicherUrl: "",   // Adresse dieses Servers zu Hause (leer = automatisch), unterwegs, z. B. Tailscale, und mit https für das Mikrofon (siehe adressen.js)
   volMin: 5, volCal: {},   // Lautstärke: leiseste hörbare Stufe (in % an der Box) und Ausgleich je Box (Faktor in %, 100 = unverändert)
   seitenRepo: "", ghToken: "",   // Öffentliche Seiten: GitHub-Projekt („name/projekt“, leer = Funktion ist unsichtbar) und Schlüssel dafür (siehe seiten.js)
   maUrl: "", maToken: "", maPeople: {},   // Music Assistant: Adresse (leer = automatisch) und Schlüssel für die Wiedergabe-Qualität
